@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/*
+ * Reels Studio — captura quadro a quadro determinística + mixagem final.
+ *
+ *   node renderer/capture.js --job job.json --timeline out/timeline.json \
+ *        --audio out/narration.wav --out out/video.mp4 [--music auto|none|arquivo.mp3]
+ *        [--fps 30] [--format jpeg|png] [--preview 0]
+ *
+ * Para cada quadro i (t = i * 1000 / fps):
+ *   1. pausa e posiciona TODAS as animações CSS/WAAPI em t (document.getAnimations)
+ *   2. chama window.__seekTo(t) — variáveis CSS, contadores, traçados SVG, legendas
+ *   3. tira o screenshot via CDP e manda os bytes direto pro stdin do FFmpeg (sem PNGs em disco)
+ * O FFmpeg codifica H.264 e, no mesmo passe, mixa narração + trilha com auto-ducking
+ * (sidechaincompress: a música abaixa sozinha enquanto há voz e volta nas pausas).
+ */
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const W = 1080, H = 1920;
+
+function args() {
+  const a = {}; const v = process.argv.slice(2);
+  for (let i = 0; i < v.length; i++) if (v[i].startsWith("--")) a[v[i].slice(2)] = v[i + 1] && !v[i + 1].startsWith("--") ? v[++i] : "1";
+  return a;
+}
+
+export function pickMusic(choice) {
+  if (!choice || choice === "none") return null;
+  const dir = join(HERE, "assets", "music");
+  if (!existsSync(dir)) return null;
+  const files = readdirSync(dir).filter((f) => /\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(f)).sort();
+  if (!files.length) return null;
+  if (choice === "auto") return join(dir, files[0]);
+  const wanted = basename(String(choice)); // impede ../
+  return files.includes(wanted) ? join(dir, wanted) : join(dir, files[0]);
+}
+
+function audioGraph(totalS, hasMusic) {
+  const voice = "[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000";
+  if (!hasMusic) return `${voice}[aout]`;
+  const fadeOut = Math.max(0, totalS - 1.6).toFixed(3);
+  return [
+    `${voice},asplit=2[voice][key]`,
+    `[2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:${totalS.toFixed(3)},asetpts=N/SR/TB,` +
+      `volume=0.32,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOut}:d=1.6[bgm]`,
+    // auto-ducking real: a voz é a "chave" que comprime a música
+    `[bgm][key]sidechaincompress=threshold=0.02:ratio=12:attack=12:release=480:makeup=1[ducked]`,
+    `[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]`,
+  ].join(";");
+}
+
+export async function capture(opt) {
+  const job = JSON.parse(readFileSync(opt.job, "utf8"));
+  const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
+  const fps = Number(opt.fps || timeline.fps || 30);
+  const format = opt.format === "png" ? "png" : "jpeg";
+  const totalMs = timeline.total_ms;
+  const totalFrames = Math.ceil((totalMs / 1000) * fps);
+  const totalS = totalFrames / fps;
+  const music = pickMusic(opt.music ?? job.music ?? "auto");
+  const out = resolve(opt.out);
+
+  console.log(`[capture] ${job.id || "job"} · ${totalFrames} quadros @ ${fps}fps (${totalS.toFixed(2)}s) · tema ${job.theme} · música: ${music ? basename(music) : "nenhuma"}`);
+
+  const ffArgs = [
+    "-y", "-v", "error", "-stats_period", "5",
+    "-f", "image2pipe", "-framerate", String(fps), "-c:v", format === "png" ? "png" : "mjpeg", "-i", "-",
+    "-i", resolve(opt.audio),
+  ];
+  if (music) ffArgs.push("-stream_loop", "-1", "-i", music);
+  ffArgs.push(
+    "-filter_complex", audioGraph(totalS, !!music),
+    "-map", "0:v", "-map", "[aout]",
+    "-c:v", "libx264", "-preset", opt.preset || "medium", "-crf", String(opt.crf || 20), "-pix_fmt", "yuv420p",
+    "-r", String(fps), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+    "-t", totalS.toFixed(3), "-movflags", "+faststart",
+    out,
+  );
+  const ff = spawn("ffmpeg", ffArgs, { stdio: ["pipe", "inherit", "inherit"] });
+  const ffDone = new Promise((res, rej) => ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg saiu com código ${c}`)))));
+  ff.stdin.on("error", () => {}); // erro real aparece no ffDone
+
+  const browser = await chromium.launch({
+    args: ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync"],
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    page.on("pageerror", (e) => console.error("[página]", e.message));
+    await page.goto(pathToFileURL(join(HERE, "templates", "master.html")).href, { waitUntil: "load" });
+    await page.evaluate(async ([j, t]) => { await window.__load(j, t); }, [job, timeline]);
+    const missing = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").map((f) => f.family + " " + f.weight));
+    if (missing.length) console.warn("[capture] fontes não carregadas (usando fallback):", [...new Set(missing)].join(", "));
+
+    const cdp = await page.context().newCDPSession(page);
+    const t0 = Date.now();
+    for (let i = 0; i < totalFrames; i++) {
+      const t = (i * 1000) / fps;
+      await page.evaluate((ms) => {
+        for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
+        window.__seekTo(ms);
+      }, t);
+      const shot = await cdp.send("Page.captureScreenshot", {
+        format, quality: format === "jpeg" ? 95 : undefined, optimizeForSpeed: true, captureBeyondViewport: false,
+      });
+      if (!ff.stdin.write(Buffer.from(shot.data, "base64"))) await once(ff.stdin, "drain");
+      if (i % (fps * 2) === 0 || i === totalFrames - 1) {
+        const el = (Date.now() - t0) / 1000, rate = (i + 1) / el;
+        console.log(`[capture] quadro ${i + 1}/${totalFrames} · ${rate.toFixed(1)} q/s · faltam ~${Math.round((totalFrames - i - 1) / rate)}s`);
+      }
+    }
+  } finally {
+    ff.stdin.end();
+    await browser.close();
+  }
+  await ffDone;
+  console.log(`[capture] ok → ${out}`);
+  return { frames: totalFrames, seconds: totalS, music: music ? basename(music) : null };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = args();
+  for (const k of ["job", "timeline", "audio", "out"]) if (!a[k]) { console.error(`faltou --${k}`); process.exit(2); }
+  capture(a).catch((e) => { console.error(e); process.exit(1); });
+}

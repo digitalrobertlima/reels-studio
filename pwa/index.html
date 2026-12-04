@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.github.io; media-src 'self' blob: https://*.github.io; connect-src 'self' https://api.github.com https://*.github.io; frame-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'">
+  <meta name="theme-color" content="#0B0B0F">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Reels Studio</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><b>Reels</b>&nbsp;Studio</div>
+    <button class="icon-btn" id="btn-settings" aria-label="Configurações">
+      <span class="conn" id="conn-dot"></span>
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- ROTEIRO -->
+    <section class="view active" id="view-editor" aria-label="Roteiro">
+      <div class="card">
+        <div class="card-h"><h2>Texto corrido</h2><span class="hint">cole e divida em cenas de ~6s</span></div>
+        <textarea id="raw-text" rows="5" placeholder="Cole aqui o roteiro inteiro. Use *asteriscos* para destacar palavras."></textarea>
+        <div class="row end"><button class="btn ghost" id="btn-split">Dividir em cenas</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>Vídeo</h2></div>
+        <label class="field"><span>Título (aparece na galeria)</span><input id="f-title" maxlength="120" placeholder="Ex.: Por que o pastel estoura"></label>
+        <div class="field"><span>Tema</span><div class="themes" id="themes"></div></div>
+        <div class="grid2">
+          <label class="field"><span>Voz</span>
+            <select id="f-voice">
+              <option value="pt-BR-AntonioNeural">Antonio (masc.)</option>
+              <option value="pt-BR-FranciscaNeural">Francisca (fem.)</option>
+              <option value="pt-BR-ThalitaMultilingualNeural">Thalita (fem.)</option>
+            </select></label>
+          <label class="field"><span>Velocidade <output id="o-rate">+6%</output></span><input type="range" id="f-rate" min="-20" max="30" step="1" value="6"></label>
+        </div>
+        <div class="grid2">
+          <label class="field"><span>Assinatura</span><input id="f-handle" maxlength="40" placeholder="@seuperfil"></label>
+          <label class="field"><span>Trilha</span>
+            <select id="f-music"><option value="auto">Automática (se houver)</option><option value="none">Sem música</option></select></label>
+        </div>
+        <label class="toggle"><input type="checkbox" id="f-subs" checked><span>Legendas sincronizadas</span></label>
+      </div>
+
+      <div class="scenes-h"><h2>Cenas</h2><button class="btn ghost sm" id="btn-add">+ Cena</button></div>
+      <div id="scenes"></div>
+      <div class="spacer"></div>
+    </section>
+
+    <!-- RENDERS -->
+    <section class="view" id="view-runs" aria-label="Renders">
+      <div class="card-h pad"><h2>Renderizações</h2><button class="btn ghost sm" id="btn-refresh-runs">Atualizar</button></div>
+      <div id="runs" class="list"></div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="view" id="view-gallery" aria-label="Galeria">
+      <div class="card-h pad"><h2>Galeria</h2><button class="btn ghost sm" id="btn-refresh-gallery">Atualizar</button></div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+
+  <!-- barra de ação do editor -->
+  <div class="action-bar" id="action-bar">
+    <div class="dur"><div class="dur-bar"><i id="dur-fill"></i></div><span id="dur-text">0s / 60s</span></div>
+    <div class="row">
+      <button class="btn ghost" id="btn-preview">▶ Preview</button>
+      <button class="btn primary" id="btn-render">Renderizar</button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="view-editor"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Roteiro</button>
+    <button class="tab" data-view="view-runs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Renders<i class="badge-dot" id="runs-dot" hidden></i></button>
+    <button class="tab" data-view="view-gallery"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Galeria</button>
+  </nav>
+
+  <!-- configurações -->
+  <dialog id="dlg-settings">
+    <form method="dialog" class="sheet">
+      <h2>Conectar ao GitHub</h2>
+      <p class="muted">Tudo fica só neste aparelho (localStorage). Nenhum servidor intermediário.</p>
+      <label class="field"><span>Repositório (dono/nome)</span><input id="s-repo" placeholder="digitalrobertlima/reels-studio" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span>Token fine-grained</span><input id="s-token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <details class="help"><summary>Como criar o token</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> → Generate new token.</li>
+          <li>Repository access: <b>Only select repositories</b> → só este repositório.</li>
+          <li>Permissões: <b>Contents: Read and write</b> e <b>Actions: Read-only</b>.</li>
+          <li>Copie o token (começa com <code>github_pat_</code>) e cole acima.</li>
+        </ol>
+      </details>
+      <div id="s-status" class="status"></div>
+      <div class="row between">
+        <button type="button" class="btn danger ghost sm" id="s-forget">Apagar token</button>
+        <div class="row">
+          <button type="button" class="btn ghost" id="s-test">Testar</button>
+          <button type="submit" class="btn primary" id="s-save" value="save">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- preview -->
+  <div class="preview" id="preview" hidden>
+    <div class="pv-stage" id="pv-stage">
+      <div class="pv-frame" id="pv-frame"></div>
+      <div class="pv-safe" id="pv-safe" hidden><span>área segura</span></div>
+    </div>
+    <div class="pv-controls">
+      <button class="icon-btn" id="pv-close" aria-label="Fechar">✕</button>
+      <button class="icon-btn big" id="pv-play" aria-label="Reproduzir">▶</button>
+      <input type="range" id="pv-seek" min="0" max="1000" value="0" aria-label="Posição">
+      <span id="pv-time" class="mono">0,0s</span>
+      <button class="icon-btn" id="pv-voice" aria-label="Voz" title="Voz do aparelho">🔊</button>
+      <button class="icon-btn" id="pv-safe-btn" aria-label="Área segura" title="Área segura">▢</button>
+    </div>
+    <p class="pv-note" id="pv-note">Preview com a voz do aparelho. O vídeo final usa a voz neural escolhida.</p>
+  </div>
+
+  <!-- player -->
+  <dialog id="dlg-player">
+    <div class="player">
+      <video id="pl-video" controls playsinline preload="metadata"></video>
+      <div class="pl-info"><b id="pl-title"></b><span id="pl-meta" class="muted"></span></div>
+      <div class="row wrap">
+        <button class="btn primary" id="pl-share">Compartilhar</button>
+        <button class="btn ghost" id="pl-download">Baixar</button>
+        <button class="btn ghost" id="pl-copy">Copiar link</button>
+        <button class="btn ghost" id="pl-close">Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="preview-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/*
+ * Fontes locais (zero rede no render).
+ * Os arquivos .woff2 são gerados por `npm run fonts` (renderer/scripts/setup-fonts.mjs),
+ * a partir dos pacotes @fontsource (licença SIL OFL 1.1).
+ * Se algum arquivo faltar, cada tema tem fallback de sistema.
+ */
+@font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: block; src: url("space-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: block; src: url("space-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; font-display: block; src: url("plus-jakarta-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; font-display: block; src: url("plus-jakarta-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: block; src: url("plus-jakarta-sans-800.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: block; src: url("jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: block; src: url("jetbrains-mono-700.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 400; font-display: block; src: url("fraunces-400.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 400; font-style: italic; font-display: block; src: url("fraunces-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 700; font-display: block; src: url("fraunces-700.woff2") format("woff2"); }

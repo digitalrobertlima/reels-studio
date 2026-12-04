@@ -1,0 +1,180 @@
+#!/usr/bin/env node
+/*
+ * Reels Studio — orquestrador da fila.
+ *
+ * Modo fila (GitHub Actions):
+ *   node renderer/run-jobs.mjs --jobs jobs --renders ../renders-branch
+ *   → renderiza todo job em jobs/*.json que ainda não está em renders/index.json
+ *     (assim, se o GitHub cancelar uma execução pendente, a próxima pega o job).
+ *
+ * Modo avulso (teste local):
+ *   node renderer/run-jobs.mjs --job examples/demo-job.json --out out [--engine silent]
+ *
+ * Mantém só os últimos KEEP_RENDERS vídeos (padrão 15). Como a branch `renders`
+ * é reescrita do zero a cada publicação, vídeo apagado some de verdade do repositório.
+ */
+import { spawnSync } from "node:child_process";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { capture } from "./capture.js";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const KEEP = Number(process.env.KEEP_RENDERS || 15);
+const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
+const THEMES = ["brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact"];
+const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram"];
+
+function args() {
+  const a = {}; const v = process.argv.slice(2);
+  for (let i = 0; i < v.length; i++) if (v[i].startsWith("--")) a[v[i].slice(2)] = v[i + 1] && !v[i + 1].startsWith("--") ? v[++i] : "1";
+  return a;
+}
+const log = (...m) => console.log("[jobs]", ...m);
+
+/* Validação defensiva: o JSON vem do celular de quem tem o token, mas não confiamos cegamente. */
+export function sanitizeJob(raw, fallbackId) {
+  const clip = (s, n) => String(s ?? "").slice(0, n);
+  const id = /^job_[A-Za-z0-9_-]{1,60}$/.test(raw.id || "") ? raw.id : fallbackId;
+  if (!/^job_[A-Za-z0-9_-]{1,60}$/.test(id)) throw new Error(`id de job inválido: ${id}`);
+  const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).slice(0, 14).map((s) => {
+    const sc = { ...s };
+    sc.text = clip(s.text, 600);
+    sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
+    for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode"]) if (k in sc) sc[k] = clip(sc[k], 160);
+    if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
+    if (Array.isArray(sc.nodes)) sc.nodes = sc.nodes.slice(0, 5).map((x) => clip(x, 90));
+    for (const side of ["left", "right"]) if (sc[side]) sc[side] = { label: clip(sc[side].label, 40), title: clip(sc[side].title, 160), text: clip(sc[side].text, 220) };
+    return sc;
+  }).filter((s) => s.text.trim());
+  if (!scenes.length) throw new Error("job sem cenas com texto");
+  return {
+    id,
+    title: clip(raw.title || scenes[0].title || scenes[0].text, 120),
+    theme: THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
+    voice: ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural"].includes(raw.voice) ? raw.voice : "pt-BR-AntonioNeural",
+    rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
+    pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
+    music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
+    subtitles: raw.subtitles !== false,
+    handle: clip(raw.handle, 40),
+    created_at: raw.created_at || new Date().toISOString(),
+    scenes,
+  };
+}
+
+function sh(cmd, argv, label) {
+  const r = spawnSync(cmd, argv, { stdio: "inherit" });
+  if (r.status !== 0) throw new Error(`${label} falhou (código ${r.status})`);
+}
+
+export async function renderOne(job, outDir, engine) {
+  mkdirSync(outDir, { recursive: true });
+  const jobPath = join(outDir, "job.json");
+  writeFileSync(jobPath, JSON.stringify(job, null, 2));
+  const py = process.env.PYTHON || "python3";
+  const ttsArgs = [join(HERE, "tts_engine.py"), jobPath, outDir];
+  if (engine) ttsArgs.push("--engine", engine);
+  sh(py, ttsArgs, "narração (TTS)");
+  const video = join(outDir, `${job.id}.mp4`);
+  const cap = await capture({ job: jobPath, timeline: join(outDir, "timeline.json"), audio: join(outDir, "narration.wav"), out: video, music: job.music });
+  const thumb = join(outDir, `${job.id}.jpg`);
+  sh("ffmpeg", ["-y", "-v", "error", "-ss", "1.6", "-i", video, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", thumb], "miniatura");
+  const tl = JSON.parse(readFileSync(join(outDir, "timeline.json"), "utf8"));
+  return { video, thumb, seconds: cap.seconds, engine: tl.engine, music: cap.music };
+}
+
+async function telegram(job, file) {
+  const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) return;
+  try {
+    const size = statSync(file).size;
+    if (size > 49 * 1024 * 1024) { log("Telegram: vídeo > 49 MB, pulando"); return; }
+    const fd = new FormData();
+    fd.append("chat_id", chat);
+    fd.append("caption", `🎬 ${job.title}`.slice(0, 1000));
+    fd.append("supports_streaming", "true");
+    fd.append("width", "1080"); fd.append("height", "1920");
+    fd.append("video", new Blob([readFileSync(file)], { type: "video/mp4" }), basename(file));
+    const r = await fetch(`https://api.telegram.org/bot${token}/sendVideo`, { method: "POST", body: fd });
+    log(`Telegram: ${r.ok ? "enviado" : "falhou " + r.status}`);
+  } catch (e) { log("Telegram: erro", e.message); }
+}
+
+function readIndex(dir) {
+  const f = join(dir, "index.json");
+  if (!existsSync(f)) return { updated_at: null, items: [] };
+  try { const j = JSON.parse(readFileSync(f, "utf8")); return { items: [], ...j }; } catch { return { updated_at: null, items: [] }; }
+}
+
+function prune(index, dir) {
+  const done = index.items.filter((i) => i.status === "done").sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
+  const failed = index.items.filter((i) => i.status === "failed").sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
+  const keep = new Set([...done.slice(0, KEEP), ...failed.slice(0, 20)]);
+  for (const it of done.slice(KEEP)) {
+    for (const f of [it.video, it.thumb]) if (f) rmSync(join(dir, basename(f)), { force: true });
+    log(`removido (limite ${KEEP}): ${it.id}`);
+  }
+  // remove arquivos órfãos
+  const valid = new Set([...keep].flatMap((i) => [i.video, i.thumb].filter(Boolean).map((f) => basename(f))));
+  for (const f of readdirSync(dir)) if (/\.(mp4|jpg)$/.test(f) && !valid.has(f)) rmSync(join(dir, f), { force: true });
+  index.items = [...keep].sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
+}
+
+async function queueMode(a) {
+  const jobsDir = resolve(a.jobs || join(HERE, "..", "jobs"));
+  const rendersDir = resolve(a.renders);
+  mkdirSync(rendersDir, { recursive: true });
+  const index = readIndex(rendersDir);
+  const known = new Set(index.items.map((i) => i.id));
+  const pending = readdirSync(jobsDir).filter((f) => /^job_.*\.json$/.test(f)).sort()
+    .map((f) => ({ file: join(jobsDir, f), id: f.replace(/\.json$/, "") })).filter((j) => !known.has(j.id));
+  log(`${pending.length} job(s) pendente(s)`, pending.map((p) => p.id).join(", "));
+  const summary = [];
+  for (const p of pending.slice(0, MAX_PER_RUN)) {
+    const started = Date.now();
+    let job;
+    try {
+      job = sanitizeJob(JSON.parse(readFileSync(p.file, "utf8")), p.id);
+      job.id = p.id; // o nome do arquivo manda
+      log(`▶ ${job.id} — "${job.title}" (${job.scenes.length} cenas, ${job.theme})`);
+      const r = await renderOne(job, join(resolve(a.work || "/tmp/reels-work"), job.id), a.engine);
+      copyFileSync(r.video, join(rendersDir, basename(r.video)));
+      copyFileSync(r.thumb, join(rendersDir, basename(r.thumb)));
+      index.items.unshift({
+        id: job.id, status: "done", title: job.title, theme: job.theme,
+        duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
+        size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb),
+        created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
+      });
+      summary.push(`| ${job.id} | ✅ | ${r.seconds.toFixed(1)}s | ${r.engine} |`);
+      await telegram(job, r.video);
+    } catch (e) {
+      console.error(e);
+      index.items.unshift({ id: p.id, status: "failed", title: job?.title || p.id, error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() });
+      summary.push(`| ${p.id} | ❌ | — | ${String(e.message || e).slice(0, 80).replace(/\|/g, "/")} |`);
+    }
+  }
+  prune(index, rendersDir);
+  index.updated_at = new Date().toISOString();
+  writeFileSync(join(rendersDir, "index.json"), JSON.stringify(index, null, 2));
+  if (process.env.GITHUB_STEP_SUMMARY && summary.length) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Renders\n| job | status | duração | motor/erro |\n|---|---|---|---|\n${summary.join("\n")}\n`);
+  }
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `rendered=${summary.length}\n`);
+  if (pending.length > MAX_PER_RUN) log(`${pending.length - MAX_PER_RUN} job(s) ficam para a próxima execução`);
+}
+
+async function singleMode(a) {
+  const raw = JSON.parse(readFileSync(a.job, "utf8"));
+  const job = sanitizeJob(raw, raw.id || `job_${Date.now()}`);
+  const out = resolve(a.out || "out");
+  const r = await renderOne(job, out, a.engine);
+  log(`pronto: ${r.video} (${r.seconds.toFixed(1)}s, motor ${r.engine})`);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const a = args();
+  (a.job ? singleMode(a) : a.renders ? queueMode(a) : Promise.reject(new Error("use --job <arquivo> ou --renders <pasta>")))
+    .catch((e) => { console.error(e); process.exit(1); });
+}

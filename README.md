@@ -1,0 +1,110 @@
+# Reels Studio
+
+Gerador de **vídeos verticais narrados em português** (1080×1920, 9:16, até ~60 s).
+Você escreve o roteiro no celular, o GitHub Actions narra, anima e codifica o MP4, e o vídeo
+aparece na galeria do app pronto para baixar ou compartilhar.
+
+- **Sem servidor**: o app é um PWA estático no GitHub Pages; o render roda no GitHub Actions.
+- **Animações só com HTML, CSS e SVG**, capturadas quadro a quadro (30 fps) com Playwright.
+- **Narração neural** (edge-tts) com **fallback offline** (Piper) — a voz nunca muda no meio do vídeo.
+- **4 temas** × **5 layouts de cena**, legendas sincronizadas, trilha com auto-ducking.
+
+---
+
+## Ativação (uma vez só, ~5 minutos)
+
+### 1. Ligar o GitHub Pages
+1. No repositório: **Settings → Pages**.
+2. Em *Build and deployment → Source*, escolha **GitHub Actions**.
+3. Vá em **Actions → deploy-pwa → Run workflow** (botão à direita) e espere ficar verde (~1 min).
+
+O app fica em: `https://<seu-usuario>.github.io/reels-studio/`
+
+### 2. Criar o token (fica só no seu celular)
+1. GitHub → foto do perfil → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. **Repository access**: *Only select repositories* → `reels-studio`.
+3. **Permissions → Repository permissions**:
+   - **Contents**: *Read and write* (para enviar o roteiro)
+   - **Actions**: *Read-only* (para acompanhar o progresso)
+4. Gere e copie (começa com `github_pat_`).
+
+### 3. Primeiro vídeo
+1. Abra o app no Chrome do celular → menu ⋮ → **Instalar app** (ou "Adicionar à tela inicial").
+2. Na engrenagem ⚙: repositório `seu-usuario/reels-studio` + token → **Testar** → **Salvar**.
+3. Cole um texto em **Texto corrido → Dividir em cenas**, ajuste os layouts, toque **▶ Preview** e depois **Renderizar**.
+4. Acompanhe na aba **Renders** (~4–8 min por vídeo de 60 s). Quando terminar, ele aparece na **Galeria**.
+
+---
+
+## Como funciona
+
+```
+PWA (celular)
+  │  PUT jobs/job_<timestamp>.json   (Contents API, token do usuário)
+  ▼
+push na main ──► render-video.yml
+                   ├─ tts_engine.py  → um áudio por cena, timeline em amostras (48 kHz)
+                   ├─ capture.js     → __seekTo(t) quadro a quadro → stdin do FFmpeg
+                   │                   H.264 + AAC, música com sidechaincompress
+                   ├─ branch `renders` (reescrita a cada vez: só os últimos 15 vídeos existem)
+                   └─ deploy-pwa.yml → GitHub Pages (PWA + templates + vídeos)
+```
+
+### Decisões que evitam armadilhas
+| Problema | Solução aqui |
+|---|---|
+| Commits com `GITHUB_TOKEN` não disparam o Pages | O site é publicado com `actions/deploy-pages` |
+| Apagar vídeo não diminui o repositório (histórico) | Branch `renders` órfã, recriada com force-push |
+| edge-tts devolve 403 em IPs de datacenter | Retry exponencial; se falhar, **o vídeo inteiro** vai para o Piper |
+| Release assets sem CORS (download/share falham) | Vídeos servidos pelo Pages, mesma origem do app |
+| Animação dependente do relógio real | Tudo é função de `t`; CSS animations congeladas via `document.getAnimations()` |
+| Fila: o GitHub cancela execuções pendentes | Cada execução processa todos os jobs ainda sem resultado |
+
+---
+
+## Roteiro (formato do job)
+
+O app gera isso para você, mas dá para escrever à mão (`examples/demo-job.json`):
+
+```jsonc
+{
+  "title": "Por que o pastel estoura",
+  "theme": "brutalist-tech",          // brutalist-tech | editorial-luxury | cyber-data | kinetic-impact
+  "voice": "pt-BR-AntonioNeural",     // ou pt-BR-FranciscaNeural, pt-BR-ThalitaMultilingualNeural
+  "rate": "+6%", "pause_ms": 250, "music": "auto", "subtitles": true, "handle": "@seuperfil",
+  "scenes": [
+    { "text": "narração da cena", "layout": "hook-title", "title": "Por que o pastel *estoura*?", "badge": "Ciência" },
+    { "text": "...", "layout": "big-stat", "value": 70, "suffix": "%", "label": "vêm de *ar preso*" },
+    { "text": "...", "layout": "comparison-cards", "mode": "mito-fato", "left": {"title": "..."}, "right": {"title": "..."} },
+    { "text": "...", "layout": "step-list", "title": "Como evitar", "steps": ["...", "...", "..."] },
+    { "text": "...", "layout": "svg-diagram", "title": "...", "nodes": ["...", "...", "..."] }
+  ]
+}
+```
+
+- `*palavra*` vira destaque animado (marca-texto) nos títulos e textos.
+- `mode` do comparativo: `mito-fato`, `antes-depois` ou `vs`.
+- Até 6 passos e 5 etapas de diagrama por cena.
+
+## Opcionais
+
+- **Trilha sonora**: coloque arquivos em `renderer/assets/music/` (veja o README da pasta).
+- **Telegram**: crie os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (Settings → Secrets → Actions) e cada vídeo pronto chega no seu chat.
+- **Forçar motor de voz**: variável de repositório `TTS_ENGINE` = `edge` ou `piper` (padrão `auto`).
+
+## Rodar localmente
+
+```bash
+cd renderer && npm install && npx playwright install chromium
+pip install "edge-tts>=7.3.0" piper-tts
+node run-jobs.mjs --job ../examples/demo-job.json --out ../out            # voz real
+node run-jobs.mjs --job ../examples/demo-job.json --out ../out --engine silent   # sem voz (teste visual)
+
+bash scripts/build-site.sh _site && python3 -m http.server -d _site 8000   # PWA em localhost:8000
+```
+
+## Limites
+- Repositório **público** (exigência do Pages no plano gratuito): roteiros em `jobs/` e vídeos ficam públicos.
+- GitHub Pages: até 1 GB publicado e ~100 GB/mês de banda — 15 vídeos de 60 s ficam bem abaixo disso.
+- O Piper não tem voz feminina pt-BR oficial: no fallback, todas as vozes viram `pt_BR-faber-medium`.
+- edge-tts usa um serviço não oficial da Microsoft; pode mudar ou ficar indisponível (por isso o fallback).

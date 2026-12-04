@@ -1,0 +1,45 @@
+{
+  "id": "job_demo",
+  "title": "Por que o pastel estoura na fritura",
+  "theme": "brutalist-tech",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@reelsstudio",
+  "scenes": [
+    {
+      "text": "Sabe por que o pastel estoura no óleo? A culpa não é da massa.",
+      "layout": "hook-title",
+      "badge": "Ciência da cozinha",
+      "title": "Por que o pastel *estoura*?"
+    },
+    {
+      "text": "Setenta por cento dos estouros acontecem por causa de ar preso dentro do recheio.",
+      "layout": "big-stat",
+      "value": 70,
+      "suffix": "%",
+      "label": "dos estouros vêm de *ar preso* no recheio"
+    },
+    {
+      "text": "Muita gente acha que óleo mais quente resolve. Na verdade, óleo quente demais só faz o ar expandir mais rápido.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": { "title": "Óleo mais quente resolve" },
+      "right": { "title": "Calor demais *expande o ar* mais rápido" }
+    },
+    {
+      "text": "A solução tem três passos: recheio frio, apertar bem as bordas e furar a massa com um garfo.",
+      "layout": "step-list",
+      "title": "Como evitar",
+      "steps": ["Recheio *frio*", "Bordas bem seladas", "Furinhos com garfo"]
+    },
+    {
+      "text": "No óleo, o ar aquece, vira vapor, a pressão sobe e, sem saída, a massa rompe.",
+      "layout": "svg-diagram",
+      "title": "O que acontece no óleo",
+      "nodes": ["Ar preso aquece", "Vira vapor", "Pressão sobe", "A massa *rompe*"]
+    }
+  ]
+}

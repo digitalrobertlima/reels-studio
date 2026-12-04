@@ -1,0 +1,124 @@
+# Renderiza os vídeos da fila (jobs/*.json) e publica no GitHub Pages.
+#
+# Disparo: o PWA cria jobs/job_<timestamp>.json via Contents API (com o token do usuário),
+# o que gera um push na main → este workflow roda.
+#
+# Por que não commitamos o MP4 na gh-pages com o GITHUB_TOKEN?
+#   Commits feitos com GITHUB_TOKEN NÃO disparam build do Pages. Por isso:
+#   1) os vídeos vão para a branch `renders` (reescrita do zero → só os últimos 15 existem de fato)
+#   2) o site é publicado por actions/deploy-pages (job `publish`, reusa deploy-pwa.yml)
+name: render-video
+
+on:
+  push:
+    branches: [main]
+    paths: ["jobs/*.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Um render por vez. Se o GitHub cancelar uma execução pendente (ele mantém só 1 na fila),
+# nada se perde: cada execução processa TODOS os jobs que ainda não estão em renders/index.json.
+concurrency:
+  group: render-queue
+  cancel-in-progress: false
+
+env:
+  KEEP_RENDERS: "15"
+  MAX_JOBS_PER_RUN: "4"
+  PIPER_VOICE: pt_BR-faber-medium
+  PIPER_VOICES_DIR: ${{ github.workspace }}/.piper-voices
+  RENDERS_DIR: ${{ github.workspace }}/.renders-out
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    outputs:
+      rendered: ${{ steps.run.outputs.rendered }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar vídeos já publicados (branch renders)
+        run: |
+          mkdir -p "$RENDERS_DIR"
+          if git fetch --depth=1 origin renders 2>/dev/null; then
+            git --work-tree="$RENDERS_DIR" checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+          ls -la "$RENDERS_DIR"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: FFmpeg
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          ffmpeg -hide_banner -version | head -1
+
+      - name: TTS (edge-tts + Piper)
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet "edge-tts>=7.3.0" "piper-tts>=1.3.0"
+
+      - name: Cache do modelo Piper
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PIPER_VOICES_DIR }}
+          key: piper-${{ env.PIPER_VOICE }}-v1
+
+      - name: Baixar voz Piper pt_BR (fallback offline)
+        run: |
+          mkdir -p "$PIPER_VOICES_DIR"
+          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
+          for f in "$PIPER_VOICE.onnx" "$PIPER_VOICE.onnx.json"; do
+            [ -s "$PIPER_VOICES_DIR/$f" ] || curl -fsSL --retry 3 -o "$PIPER_VOICES_DIR/$f" "$base/$f" || echo "aviso: não baixou $f (Piper indisponível)"
+          done
+          ls -la "$PIPER_VOICES_DIR"
+
+      - name: Dependências do renderer (Playwright + fontes)
+        working-directory: renderer
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Renderizar
+        id: run
+        env:
+          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node renderer/run-jobs.mjs --jobs jobs --renders "$RENDERS_DIR" --work "$RUNNER_TEMP/work" --engine "$TTS_ENGINE"
+
+      - name: Publicar na branch renders (só os últimos ${{ env.KEEP_RENDERS }})
+        if: steps.run.outputs.rendered != '0'
+        working-directory: ${{ env.RENDERS_DIR }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf .git
+          git init -q -b renders
+          git config user.name "reels-studio[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "renders: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # commit órfão + force push = histórico não cresce; vídeo apagado some do repositório
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" renders
+          du -sh . --exclude=.git
+
+  publish:
+    needs: render
+    if: needs.render.outputs.rendered != '0'
+    uses: ./.github/workflows/deploy-pwa.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

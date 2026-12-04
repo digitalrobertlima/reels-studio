@@ -1,0 +1,509 @@
+/*
+ * Reels Studio — PWA (zero backend).
+ * Fala direto com a API do GitHub usando o token do usuário (guardado só no localStorage):
+ *   - cria jobs/job_<timestamp>.json  → dispara o workflow render-video.yml
+ *   - acompanha a execução pela Actions API
+ *   - lê renders/index.json (servido pelo próprio GitHub Pages) para a galeria
+ */
+(function () {
+  "use strict";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const LS = { settings: "rs.settings", draft: "rs.draft", submitted: "rs.submitted" };
+  const API = "https://api.github.com";
+
+  const THEMES = [
+    { id: "brutalist-tech", name: "Brutalist", bg: "#0A0A0C", fg: "#00F0FF", sample: "TECH" },
+    { id: "editorial-luxury", name: "Editorial", bg: "#F5F2EB", fg: "#B5532E", sample: "Aa", serif: true },
+    { id: "cyber-data", name: "Cyber Data", bg: "#040A12", fg: "#3DF5A7", sample: "HUD" },
+    { id: "kinetic-impact", name: "Kinetic", bg: "#0B0B0B", fg: "#FFE600", sample: "BAM" },
+  ];
+  const LAYOUTS = {
+    "hook-title": "Título",
+    "big-stat": "Número",
+    "comparison-cards": "Comparativo",
+    "step-list": "Passos",
+    "svg-diagram": "Diagrama",
+  };
+
+  /* ---------------- estado ---------------- */
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+  let settings = load(LS.settings, { repo: "", token: "" });
+  let job = load(LS.draft, null) || newJob();
+  let submitted = load(LS.submitted, []); // [{id, at}]
+
+  function newJob() {
+    return {
+      title: "", theme: "brutalist-tech", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
+      music: "auto", subtitles: true, handle: "",
+      scenes: [
+        { text: "Sabe por que o pastel estoura no óleo? A culpa não é da massa.", layout: "hook-title", title: "Por que o pastel *estoura*?", badge: "Ciência da cozinha" },
+        { text: "Setenta por cento dos estouros acontecem por causa de ar preso dentro do recheio.", layout: "big-stat", value: 70, suffix: "%", label: "dos estouros vêm de *ar preso* no recheio" },
+      ],
+    };
+  }
+  const persist = debounce(() => save(LS.draft, job), 300);
+
+  /* ---------------- utilidades ---------------- */
+  function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function toast(msg, err) {
+    const t = $("#toast"); t.textContent = msg; t.classList.toggle("err", !!err); t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+  function b64utf8(str) {
+    const bytes = new TextEncoder().encode(str); let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  const words = (s) => String(s || "").replace(/\*/g, "").split(/\s+/).filter(Boolean);
+  const rateNum = () => parseInt(String(job.rate).replace("%", ""), 10) || 0;
+  function estMs(text) { return Math.max(1200, Math.round((words(text).length / 2.6) * 1000 / (1 + rateNum() / 100)) + 250); }
+  function ago(iso) {
+    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return "agora"; if (s < 3600) return `há ${Math.floor(s / 60)} min`;
+    if (s < 86400) return `há ${Math.floor(s / 3600)} h`; return new Date(iso).toLocaleDateString("pt-BR");
+  }
+
+  /* ---------------- GitHub ---------------- */
+  async function gh(path, opts = {}) {
+    if (!settings.repo || !settings.token) throw new Error("Configure o repositório e o token (⚙).");
+    const r = await fetch(API + path, {
+      ...opts,
+      headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${settings.token}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) },
+    });
+    if (!r.ok) {
+      let msg = `${r.status}`;
+      try { msg += " — " + (await r.json()).message; } catch {}
+      if (r.status === 401) msg = "Token inválido ou expirado.";
+      if (r.status === 403 || r.status === 404) msg += " (confira o nome do repo e as permissões do token)";
+      throw new Error(msg);
+    }
+    return r.status === 204 ? null : r.json();
+  }
+  const repoPath = () => `/repos/${settings.repo}`;
+  function pagesBase() {
+    // No GitHub Pages o PWA e os vídeos estão na mesma origem → caminho relativo.
+    if (/\.github\.io$/.test(location.hostname)) return new URL("renders/", location.href).href;
+    const [o, r] = (settings.repo || "/").split("/");
+    return o && r ? `https://${o.toLowerCase()}.github.io/${r}/renders/` : new URL("renders/", location.href).href;
+  }
+
+  /* ---------------- parser de texto corrido ---------------- */
+  const NUM_RE = /(R\$\s*)?(\d{1,3}(?:[.\s]\d{3})+|\d+(?:[.,]\d+)?)\s*(%|por cento|mil\b|milh(?:ão|ões)|bilh(?:ão|ões)|x\b|vezes)?/i;
+  function splitSentences(text) {
+    return String(text).replace(/\s+/g, " ").trim().split(/(?<=[.!?…])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9"“*])/).map((s) => s.trim()).filter(Boolean);
+  }
+  function keyPhrase(s, max = 8, highlight = true) {
+    const w = s.replace(/[“”"]/g, "").split(/\s+/);
+    let phrase = w.slice(0, max).join(" ").replace(/[,;:]$/, "");
+    if (w.length > max) phrase = phrase.replace(/\s+\S{1,3}$/, "") + "…";
+    if (highlight && !/\*/.test(phrase)) {
+      const cand = phrase.split(/\s+/).map((x) => x.replace(/[^\p{L}\p{N}-]/gu, "")).filter((x) => x.length > 4).sort((a, b) => b.length - a.length)[0];
+      if (cand) phrase = phrase.replace(new RegExp(`(^|\\s)(${cand})(?=[\\s.,!?…]|$)`), "$1*$2*");
+    }
+    return phrase;
+  }
+  function listItems(s) {
+    const body = s.includes(":") ? s.split(":").slice(1).join(":") : s;
+    return body.split(/,|;|\s+e\s+(?=\S+\s)|\be depois\b|\bentão\b/i).map((x) => x.trim().replace(/^(e|depois|então)\s+/i, "").replace(/[.!?]$/, "")).filter((x) => x.length > 2);
+  }
+  function suggest(text, i) {
+    const t = text.replace(/\*/g, "");
+    if (i === 0) return { layout: "hook-title", title: keyPhrase(t, 7), badge: "" };
+    if (/\b(passos?|dicas?|etapas?|primeiro|segundo|regras?|maneiras|formas)\b|:/i.test(t)) {
+      const items = listItems(t);
+      if (items.length >= 2) return { layout: "step-list", title: keyPhrase(t.split(/[:,]/)[0], 5).replace(/\*/g, ""), steps: items.slice(0, 5).map((x) => keyPhrase(x, 5, false)) };
+    }
+    const num = t.match(NUM_RE);
+    if (num && /\d/.test(num[0]) && !/^\d{4}$/.test(num[2])) {
+      const raw = num[2].replace(/[.\s](?=\d{3}\b)/g, "").replace(",", ".");
+      const unit = (num[3] || "").toLowerCase();
+      const suffix = unit === "%" || unit === "por cento" ? "%" : unit === "x" || unit === "vezes" ? "x" : unit ? " " + unit : "";
+      const label = keyPhrase(t.replace(num[0], "").replace(/\s+/g, " ").trim(), 10);
+      return { layout: "big-stat", value: Number(raw) || 0, prefix: num[1] ? "R$" : "", suffix, label };
+    }
+    if (/\b(mito|na verdade|antes|depois que|muita gente acha|parece|mas|porém|enquanto|versus|vs\.?)\b/i.test(t)) {
+      const parts = t.split(/\b(?:mas|porém|na verdade|enquanto|versus|vs\.?)\b/i).map((x) => x.trim().replace(/^[,.\s]+|[,.\s]+$/g, "")).filter(Boolean);
+      if (parts.length >= 2) {
+        const mode = /\b(antes|depois)\b/i.test(t) ? "antes-depois" : "mito-fato";
+        return { layout: "comparison-cards", mode, left: { title: keyPhrase(parts[0], 9).replace(/\*/g, "") }, right: { title: keyPhrase(parts.slice(1).join(" "), 10) } };
+      }
+    }
+    if (/\b(vira|gera|leva a|resulta|processo|fluxo|ciclo|então|depois|em seguida)\b|→/i.test(t)) {
+      const items = listItems(t);
+      if (items.length >= 3) return { layout: "svg-diagram", title: "", nodes: items.slice(0, 5).map((x) => keyPhrase(x, 4, false)) };
+    }
+    return { layout: "hook-title", title: keyPhrase(t, 9), badge: "" };
+  }
+  function parseScript(text) {
+    const sents = splitSentences(text).flatMap((s) => {
+      if (words(s).length <= 26) return [s];
+      const out = []; let cur = "";
+      for (const part of s.split(/(?<=,)\s+/)) { if (words(cur + " " + part).length > 18 && cur) { out.push(cur.trim()); cur = part; } else cur += " " + part; }
+      if (cur.trim()) out.push(cur.trim()); return out;
+    });
+    const scenes = []; let cur = [];
+    for (const s of sents) {
+      const n = words(cur.join(" ")).length + words(s).length;
+      if (cur.length && n > 18) { scenes.push(cur.join(" ")); cur = []; }
+      cur.push(s);
+    }
+    if (cur.length) scenes.push(cur.join(" "));
+    return scenes.map((text, i) => ({ text, ...suggest(text, i) }));
+  }
+
+  /* ---------------- editor ---------------- */
+  function renderThemes() {
+    $("#themes").innerHTML = THEMES.map((t) => `<button type="button" class="theme-chip ${job.theme === t.id ? "on" : ""}" data-theme="${t.id}">
+      <div class="sw" style="background:${t.bg};color:${t.fg};${t.serif ? "font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic" : ""}">${t.sample}</div><small>${t.name}</small></button>`).join("");
+  }
+
+  function fieldsFor(sc, i) {
+    const inp = (k, label, ph = "", attrs = "") => `<label class="field"><span>${label}</span><input data-k="${k}" value="${esc(sc[k] ?? "")}" placeholder="${esc(ph)}" ${attrs}></label>`;
+    switch (sc.layout) {
+      case "big-stat":
+        return `<div class="grid3">${inp("prefix", "Prefixo", "R$")}${inp("value", "Valor", "70", 'inputmode="decimal"')}${inp("suffix", "Sufixo", "%")}</div>
+          ${inp("label", "Contexto (use *destaque*)", "dos estouros vêm de *ar preso*")}${inp("kicker", "Chamada acima (opcional)")}`;
+      case "comparison-cards":
+        return `<label class="field"><span>Modo</span><select data-k="mode">
+            ${[["mito-fato", "Mito × Fato"], ["antes-depois", "Antes → Depois"], ["vs", "A vs B"]].map(([v, l]) => `<option value="${v}" ${sc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+          ${inp("title", "Título (opcional)")}
+          <label class="field"><span>${sc.mode === "antes-depois" ? "Antes" : sc.mode === "vs" ? "Opção A" : "Mito"}</span><input data-k="left.title" value="${esc(sc.left?.title || "")}"></label>
+          <label class="field"><span>${sc.mode === "antes-depois" ? "Depois" : sc.mode === "vs" ? "Opção B" : "Fato"}</span><input data-k="right.title" value="${esc(sc.right?.title || "")}"></label>`;
+      case "step-list":
+        return `${inp("title", "Título", "Como evitar")}<label class="field"><span>Passos (um por linha, até 6)</span><textarea data-k="steps" rows="3">${esc((sc.steps || []).join("\n"))}</textarea></label>`;
+      case "svg-diagram":
+        return `${inp("title", "Título", "O que acontece")}<label class="field"><span>Etapas do fluxo (uma por linha, até 5)</span><textarea data-k="nodes" rows="3">${esc((sc.nodes || []).join("\n"))}</textarea></label>`;
+      default:
+        return `${inp("title", "Título na tela (use *destaque*)", "Por que o pastel *estoura*?")}
+          <div class="grid2">${inp("badge", "Selo", "Ciência da cozinha")}${inp("subtitle", "Subtítulo")}</div>`;
+    }
+  }
+
+  function renderScenes() {
+    const box = $("#scenes");
+    if (!job.scenes.length) { box.innerHTML = `<div class="empty">Nenhuma cena ainda. Cole um texto acima ou toque em “+ Cena”.</div>`; updateDuration(); return; }
+    box.innerHTML = job.scenes.map((sc, i) => `<div class="scene" data-i="${i}">
+      <div class="scene-top">
+        <span class="scene-n">${String(i + 1).padStart(2, "0")}</span>
+        <select data-k="layout" aria-label="Layout">${Object.entries(LAYOUTS).map(([v, l]) => `<option value="${v}" ${sc.layout === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <span class="scene-est">${(estMs(sc.text) / 1000).toFixed(1)}s</span>
+        <div class="scene-tools">
+          <button type="button" data-act="up" aria-label="Subir">↑</button>
+          <button type="button" data-act="down" aria-label="Descer">↓</button>
+          <button type="button" data-act="dup" aria-label="Duplicar">⧉</button>
+          <button type="button" data-act="del" aria-label="Apagar">✕</button>
+        </div>
+      </div>
+      <label class="field"><span>Narração</span><textarea class="narr" data-k="text" rows="3">${esc(sc.text)}</textarea></label>
+      <div class="extra">${fieldsFor(sc, i)}</div>
+    </div>`).join("");
+    updateDuration();
+  }
+
+  function setPath(obj, path, val) {
+    const ks = path.split("."); let o = obj;
+    while (ks.length > 1) { const k = ks.shift(); o[k] = o[k] && typeof o[k] === "object" ? o[k] : {}; o = o[k]; }
+    o[ks[0]] = val;
+  }
+
+  function onSceneInput(e) {
+    const el = e.target, card = el.closest(".scene"); if (!card || !el.dataset.k) return;
+    const sc = job.scenes[+card.dataset.i], k = el.dataset.k;
+    let v = el.value;
+    if (k === "steps" || k === "nodes") v = v.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (k === "value") v = v.replace(",", ".");
+    setPath(sc, k, v);
+    if (k === "layout" || k === "mode") { renderScenes(); }
+    if (k === "text") { card.querySelector(".scene-est").textContent = (estMs(v) / 1000).toFixed(1) + "s"; updateDuration(); }
+    persist();
+  }
+
+  function onSceneTool(e) {
+    const b = e.target.closest("button[data-act]"); if (!b) return;
+    const i = +b.closest(".scene").dataset.i, s = job.scenes;
+    if (b.dataset.act === "up" && i > 0) [s[i - 1], s[i]] = [s[i], s[i - 1]];
+    if (b.dataset.act === "down" && i < s.length - 1) [s[i + 1], s[i]] = [s[i], s[i + 1]];
+    if (b.dataset.act === "dup") s.splice(i + 1, 0, JSON.parse(JSON.stringify(s[i])));
+    if (b.dataset.act === "del") { if (!confirm("Apagar esta cena?")) return; s.splice(i, 1); }
+    renderScenes(); persist();
+  }
+
+  function updateDuration() {
+    const pause = job.pause_ms ?? 250;
+    const ms = 350 + job.scenes.reduce((a, s) => a + estMs(s.text), 0) + Math.max(0, job.scenes.length - 1) * pause + 900;
+    const s = ms / 1000;
+    const fill = $("#dur-fill");
+    fill.style.width = Math.min(100, (s / 60) * 100) + "%";
+    fill.classList.toggle("over", s > 60);
+    $("#dur-text").textContent = `~${s.toFixed(0)}s / 60s${s > 60 ? " · longo" : ""}`;
+  }
+
+  function bindJobFields() {
+    $("#f-title").value = job.title || "";
+    $("#f-voice").value = job.voice;
+    $("#f-rate").value = rateNum(); $("#o-rate").textContent = job.rate;
+    $("#f-handle").value = job.handle || "";
+    $("#f-music").value = job.music === "none" ? "none" : "auto";
+    $("#f-subs").checked = job.subtitles !== false;
+    $("#f-title").oninput = (e) => { job.title = e.target.value; persist(); };
+    $("#f-voice").onchange = (e) => { job.voice = e.target.value; persist(); };
+    $("#f-rate").oninput = (e) => { const v = +e.target.value; job.rate = (v >= 0 ? "+" : "") + v + "%"; $("#o-rate").textContent = job.rate; renderScenes(); persist(); };
+    $("#f-handle").oninput = (e) => { job.handle = e.target.value; persist(); };
+    $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
+    $("#f-subs").onchange = (e) => { job.subtitles = e.target.checked; persist(); };
+    $("#themes").onclick = (e) => { const b = e.target.closest(".theme-chip"); if (!b) return; job.theme = b.dataset.theme; renderThemes(); persist(); };
+  }
+
+  function cleanJob() {
+    const j = JSON.parse(JSON.stringify(job));
+    j.scenes = j.scenes.filter((s) => String(s.text || "").trim()).map((s) => {
+      const o = { text: s.text.trim(), layout: s.layout };
+      const keep = { "hook-title": ["title", "badge", "subtitle"], "big-stat": ["value", "prefix", "suffix", "label", "kicker"],
+        "comparison-cards": ["mode", "title", "left", "right"], "step-list": ["title", "steps"], "svg-diagram": ["title", "nodes"] }[s.layout] || [];
+      for (const k of keep) if (s[k] !== undefined && s[k] !== "") o[k] = s[k];
+      if (o.value !== undefined) o.value = Number(String(o.value).replace(",", ".")) || 0;
+      return o;
+    });
+    j.title = (j.title || "").trim() || String(j.scenes[0]?.title || j.scenes[0]?.text || "Vídeo").replace(/\*/g, "").slice(0, 80);
+    return j;
+  }
+
+  /* ---------------- envio ---------------- */
+  async function submit() {
+    const j = cleanJob();
+    if (!j.scenes.length) return toast("Adicione ao menos uma cena com narração.", true);
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    const btn = $("#btn-render"); btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const id = `job_${Date.now()}`;
+      j.id = id; j.created_at = new Date().toISOString();
+      await gh(`${repoPath()}/contents/jobs/${id}.json`, {
+        method: "PUT",
+        body: JSON.stringify({ message: `render: ${id}`, content: b64utf8(JSON.stringify(j, null, 2)) }),
+      });
+      submitted.unshift({ id, at: j.created_at, title: j.title }); submitted = submitted.slice(0, 30); save(LS.submitted, submitted);
+      toast("Enviado! A renderização começa em alguns segundos.");
+      switchView("view-runs"); startPolling(true);
+    } catch (e) { toast("Falha ao enviar: " + e.message, true); }
+    finally { btn.disabled = false; btn.textContent = "Renderizar"; }
+  }
+
+  /* ---------------- monitor de renders ---------------- */
+  let pollTimer = 0, pollUntil = 0;
+  const STEP_HINT = { "Narração": "narrando", "Renderizar": "renderizando quadros", "Publicar": "publicando" };
+
+  async function refreshRuns() {
+    const box = $("#runs");
+    if (!settings.token) { box.innerHTML = `<div class="empty">Conecte ao GitHub (⚙) para acompanhar as renderizações.</div>`; return false; }
+    let runs;
+    try { runs = (await gh(`${repoPath()}/actions/workflows/render-video.yml/runs?per_page=10`)).workflow_runs || []; }
+    catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return false; }
+    const active = runs.filter((r) => r.status !== "completed");
+    const details = await Promise.all(active.slice(0, 3).map((r) => gh(`${repoPath()}/actions/runs/${r.id}/jobs`).catch(() => null)));
+    const prog = {};
+    active.slice(0, 3).forEach((r, i) => {
+      const steps = (details[i]?.jobs || []).flatMap((j) => j.steps || []);
+      if (!steps.length) return;
+      const done = steps.filter((s) => s.status === "completed").length;
+      const cur = steps.find((s) => s.status === "in_progress");
+      prog[r.id] = { pct: Math.round((done / steps.length) * 100), step: cur?.name || "" };
+    });
+    // jobs enviados que ainda não apareceram como execução
+    const shown = new Set(runs.map((r) => (r.display_title || "").replace("render: ", "")));
+    const waiting = submitted.filter((s) => !shown.has(s.id) && Date.now() - new Date(s.at) < 10 * 60e3);
+    const html = waiting.map((s) => `<div class="run"><div class="run-top"><span class="run-title">${esc(s.title)}</span><span class="pill">na fila</span></div>
+        <div class="run-bar"><i style="width:4%"></i></div><div class="run-meta"><span>aguardando o GitHub Actions…</span><span>${ago(s.at)}</span></div></div>`);
+    for (const r of runs) {
+      const id = (r.display_title || "").replace("render: ", "");
+      const sub = submitted.find((s) => s.id === id);
+      const title = sub?.title || r.display_title || "render";
+      const running = r.status !== "completed";
+      const ok = r.conclusion === "success", skipped = ["cancelled", "skipped"].includes(r.conclusion);
+      const pill = running ? `<span class="pill run">${r.status === "queued" ? "na fila" : "renderizando"}</span>`
+        : ok ? `<span class="pill ok">pronto</span>` : skipped ? `<span class="pill">agrupado</span>` : `<span class="pill err">falhou</span>`;
+      const p = prog[r.id];
+      const bar = running ? `<div class="run-bar"><i style="width:${Math.max(6, p?.pct || 6)}%"></i></div>` : "";
+      const stepTxt = running ? esc(p?.step || "iniciando") : skipped ? "outro render processou a fila" : ok ? "vídeo na galeria" : "veja o log";
+      html.push(`<div class="run"><div class="run-top"><span class="run-title">${esc(title)}</span>${pill}</div>${bar}
+        <div class="run-meta"><span>${stepTxt}</span><span>${ago(r.created_at)} · <a href="${esc(r.html_url)}" target="_blank" rel="noopener">log</a></span></div></div>`);
+    }
+    box.innerHTML = html.join("") || `<div class="empty">Nenhuma renderização ainda.</div>`;
+    $("#runs-dot").hidden = !(active.length || waiting.length);
+    const justFinished = refreshRuns._active && !active.length;
+    refreshRuns._active = active.length > 0;
+    if (justFinished) { refreshGallery(); toast("Renderização concluída — confira a galeria."); }
+    return active.length > 0 || waiting.length > 0;
+  }
+
+  function startPolling(force) {
+    if (force) pollUntil = Date.now() + 25 * 60e3;
+    clearTimeout(pollTimer);
+    const tick = async () => {
+      if (document.hidden) { pollTimer = setTimeout(tick, 5000); return; }
+      const busy = await refreshRuns();
+      if (busy || Date.now() < pollUntil) pollTimer = setTimeout(tick, busy ? 6000 : 15000);
+    };
+    tick();
+  }
+
+  /* ---------------- galeria ---------------- */
+  let galleryItems = [];
+  async function refreshGallery() {
+    const box = $("#gallery");
+    const base = pagesBase();
+    try {
+      const r = await fetch(base + "index.json?ts=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 404 ? "Ainda não há vídeos publicados." : "HTTP " + r.status);
+      const idx = await r.json();
+      galleryItems = (idx.items || []).map((it) => ({ ...it, url: it.video ? new URL(it.video, base).href : null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null }));
+      box.innerHTML = galleryItems.map((it, i) => it.status === "done"
+        ? `<button class="thumb" data-i="${i}"><img loading="lazy" src="${esc(it.thumbUrl)}" alt=""><span class="dur">${Math.round(it.duration_s)}s</span><span class="cap">${esc(it.title)}</span></button>`
+        : `<div class="thumb failed" title="${esc(it.error || "")}">✕ falhou<br>${esc(it.title)}<br><small>${esc((it.error || "").slice(0, 90))}</small></div>`).join("")
+        || `<div class="empty" style="grid-column:1/-1">Nenhum vídeo ainda.</div>`;
+    } catch (e) {
+      box.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(e.message)}</div>`;
+    }
+  }
+
+  let current = null;
+  function openPlayer(it) {
+    current = it;
+    $("#pl-video").src = it.url;
+    $("#pl-title").textContent = it.title;
+    $("#pl-meta").textContent = `${it.duration_s}s · ${(it.size_bytes / 1048576).toFixed(1)} MB · voz ${it.engine === "edge" ? "neural" : it.engine}${it.music ? " · trilha" : ""} · ${ago(it.rendered_at)}`;
+    $("#dlg-player").showModal();
+  }
+  async function fileOf(it) {
+    const r = await fetch(it.url); if (!r.ok) throw new Error("HTTP " + r.status);
+    return new File([await r.blob()], `${it.id}.mp4`, { type: "video/mp4" });
+  }
+  async function share() {
+    const it = current; if (!it) return;
+    const btn = $("#pl-share"); btn.disabled = true; btn.textContent = "Preparando…";
+    try {
+      const f = await fileOf(it);
+      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: it.title });
+      else if (navigator.share) await navigator.share({ url: it.url, title: it.title });
+      else { await navigator.clipboard.writeText(it.url); toast("Link copiado."); }
+    } catch (e) { if (e.name !== "AbortError") toast("Não deu para compartilhar: " + e.message, true); }
+    finally { btn.disabled = false; btn.textContent = "Compartilhar"; }
+  }
+  async function download() {
+    const it = current; if (!it) return;
+    try {
+      const f = await fileOf(it);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch { window.open(it.url, "_blank"); }
+  }
+
+  /* ---------------- configurações ---------------- */
+  function updateConn() { $("#conn-dot").classList.toggle("ok", !!(settings.repo && settings.token)); }
+  function openSettings() {
+    $("#s-repo").value = settings.repo || guessRepo();
+    $("#s-token").value = settings.token || "";
+    $("#s-status").textContent = ""; $("#s-status").className = "status";
+    $("#dlg-settings").showModal();
+  }
+  function guessRepo() {
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    const seg = location.pathname.split("/").filter(Boolean)[0];
+    return m && seg ? `${m[1]}/${seg}` : "";
+  }
+  function readSettingsForm() {
+    return { repo: $("#s-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, ""), token: $("#s-token").value.trim() };
+  }
+  async function testSettings() {
+    const prev = settings; settings = readSettingsForm();
+    const st = $("#s-status");
+    st.className = "status"; st.textContent = "Testando…";
+    try {
+      const repo = await gh(repoPath());
+      const perm = repo.permissions || {};
+      await gh(`${repoPath()}/actions/workflows?per_page=1`);
+      st.className = "status ok";
+      st.textContent = `✓ Conectado a ${repo.full_name}${perm.push === false ? " — mas o token não tem escrita!" : ""}`;
+      return true;
+    } catch (e) { st.className = "status err"; st.textContent = "✕ " + e.message; return false; }
+    finally { settings = prev; }
+  }
+
+  /* ---------------- navegação ---------------- */
+  function switchView(id) {
+    $$(".view").forEach((v) => v.classList.toggle("active", v.id === id));
+    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === id));
+    $("#action-bar").classList.toggle("hidden", id !== "view-editor");
+    if (id === "view-runs") startPolling();
+    if (id === "view-gallery") refreshGallery();
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------------- preview ---------------- */
+  let pv = null;
+  async function openPreview() {
+    const j = cleanJob();
+    if (!j.scenes.length) return toast("Adicione uma cena primeiro.", true);
+    $("#preview").hidden = false;
+    pv = pv || new window.PreviewEngine({
+      frame: $("#pv-frame"), stage: $("#pv-stage"), safe: $("#pv-safe"),
+      seek: $("#pv-seek"), time: $("#pv-time"), playBtn: $("#pv-play"), voiceBtn: $("#pv-voice"),
+    });
+    try { await pv.open(j); pv.play(); }
+    catch (e) { toast("Preview indisponível: " + e.message, true); }
+  }
+
+  /* ---------------- init ---------------- */
+  function init() {
+    renderThemes(); bindJobFields(); renderScenes(); updateConn();
+    $("#scenes").addEventListener("input", onSceneInput);
+    $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
+    $("#scenes").addEventListener("click", onSceneTool);
+    $("#btn-add").onclick = () => { job.scenes.push({ text: "", layout: "hook-title", title: "" }); renderScenes(); persist(); $$(".scene textarea.narr").pop()?.focus(); };
+    $("#btn-split").onclick = () => {
+      const txt = $("#raw-text").value.trim(); if (!txt) return toast("Cole um texto primeiro.", true);
+      if (job.scenes.some((s) => s.text) && !confirm("Substituir as cenas atuais pelas do texto?")) return;
+      job.scenes = parseScript(txt); renderScenes(); persist();
+      toast(`${job.scenes.length} cenas criadas — revise os layouts sugeridos.`);
+    };
+    $("#btn-render").onclick = submit;
+    $("#btn-preview").onclick = openPreview;
+    $$(".tab").forEach((t) => (t.onclick = () => switchView(t.dataset.view)));
+    $("#btn-refresh-runs").onclick = () => startPolling(true);
+    $("#btn-refresh-gallery").onclick = refreshGallery;
+    $("#gallery").onclick = (e) => { const b = e.target.closest(".thumb[data-i]"); if (b) openPlayer(galleryItems[+b.dataset.i]); };
+    $("#pl-close").onclick = () => { $("#pl-video").pause(); $("#dlg-player").close(); };
+    $("#dlg-player").addEventListener("close", () => $("#pl-video").pause());
+    $("#pl-share").onclick = share;
+    $("#pl-download").onclick = download;
+    $("#pl-copy").onclick = async () => { try { await navigator.clipboard.writeText(current.url); toast("Link copiado."); } catch { toast(current.url); } };
+
+    $("#btn-settings").onclick = openSettings;
+    $("#s-test").onclick = testSettings;
+    $("#s-forget").onclick = () => { settings = { repo: settings.repo, token: "" }; save(LS.settings, settings); $("#s-token").value = ""; updateConn(); toast("Token apagado deste aparelho."); };
+    $("#dlg-settings").addEventListener("close", async () => {
+      if ($("#dlg-settings").returnValue !== "save") return;
+      const ok = await testSettings();
+      settings = readSettingsForm(); save(LS.settings, settings); updateConn();
+      toast(ok ? "Conectado!" : "Salvo, mas o teste falhou — confira o token.", !ok);
+    });
+
+    $("#pv-close").onclick = () => { pv?.close(); $("#preview").hidden = true; };
+    $("#pv-play").onclick = () => pv?.toggle();
+    $("#pv-seek").oninput = (e) => { pv?.pause(); pv?.seekTo(+e.target.value); };
+    $("#pv-voice").onclick = (e) => { e.currentTarget.classList.toggle("off"); if (e.currentTarget.classList.contains("off")) speechSynthesis?.cancel(); };
+    $("#pv-safe-btn").onclick = () => { $("#pv-safe").hidden = !$("#pv-safe").hidden; pv?.fit(); };
+
+    if (!settings.token) setTimeout(openSettings, 400);
+    else startPolling();
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  // exposto para testes
+  window.__rs = { parseScript, cleanJob: () => cleanJob(), suggest };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
+})();

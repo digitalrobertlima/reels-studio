@@ -1,0 +1,9 @@
+node_modules/
+renderer/fonts/*.woff2
+out/
+_site/
+.renders-out/
+.piper-voices/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,22 @@
+{
+  "name": "reels-studio-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Renderizador determinístico HTML/CSS/SVG → MP4 1080x1920 (Playwright + FFmpeg)",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fonts": "node scripts/setup-fonts.mjs",
+    "postinstall": "node scripts/setup-fonts.mjs",
+    "render": "node run-jobs.mjs",
+    "demo": "node run-jobs.mjs --job ../examples/demo-job.json --out ../out"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0",
+    "@fontsource/space-grotesk": "^5.2.0",
+    "@fontsource/plus-jakarta-sans": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0",
+    "@fontsource/fraunces": "^5.2.0"
+  }
+}

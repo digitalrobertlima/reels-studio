@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1">
+  <title>Reels Studio — template mestre</title>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <!-- Palco fixo 1080×1920. Tudo que se move é função pura do tempo (window.__seekTo). -->
+  <div id="stage" data-theme="brutalist-tech">
+    <div class="bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-glow g1"></div>
+      <div class="bg-glow g2"></div>
+      <div class="bg-lines"></div>
+      <div class="bg-grain"></div>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <div class="progress"><i></i></div>
+      <div class="hud-row">
+        <span class="handle"></span>
+        <span class="counter"></span>
+      </div>
+    </div>
+
+    <main id="scenes"></main>
+
+    <div class="subs" aria-live="off"><span class="sub-line"></span></div>
+  </div>
+
+  <script src="motion.js"></script>
+</body>
+</html>
