@@ -17,7 +17,6 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { capture } from "./capture.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
@@ -86,6 +85,7 @@ export async function renderOne(job, outDir, engine) {
   if (engine) ttsArgs.push("--engine", engine);
   sh(py, ttsArgs, "narração (TTS)");
   const video = join(outDir, `${job.id}.mp4`);
+  const { capture } = await import("./capture.js"); // sob demanda: --plan/--merge não precisam do Playwright
   const cap = await capture({ job: jobPath, timeline: join(outDir, "timeline.json"), audio: join(outDir, "narration.wav"), out: video, music: job.music, sfx: job.sfx });
   const thumb = join(outDir, `${job.id}.jpg`);
   sh("ffmpeg", ["-y", "-v", "error", "-ss", "1.6", "-i", video, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", thumb], "miniatura");
