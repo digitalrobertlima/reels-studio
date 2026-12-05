@@ -101,13 +101,14 @@
       el.smile.setAttribute("opacity", open > 0.04 ? "0" : "1");
       // braços — mistura de poses
       const g = o.gesture, w = clamp(o.gw || 0);
-      const beat = Math.sin(s * 5.2) * amp * 14;
+      const beat = Math.sin(s * 4.2) * amp * 8;
       // pose de explicar (padrão enquanto fala)
       let lu = 34 + beat * .5, ll = -38 - beat, ru = -34 - beat * .5, rl = 38 + beat;
       if (sp < 0.2) { lu = 6 + Math.sin(s) * 2; ll = -8; ru = -6 - Math.sin(s) * 2; rl = 8; }
       let finger = 0;
       if (g === "point") {
-        const a = aimDeg(SH_R[0], SH_R[1], tgt.x, tgt.y);
+        // braço na diagonal (para o lado e para cima), nunca reto para o alto
+        const a = Math.max(-128, Math.min(-62, aimDeg(SH_R[0], SH_R[1], tgt.x, tgt.y)));
         ru = ru + (a - ru) * w; rl = rl * (1 - w); finger = w;
         lu = lu + (8 - lu) * w; ll = ll + (-20 - ll) * w;
       } else if (g === "wave") {

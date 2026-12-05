@@ -291,8 +291,22 @@
   }
 
   let UID = 0;
+  // Se o roteiro não disser o objeto, deduz a metáfora visual pelo texto da narração.
+  const GUESS = [
+    [/bitcoin|satoshi/i, "bitcoin", "girar"], [/impress|imprim|inflaç/i, "impressora", "imprimir"], [/cofre|guardav|reserva/i, "cofre", "abrir"],
+    [/golp|phishing|fraude|isca/i, "peixe", "tremer"], [/senha|chave privada|seed|palavras secretas/i, "chave", "pulsar"],
+    [/carteira|wallet|autocust/i, "carteira", "abrir"], [/poupan|economiz|guardar um pouco|cofrinho/i, "cofrinho", "encher"],
+    [/ethereum|\beth\b/i, "eth", "girar"], [/solana/i, "sol", "girar"],
+    [/perde valor|desvaloriz|caiu|queda|despenc/i, "grafico", "cair"], [/subiu|valoriz|alta|cresceu/i, "grafico", "subir"],
+    [/ouro|lastro/i, "moedas", "crescer"], [/banco central|governo/i, "martelo-juiz", "pulsar"], [/banco/i, "banco", "tremer"],
+    [/gerente/i, "gerente", "apontar"], [/pix|pagar|pagamento|celular/i, "celular", "pagar"], [/casa|imóvel|aluguel/i, "casa", "construir"],
+    [/contrato|documento|assin/i, "documento", "carimbar"], [/miner/i, "martelo", "tremer"], [/blockchain|bloco/i, "bloco", "girar"],
+    [/segur|proteg/i, "escudo", "proteger"], [/lua|foguete|decol/i, "foguete", "decolar"], [/tempo|anos|década|1971|19\d\d|20\d\d/i, "relogio", "passar"],
+    [/dólar|dolar/i, "dolar", "pulsar"], [/dinheiro|papel|nota/i, "dinheiro-voando", "subir"], [/internet|rede|digital/i, "rede", "pulsar"],
+  ];
   const ALIAS = { vault: "cofre", banco_central: "banco", wallet: "carteira", porquinho: "cofrinho", grafico_alta: "grafico", btc_moeda: "bitcoin" };
   window.RS_ILLU = {
+    guess(text) { for (const [re, p, a] of GUESS) if (re.test(text || "")) return { prop: p, action: a }; return { prop: "lampada", action: "acender" }; },
     names() { return [...Object.keys(HERO), ...Object.keys(window.RS_ICONS || {}), ...Object.keys(window.RS_COINS || {})]; },
     has(n) { n = ALIAS[n] || n; return !!(HERO[n] || (window.RS_ICONS || {})[n] || (window.RS_COINS || {})[n]); },
     actions(n) { n = ALIAS[n] || n; return [...(HERO[n]?.acts || []), ...GEN.acts]; },

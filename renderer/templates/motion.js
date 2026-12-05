@@ -251,6 +251,7 @@
     },
     ilustracao(sc, m) {
       const I = window.RS_ILLU;
+      if (I && (!sc.prop || !I.has(sc.prop))) { const g = I.guess(sc.text); sc = { ...sc, prop: g.prop, action: sc.action || g.action }; }
       const prop = sc.prop || "lampada", two = !!(sc.prop2 && I && I.has(sc.prop2));
       const el = h(`<section class="scene l-illu">
         ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
@@ -564,6 +565,7 @@
     const av = job.avatar === "nino" || job.avatar === "nina" ? job.avatar : job.avatar === "auto" ? (FEM.test(job.voice || "") ? "nina" : "nino") : null;
     if (window.RS_AVATAR) { if (av) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
     S.avatar = !!(av && window.RS_AVATAR);
+    S.pointPlan = null;
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
 
     const wins = windows(S.tl);
@@ -573,7 +575,12 @@
     if (acc && job.accent !== "base") { const a = (job.seed || job.accent === "random") ? pick(acc) : acc[Math.floor(rnd() * acc.length)]; stage.style.setProperty("--accent", a[0]); stage.style.setProperty("--accent2", a[1]); }
     else { stage.style.removeProperty("--accent"); stage.style.removeProperty("--accent2"); }
     let prevT = "";
-    S.scenes = (job.scenes || []).map((sc0, i) => {
+    S.scenes = (job.scenes || []).map((sc00, i) => {
+      // cena incompleta nunca vira tela vazia: vira título com a frase principal
+      const sc0 = { ...sc00 };
+      const incomplete = (sc0.layout === "quiz" && !(sc0.options || []).length) || ((sc0.layout === "timeline" || sc0.layout === "ranking") && !(sc0.items || []).length)
+        || (sc0.layout === "step-list" && !(sc0.steps || []).length) || (sc0.layout === "svg-diagram" && !(sc0.nodes || []).length) || (sc0.layout === "citacao" && !sc0.title);
+      if (incomplete) { sc0.layout = "hook-title"; sc0.title = sc0.title || String(sc0.text).split(/(?<=[?.!])\s/)[0].slice(0, 70); }
       const lay = sc0.layout || "hook-title";
       const sc = { ...sc0, __var: sc0.variant || pick(COMP[lay] || ["plain"]) };
       let tr = pick(TRANS); if (tr === prevT) tr = pick(TRANS); prevT = tr;
@@ -672,16 +679,18 @@
       const speaking = lts >= ctx.as - 100 && lts <= ctx.ae + 150 ? 1 : 0;
       let gesture = "explain", gw = 0, target = null;
       if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
-      const cues = cur.cues || [];
+      // aponta com parcimônia: 1 vez por cena, só em cenas visuais, e alternando as cenas (senão vira "mão levantada" o tempo todo)
+      const POINTY = { ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
+      if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (k++ % 2 === 0) : false); }
+      const cues = S.pointPlan[idx] ? (cur.cues || []).slice(0, 1) : [];
       for (const c of cues) {
-        const w = E.out3(seg(lts, c.at - 350, c.at + 50)) * (1 - E.out3(seg(lts, c.at + 1500, c.at + 1900)));
+        const w = E.out3(seg(lts, c.at - 300, c.at + 150)) * (1 - E.out3(seg(lts, c.at + 1100, c.at + 1500)));
         if (w > gw && c.el) {
           gw = w; gesture = "point";
           const r = c.el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1080;
           target = { x: (r.left + r.width * 0.5 - sr.left) / k, y: (r.top + r.height * 0.5 - sr.top) / k };
         }
       }
-      if (idx === S.scenes.length - 1 && lts > ctx.ae - 200) { gesture = "wave"; gw = E.out3(seg(lts, ctx.ae - 200, ctx.ae + 300)); }
       window.RS_AVATAR.update({ t, amp, speaking, gesture, gw, target });
     }
 

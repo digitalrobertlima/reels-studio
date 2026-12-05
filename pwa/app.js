@@ -351,8 +351,11 @@
     j.scenes = j.scenes.filter((s) => String(s.text || "").trim()).map((s) => {
       const o = { text: s.text.trim(), layout: s.layout };
       const keep = { "hook-title": ["title", "badge", "subtitle"], "big-stat": ["value", "prefix", "suffix", "label", "kicker"],
-        "comparison-cards": ["mode", "title", "left", "right"], "step-list": ["title", "steps"], "svg-diagram": ["title", "nodes"] }[s.layout] || [];
-      for (const k of keep) if (s[k] !== undefined && s[k] !== "") o[k] = s[k];
+        "comparison-cards": ["mode", "title", "left", "right"], "step-list": ["title", "steps"], "svg-diagram": ["title", "nodes"],
+        "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
+        "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
+        "quiz": ["title", "options", "answer", "badge", "action_at"] }[s.layout] || [];
+      for (const k of [...keep, "variant", "transition", "sfx"]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;
     });
