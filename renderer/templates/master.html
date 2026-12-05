@@ -11,6 +11,7 @@
   <!-- Palco fixo 1080×1920. Tudo que se move é função pura do tempo (window.__seekTo). -->
   <div id="stage" data-theme="brutalist-tech">
     <div class="bg" aria-hidden="true">
+      <canvas id="gl" width="720" height="1280" style="display:none"></canvas>
       <div class="bg-grid"></div>
       <div class="bg-glow g1"></div>
       <div class="bg-glow g2"></div>
@@ -31,6 +32,8 @@
     <div class="subs" aria-live="off"><span class="sub-line"></span></div>
   </div>
 
+  <script>window.__glLoading = new Promise((r) => { window.__glResolve = r; setTimeout(r, 8000); });</script>
+  <script type="module" src="gl3d.js" onerror="window.__glResolve()"></script>
   <script src="motion.js"></script>
 </body>
 </html>

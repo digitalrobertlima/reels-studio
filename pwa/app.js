@@ -15,6 +15,7 @@
 
   const THEMES = [
     { id: "crypto-epic", name: "Bitcoin", bg: "#0A0705", fg: "#F7931A", sample: "₿" },
+    { id: "prism-dream", name: "Prisma", bg: "linear-gradient(135deg,#FFD1EC,#E1D4FF 45%,#C9F3FF)", fg: "#7C5CFF", sample: "◆" },
     { id: "brutalist-tech", name: "Brutalist", bg: "#0A0A0C", fg: "#00F0FF", sample: "TECH" },
     { id: "editorial-luxury", name: "Editorial", bg: "#F5F2EB", fg: "#B5532E", sample: "Aa", serif: true },
     { id: "cyber-data", name: "Cyber Data", bg: "#040A12", fg: "#3DF5A7", sample: "HUD" },

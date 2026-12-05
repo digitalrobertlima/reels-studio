@@ -122,3 +122,10 @@ No job: `"sfx": "epic" | "soft" | "none"`; para silenciar uma cena só: `"sfx": 
 Identidade visual do canal: preto profundo, laranja Bitcoin (#F7931A) e ouro metálico; moeda ₿ gigante
 girando ao fundo, grade hexagonal, poeira dourada subindo e uma corrente de blocos no rodapé. É o tema
 padrão do app. Trilha automática desse tema busca músicas épicas/cinemáticas (clima `crypto-`).
+
+## 3D (Three.js) e tema Prisma
+
+`renderer/templates/gl3d.js` desenha uma camada 3D atrás do conteúdo, sincronizada quadro a quadro (função pura de t):
+- **Bitcoin** (`crypto-epic`): moeda ₿ de ouro 3D que gira a cada troca de cena, blocos da blockchain orbitando e poeira dourada.
+- **Prisma** (`prism-dream`): diamante iridescente com dispersão (arco-íris), anel cromado e bolhas de vidro sobre aurora pastel; cartões em Liquid Glass.
+No GitHub Actions o WebGL roda por software (SwiftShader); o render fica ~2-3x mais lento nesses temas (60 s de vídeo ≈ 8-12 min).

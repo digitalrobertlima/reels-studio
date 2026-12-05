@@ -64,6 +64,7 @@ Use pelo menos 3 layouts diferentes. Nunca repita o mesmo layout em duas cenas s
 ## TEMA VISUAL (campo "theme")
 O canal é sobre CRIPTOMOEDAS. Use SEMPRE "crypto-epic" (identidade do canal: preto, laranja Bitcoin e ouro, moeda ₿ girando ao fundo, blockchain no rodapé), a menos que o usuário peça outro tema.
 Outros temas, só se pedidos:
+- "prism-dream": iridescente, prisma, Liquid Glass, mundo dos sonhos (3D de diamante e bolhas de vidro). Bom para temas leves, sonhos, futuro, lifestyle.
 - "brutalist-tech": tecnologia, ciência, curiosidades, "como funciona". Visual cru e técnico.
 - "editorial-luxury": finanças, carreira, estilo de vida, gastronomia sofisticada. Visual elegante de revista.
 - "cyber-data": dados, internet, segurança, cripto, futuro. Visual neon escuro.

@@ -59,7 +59,7 @@ output { color: var(--accent); font-family: var(--mono); }
 .conn.ok { background: var(--ok); }
 
 /* temas */
-.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .theme-chip { border: 2px solid var(--line); border-radius: 12px; padding: 0; overflow: hidden; cursor: pointer; background: none; text-align: left; }
 .theme-chip.on { border-color: var(--accent); }
 .theme-chip .sw { height: 52px; display: flex; align-items: flex-end; padding: 6px; font: 800 15px/1 var(--font); }

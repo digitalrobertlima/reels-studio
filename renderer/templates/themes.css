@@ -361,4 +361,76 @@ mark.hl.static {
 [data-theme="crypto-epic"] .wire { stroke: var(--accent); filter: drop-shadow(0 0 12px rgba(247,147,26,.9)); }
 [data-theme="crypto-epic"] .pulse { fill: #FFE7A8; filter: drop-shadow(0 0 14px #F7931A); }
 [data-theme="crypto-epic"] .sub-line { background: rgba(10,7,4,.86); border: 2px solid rgba(247,147,26,.55); border-radius: 16px; color: #FFF6E8; font-weight: 800; box-shadow: 0 0 40px rgba(247,147,26,.18); }
+/* ---------------- camada 3D (Three.js) ---------------- */
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+#stage.gl-on[data-theme="crypto-epic"] .bg-lines::before { display: none; }
+#stage.gl-on[data-theme="crypto-epic"] #gl { opacity: .85; }
+#stage.gl-on[data-theme="crypto-epic"] .bg-glow { opacity: .55 !important; }
+/* véu sobre o 3D para o texto sempre ganhar contraste */
+#stage.gl-on .bg-grain::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 55% at 50% 45%, var(--veil, rgba(0,0,0,.35)), transparent 75%); }
+
+/* =========================================================
+   TEMA 6 — prism-dream (iridescente, prisma, Liquid Glass)
+   ========================================================= */
+[data-theme="prism-dream"] {
+  --bg: #F1ECFF; --fg: #1B1640; --muted: #5A5390; --accent: #7C5CFF; --accent2: #FF5FA2;
+  --card: rgba(255,255,255,.28); --line: rgba(255,255,255,.65); --track: rgba(27,22,64,.10); --grid: transparent;
+  --radius: 44px; --active-bg: rgba(255,255,255,.42); --veil: rgba(255,255,255,.22);
+  --rainbow: linear-gradient(100deg, #FF6FB5 0%, #FFA86B 17%, #FFD86B 33%, #7BF0B8 50%, #6BCBFF 67%, #A57CFF 83%, #FF6FB5 100%);
+  --font-head: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --hl-static: rgba(165,124,255,.30);
+}
+[data-theme="prism-dream"] .bg { background:
+  radial-gradient(60% 40% at 20% 20%, #FFD1EC 0, transparent 70%),
+  radial-gradient(60% 40% at 85% 35%, #C9F3FF 0, transparent 70%),
+  radial-gradient(70% 45% at 50% 85%, #E1D4FF 0, transparent 70%), #F6F0FF; }
+[data-theme="prism-dream"] .bg-grain { opacity: 1; }
+[data-theme="prism-dream"] .hud-row { color: var(--muted); font-weight: 700; }
+[data-theme="prism-dream"] .progress { height: 10px; border-radius: 99px; background: rgba(255,255,255,.45); box-shadow: inset 0 1px 2px rgba(27,22,64,.15); }
+[data-theme="prism-dream"] .progress i { background: var(--rainbow); border-radius: 99px; }
+[data-theme="prism-dream"] .w { overflow: visible; }
+[data-theme="prism-dream"] .title { font-weight: 800; letter-spacing: -.045em; line-height: .98; text-shadow: 0 2px 30px rgba(255,255,255,.8); }
+[data-theme="prism-dream"] mark.hl .w::before { display: none; }
+[data-theme="prism-dream"] mark.hl .wi, [data-theme="prism-dream"] .stat {
+  background: var(--rainbow); background-size: 300% 100%; background-position: calc(var(--t) * 22%) 50%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+}
+[data-theme="prism-dream"] mark.hl.static { background: none; color: var(--accent); }
+[data-theme="prism-dream"] .stat { font-weight: 800; letter-spacing: -.06em; filter: drop-shadow(0 10px 30px rgba(165,124,255,.35)); }
+[data-theme="prism-dream"] .stat .pre, [data-theme="prism-dream"] .stat .suf { color: transparent; }
+[data-theme="prism-dream"] .rule { width: 100%; height: 8px; border-radius: 99px; background: var(--rainbow); }
+[data-theme="prism-dream"] .lede, [data-theme="prism-dream"] .kicker { color: var(--muted); }
+[data-theme="prism-dream"] .ring circle { stroke-width: 22; }
+[data-theme="prism-dream"] .ring-bg, [data-theme="prism-dream"] .meter-bg { stroke: rgba(255,255,255,.55); }
+[data-theme="prism-dream"] .ring-fg, [data-theme="prism-dream"] .meter-fg { stroke: var(--accent); }
+/* Liquid Glass: vidro com desfoque + saturação, borda especular e reflexo interno */
+[data-theme="prism-dream"] .card, [data-theme="prism-dream"] .node, [data-theme="prism-dream"] .badge,
+[data-theme="prism-dream"] .sub-line, [data-theme="prism-dream"] .vs, [data-theme="prism-dream"] .step {
+  background: linear-gradient(140deg, rgba(255,255,255,.55), rgba(255,255,255,.16) 55%, rgba(255,255,255,.30));
+  -webkit-backdrop-filter: blur(26px) saturate(1.9); backdrop-filter: blur(26px) saturate(1.9);
+  border: 1.5px solid rgba(255,255,255,.75);
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.95), inset 0 -14px 34px rgba(255,255,255,.22), 0 30px 60px -24px rgba(76,48,170,.38);
+}
+[data-theme="prism-dream"] .card::after, [data-theme="prism-dream"] .node::after {
+  content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 2.5px; pointer-events: none;
+  background: var(--rainbow); background-size: 200% 100%; background-position: calc(var(--t) * 15%) 0; opacity: .7;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-theme="prism-dream"] .badge { border-radius: 999px; color: var(--accent); }
+[data-theme="prism-dream"] .badge .dot { background: var(--rainbow); }
+[data-theme="prism-dream"] .card.b { border-color: rgba(255,255,255,.9); box-shadow: inset 0 2px 1px #fff, 0 0 calc(var(--glow, 0) * 80px) rgba(165,124,255,.45), 0 30px 60px -24px rgba(76,48,170,.38); }
+[data-theme="prism-dream"] .good .card-label, [data-theme="prism-dream"] .good .ico path { color: var(--accent); stroke: var(--accent); }
+[data-theme="prism-dream"] .bad .card-label, [data-theme="prism-dream"] .bad .ico path { color: #9A92C4; stroke: #9A92C4; }
+[data-theme="prism-dream"] .card-title, [data-theme="prism-dream"] .step-t, [data-theme="prism-dream"] .node-t, [data-theme="prism-dream"] .sec-title { font-weight: 800; letter-spacing: -.03em; }
+[data-theme="prism-dream"] .card-text { color: var(--muted); }
+[data-theme="prism-dream"] .vs { color: var(--accent); border-radius: 50%; font-weight: 800; }
+[data-theme="prism-dream"] .step { border-left: none; border-radius: 30px; background: linear-gradient(140deg, rgba(255,255,255, calc(.2 + var(--on) * .4)), rgba(255,255,255,.1)); }
+[data-theme="prism-dream"] .step-n .c { stroke: rgba(124,92,255, calc(.3 + var(--on) * .7)); }
+[data-theme="prism-dream"] .node { border-radius: 30px; }
+[data-theme="prism-dream"] .node.on { border-color: #fff; box-shadow: inset 0 2px 1px #fff, 0 0 0 6px rgba(165,124,255,.18), 0 24px 50px -20px rgba(76,48,170,.45); }
+[data-theme="prism-dream"] .wire { stroke: var(--accent); }
+[data-theme="prism-dream"] .wire-bg { stroke: rgba(124,92,255,.3); }
+[data-theme="prism-dream"] .pulse { fill: #fff; filter: drop-shadow(0 0 12px #A57CFF); }
+[data-theme="prism-dream"] .sub-line { color: var(--fg); border-radius: 999px; font-weight: 800; padding: 16px 36px; }
 .nb { white-space: nowrap; }

@@ -31,7 +31,7 @@ function args() {
   return a;
 }
 
-const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact", "crypto-epic": "crypto" };
+const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact", "crypto-epic": "crypto", "prism-dream": "dream" };
 
 export function pickMusic(choice, theme, seed = "") {
   if (!choice || choice === "none") return null;
@@ -119,7 +119,7 @@ export async function capture(opt) {
   ff.stdin.on("error", () => {}); // erro real aparece no ffDone
 
   const browser = await chromium.launch({
-    args: ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync"],
+    args: ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
   });
   try {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });

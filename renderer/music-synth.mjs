@@ -13,6 +13,7 @@ export const STYLES = {
   tech:   { root: 50, bpm: 100, prog: [[0, 3, 7], [-2, 2, 5], [-4, 0, 3], [-5, -2, 2]], drums: 0.6, arp: 1, bright: 0.9 },
   data:   { root: 52, bpm: 110, prog: [[0, 3, 7], [1, 5, 8], [-4, 0, 3], [-2, 2, 5]], drums: 0.8, arp: 1, bright: 0.8 },
   impact: { root: 55, bpm: 120, prog: [[0, 4, 7], [-5, -1, 2], [-3, 0, 4], [-7, -3, 0]], drums: 1, arp: 1, bright: 1.1 },
+  dream:  { root: 60, bpm: 76, prog: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 7]], drums: 0.25, arp: 1.2, bright: 1.25 }, // Cmaj7 Am7 Fmaj7 G
   luxury: { root: 53, bpm: 72, prog: [[0, 4, 7, 11], [-3, 0, 4, 7], [-7, -3, 0, 4], [-5, -1, 2, 5]], drums: 0, arp: 0.6, bright: 0.7 },
 };
 

@@ -23,6 +23,7 @@ const MOODS = {
   luxury: ["elegant piano", "classical calm", "jazz lounge"],
   data: ["dark electronic", "cyberpunk", "futuristic ambient"],
   impact: ["upbeat energetic", "cinematic drums", "motivational"],
+  dream: ["dreamy ambient", "ethereal", "lofi chill"],
   crypto: ["epic cinematic", "dark synthwave", "trailer orchestral", "epic electronic"],
 };
 

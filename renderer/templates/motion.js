@@ -86,6 +86,7 @@
     "cyber-data":       { word: "word",  card: "scale", item: "slide-l", stagger: 55,  dur: 560, zoom: 0.02 },
     "kinetic-impact":   { word: "pop",   card: "pop",   item: "pop",     stagger: 60,  dur: 480, zoom: 0.05 },
     "crypto-epic":      { word: "blur",  card: "scale", item: "slide-l", stagger: 65,  dur: 620, zoom: 0.04 },
+    "prism-dream":      { word: "blur",  card: "rise",  item: "rise",    stagger: 85,  dur: 820, zoom: 0.03 },
   };
 
   // Aplica uma entrada a um elemento, dado q∈[0,1] (já com easing) e p bruto.
@@ -405,6 +406,10 @@
       b.el.style.display = "none";
       return { ...b, ctx, w, subs: chunkText(sc.text) };
     });
+    // camada 3D (Three.js) — opcional: se não carregar, o tema continua 100% em CSS
+    if (window.__glLoading) { try { await window.__glLoading; } catch (_) {} }
+    const gl = !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms }));
+    stage.classList.toggle("gl-on", gl);
     S.subs = stage.querySelector(".sub-line");
     S.lastSub = null;
     S.ready = true;
@@ -438,6 +443,7 @@
     rs.setProperty("--gy2", (Math.sin(k * 0.22 + idx * 1.3) * 200).toFixed(2) + "px");
     rs.setProperty("--grid-shift", ((k * 18) % 72).toFixed(2) + "px");
     rs.setProperty("--stripe", ((k * 60) % 73.539).toFixed(2) + "px"); // período da listra a -45°
+    if (window.__gl) window.__gl.render(t);
 
     stage.querySelector(".progress i").style.transform = `scaleX(${clamp(t / total).toFixed(5)})`;
     stage.querySelector(".counter").textContent = S.scenes.length ? `${String(idx + 1).padStart(2, "0")}/${String(S.scenes.length).padStart(2, "0")}` : "";

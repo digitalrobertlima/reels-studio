@@ -9,7 +9,7 @@ RENDERS="${2:-}"
 rm -rf "$OUT"
 mkdir -p "$OUT/templates" "$OUT/fonts" "$OUT/renders"
 cp -r pwa/. "$OUT/"
-cp renderer/templates/master.html renderer/templates/themes.css renderer/templates/motion.js "$OUT/templates/"
+cp -r renderer/templates/. "$OUT/templates/"
 cp renderer/fonts/fonts.css "$OUT/fonts/"
 cp renderer/fonts/*.woff2 "$OUT/fonts/" 2>/dev/null || echo "aviso: sem .woff2 (rode 'npm install' em renderer/)"
 if [ -n "$RENDERS" ] && [ -d "$RENDERS" ]; then
