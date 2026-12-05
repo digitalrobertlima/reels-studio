@@ -14,6 +14,7 @@ on:
       - "renderer/fonts/**"
       - "renderer/scripts/setup-fonts.mjs"
       - "scripts/build-site.sh"
+      - "scripts/voice-samples.py"
       - ".github/workflows/deploy-pwa.yml"
   workflow_dispatch:
   workflow_call:
@@ -58,6 +59,16 @@ jobs:
 
       - name: Montar site
         run: bash scripts/build-site.sh _site .renders-out
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Amostras das vozes neurais (botão "Ouvir" do app)
+        continue-on-error: true
+        run: |
+          pip install --quiet "edge-tts>=7.3.0"
+          python scripts/voice-samples.py _site/samples
 
       - uses: actions/configure-pages@v5
 

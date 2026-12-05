@@ -252,6 +252,16 @@
     $("#f-subs").checked = job.subtitles !== false;
     $("#f-title").oninput = (e) => { job.title = e.target.value; persist(); };
     $("#f-voice").onchange = (e) => { job.voice = e.target.value; persist(); };
+    $("#b-hear").onclick = async (e) => {
+      e.preventDefault();
+      const btn = e.currentTarget;
+      window.__sample?.pause();
+      if (btn.dataset.on === "1") { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; return; }
+      const a = (window.__sample = new Audio(`samples/${$("#f-voice").value}.mp3`));
+      btn.dataset.on = "1"; btn.textContent = "■ parar";
+      a.onended = a.onerror = () => { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; };
+      try { await a.play(); } catch { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; toast?.("Amostra ainda não disponível. Tente de novo em alguns minutos."); }
+    };
     $("#f-rate").oninput = (e) => { const v = +e.target.value; job.rate = (v >= 0 ? "+" : "") + v + "%"; $("#o-rate").textContent = job.rate; renderScenes(); persist(); };
     $("#f-handle").oninput = (e) => { job.handle = e.target.value; persist(); };
     $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
