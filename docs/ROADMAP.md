@@ -25,6 +25,9 @@ meta-análise de agentes pedagógicos no *Cambridge Handbook of Multimedia Learn
 estudo de 2023 sobre apontar/olhar de agentes (retenção e transferência maiores);
 "Hook Engineering: the first 3 seconds" (2026). Links ao final.
 
+## Status (05/12/2026)
+Todas as 7 fases entregues e testadas com render real. Próximas ideias: mais objetos com ações próprias, cenários 3D por cena, avatares extras.
+
 ## Fases
 
 | # | Fase | Entrega | Pronto quando |

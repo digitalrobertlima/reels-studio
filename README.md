@@ -129,3 +129,20 @@ padrão do app. Trilha automática desse tema busca músicas épicas/cinemática
 - **Bitcoin** (`crypto-epic`): moeda ₿ de ouro 3D que gira a cada troca de cena, blocos da blockchain orbitando e poeira dourada.
 - **Prisma** (`prism-dream`): diamante iridescente com dispersão (arco-íris), anel cromado e bolhas de vidro sobre aurora pastel; cartões em Liquid Glass.
 No GitHub Actions o WebGL roda por software (SwiftShader); o render fica ~2-3x mais lento nesses temas (60 s de vídeo ≈ 8-12 min).
+
+## Versão 2 — estúdio didático (dez/2026)
+
+Veja o plano completo e a base científica em [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+| Recurso | Como usar |
+|---|---|
+| **Render em paralelo** | Mande vários roteiros: cada um renderiza numa máquina própria (até 20 ao mesmo tempo). |
+| **Ilustrações de papel** (157 objetos) | Cena "Ilustração": escolha o objeto (cofre, impressora, gerente, btc…) e a ação (abrir, imprimir, apontar…). |
+| **Apresentador Nino/Nina** | "Apresentador: Automático" — acena, explica e aponta para o objeto citado; boca sincronizada com a voz. |
+| **Vídeos únicos** | Cada vídeo sorteia transições, câmera, composição e cores. Botão "🎲 Sortear outro visual" muda a combinação. |
+| **10 estilos** | Bitcoin, Prisma, Papel, Synthwave, Jornal, Suíço, Cyber Data, Kinetic, Brutalist, Editorial. |
+| **10 tipos de cena** | Título, Número, Comparativo, Passos, Diagrama, Ilustração, Linha do tempo, Ranking, Citação, Quiz. |
+| **13 vozes** | 3 brasileiras + 10 multilíngues (ouça antes no "▶ ouvir voz real"). |
+| **IA roteirista 2.0** | Cole [`docs/prompt-roteirista.md`](docs/prompt-roteirista.md) nas instruções de um Projeto no Claude (ou GPT/Gem) e cole o JSON que ela devolver no app. |
+
+Créditos: ícones [Phosphor](https://phosphoricons.com) (MIT) · logos de moedas [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (CC0) · [Three.js](https://threejs.org) (MIT) · músicas do [Openverse](https://openverse.org) (CC0/domínio público) ou compostas pelo próprio sistema.
