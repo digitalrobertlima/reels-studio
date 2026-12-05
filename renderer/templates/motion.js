@@ -86,6 +86,10 @@
     "cyber-data":       { word: "word",  card: "scale", item: "slide-l", stagger: 55,  dur: 560, zoom: 0.02 },
     "kinetic-impact":   { word: "pop",   card: "pop",   item: "pop",     stagger: 60,  dur: 480, zoom: 0.05 },
     "crypto-epic":      { word: "blur",  card: "scale", item: "slide-l", stagger: 65,  dur: 620, zoom: 0.04 },
+    "paper-collage":    { word: "pop",   card: "pop",   item: "pop",     stagger: 75,  dur: 560, zoom: 0.03 },
+    "synthwave":        { word: "blur",  card: "scale", item: "slide-l", stagger: 60,  dur: 620, zoom: 0.035 },
+    "jornal":           { word: "word",  card: "rise",  item: "rise",    stagger: 60,  dur: 700, zoom: 0.015 },
+    "suico":            { word: "word",  card: "wipe",  item: "slide-l", stagger: 55,  dur: 560, zoom: 0.02 },
     "prism-dream":      { word: "blur",  card: "rise",  item: "rise",    stagger: 85,  dur: 820, zoom: 0.03 },
   };
 
@@ -131,6 +135,10 @@
     "editorial-luxury": [["#A8824A", "#B5532E"], ["#2F5D50", "#B5532E"], ["#7A2E3A", "#A8824A"]],
     "cyber-data": [["#3DF5A7", "#FF4D6D"], ["#4CC9F0", "#F72585"], ["#FFD166", "#3DF5A7"]],
     "kinetic-impact": [["#FFE600", "#FF3B30"], ["#00E5FF", "#FF2D95"], ["#7CFF00", "#FF6B00"]],
+    "paper-collage": [["#FF5A5F", "#2EC4B6"], ["#3A86FF", "#FFD23F"], ["#8338EC", "#FF9F1C"]],
+    "synthwave": [["#FF2BD6", "#00F0FF"], ["#FF6B00", "#FF2BD6"], ["#00F0FF", "#B026FF"]],
+    "jornal": [["#D7261E", "#111111"], ["#1D4ED8", "#111111"]],
+    "suico": [["#E8261C", "#0A0A0A"], ["#1F3BFF", "#0A0A0A"], ["#FF8A00", "#0A0A0A"]],
     "prism-dream": [["#7C5CFF", "#FF5FA2"], ["#14B8A6", "#FF5FA2"], ["#FF7A59", "#7C5CFF"]],
   };
   function enterFx(type, pe, st) {

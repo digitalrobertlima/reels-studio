@@ -20,6 +20,10 @@
     { id: "editorial-luxury", name: "Editorial", bg: "#F5F2EB", fg: "#B5532E", sample: "Aa", serif: true },
     { id: "cyber-data", name: "Cyber Data", bg: "#040A12", fg: "#3DF5A7", sample: "HUD" },
     { id: "kinetic-impact", name: "Kinetic", bg: "#0B0B0B", fg: "#FFE600", sample: "BAM" },
+    { id: "paper-collage", name: "Papel", bg: "#F1E6D2", fg: "#FF5A5F", sample: "Cola" },
+    { id: "synthwave", name: "Synthwave", bg: "linear-gradient(180deg,#12002B,#7A0A8F 70%,#FF4F8B)", fg: "#00F0FF", sample: "80s" },
+    { id: "jornal", name: "Jornal", bg: "#F2EEE3", fg: "#D7261E", sample: "Extra", serif: true },
+    { id: "suico", name: "Suíço", bg: "#F4F4F0", fg: "#E8261C", sample: "grid" },
   ];
   const LAYOUTS = {
     "hook-title": "Título",
