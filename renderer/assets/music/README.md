@@ -1,11 +1,16 @@
-# Trilha sonora (opcional)
+# Trilha sonora
 
-Coloque aqui arquivos `.mp3`, `.m4a`, `.wav`, `.ogg` ou `.flac` **que você tem direito de usar**
-(ex.: músicas sem direitos autorais da Biblioteca de Áudio do YouTube ou Pixabay Music).
+**Automático:** a cada render, o workflow roda `renderer/scripts/fetch-music.mjs`, que baixa do
+[Openverse](https://openverse.org) até 2 trilhas por "clima" (`tech-`, `luxury-`, `data-`, `impact-`),
+**somente licenças CC0 e domínio público** (não exigem atribuição, uso comercial liberado).
+Os dados de cada faixa (título, autor, licença, link) ficam em `credits.json`. As faixas ficam em cache entre execuções.
 
-- `music: "auto"` no job → usa o primeiro arquivo em ordem alfabética.
-- `music: "nome-do-arquivo.mp3"` → usa aquele arquivo.
+**Manual (opcional):** coloque aqui `.mp3`, `.m4a`, `.wav`, `.ogg` ou `.flac` que você tem direito de usar.
+Seus arquivos nunca são apagados e valem como trilhas normais.
+
+No job:
+- `music: "auto"` → escolhe uma trilha do clima do tema (brutalist-tech→tech, editorial-luxury→luxury, cyber-data→data, kinetic-impact→impact), de forma estável pelo id do job.
+- `music: "nome.mp3"` → usa aquele arquivo.
 - `music: "none"` → sem trilha.
 
-A música entra a 32% do volume e abaixa sozinha enquanto a narração fala (auto-ducking via
-`sidechaincompress` do FFmpeg), voltando nas pausas. Ela é repetida em loop se for mais curta que o vídeo.
+A música entra a 32% do volume e abaixa sozinha enquanto a narração fala (sidechaincompress).

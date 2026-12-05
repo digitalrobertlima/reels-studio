@@ -29,15 +29,25 @@ function args() {
   return a;
 }
 
-export function pickMusic(choice) {
+const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact" };
+
+export function pickMusic(choice, theme, seed = "") {
   if (!choice || choice === "none") return null;
   const dir = join(HERE, "assets", "music");
   if (!existsSync(dir)) return null;
   const files = readdirSync(dir).filter((f) => /\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(f)).sort();
   if (!files.length) return null;
-  if (choice === "auto") return join(dir, files[0]);
-  const wanted = basename(String(choice)); // impede ../
-  return files.includes(wanted) ? join(dir, wanted) : join(dir, files[0]);
+  if (choice !== "auto") {
+    const wanted = basename(String(choice)); // impede ../
+    if (files.includes(wanted)) return join(dir, wanted);
+  }
+  // auto: prefere trilhas do "clima" do tema; escolha estável pelo id do job
+  const mood = THEME_MOOD[theme];
+  const pool = (mood && files.filter((f) => f.startsWith(mood + "-"))) || [];
+  const list = pool.length ? pool : files;
+  let h = 0;
+  for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return join(dir, list[h % list.length]);
 }
 
 function audioGraph(totalS, hasMusic) {
@@ -62,7 +72,7 @@ export async function capture(opt) {
   const totalMs = timeline.total_ms;
   const totalFrames = Math.ceil((totalMs / 1000) * fps);
   const totalS = totalFrames / fps;
-  const music = pickMusic(opt.music ?? job.music ?? "auto");
+  const music = pickMusic(opt.music ?? job.music ?? "auto", job.theme, job.id);
   const out = resolve(opt.out);
 
   console.log(`[capture] ${job.id || "job"} · ${totalFrames} quadros @ ${fps}fps (${totalS.toFixed(2)}s) · tema ${job.theme} · música: ${music ? basename(music) : "nenhuma"}`);

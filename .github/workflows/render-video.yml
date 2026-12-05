@@ -90,6 +90,15 @@ jobs:
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
+      - name: Cache das trilhas livres
+        uses: actions/cache@v4
+        with:
+          path: renderer/assets/music
+          key: music-v1-${{ hashFiles('renderer/scripts/fetch-music.mjs') }}
+
+      - name: Baixar trilhas livres (Openverse, CC0/domínio público)
+        run: node renderer/scripts/fetch-music.mjs --per-mood 2
+
       - name: Renderizar
         id: run
         env:
