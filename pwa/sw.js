@@ -3,7 +3,7 @@
  * - renders/index.json: sempre da rede (galeria fresca), cache só como reserva offline
  * - vídeos .mp4 e API do GitHub: nunca passam pelo cache (range requests / dados ao vivo)
  */
-const VERSION = "rs-v4";
+const VERSION = "rs-v5";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "preview-engine.js", "manifest.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
@@ -31,11 +31,16 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // código do app (html/js/css): rede primeiro, para atualização valer já na primeira abertura;
+  // cache só quando estiver offline. Fontes/ícones: cache primeiro.
+  const code = req.mode === "navigate" || /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.endsWith("/");
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {
       const hit = await cache.match(req, { ignoreSearch: true });
-      const net = fetch(req).then((r) => { if (r.ok && r.type === "basic") cache.put(req, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
+      const net = fetch(req, code ? { cache: "no-cache" } : undefined)
+        .then((r) => { if (r.ok && r.type === "basic") cache.put(req, r.clone()); return r; });
+      if (code) return net.catch(() => hit || Response.error());
+      return hit || net.catch(() => hit);
     })
   );
 });

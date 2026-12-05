@@ -143,8 +143,14 @@
   function importJSON(txt) {
     const a = txt.indexOf("{"), b = txt.lastIndexOf("}");
     if (a < 0 || b <= a) return null;
-    let o; try { o = JSON.parse(txt.slice(a, b + 1)); } catch { return null; }
-    if (!o || !Array.isArray(o.scenes) || !o.scenes.length) return null;
+    // tolera o que as IAs costumam estragar: aspas curvas, vírgula sobrando, comentários
+    const raw = txt.slice(a, b + 1)
+      .replace(/[\u201C\u201D\u201E\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'")
+      .replace(/^\s*\/\/.*$/gm, "").replace(/,\s*([}\]])/g, "$1");
+    let o;
+    try { o = JSON.parse(raw); }
+    catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
+    if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
     const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const scenes = o.scenes.slice(0, 14).map((x) => {
@@ -506,7 +512,10 @@
     $("#btn-split").onclick = () => {
       const txt = $("#raw-text").value.trim(); if (!txt) return toast("Cole um texto primeiro.", true);
       if (job.scenes.some((s) => s.text) && !confirm("Substituir as cenas atuais pelas do texto?")) return;
-      const imp = importJSON(txt);
+      let imp = null;
+      if (/^\s*(```|\{)/.test(txt) || /"scenes"\s*:/.test(txt)) {
+        try { imp = importJSON(txt); } catch (err) { return toast(err.message, true); }
+      }
       if (imp) {
         Object.assign(job, imp.meta); job.scenes = imp.scenes;
         renderThemes(); bindJobFields(); renderScenes(); persist();
