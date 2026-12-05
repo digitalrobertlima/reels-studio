@@ -364,7 +364,8 @@ mark.hl.static {
 /* ---------------- camada 3D (Three.js) ---------------- */
 #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 #stage.gl-on[data-theme="crypto-epic"] .bg-lines::before { display: none; }
-#stage.gl-on[data-theme="crypto-epic"] #gl { opacity: .85; }
+#stage.gl-on[data-theme="crypto-epic"] #gl { opacity: calc(.85 - .55 * var(--illu, 0)); }
+#stage.gl-on[data-theme="prism-dream"] #gl { opacity: calc(1 - .4 * var(--illu, 0)); }
 #stage.gl-on[data-theme="crypto-epic"] .bg-glow { opacity: .55 !important; }
 /* véu sobre o 3D para o texto sempre ganhar contraste */
 #stage.gl-on .bg-grain::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 55% at 50% 45%, var(--veil, rgba(0,0,0,.35)), transparent 75%); }
@@ -433,4 +434,67 @@ mark.hl.static {
 [data-theme="prism-dream"] .wire-bg { stroke: rgba(124,92,255,.3); }
 [data-theme="prism-dream"] .pulse { fill: #fff; filter: drop-shadow(0 0 12px #A57CFF); }
 [data-theme="prism-dream"] .sub-line { color: var(--fg); border-radius: 999px; font-weight: 800; padding: 16px 36px; }
+/* ---------------- ilustrações (papel recortado) ---------------- */
+:where(#stage) { --p-red: #FF5A5F; --p-reddark: #C9353B; --p-yellow: #FFD23F; --p-orange: #FF9F1C; --p-gold: #F7B32B; --p-golddark: #C98A12; --p-green: #2BC48A; --p-greendark: #17895E; --p-teal: #2EC4B6; --p-blue: #3A86FF; --p-bluedark: #1F57C3; --p-purple: #8338EC; --p-pink: #FF8FB8; --p-pinkdark: #E0628F; --p-brown: #B5703C; --p-browndark: #8A4F25; --p-skin: #F2C29B; --p-ink: #1E1B2E; --p-paper: #FFF8EC; --p-light: #E7E3F0; --p-gray: #A9AFC2; --p-steel: #7D869C; --p-dark: #2B2D42; }
+.illu-prop .k-red { fill: var(--p-red); }
+.illu-prop .k-reddark { fill: var(--p-reddark); }
+.illu-prop .k-yellow { fill: var(--p-yellow); }
+.illu-prop .k-orange { fill: var(--p-orange); }
+.illu-prop .k-gold { fill: var(--p-gold); }
+.illu-prop .k-golddark { fill: var(--p-golddark); }
+.illu-prop .k-green { fill: var(--p-green); }
+.illu-prop .k-greendark { fill: var(--p-greendark); }
+.illu-prop .k-teal { fill: var(--p-teal); }
+.illu-prop .k-blue { fill: var(--p-blue); }
+.illu-prop .k-bluedark { fill: var(--p-bluedark); }
+.illu-prop .k-purple { fill: var(--p-purple); }
+.illu-prop .k-pink { fill: var(--p-pink); }
+.illu-prop .k-pinkdark { fill: var(--p-pinkdark); }
+.illu-prop .k-brown { fill: var(--p-brown); }
+.illu-prop .k-browndark { fill: var(--p-browndark); }
+.illu-prop .k-skin { fill: var(--p-skin); }
+.illu-prop .k-ink { fill: var(--p-ink); }
+.illu-prop .k-paper { fill: var(--p-paper); }
+.illu-prop .k-light { fill: var(--p-light); }
+.illu-prop .k-gray { fill: var(--p-gray); }
+.illu-prop .k-steel { fill: var(--p-steel); }
+.illu-prop .k-dark { fill: var(--p-dark); }
+.illu-prop .s-red { stroke: var(--p-red); }
+.illu-prop .s-reddark { stroke: var(--p-reddark); }
+.illu-prop .s-yellow { stroke: var(--p-yellow); }
+.illu-prop .s-orange { stroke: var(--p-orange); }
+.illu-prop .s-gold { stroke: var(--p-gold); }
+.illu-prop .s-golddark { stroke: var(--p-golddark); }
+.illu-prop .s-green { stroke: var(--p-green); }
+.illu-prop .s-greendark { stroke: var(--p-greendark); }
+.illu-prop .s-teal { stroke: var(--p-teal); }
+.illu-prop .s-blue { stroke: var(--p-blue); }
+.illu-prop .s-bluedark { stroke: var(--p-bluedark); }
+.illu-prop .s-purple { stroke: var(--p-purple); }
+.illu-prop .s-pink { stroke: var(--p-pink); }
+.illu-prop .s-pinkdark { stroke: var(--p-pinkdark); }
+.illu-prop .s-brown { stroke: var(--p-brown); }
+.illu-prop .s-browndark { stroke: var(--p-browndark); }
+.illu-prop .s-skin { stroke: var(--p-skin); }
+.illu-prop .s-ink { stroke: var(--p-ink); }
+.illu-prop .s-paper { stroke: var(--p-paper); }
+.illu-prop .s-light { stroke: var(--p-light); }
+.illu-prop .s-gray { stroke: var(--p-gray); }
+.illu-prop .s-steel { stroke: var(--p-steel); }
+.illu-prop .s-dark { stroke: var(--p-dark); }
+.illu-prop .k-floor { fill: rgba(0,0,0,.16); }
+.illu-prop .stk { --p-red: #FFF8EC; --p-reddark: #FFF8EC; --p-yellow: #FFF8EC; --p-orange: #FFF8EC; --p-gold: #FFF8EC; --p-golddark: #FFF8EC; --p-green: #FFF8EC; --p-greendark: #FFF8EC; --p-teal: #FFF8EC; --p-blue: #FFF8EC; --p-bluedark: #FFF8EC; --p-purple: #FFF8EC; --p-pink: #FFF8EC; --p-pinkdark: #FFF8EC; --p-brown: #FFF8EC; --p-browndark: #FFF8EC; --p-skin: #FFF8EC; --p-ink: #FFF8EC; --p-paper: #FFF8EC; --p-light: #FFF8EC; --p-gray: #FFF8EC; --p-steel: #FFF8EC; --p-dark: #FFF8EC; stroke: #FFF8EC; stroke-width: 15px; stroke-linejoin: round; stroke-linecap: round; }
+.illu-prop .shd { --p-red: #160D1F; --p-reddark: #160D1F; --p-yellow: #160D1F; --p-orange: #160D1F; --p-gold: #160D1F; --p-golddark: #160D1F; --p-green: #160D1F; --p-greendark: #160D1F; --p-teal: #160D1F; --p-blue: #160D1F; --p-bluedark: #160D1F; --p-purple: #160D1F; --p-pink: #160D1F; --p-pinkdark: #160D1F; --p-brown: #160D1F; --p-browndark: #160D1F; --p-skin: #160D1F; --p-ink: #160D1F; --p-paper: #160D1F; --p-light: #160D1F; --p-gray: #160D1F; --p-steel: #160D1F; --p-dark: #160D1F; stroke: #160D1F; stroke-width: 15px; stroke-linejoin: round; opacity: .3; }
+.illu-prop .t-ico { font: 800 26px/1 var(--font-head); }
+.illu-prop .t-tag { font: 800 21px/1 var(--font-body); letter-spacing: .06em; }
+.illu-prop .t-stamp { font: 900 34px/1 var(--font-head); }
+.l-illu { align-items: center; text-align: center; justify-content: flex-start; }
+.l-illu .kicker { margin-bottom: 14px; }
+.ill-title { width: 100%; font-family: var(--font-head); font-weight: 700; line-height: 1; letter-spacing: -.035em; margin-bottom: 10px; }
+.ill-stage { position: relative; width: 100%; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.ill-svg { width: 860px; height: 860px; max-height: 100%; overflow: visible; }
+.ill-stage.two .ill-svg { width: 400px; height: 400px; }
+.ill-arrow { width: 110px; height: 80px; flex: none; overflow: visible; }
+.ill-arrow path { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.l-illu .label { margin-top: 6px; }
 .nb { white-space: nowrap; }

@@ -126,6 +126,48 @@
   }
 
   const BUILDERS = {
+
+    ilustracao(sc, m) {
+      const I = window.RS_ILLU;
+      const prop = sc.prop || "lampada", two = !!(sc.prop2 && I && I.has(sc.prop2));
+      const el = h(`<section class="scene l-illu">
+        ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
+        ${sc.title ? `<h2 class="ill-title fit">${wordsHTML(sc.title)}</h2>` : ""}
+        <div class="ill-stage ${two ? "two" : ""}">
+          <svg class="ill-svg a" viewBox="0 0 400 400">${I ? I.svg(prop) : ""}</svg>
+          ${two ? `<svg class="ill-arrow" viewBox="0 0 110 80"><path d="M8 40 H96 M74 16 L98 40 L74 64" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><svg class="ill-svg b" viewBox="0 0 400 400">${I.svg(sc.prop2)}</svg>` : ""}
+        </div>
+        ${sc.label ? `<p class="label">${richHTML(sc.label)}</p>` : ""}
+      </section>`);
+      const anims = [];
+      const k = el.querySelector(".kicker"); if (k) anims.push({ el: k, kind: "rise-sm", at: 0, dur: 500 });
+      const t = el.querySelector(".ill-title");
+      const tw = t ? titleWords(t, m, 80) : { anims: [], marks: [], markAt: 0 };
+      anims.push(...tw.anims);
+      const A = el.querySelector(".ill-svg.a"), B = el.querySelector(".ill-svg.b"), arrow = el.querySelector(".ill-arrow path");
+      anims.push({ el: A, kind: "pop", at: 140, dur: 700 });
+      if (B) anims.push({ el: B, kind: "pop", at: 420, dur: 700 });
+      const lab = el.querySelector(".label"); if (lab) anims.push({ el: lab, kind: "rise-sm", at: 900, dur: 600 });
+      const LONG = ["chover", "imprimir", "encher", "crescer", "velas", "decolar", "passar", "construir", "esvaziar"];
+      const stage = el.querySelector(".ill-stage");
+      return {
+        el, anims,
+        layout() { if (t) fit(t, 124, 54, 280); },
+        update(ts, ctx) {
+          updateMarks(tw.marks, ts, tw.markAt);
+          const span = Math.max(600, ctx.ae - ctx.as);
+          const at = Math.max(700, ctx.as + clamp(sc.action_at ?? 0.25) * span);
+          const dur = LONG.includes(sc.action) ? 2600 : 1600;
+          const q = seg(ts, at, at + dur);
+          if (I) I.act(A, prop, sc.action || "pulsar", q, ts);
+          if (B && I) I.act(B, sc.prop2, sc.action2 || "pulsar", seg(ts, at + 700, at + 700 + dur), ts);
+          if (arrow) arrow.setAttribute("stroke-dashoffset", (100 * (1 - E.out3(seg(ts, at - 300, at + 400)))).toFixed(2));
+          const bob = Math.sin(ts / 520) * 8;
+          // câmera de sinalização: aproxima o objeto durante a ação (princípio de sinalização)
+          stage.style.transform = `translateY(${bob.toFixed(2)}px) scale(${(1 + 0.06 * E.inout(seg(ts, at - 200, at + 500)) - 0.03 * E.inout(seg(ts, at + dur, at + dur + 800))).toFixed(4)})`;
+        },
+      };
+    },
     "hook-title"(sc, m) {
       const el = h(`<section class="scene l-hook">
         ${sc.badge ? `<div class="badge"><span class="dot"></span>${esc(sc.badge)}</div>` : ""}
@@ -390,6 +432,7 @@
     stage.querySelector(".handle").textContent = job.handle || "";
     const root = document.getElementById("scenes");
     root.innerHTML = "";
+    if (window.RS_ILLU && !document.getElementById("rs-paper")) stage.insertAdjacentHTML("afterbegin", window.RS_ILLU.defs);
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
 
     const wins = windows(S.tl);
@@ -443,6 +486,10 @@
     rs.setProperty("--gy2", (Math.sin(k * 0.22 + idx * 1.3) * 200).toFixed(2) + "px");
     rs.setProperty("--grid-shift", ((k * 18) % 72).toFixed(2) + "px");
     rs.setProperty("--stripe", ((k * 60) % 73.539).toFixed(2) + "px"); // período da listra a -45°
+    // cenas ilustradas: o fundo 3D recua para a ilustração ser a protagonista (princípio de coerência)
+    const cts = cur ? t - cur.w.vs : 0;
+    const il = cur && cur.el.dataset.layout === "ilustracao" ? clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
+    rs.setProperty("--illu", il.toFixed(3));
     if (window.__gl) window.__gl.render(t);
 
     stage.querySelector(".progress i").style.transform = `scaleX(${clamp(t / total).toFixed(5)})`;

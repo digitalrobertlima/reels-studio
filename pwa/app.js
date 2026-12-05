@@ -27,7 +27,11 @@
     "comparison-cards": "Comparativo",
     "step-list": "Passos",
     "svg-diagram": "Diagrama",
+    "ilustracao": "Ilustração",
   };
+  const HERO_PROPS = ["cofre", "banco", "gerente", "pessoa", "carteira", "cofrinho", "cadeado", "celular", "grafico", "moedas", "casa", "documento", "foguete", "bitcoin", "lampada", "relogio", "escudo", "impressora"];
+  const ACTIONS = ["abrir", "trancar", "destrancar", "rachar", "acenar", "apontar", "negar", "esvaziar", "encher", "quebrar", "notificar", "pagar", "subir", "cair", "velas", "crescer", "chover", "construir", "comprar", "carimbar", "assinar", "decolar", "girar", "brilhar", "acender", "passar", "proteger", "imprimir", "pulsar", "tremer"];
+  const propNames = () => [...HERO_PROPS, ...Object.keys(window.RS_ICONS || {}), ...Object.keys(window.RS_COINS || {})];
 
   /* ---------------- estado ---------------- */
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -154,11 +158,12 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram"];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const scenes = o.scenes.slice(0, 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
-      for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode"]) if (x[k] != null) sc[k] = str(x[k], 160);
+      for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2"]) if (x[k] != null) sc[k] = str(x[k], 160);
+      if (x.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(x.action_at) || 0));
       if (x.value != null) sc.value = Number(String(x.value).replace(",", ".")) || 0;
       if (Array.isArray(x.steps)) sc.steps = x.steps.slice(0, 6).map((v) => str(v, 120));
       if (Array.isArray(x.nodes)) sc.nodes = x.nodes.slice(0, 5).map((v) => str(v, 90));
@@ -212,6 +217,11 @@
           <label class="field"><span>${sc.mode === "antes-depois" ? "Depois" : sc.mode === "vs" ? "Opção B" : "Fato"}</span><input data-k="right.title" value="${esc(sc.right?.title || "")}"></label>`;
       case "step-list":
         return `${inp("title", "Título", "Como evitar")}<label class="field"><span>Passos (um por linha, até 6)</span><textarea data-k="steps" rows="3">${esc((sc.steps || []).join("\n"))}</textarea></label>`;
+      case "ilustracao":
+        return `${inp("title", "Título (use *destaque*)", "O *cofre* do banco")}
+          <div class="grid2">${inp("prop", "Objeto", "cofre", 'list="dl-props"')}${inp("action", "Ação", "abrir", 'list="dl-acts"')}</div>
+          <div class="grid2">${inp("prop2", "2º objeto (opcional)", "carteira", 'list="dl-props"')}${inp("action2", "Ação do 2º", "abrir", 'list="dl-acts"')}</div>
+          ${inp("label", "Legenda (opcional)")}`;
       case "svg-diagram":
         return `${inp("title", "Título", "O que acontece")}<label class="field"><span>Etapas do fluxo (uma por linha, até 5)</span><textarea data-k="nodes" rows="3">${esc((sc.nodes || []).join("\n"))}</textarea></label>`;
       default:
@@ -514,6 +524,7 @@
 
   /* ---------------- init ---------------- */
   function init() {
+    document.body.insertAdjacentHTML("beforeend", `<datalist id="dl-props">${propNames().map((n) => `<option value="${n}">`).join("")}</datalist><datalist id="dl-acts">${ACTIONS.map((n) => `<option value="${n}">`).join("")}</datalist>`);
     renderThemes(); bindJobFields(); renderScenes(); updateConn();
     $("#scenes").addEventListener("input", onSceneInput);
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
