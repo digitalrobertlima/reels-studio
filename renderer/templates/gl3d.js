@@ -3,7 +3,7 @@
 // O motion.js chama window.__gl.render(t) dentro de __seekTo → o quadro capturado é determinístico.
 import * as THREE from "./vendor/three.module.js";
 
-const W = 720, H = 1280; // resolução interna (o canvas é exibido em 1080x1920)
+let W = 720, H = 1280; // resolução interna (o canvas é exibido em 1080x1920); 💎 qualidade máxima usa 1080x1920
 const canvas = document.getElementById("gl");
 let R = null, cur = null, starts = [], total = 1;
 
@@ -428,6 +428,8 @@ window.__gl = {
     const list = BUILD[theme];
     if (!list) { canvas.style.display = "none"; return false; }
     try {
+      const hi = opts.quality === "max";
+      if ((hi ? 1080 : 720) !== W) { W = hi ? 1080 : 720; H = hi ? 1920 : 1280; ENV_GOLD = null; COIN_MATS = null; if (R) { R.dispose(); R = null; } }
       renderer();
       const set = (opts.set && opts.set.length ? opts.set : [0]).map((i) => ((i % list.length) + list.length) % list.length);
       curs = set.map((i) => list[i]());

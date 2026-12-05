@@ -77,9 +77,13 @@ function audioGraph(totalS, hasMusic, sfxIdx) {
 export async function capture(opt) {
   const job = JSON.parse(readFileSync(opt.job, "utf8"));
   const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
-  const fps = Number(opt.fps || timeline.fps || 30);
+  const fps = Number(opt.fps || (job.quality === "fast" ? 24 : timeline.fps || 30));
   const format = opt.format === "png" ? "png" : "jpeg";
   const totalMs = timeline.total_ms;
+  // perfis de render: ⚡ rápido (meia resolução, 2D, codificação veloz) · padrão · 💎 máxima (3D cheio, codificação caprichada)
+  const QUALITY = { fast: { dsf: 0.5, jpeg: 85, preset: "veryfast", crf: 22 }, normal: { dsf: 1, jpeg: 95, preset: "medium", crf: 20 }, max: { dsf: 1, jpeg: 97, preset: "slow", crf: 17 } };
+  const Q = QUALITY[job.quality] || QUALITY.normal;
+  console.log(`[capture] qualidade: ${job.quality || "normal"}`);
   const totalFrames = Math.ceil((totalMs / 1000) * fps);
   const totalS = totalFrames / fps;
   const music = pickMusic(opt.music ?? job.music ?? "auto", job.theme, job.id);
@@ -108,7 +112,8 @@ export async function capture(opt) {
   ffArgs.push(
     "-filter_complex", audioGraph(totalS, !!music, sfxIdx),
     "-map", "0:v", "-map", "[aout]",
-    "-c:v", "libx264", "-preset", opt.preset || "medium", "-crf", String(opt.crf || 20), "-pix_fmt", "yuv420p",
+    ...(Q.dsf < 1 ? ["-vf", `scale=${W}:${H}:flags=lanczos`] : []),
+    "-c:v", "libx264", "-preset", opt.preset || Q.preset, "-crf", String(opt.crf || Q.crf), "-pix_fmt", "yuv420p",
     "-r", String(fps), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
     "-t", totalS.toFixed(3), "-movflags", "+faststart",
@@ -122,7 +127,7 @@ export async function capture(opt) {
     args: ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
   });
   try {
-    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: Q.dsf });
     page.on("pageerror", (e) => console.error("[página]", e.message));
     await page.goto(pathToFileURL(join(HERE, "templates", "master.html")).href, { waitUntil: "load" });
     await page.evaluate(async ([j, t]) => { await window.__load(j, t); }, [job, timeline]);
@@ -138,7 +143,7 @@ export async function capture(opt) {
         window.__seekTo(ms);
       }, t);
       const shot = await cdp.send("Page.captureScreenshot", {
-        format, quality: format === "jpeg" ? 95 : undefined, optimizeForSpeed: true, captureBeyondViewport: false,
+        format, quality: format === "jpeg" ? Q.jpeg : undefined, optimizeForSpeed: true, captureBeyondViewport: false,
       });
       if (!ff.stdin.write(Buffer.from(shot.data, "base64"))) await once(ff.stdin, "drain");
       if (i % (fps * 2) === 0 || i === totalFrames - 1) {

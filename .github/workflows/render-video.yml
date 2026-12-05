@@ -173,6 +173,16 @@ jobs:
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" renders
           du -sh . --exclude=.git
 
+      - name: Arquivar jobs renderizados em jobs/done (a fila só guarda o que falta)
+        if: steps.merge.outputs.rendered != '0'
+        run: |
+          git config user.name "reels-studio[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p jobs/done
+          for f in arts/*/entry.json; do id=$(basename "$(dirname "$f")"); [ -f "jobs/$id.json" ] && git mv "jobs/$id.json" "jobs/done/$id.json"; done
+          git commit -qm "fila: jobs renderizados → jobs/done [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 4; done
+
   publish:
     needs: collect
     if: always() && needs.collect.outputs.rendered != '0' && needs.collect.result == 'success'

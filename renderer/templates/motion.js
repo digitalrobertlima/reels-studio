@@ -675,7 +675,9 @@
     const pool2d = BG2D[theme] || ["base"];
     const set2d = shuffle(pool2d.length).slice(0, Math.min(3, pool2d.length)).map((i) => pool2d[i]);
     S.bg2d = S.scenes.map((_, i) => set2d[i % set2d.length]);
-    const gl = !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [] }));
+    // ⚡ modo rápido: sem 3D (os temas caem no fundo 2D próprio, que renderiza muito mais rápido)
+    const gl = job.quality !== "fast" && !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [], quality: job.quality }));
+    if (!gl && window.__gl) window.__gl.setup("none");
     stage.classList.toggle("gl-on", gl);
     S.subs = stage.querySelector(".sub-line");
     S.lastSub = null;

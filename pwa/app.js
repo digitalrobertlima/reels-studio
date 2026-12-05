@@ -53,7 +53,7 @@
   function newJob() {
     return {
       title: "", theme: "guru", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
-      music: "auto", sfx: "epic", avatar: "auto", seed: 0, subtitles: true, handle: "",
+      music: "auto", sfx: "epic", avatar: "auto", seed: 0, quality: "normal", subtitles: true, handle: "",
       scenes: [
         { text: "Sabe por que o pastel estoura no óleo? A culpa não é da massa.", layout: "hook-title", title: "Por que o pastel *estoura*?", badge: "Ciência da cozinha" },
         { text: "Setenta por cento dos estouros acontecem por causa de ar preso dentro do recheio.", layout: "big-stat", value: 70, suffix: "%", label: "dos estouros vêm de *ar preso* no recheio" },
@@ -193,6 +193,7 @@
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
     if (["auto", "nino", "nina", "guru", "none"].includes(o.avatar)) meta.avatar = o.avatar;
+    if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
     return { meta, scenes };
   }
 
@@ -339,6 +340,8 @@
     $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
     $("#f-sfx").value = job.sfx || "epic";
     $("#f-sfx").onchange = (e) => { job.sfx = e.target.value; persist(); };
+    $("#f-quality").value = job.quality || "normal";
+    $("#f-quality").onchange = (e) => { job.quality = e.target.value; persist(); toast(e.target.value === "fast" ? "⚡ Ultra rápido: 2D em meia resolução — pronto em ~1–2 min." : e.target.value === "max" ? "💎 Qualidade máxima: 3D em resolução cheia — demora mais (10–20 min)." : "Padrão: equilíbrio entre qualidade e tempo."); };
     $("#f-avatar").value = job.avatar || "auto";
     $("#f-avatar").onchange = (e) => { job.avatar = e.target.value; persist(); };
     $("#o-seed").textContent = "#" + (job.seed || 0);
