@@ -364,8 +364,8 @@ mark.hl.static {
 /* ---------------- camada 3D (Three.js) ---------------- */
 #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
 #stage.gl-on[data-theme="crypto-epic"] .bg-lines::before { display: none; }
-#stage.gl-on[data-theme="crypto-epic"] #gl { opacity: calc(.85 - .55 * var(--illu, 0)); }
-#stage.gl-on[data-theme="prism-dream"] #gl { opacity: calc(1 - .4 * var(--illu, 0)); }
+#stage.gl-on[data-theme="crypto-epic"] #gl { opacity: calc((.85 - .55 * var(--illu, 0)) * var(--bgfade, 1)); }
+#stage.gl-on[data-theme="prism-dream"] #gl { opacity: calc((1 - .4 * var(--illu, 0)) * var(--bgfade, 1)); }
 #stage.gl-on[data-theme="crypto-epic"] .bg-glow { opacity: .55 !important; }
 /* véu sobre o 3D para o texto sempre ganhar contraste */
 #stage.gl-on .bg-grain::after { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 55% at 50% 45%, var(--veil, rgba(0,0,0,.35)), transparent 75%); }
@@ -685,4 +685,32 @@ mark.hl.static {
 #stage.has-avatar .rank { gap: 30px; } #stage.has-avatar .rk-l { font-size: 46px; } #stage.has-avatar .rk-v { font-size: 50px; } #stage.has-avatar .rk-bar { height: 30px; }
 #stage.has-avatar .quiz-o { gap: 14px; } #stage.has-avatar .qo { padding: 18px 26px; font-size: 40px; } #stage.has-avatar .quiz-q { margin: 20px 0 24px; }
 #stage.has-avatar .stat-wrap { min-height: 420px; } #stage.has-avatar .ring { width: 520px; height: 520px; }
+/* ---------------- variações de fundo (sorteadas por vídeo, alternadas por cena) ---------------- */
+#stage[data-bg="dots"] .bg-grid { background-image: radial-gradient(color-mix(in srgb, var(--accent) 40%, transparent) 2.2px, transparent 2.8px); background-size: 46px 46px; opacity: .6; transform: none; }
+#stage[data-bg="diag"] .bg-grid { background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 15%, transparent) 0 2px, transparent 2px 46px); background-size: auto; opacity: 1; transform: none; }
+#stage[data-bg="rings"] .bg-grid { background-image: repeating-radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--accent) 15%, transparent) 0 2px, transparent 2px 72px); background-size: auto; opacity: 1; }
+#stage[data-bg="bars"] .bg-grid { background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 0 120px, transparent 120px 240px); background-size: auto; opacity: 1; }
+#stage[data-bg="radar"] .bg-grid { background-image: repeating-radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--accent) 15%, transparent) 0 2px, transparent 2px 96px); background-size: auto; opacity: 1; }
+#stage[data-bg="scan"] .bg-grid { background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 12%, transparent) 0 1px, transparent 1px 7px); background-size: auto; opacity: 1; }
+#stage[data-bg="rays"] .bg-grid { background-image: repeating-conic-gradient(from calc(var(--t) * 4deg) at 50% 42%, color-mix(in srgb, var(--accent) 13%, transparent) 0 6deg, transparent 6deg 18deg); background-size: auto; opacity: 1; }
+#stage[data-bg="checker"] .bg-grid { background-image: repeating-conic-gradient(color-mix(in srgb, var(--accent) 8%, transparent) 0 25%, transparent 0 50%); background-size: 140px 140px; opacity: 1; }
+#stage[data-bg="circuit"] .bg-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23F7931A' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M0 40H56L76 60V124H180M90 0V34L112 56H180M34 180V122L56 100H70M140 180V150L120 130'/%3E%3C/g%3E%3Cg fill='%23F7931A' fill-opacity='.3'%3E%3Ccircle cx='76' cy='60' r='4'/%3E%3Ccircle cx='112' cy='56' r='4'/%3E%3Ccircle cx='56' cy='100' r='4'/%3E%3Ccircle cx='120' cy='130' r='4'/%3E%3C/g%3E%3C/svg%3E"); background-size: 180px 180px; opacity: 1; }
+#stage[data-bg="clean"] .bg-grid, #stage[data-bg="clean"] .bg-lines::after { display: none; }
+#stage[data-bg="frame"] .bg-lines::before { content: ""; position: absolute; inset: 120px 36px 200px; border: 2px solid var(--accent); opacity: .5; }
+#stage[data-bg="arch"] .bg-lines::before { content: ""; position: absolute; width: 1300px; height: 1300px; left: -110px; top: 380px; border-radius: 50%; border: 3px solid var(--accent); opacity: .35; }
+#stage[data-bg="lines"] .bg-grid { background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--accent) 15%, transparent) 0 1px, transparent 1px 96px); background-size: auto; opacity: 1; }
+#stage[data-theme="paper-collage"][data-bg="b"] .bg-lines::before { background: #FF8FB8; left: auto; right: -140px; top: 220px; transform: rotate(14deg); }
+#stage[data-theme="paper-collage"][data-bg="b"] .bg-lines::after { background: #3A86FF; right: auto; left: -180px; bottom: 260px; transform: rotate(-9deg); }
+#stage[data-theme="paper-collage"][data-bg="b"] .bg-glow.g1 { background: #FFD23F; left: 520px; top: 1180px; }
+#stage[data-theme="paper-collage"][data-bg="c"] .bg-lines::before { background: #2EC4B6; left: 300px; top: -60px; width: 900px; transform: rotate(4deg); }
+#stage[data-theme="paper-collage"][data-bg="c"] .bg-lines::after { background: #FF9F1C; right: auto; left: -200px; bottom: 380px; width: 560px; }
+#stage[data-theme="paper-collage"][data-bg="c"] .bg-glow.g1 { background: #8338EC; opacity: .55; left: 700px; top: 1300px; }
+#stage[data-theme="synthwave"][data-bg="night"] .bg { background: linear-gradient(180deg, #020016 0%, #170046 50%, #3A0A6B 66%, #12002B 66.2%); }
+#stage[data-theme="synthwave"][data-bg="night"] .bg-glow.g1 { width: 380px; height: 380px; left: 580px; top: 470px; background: radial-gradient(circle at 38% 38%, #ffffff, #d9d2ff 55%, #8d7bff); -webkit-mask: none; mask: none; box-shadow: 0 0 120px rgba(160,140,255,.7); }
+#stage[data-theme="jornal"][data-bg="cols"] .bg-grid { background-image: repeating-linear-gradient(90deg, transparent 0 318px, rgba(17,17,17,.16) 318px 320px); background-size: auto; opacity: 1; }
+#stage[data-theme="jornal"][data-bg="stamp"] .bg-glow.g2 { opacity: 1; width: 720px; height: 720px; left: 500px; top: 1120px; border: 16px solid rgba(215,38,30,.16); border-radius: 50%; background: none; transform: rotate(-12deg); }
+#stage[data-theme="suico"][data-bg="square"] .bg-lines::before { border-radius: 0; width: 600px; height: 600px; right: -140px; top: -40px; }
+#stage[data-theme="suico"][data-bg="stripes"] .bg-lines::before { border-radius: 0; width: 100%; height: 90px; right: 0; top: 140px; background: repeating-linear-gradient(90deg, var(--accent) 0 44px, transparent 44px 88px); }
+#stage[data-theme="suico"][data-bg="left"] .bg-lines::before { left: -320px; right: auto; top: auto; bottom: -260px; }
+#stage[data-theme="suico"][data-bg="left"] .bg-lines::after { left: auto; right: 0; }
 .nb { white-space: nowrap; }

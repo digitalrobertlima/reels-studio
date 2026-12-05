@@ -124,6 +124,12 @@
     for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
     return () => { h = (h + 0x6D2B79F5) >>> 0; let x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   }
+  const BG2D = {
+    "crypto-epic": ["base", "circuit", "clean", "dots"], "prism-dream": ["base"],
+    "brutalist-tech": ["base", "dots", "diag", "rings", "bars"], "editorial-luxury": ["base", "frame", "arch", "lines"],
+    "cyber-data": ["base", "radar", "scan", "dots"], "kinetic-impact": ["base", "rays", "checker", "diag"],
+    "paper-collage": ["base", "b", "c"], "synthwave": ["base", "night"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
+  };
   const TRANS = ["fade-up", "push", "zoom", "wipe", "tilt", "drop"];
   const COMP = {
     "hook-title": ["left", "center", "bottom", "boxed", "giant"],
@@ -602,7 +608,16 @@
     });
     // camada 3D (Three.js) — opcional: se não carregar, o tema continua 100% em CSS
     if (window.__glLoading) { try { await window.__glLoading; } catch (_) {} }
-    const gl = !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms }));
+    // cenários: cada vídeo sorteia 3 cenários do estilo e alterna entre eles a cada cena
+    const shuffle = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const nScenes = S.scenes.length, rot = (len) => S.scenes.map((_, i) => (i === 0 ? 0 : i % len));
+    const n3d = (window.__gl && window.__gl.count) ? window.__gl.count(theme) : 0;
+    const set3d = n3d ? shuffle(n3d).slice(0, Math.min(3, n3d, Math.max(1, nScenes))) : [];
+    S.bgPlan = set3d.length ? rot(set3d.length) : null;
+    const pool2d = BG2D[theme] || ["base"];
+    const set2d = shuffle(pool2d.length).slice(0, Math.min(3, pool2d.length)).map((i) => pool2d[i]);
+    S.bg2d = S.scenes.map((_, i) => set2d[i % set2d.length]);
+    const gl = !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [] }));
     stage.classList.toggle("gl-on", gl);
     S.subs = stage.querySelector(".sub-line");
     S.lastSub = null;
@@ -642,6 +657,12 @@
     const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
     const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
+    // troca de cenário: fundo 3D esmaece na saída e volta na entrada quando o cenário muda
+    if (cur && S.bgPlan) {
+      const pl = S.bgPlan, chgIn = idx > 0 && pl[idx - 1] !== pl[idx], chgOut = idx < pl.length - 1 && pl[idx + 1] !== pl[idx];
+      rs.setProperty("--bgfade", ((chgIn ? clamp(cts / 420) : 1) * (chgOut ? clamp((cur.ctx.dur - cts) / 280) : 1)).toFixed(3));
+    }
+    if (cur && S.bg2d && stage.dataset.bg !== S.bg2d[idx]) stage.dataset.bg = S.bg2d[idx];
     if (window.__gl) window.__gl.render(t);
 
     stage.querySelector(".progress i").style.transform = `scaleX(${clamp(t / total).toFixed(5)})`;
