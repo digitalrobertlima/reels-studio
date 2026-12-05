@@ -68,7 +68,7 @@ Padrão do canal: "guru" (identidade do Guru Investidor: amarelo, laranja e pret
 ## VOZ, APRESENTADOR E VARIAÇÃO
 - "voice": "pt-BR-FranciscaNeural" (fem., calorosa) · "pt-BR-AntonioNeural" (masc., firme) · "pt-BR-ThalitaMultilingualNeural" (fem., jovem).
 - "rate": "+6%" padrão; "+10%" energético; "+0%" sério. "sfx": "epic" | "soft" | "none".
-- "avatar": "auto" (no estilo "guru" o próprio Guru apresenta; nos outros, Nino/Nina — acenam, explicam e APONTAM para os objetos) ou "none".
+- "avatar": "auto" (no estilo "guru" o próprio Guru apresenta; nos outros, Nino/Nina — acenam, explicam e APONTAM para os objetos) · "guru" (Guru 2D desenhado) · "guru3d" (Guru 3D realista; só vale com quality "max", senão cai no 2D) · "none".
 - "seed": número qualquer (0–9999). Mude para gerar outra combinação de transições, câmera, composição e cores.
 
 ## VERDADE ACIMA DE TUDO

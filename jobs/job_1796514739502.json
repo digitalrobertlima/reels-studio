@@ -1,0 +1,70 @@
+{
+ "id": "guru3d_teste_1796514739502",
+ "title": "Guru 3D teste",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "avatar": "guru3d",
+ "subtitles": true,
+ "handle": "@guruinvestidorbrasil",
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Até 1971, o papel na sua carteira valia ouro.",
+   "title": "Papel que valia *ouro*",
+   "badge": "História real"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Os bancos guardavam ouro no cofre para garantir cada nota.",
+   "title": "O ouro no *cofre*",
+   "prop": "cofre",
+   "action": "abrir"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Mas os governos gastaram demais e ligaram a impressora.",
+   "title": "A *impressora* ligada",
+   "prop": "impressora",
+   "action": "imprimir"
+  },
+  {
+   "layout": "quiz",
+   "text": "Em que ano o lastro em ouro acabou de vez? Foi em 1971.",
+   "title": "Em que ano o lastro *acabou*?",
+   "options": [
+    "1945",
+    "1971",
+    "2008"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Antes, papel era ouro. Depois, papel virou só promessa.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "ANTES",
+    "title": "Papel lastreado em ouro"
+   },
+   "right": {
+    "label": "DEPOIS",
+    "title": "Papel lastreado em promessa"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "O Bitcoin é escasso: ninguém pode imprimir a mais.",
+   "title": "Escassez *digital*",
+   "prop": "bitcoin",
+   "action": "girar"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Você paga a conta da impressora. Salva pra lembrar.",
+   "title": "Você paga a *conta*"
+  }
+ ],
+ "seed": 1234,
+ "created_at": "2026-12-05T22:44:32Z",
+ "quality": "max"
+}

@@ -192,7 +192,7 @@
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
-    if (["auto", "nino", "nina", "guru", "none"].includes(o.avatar)) meta.avatar = o.avatar;
+    if (["auto", "nino", "nina", "guru", "guru3d", "none"].includes(o.avatar)) meta.avatar = o.avatar;
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
     return { meta, scenes };
   }

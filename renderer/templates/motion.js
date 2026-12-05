@@ -615,9 +615,15 @@
     if (window.RS_ILLU && !document.getElementById("rs-paper")) stage.insertAdjacentHTML("afterbegin", window.RS_ILLU.defs);
     // apresentador (Nino/Nina) — escolhido pela voz quando "auto"; montado antes das cenas (o layout encolhe)
     const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
-    const av = ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "auto" ? (theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
-    if (window.RS_AVATAR) { if (av) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
-    S.avatar = !!(av && window.RS_AVATAR);
+    // Guru 3D (modelo GLB) só no modo 💎 máxima qualidade; "auto" no estilo Guru usa o 3D quando o modo é 💎. Se não carregar → Guru 2D.
+    const want3d = (job.avatar === "guru3d" || (job.avatar === "auto" && theme === "guru")) && job.quality === "max";
+    let g3 = false;
+    if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage); } catch (_) { g3 = false; } }
+    const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? (theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
+    if (window.RS_AVATAR) { if (av && !g3) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
+    if (g3) stage.classList.add("has-avatar");
+    S.avatar = !!((av && window.RS_AVATAR) || g3);
+    S.avatar3d = g3;
     S.pointPlan = null;
     // estilo Guru: 2.800 cenários (fundo × motivo × moldura × posição); cada cena recebe um diferente
     S.guruPlan = null;
@@ -774,7 +780,7 @@
           target = { x: (r.left + r.width * 0.5 - sr.left) / k, y: (r.top + r.height * 0.5 - sr.top) / k };
         }
       }
-      window.RS_AVATAR.update({ t, amp, speaking, gesture, gw, target });
+      (S.avatar3d ? window.__guru3d : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target });
     }
 
     // Legendas sincronizadas com a janela de fala

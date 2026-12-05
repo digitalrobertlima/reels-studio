@@ -63,7 +63,7 @@ export function sanitizeJob(raw, fallbackId) {
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
     sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : "epic",
     quality: ["fast", "max"].includes(raw.quality) ? raw.quality : "normal",
-    avatar: ["nino", "nina", "guru", "auto"].includes(raw.avatar) ? raw.avatar : "none",
+    avatar: ["nino", "nina", "guru", "guru3d", "auto"].includes(raw.avatar) ? raw.avatar : "none",
     seed: Number.isFinite(Number(raw.seed)) ? Number(raw.seed) | 0 : 0,
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40),
