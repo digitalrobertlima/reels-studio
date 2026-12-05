@@ -1,0 +1,70 @@
+{
+  "title": "Por Que o Bitcoin Importa na Sua Vida",
+  "theme": "editorial-luxury",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "",
+  "scenes": [
+    {
+      "text": "Você trabalha o mês inteiro, mas seu dinheiro vale menos todo ano.",
+      "layout": "hook-title",
+      "title": "Seu dinheiro *derrete* todo ano",
+      "badge": "Economia Real",
+      "subtitle": "O problema silencioso do dinheiro comum"
+    },
+    {
+      "text": "Governos imprimem moeda sem parar e corroem seu poder de compra. Já o Bitcoin tem regras matemáticas que ninguém pode mudar.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "title": "A diferença fundamental",
+      "left": {
+        "label": "REAL E DÓLAR",
+        "title": "Impressão infinita e perda de valor"
+      },
+      "right": {
+        "label": "BITCOIN",
+        "title": "Escassez matemática e proteção real"
+      }
+    },
+    {
+      "text": "Nunca existirão mais do que 21 milhões de bitcoins no mundo inteiro.",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " milhões",
+      "label": "de moedas em toda a *história*",
+      "kicker": "Limite absoluto"
+    },
+    {
+      "text": "Na prática, isso transforma sua vida em três frentes. Protege sua reserva da inflação, dá custódia total sem depender de bancos e permite enviar valor para qualquer lugar em minutos.",
+      "layout": "step-list",
+      "title": "Utilidade na vida real",
+      "steps": [
+        "Proteja suas economias da inflação",
+        "Guarde sem depender de bancos",
+        "Transfira valor para o mundo todo"
+      ]
+    },
+    {
+      "text": "Com doze palavras na memória, você atravessa qualquer fronteira levando todo o seu patrimônio, sem pedir permissão para ninguém.",
+      "layout": "svg-diagram",
+      "title": "Soberania financeira",
+      "nodes": [
+        "12 palavras",
+        "Acesso global",
+        "Patrimônio livre"
+      ]
+    },
+    {
+      "text": "Bitcoin não é sobre ficar rico rápido, é sobre nunca ficar pobre devagar. Salva esse vídeo pra lembrar disso.",
+      "layout": "hook-title",
+      "title": "Nunca fique pobre *devagar*",
+      "subtitle": "Salva para consultar quando precisar"
+    }
+  ],
+  "sfx": "epic",
+  "id": "job_1796465334497",
+  "created_at": "2026-12-05T10:08:54.497Z"
+}
