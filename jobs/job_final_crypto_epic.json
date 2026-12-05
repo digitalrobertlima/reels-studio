@@ -1,0 +1,68 @@
+{
+  "title": "Final crypto-epic",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "seed": 1,
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Seu dinheiro no banco não é só seu.",
+      "title": "Seu dinheiro *não* é só seu",
+      "badge": "Verdade"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "O banco guarda só uma parte no cofre e empresta o resto para outras pessoas.",
+      "title": "O *cofre* quase vazio",
+      "prop": "cofre",
+      "action": "abrir"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E quando o governo imprime mais dinheiro, cada nota passa a comprar menos.",
+      "title": "A *impressora* ligada",
+      "prop": "impressora",
+      "action": "imprimir"
+    },
+    {
+      "layout": "quiz",
+      "text": "E quantos bitcoins vão existir no total? Só 21 milhões, nem um a mais.",
+      "title": "Quantos bitcoins vão *existir*?",
+      "options": [
+        "100 milhões",
+        "21 milhões",
+        "Infinitos"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Com autocustódia, você tira do banco e guarda numa carteira que só você controla.",
+      "title": "Seja seu *banco*",
+      "prop": "banco",
+      "action": "rachar",
+      "prop2": "carteira",
+      "action2": "abrir"
+    },
+    {
+      "layout": "step-list",
+      "text": "Comece assim: escolha uma carteira, anote as palavras secretas e guarde tudo offline.",
+      "title": "Como começar",
+      "steps": [
+        "Escolha uma carteira",
+        "Anote as palavras",
+        "Guarde offline"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Agora o dinheiro é seu de verdade. Salva pra não esquecer.",
+      "title": "Agora é *seu*"
+    }
+  ],
+  "id": "job_final_crypto_epic",
+  "created_at": "2026-12-05T11:11:48Z"
+}

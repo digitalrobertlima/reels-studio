@@ -93,6 +93,20 @@ export function planSfx(job, timeline, level = "epic") {
         for (let k = 0; k < n; k++) add("tick", start + 450 + (k * dur * 0.6) / Math.max(n, 1));
         break;
       }
+      case "ilustracao": {
+        const at = start + Math.max(700, dur * (s.action_at ?? 0.25));
+        const heavy = ["rachar", "cair", "quebrar", "decolar", "carimbar", "trancar", "abrir", "imprimir"].includes(s.action);
+        add(heavy ? "boom" : "tick", at, heavy ? 0.65 : 1);
+        if (s.prop2) add("whoosh", at + 450, 0.7);
+        break;
+      }
+      case "timeline": case "ranking": {
+        const n = Math.min((s.items || []).length, 5);
+        for (let k = 0; k < n; k++) add("tick", start + 300 + (k * dur * 0.8) / Math.max(n, 1));
+        break;
+      }
+      case "quiz": add("riser", start + dur * 0.72 - 900, 0.6); add("boom", start + dur * 0.72, 0.7); break;
+      case "citacao": add("boom", start + 60, 0.45); break;
       case "svg-diagram": {
         const n = Math.min((s.nodes || []).length, 5);
         for (let k = 0; k < n; k++) add("tick", start + 500 + (k * dur * 0.55) / Math.max(n, 1));
