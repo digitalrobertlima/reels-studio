@@ -1,0 +1,62 @@
+{
+  "title": "Bitcoin Simples na Vida Real",
+  "theme": "kinetic-impact",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+0%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "",
+  "scenes": [
+    {
+      "text": "Por que o carrinho do mercado fica mais vazio com o mesmo dinheiro?",
+      "layout": "hook-title",
+      "title": "Por que tudo fica *caro*?",
+      "badge": "Dinheiro Simples",
+      "subtitle": "Entenda sem complicação"
+    },
+    {
+      "text": "O governo faz dinheiro novo toda hora e o seu perde força. O Bitcoin ninguém fabrica a mais.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "title": "Qual a diferença?",
+      "left": {
+        "label": "DINHEIRO COMUM",
+        "title": "Fazem mais e o seu vale menos"
+      },
+      "right": {
+        "label": "BITCOIN",
+        "title": "Tem limite e guarda seu suor"
+      }
+    },
+    {
+      "text": "Ele ajuda você em três coisas. Guarda o valor do seu suor, não precisa de gerente de banco e funciona no celular.",
+      "layout": "step-list",
+      "title": "Pra que ele serve?",
+      "steps": [
+        "Protege o valor do seu trabalho",
+        "Dispensa gerente e fila de banco",
+        "Funciona direto no seu celular"
+      ]
+    },
+    {
+      "text": "É muito simples usar. Você trabalha, guarda um pouquinho no aplicativo e seu esforço fica protegido pro futuro.",
+      "layout": "svg-diagram",
+      "title": "Como funciona na prática",
+      "nodes": [
+        "Seu trabalho",
+        "Guarda no celular",
+        "Futuro protegido"
+      ]
+    },
+    {
+      "text": "Você não precisa ser rico nem doutor para cuidar do seu dinheiro. Manda esse vídeo pra sua família.",
+      "layout": "hook-title",
+      "title": "Cuide do seu *suor*",
+      "subtitle": "Compartilha com quem você ama"
+    }
+  ],
+  "sfx": "soft",
+  "id": "job_1796465388584",
+  "created_at": "2026-12-05T10:09:48.584Z"
+}
