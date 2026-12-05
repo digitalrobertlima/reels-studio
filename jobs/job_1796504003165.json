@@ -1,0 +1,49 @@
+{
+  "title": "O Fim do Lastro em Ouro",
+  "theme": "crypto-epic",
+  "voice": "it-IT-GiuseppeMultilingualNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Até 1971, o papel na sua carteira valia ouro de verdade",
+      "layout": "hook-title",
+      "title": "Papel que valia *ouro*",
+      "badge": "História Real",
+      "subtitle": "O dia em que tudo mudou"
+    },
+    {
+      "text": "Os bancos guardavam ouro no cofre para garantir cada nota que você usava",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Mas os governos gastaram demais e ligaram a impressora sem ter ouro suficiente",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Em que ano o lastro em ouro acabou de vez? Foi em 1971",
+      "layout": "quiz"
+    },
+    {
+      "text": "Sem o ouro para segurar, o dinheiro virou só papel e perde valor todo ano",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Por isso nasceu o Bitcoin, um dinheiro digital que ninguém pode imprimir a mais",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Quando o ouro saiu de cena, você passou a pagar a conta. Salva pra lembrar",
+      "layout": "hook-title",
+      "title": "Você paga a *conta*"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 4219,
+  "avatar": "none",
+  "id": "job_1796504003165",
+  "created_at": "2026-12-05T20:53:23.165Z"
+}
