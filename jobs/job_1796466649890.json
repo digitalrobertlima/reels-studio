@@ -1,0 +1,60 @@
+{
+  "title": "O Ano em Que o Dinheiro Mudou",
+  "theme": "prism-dream",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "",
+  "scenes": [
+    {
+      "text": "Até 1971, você podia ir ao banco e trocar papel-moeda por ouro de verdade 🤯",
+      "layout": "hook-title",
+      "title": "Papel que valia *ouro*",
+      "badge": "História do Dinheiro",
+      "subtitle": "O sistema que garantia seu poder de compra"
+    },
+    {
+      "text": "Durante décadas, cada 35 dólares eram garantidos por uma onça de ouro físico guardado nos cofres",
+      "layout": "big-stat",
+      "value": 35,
+      "prefix": "US$ ",
+      "label": "garantiam uma onça de *ouro* físico",
+      "kicker": "A regra de ouro"
+    },
+    {
+      "text": "O problema começou quando os governos gastaram demais. Eles imprimiram mais notas do que tinham de metal e perderam o lastro",
+      "layout": "svg-diagram",
+      "title": "Como a garantia quebrou",
+      "nodes": [
+        "Gastos excessivos",
+        "Impressão sem ouro",
+        "Fim do lastro"
+      ]
+    },
+    {
+      "text": "Quando o lastro acabou, todas as moedas do mundo viraram papel sem garantia, sustentadas apenas por leis e promessas políticas",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "title": "A virada histórica",
+      "left": {
+        "label": "ATÉ 1971",
+        "title": "Dinheiro limitado pelo ouro real"
+      },
+      "right": {
+        "label": "DEPOIS DE 1971",
+        "title": "Impressão infinita sem lastro físico"
+      }
+    },
+    {
+      "text": "Desde então, o custo de vida dispara porque imprimir papel é grátis, mas produzir riqueza dá trabalho. Salva esse vídeo!",
+      "layout": "hook-title",
+      "title": "Papel é grátis, riqueza *não*",
+      "subtitle": "Salva e envia pra quem precisa ver"
+    }
+  ],
+  "sfx": "soft",
+  "id": "job_1796466649890",
+  "created_at": "2026-12-05T10:30:49.890Z"
+}
