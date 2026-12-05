@@ -1,0 +1,49 @@
+{
+  "title": "A História do Dinheiro",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O dinheiro na sua carteira já foi vaca, ouro e hoje é só código",
+      "layout": "hook-title",
+      "title": "A evolução do *dinheiro*",
+      "badge": "História Real",
+      "subtitle": "Do escambo ao código digital"
+    },
+    {
+      "text": "Tudo começou na troca direta, passou pelas moedas de ouro, virou papel no banco e chegou na internet",
+      "layout": "timeline"
+    },
+    {
+      "text": "O ouro funcionou por milênios porque era pesado e difícil de falsificar ou criar do nada",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Mas os governos trocaram o metal por papel e ligaram a impressora sem parar",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Qual foi a primeira moeda digital escassa criada para resolver isso? O Bitcoin",
+      "layout": "quiz"
+    },
+    {
+      "text": "Hoje o Bitcoin une a escassez do ouro com a velocidade da internet no seu celular",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "De vaca a código: quem entende o dinheiro protege o futuro. Salva pra lembrar",
+      "layout": "hook-title",
+      "title": "Proteja seu *futuro*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 7231,
+  "avatar": "auto",
+  "id": "job_1796504074298",
+  "created_at": "2026-12-05T20:54:34.298Z"
+}
