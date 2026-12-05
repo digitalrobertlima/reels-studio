@@ -52,9 +52,10 @@ async function main() {
       if (have(mood) >= PER_MOOD) break;
       try {
         const url = `${API}?${new URLSearchParams({
-          q, license: "cc0,pdm", category: "music", length: "long", page_size: "20", filter_dead: "true",
+          q, license: "cc0,pdm", category: "music", length: "short,medium", page_size: "20",
         })}`;
         const data = await getJSON(url);
+        log(`${mood} · "${q}": ${(data.results || []).length} resultado(s)`);
         for (const it of data.results || []) {
           if (have(mood) >= PER_MOOD) break;
           if (!it.url || !["cc0", "pdm"].includes(String(it.license).toLowerCase())) continue; // dupla checagem
