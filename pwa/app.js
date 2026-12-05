@@ -38,7 +38,7 @@
   function newJob() {
     return {
       title: "", theme: "brutalist-tech", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
-      music: "auto", subtitles: true, handle: "",
+      music: "auto", sfx: "epic", subtitles: true, handle: "",
       scenes: [
         { text: "Sabe por que o pastel estoura no óleo? A culpa não é da massa.", layout: "hook-title", title: "Por que o pastel *estoura*?", badge: "Ciência da cozinha" },
         { text: "Setenta por cento dos estouros acontecem por causa de ar preso dentro do recheio.", layout: "big-stat", value: 70, suffix: "%", label: "dos estouros vêm de *ar preso* no recheio" },
@@ -255,6 +255,8 @@
     $("#f-rate").oninput = (e) => { const v = +e.target.value; job.rate = (v >= 0 ? "+" : "") + v + "%"; $("#o-rate").textContent = job.rate; renderScenes(); persist(); };
     $("#f-handle").oninput = (e) => { job.handle = e.target.value; persist(); };
     $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
+    $("#f-sfx").value = job.sfx || "epic";
+    $("#f-sfx").onchange = (e) => { job.sfx = e.target.value; persist(); };
     $("#f-subs").onchange = (e) => { job.subtitles = e.target.checked; persist(); };
     $("#themes").onclick = (e) => { const b = e.target.closest(".theme-chip"); if (!b) return; job.theme = b.dataset.theme; renderThemes(); persist(); };
   }

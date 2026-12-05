@@ -45,6 +45,7 @@ export function sanitizeJob(raw, fallbackId) {
     if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
     if (Array.isArray(sc.nodes)) sc.nodes = sc.nodes.slice(0, 5).map((x) => clip(x, 90));
     for (const side of ["left", "right"]) if (sc[side]) sc[side] = { label: clip(sc[side].label, 40), title: clip(sc[side].title, 160), text: clip(sc[side].text, 220) };
+    if (s.sfx === "none") sc.sfx = "none";
     return sc;
   }).filter((s) => s.text.trim());
   if (!scenes.length) throw new Error("job sem cenas com texto");
@@ -56,6 +57,7 @@ export function sanitizeJob(raw, fallbackId) {
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
+    sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : "epic",
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40),
     created_at: raw.created_at || new Date().toISOString(),
@@ -77,7 +79,7 @@ export async function renderOne(job, outDir, engine) {
   if (engine) ttsArgs.push("--engine", engine);
   sh(py, ttsArgs, "narração (TTS)");
   const video = join(outDir, `${job.id}.mp4`);
-  const cap = await capture({ job: jobPath, timeline: join(outDir, "timeline.json"), audio: join(outDir, "narration.wav"), out: video, music: job.music });
+  const cap = await capture({ job: jobPath, timeline: join(outDir, "timeline.json"), audio: join(outDir, "narration.wav"), out: video, music: job.music, sfx: job.sfx });
   const thumb = join(outDir, `${job.id}.jpg`);
   sh("ffmpeg", ["-y", "-v", "error", "-ss", "1.6", "-i", video, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", thumb], "miniatura");
   const tl = JSON.parse(readFileSync(join(outDir, "timeline.json"), "utf8"));

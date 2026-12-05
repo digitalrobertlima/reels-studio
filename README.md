@@ -108,3 +108,11 @@ bash scripts/build-site.sh _site && python3 -m http.server -d _site 8000   # PWA
 - GitHub Pages: até 1 GB publicado e ~100 GB/mês de banda — 15 vídeos de 60 s ficam bem abaixo disso.
 - O Piper não tem voz feminina pt-BR oficial: no fallback, todas as vozes viram `pt_BR-faber-medium`.
 - edge-tts usa um serviço não oficial da Microsoft; pode mudar ou ficar indisponível (por isso o fallback).
+
+
+## Efeitos sonoros
+
+Cada vídeo ganha efeitos de impacto **sintetizados pelo FFmpeg** (sem baixar nada, sem direitos autorais):
+`boom` (impacto grave), `whoosh` (transição), `riser` (subida de tensão antes de um número) e `tick` (itens de lista).
+Eles entram automaticamente conforme o layout de cada cena. No app: **Efeitos sonoros** → Épicos, Suaves ou Sem efeitos.
+No job: `"sfx": "epic" | "soft" | "none"`; para silenciar uma cena só: `"sfx": "none"` dentro da cena.

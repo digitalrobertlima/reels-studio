@@ -19,6 +19,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { buildLibrary, mixSfx, planSfx, sfxLevel } from "./sfx.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const W = 1080, H = 1920;
@@ -50,9 +51,10 @@ export function pickMusic(choice, theme, seed = "") {
   return join(dir, list[h % list.length]);
 }
 
-function audioGraph(totalS, hasMusic) {
+function audioGraph(totalS, hasMusic, sfxIdx) {
   const voice = "[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000";
-  if (!hasMusic) return `${voice}[aout]`;
+  const sfx = sfxIdx != null ? `[${sfxIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[sfx]` : null;
+  if (!hasMusic) return sfx ? `${voice}[v];${sfx};[v][sfx]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]` : `${voice}[aout]`;
   const fadeOut = Math.max(0, totalS - 1.6).toFixed(3);
   return [
     `${voice},asplit=2[voice][key]`,
@@ -60,7 +62,9 @@ function audioGraph(totalS, hasMusic) {
       `volume=0.32,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOut}:d=1.6[bgm]`,
     // auto-ducking real: a voz é a "chave" que comprime a música
     `[bgm][key]sidechaincompress=threshold=0.02:ratio=12:attack=12:release=480:makeup=1[ducked]`,
-    `[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]`,
+    sfx
+      ? `${sfx};[voice][ducked][sfx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[aout]`
+      : `[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]`,
   ].join(";");
 }
 
@@ -83,8 +87,20 @@ export async function capture(opt) {
     "-i", resolve(opt.audio),
   ];
   if (music) ffArgs.push("-stream_loop", "-1", "-i", music);
+  // efeitos sonoros: faixa única pré-mixada (sfx.mjs) como última entrada
+  let sfxPath = null, sfxCount = 0;
+  const level = sfxLevel(opt.sfx ?? job.sfx ?? "epic");
+  if (level !== "none") {
+    const lib = buildLibrary(join(dirname(out), "sfx"));
+    const events = planSfx(job, timeline, level);
+    sfxCount = events.length;
+    sfxPath = mixSfx(events, lib, totalS, join(dirname(out), "sfx_bus.wav"));
+    if (sfxPath) ffArgs.push("-i", sfxPath);
+  }
+  const sfxIdx = sfxPath ? (music ? 3 : 2) : null;
+  console.log(`[capture] efeitos sonoros: ${level}${sfxPath ? ` (${sfxCount} eventos)` : ""}`);
   ffArgs.push(
-    "-filter_complex", audioGraph(totalS, !!music),
+    "-filter_complex", audioGraph(totalS, !!music, sfxIdx),
     "-map", "0:v", "-map", "[aout]",
     "-c:v", "libx264", "-preset", opt.preset || "medium", "-crf", String(opt.crf || 20), "-pix_fmt", "yuv420p",
     "-r", String(fps), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
