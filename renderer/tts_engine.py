@@ -252,10 +252,21 @@ def build_timeline(job: dict, out: Path, engine: str) -> dict:
         w.writeframes(bytes(pcm))
 
     total_ms = round(cursor * 1000 / SR, 3)
+
+    # energia da voz a 30 fps (0..99) → boca do apresentador sincronizada com a fala
+    import array, math
+    smp = array.array("h"); smp.frombytes(bytes(pcm))
+    hop = SR // 30
+    env = []
+    for k in range(0, len(smp), hop):
+        win = smp[k:k + hop]
+        env.append(math.sqrt(sum(x * x for x in win[::4]) / max(1, len(win[::4]))) if len(win) else 0.0)
+    ref = sorted(env)[int(len(env) * 0.95)] if env else 1.0
+    mouth = [min(99, int(99 * min(1.0, (e / ref) ** 0.8))) if ref > 0 else 0 for e in env]
     tl = {
         "fps": 30, "sample_rate": SR, "engine": engine,
         "pause_ms": pause_ms, "lead_in_ms": LEAD_IN_MS, "tail_ms": TAIL_MS,
-        "total_ms": total_ms, "scenes": scenes,
+        "total_ms": total_ms, "scenes": scenes, "mouth": mouth,
     }
     check = ffprobe_ms(out / "narration.wav")
     if abs(check - total_ms) > 5:

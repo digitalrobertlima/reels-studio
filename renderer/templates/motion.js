@@ -67,6 +67,9 @@
 
   // Ajusta a fonte para caber (busca binária). Rodado uma vez no __load.
   function fit(el, max, min, maxH) {
+    const scn = el.closest(".scene");
+    if (scn && scn.clientHeight) maxH = Math.min(maxH, scn.clientHeight * 0.78);
+    if (document.getElementById("stage").classList.contains("has-avatar")) { max = Math.round(max * 0.82); min = Math.round(min * 0.85); }
     let lo = min, hi = max;
     el.style.fontSize = max + "px";
     if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= maxH) return max;
@@ -194,7 +197,7 @@
       return {
         el, anims,
         layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = its.map((_, i) => Math.max(300, ctx.as + span * (i / its.length) * 0.9)); its.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur })); },
-        update(ts) { bar.style.transform = `scaleY(${E.out3(seg(ts, 200, (at[at.length - 1] || 800) + 500)).toFixed(4)})`; its.forEach((it, i) => it.classList.toggle("on", ts >= at[i] && (i === its.length - 1 || ts < at[i + 1]))); },
+        update(ts) { this.cues = its.map((x, i) => ({ at: at[i], el: x })); bar.style.transform = `scaleY(${E.out3(seg(ts, 200, (at[at.length - 1] || 800) + 500)).toFixed(4)})`; its.forEach((it, i) => it.classList.toggle("on", ts >= at[i] && (i === its.length - 1 || ts < at[i + 1]))); },
       };
     },
 
@@ -212,7 +215,7 @@
       return {
         el, anims,
         layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = rows.map((_, i) => Math.max(250, ctx.as + span * (i / rows.length) * 0.8)); rows.forEach((r, i) => anims.push({ el: r, kind: m.item, at: at[i], dur: m.dur })); },
-        update(ts) { rows.forEach((r, i) => { const p = E.out3(seg(ts, at[i] + 150, at[i] + 1100)); r.querySelector(".rk-bar i").style.transform = `scaleX(${(p * items[i].value / max).toFixed(4)})`; r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value * p, dec)}${sc.suffix || ""}`; }); },
+        update(ts) { this.cues = rows.map((x, i) => ({ at: at[i], el: x })); rows.forEach((r, i) => { const p = E.out3(seg(ts, at[i] + 150, at[i] + 1100)); r.querySelector(".rk-bar i").style.transform = `scaleX(${(p * items[i].value / max).toFixed(4)})`; r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value * p, dec)}${sc.suffix || ""}`; }); },
       };
     },
 
@@ -243,7 +246,7 @@
       return {
         el, anims,
         layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, ctx.as + span * clamp(sc.action_at ?? 0.72)); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
-        update(ts) { const p = E.out3(seg(ts, reveal, reveal + 500)); os.forEach((o, i) => { o.style.setProperty("--ok", i === ans ? p.toFixed(3) : "0"); o.style.setProperty("--no", i === ans ? "0" : p.toFixed(3)); }); },
+        update(ts) { this.cues = [{ at: reveal, el: os[ans] }]; const p = E.out3(seg(ts, reveal, reveal + 500)); os.forEach((o, i) => { o.style.setProperty("--ok", i === ans ? p.toFixed(3) : "0"); o.style.setProperty("--no", i === ans ? "0" : p.toFixed(3)); }); },
       };
     },
     ilustracao(sc, m) {
@@ -278,6 +281,7 @@
           const at = Math.max(700, ctx.as + clamp(sc.action_at ?? 0.25) * span);
           const dur = LONG.includes(sc.action) ? 2600 : 1600;
           const q = seg(ts, at, at + dur);
+          this.cues = [{ at, el: A }].concat(B ? [{ at: at + 700, el: B }] : []);
           if (I) I.act(A, prop, sc.action || "pulsar", q, ts);
           if (B && I) I.act(B, sc.prop2, sc.action2 || "pulsar", seg(ts, at + 700, at + 700 + dur), ts);
           if (arrow) arrow.setAttribute("stroke-dashoffset", (100 * (1 - E.out3(seg(ts, at - 300, at + 400)))).toFixed(2));
@@ -337,6 +341,7 @@
         },
         update(ts, ctx) {
           const countEnd = Math.min(Math.max(1400, (ctx.ae - ctx.as) * 0.55), 2600);
+          this.cues = [{ at: 300, el: el.querySelector(".stat") }];
           const p = E.expo(seg(ts, 150, 150 + countEnd));
           num.textContent = fmtNumber(value * p, decimals);
           if (ringFg) ringFg.style.strokeDashoffset = String(1000 - 1000 * (value / 100) * p);
@@ -379,6 +384,7 @@
           el.querySelectorAll(".card-title").forEach((ct) => fit(ct, 64, 38, 260));
         },
         update(ts) {
+          this.cues = [{ at: bAt, el: cb }];
           const pa = ca.querySelector(".ico path"), pb = cb.querySelector(".ico path");
           pa.style.strokeDashoffset = String(100 - 100 * E.out3(seg(ts, 450, 900)));
           pb.style.strokeDashoffset = String(100 - 100 * E.out3(seg(ts, bAt + 300, bAt + 750)));
@@ -418,6 +424,7 @@
           while (ol.offsetHeight > budget && guard++ < 24) ol.style.setProperty("--step-size", (size - guard * 2) + "px");
         },
         update(ts) {
+          this.cues = items.map((x, i) => ({ at: at[i], el: x }));
           items.forEach((it, i) => {
             const next = at[i + 1] ?? Infinity;
             const on = E.out3(seg(ts, at[i], at[i] + 380)) * (1 - E.out3(seg(ts, next, next + 380)));
@@ -552,6 +559,11 @@
     const root = document.getElementById("scenes");
     root.innerHTML = "";
     if (window.RS_ILLU && !document.getElementById("rs-paper")) stage.insertAdjacentHTML("afterbegin", window.RS_ILLU.defs);
+    // apresentador (Nino/Nina) — escolhido pela voz quando "auto"; montado antes das cenas (o layout encolhe)
+    const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
+    const av = job.avatar === "nino" || job.avatar === "nina" ? job.avatar : job.avatar === "auto" ? (FEM.test(job.voice || "") ? "nina" : "nino") : null;
+    if (window.RS_AVATAR) { if (av) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
+    S.avatar = !!(av && window.RS_AVATAR);
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
 
     const wins = windows(S.tl);
@@ -649,6 +661,29 @@
       st.opacity = Math.min(en.op, ex.op).toFixed(4);
       st.transform = `${en.tr} ${ex.tr} translateX(${(s.cam.px * pr).toFixed(2)}px) rotate(${(s.cam.rot * pr).toFixed(3)}deg) scale(${z.toFixed(5)})`;
     });
+
+    // Apresentador: gesto por cena + aponta para o item citado no momento em que a voz fala dele
+    if (S.avatar && cur) {
+      const lts = t - cur.w.vs, ctx = cur.ctx;
+      const mouth = S.tl.mouth;
+      let amp;
+      if (mouth && mouth.length) amp = (mouth[Math.min(mouth.length - 1, Math.floor(t / (1000 / 30)))] || 0) / 99;
+      else { const inSp = lts >= ctx.as && lts <= ctx.ae; amp = inSp ? clamp(0.55 + 0.45 * Math.sin(t * 0.031) * Math.sin(t * 0.0137 + 1.3)) : 0; }
+      const speaking = lts >= ctx.as - 100 && lts <= ctx.ae + 150 ? 1 : 0;
+      let gesture = "explain", gw = 0, target = null;
+      if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
+      const cues = cur.cues || [];
+      for (const c of cues) {
+        const w = E.out3(seg(lts, c.at - 350, c.at + 50)) * (1 - E.out3(seg(lts, c.at + 1500, c.at + 1900)));
+        if (w > gw && c.el) {
+          gw = w; gesture = "point";
+          const r = c.el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1080;
+          target = { x: (r.left + r.width * 0.5 - sr.left) / k, y: (r.top + r.height * 0.5 - sr.top) / k };
+        }
+      }
+      if (idx === S.scenes.length - 1 && lts > ctx.ae - 200) { gesture = "wave"; gw = E.out3(seg(lts, ctx.ae - 200, ctx.ae + 300)); }
+      window.RS_AVATAR.update({ t, amp, speaking, gesture, gw, target });
+    }
 
     // Legendas sincronizadas com a janela de fala
     if (cur && S.subs) {

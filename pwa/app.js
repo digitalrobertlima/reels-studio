@@ -52,7 +52,7 @@
   function newJob() {
     return {
       title: "", theme: "crypto-epic", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
-      music: "auto", sfx: "epic", subtitles: true, handle: "",
+      music: "auto", sfx: "epic", avatar: "auto", seed: 0, subtitles: true, handle: "",
       scenes: [
         { text: "Sabe por que o pastel estoura no óleo? A culpa não é da massa.", layout: "hook-title", title: "Por que o pastel *estoura*?", badge: "Ciência da cozinha" },
         { text: "Setenta por cento dos estouros acontecem por causa de ar preso dentro do recheio.", layout: "big-stat", value: 70, suffix: "%", label: "dos estouros vêm de *ar preso* no recheio" },
@@ -191,6 +191,7 @@
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
+    if (["auto", "nino", "nina", "none"].includes(o.avatar)) meta.avatar = o.avatar;
     return { meta, scenes };
   }
 
@@ -337,6 +338,10 @@
     $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
     $("#f-sfx").value = job.sfx || "epic";
     $("#f-sfx").onchange = (e) => { job.sfx = e.target.value; persist(); };
+    $("#f-avatar").value = job.avatar || "auto";
+    $("#f-avatar").onchange = (e) => { job.avatar = e.target.value; persist(); };
+    $("#o-seed").textContent = "#" + (job.seed || 0);
+    $("#b-seed").onclick = () => { job.seed = ((job.seed || 0) + 1 + Math.floor(Math.random() * 97)) % 10000; $("#o-seed").textContent = "#" + job.seed; persist(); toast("Novo visual sorteado: transições, câmera, composição e cores mudam."); };
     $("#f-subs").onchange = (e) => { job.subtitles = e.target.checked; persist(); };
     $("#themes").onclick = (e) => { const b = e.target.closest(".theme-chip"); if (!b) return; job.theme = b.dataset.theme; renderThemes(); persist(); };
   }

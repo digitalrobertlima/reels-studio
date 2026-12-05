@@ -669,4 +669,20 @@ mark.hl.static {
 [data-theme="suico"] .stat .suf { color: #0A0A0A; }
 [data-theme="suico"] .sub-line { background: #0A0A0A; color: #fff; border-radius: 0; }
 [data-theme="suico"] .step { border-left: 10px solid color-mix(in srgb, var(--accent) calc(var(--on) * 100%), #0A0A0A); }
+/* ---------------- apresentador (Nino/Nina) ---------------- */
+.avatar { position: absolute; left: 6px; top: 972px; width: 500px; height: 500px; z-index: 5; pointer-events: none; }
+.avatar svg { overflow: visible; }
+.illu-prop .k-acc { fill: var(--accent); }
+.illu-prop .k-accdark { fill: color-mix(in srgb, var(--accent) 68%, #000); }
+.illu-prop .stk { --accent: #FFF8EC; }
+.illu-prop .shd { --accent: #160D1F; }
+#stage.has-avatar .scene { bottom: 880px; }
+#stage.has-avatar .subs { left: 500px; right: 56px; bottom: 300px; height: 210px; }
+#stage.has-avatar .sub-line { font-size: 44px; max-width: 524px; }
+#stage.has-avatar .ill-svg { width: 640px; height: 640px; }
+#stage.has-avatar .ill-stage.two .ill-svg { width: 330px; height: 330px; }
+#stage.has-avatar .tl { gap: 26px; } #stage.has-avatar .tl-t { font-size: 66px; } #stage.has-avatar .tl-l { font-size: 38px; }
+#stage.has-avatar .rank { gap: 30px; } #stage.has-avatar .rk-l { font-size: 46px; } #stage.has-avatar .rk-v { font-size: 50px; } #stage.has-avatar .rk-bar { height: 30px; }
+#stage.has-avatar .quiz-o { gap: 14px; } #stage.has-avatar .qo { padding: 18px 26px; font-size: 40px; } #stage.has-avatar .quiz-q { margin: 20px 0 24px; }
+#stage.has-avatar .stat-wrap { min-height: 420px; } #stage.has-avatar .ring { width: 520px; height: 520px; }
 .nb { white-space: nowrap; }
