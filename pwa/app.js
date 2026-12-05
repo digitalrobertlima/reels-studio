@@ -139,6 +139,33 @@
     }
     return { layout: "hook-title", title: keyPhrase(t, 9), badge: "" };
   }
+  /* Roteiro pronto (JSON) colado da IA roteirista. Aceita com ou sem ```json em volta. */
+  function importJSON(txt) {
+    const a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+    if (a < 0 || b <= a) return null;
+    let o; try { o = JSON.parse(txt.slice(a, b + 1)); } catch { return null; }
+    if (!o || !Array.isArray(o.scenes) || !o.scenes.length) return null;
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram"];
+    const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
+    const scenes = o.scenes.slice(0, 14).map((x) => {
+      const sc = { text: str(x.text || x.narracao || "", 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
+      for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode"]) if (x[k] != null) sc[k] = str(x[k], 160);
+      if (x.value != null) sc.value = Number(String(x.value).replace(",", ".")) || 0;
+      if (Array.isArray(x.steps)) sc.steps = x.steps.slice(0, 6).map((v) => str(v, 120));
+      if (Array.isArray(x.nodes)) sc.nodes = x.nodes.slice(0, 5).map((v) => str(v, 90));
+      for (const side of ["left", "right"]) if (x[side]) sc[side] = typeof x[side] === "string" ? { title: str(x[side], 160) } : { label: str(x[side].label, 40), title: str(x[side].title, 160), text: str(x[side].text, 220) };
+      return sc;
+    }).filter((sc) => sc.text.trim());
+    if (!scenes.length) return null;
+    const meta = {};
+    if (o.title) meta.title = str(o.title, 120);
+    if (THEMES.some((t) => t.id === o.theme)) meta.theme = o.theme;
+    if (["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural"].includes(o.voice)) meta.voice = o.voice;
+    if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
+    if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
+    return { meta, scenes };
+  }
+
   function parseScript(text) {
     const sents = splitSentences(text).flatMap((s) => {
       if (words(s).length <= 26) return [s];
@@ -479,6 +506,12 @@
     $("#btn-split").onclick = () => {
       const txt = $("#raw-text").value.trim(); if (!txt) return toast("Cole um texto primeiro.", true);
       if (job.scenes.some((s) => s.text) && !confirm("Substituir as cenas atuais pelas do texto?")) return;
+      const imp = importJSON(txt);
+      if (imp) {
+        Object.assign(job, imp.meta); job.scenes = imp.scenes;
+        renderThemes(); bindJobFields(); renderScenes(); persist();
+        return toast(`Roteiro importado: ${job.scenes.length} cenas prontas.`);
+      }
       job.scenes = parseScript(txt); renderScenes(); persist();
       toast(`${job.scenes.length} cenas criadas — revise os layouts sugeridos.`);
     };
