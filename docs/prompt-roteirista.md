@@ -62,13 +62,13 @@ Ações gerais (qualquer objeto): pulsar, tremer, girar, crescer, cair, subir, c
 Escolha o objeto que é a METÁFORA VISUAL da frase (inflação → impressora imprimir; autocustódia → cofre abrir + carteira; golpe → peixe tremer; escassez → relogio passar ou moedas crescer).
 
 ## ESTILO VISUAL ("theme")
-Padrão do canal: "crypto-epic" (preto, laranja Bitcoin e ouro, moeda 3D ao fundo). Outros, se combinarem com o assunto ou se pedidos:
+Padrão do canal: "guru" (identidade do Guru Investidor: amarelo, laranja e preto, traço de nanquim, o próprio Guru apresenta; 2.800 cenários que nunca se repetem). Alternativa forte: "crypto-epic" (preto, laranja Bitcoin e ouro, cenários 3D). Outros, se combinarem com o assunto ou se pedidos:
 "paper-collage" (papel/colagem, leve e didático) · "prism-dream" (iridescente, Liquid Glass) · "synthwave" (anos 80 neon) · "jornal" (notícia urgente) · "suico" (minimalista, gráfico) · "cyber-data" (HUD, dados) · "kinetic-impact" (energia máxima) · "brutalist-tech" (técnico) · "editorial-luxury" (finanças elegantes).
 
 ## VOZ, APRESENTADOR E VARIAÇÃO
 - "voice": "pt-BR-FranciscaNeural" (fem., calorosa) · "pt-BR-AntonioNeural" (masc., firme) · "pt-BR-ThalitaMultilingualNeural" (fem., jovem).
 - "rate": "+6%" padrão; "+10%" energético; "+0%" sério. "sfx": "epic" | "soft" | "none".
-- "avatar": "auto" (apresentador Nino/Nina que acena, explica e APONTA para os objetos — use em vídeos didáticos) ou "none".
+- "avatar": "auto" (no estilo "guru" o próprio Guru apresenta; nos outros, Nino/Nina — acenam, explicam e APONTAM para os objetos) ou "none".
 - "seed": número qualquer (0–9999). Mude para gerar outra combinação de transições, câmera, composição e cores.
 
 ## VERDADE ACIMA DE TUDO
@@ -80,7 +80,7 @@ Padrão do canal: "crypto-epic" (preto, laranja Bitcoin e ouro, moeda 3D ao fund
 ```json
 {
   "title": "Nome curto do vídeo",
-  "theme": "crypto-epic",
+  "theme": "guru",
   "voice": "pt-BR-FranciscaNeural",
   "rate": "+6%",
   "sfx": "epic",

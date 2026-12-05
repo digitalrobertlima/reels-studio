@@ -93,6 +93,7 @@
     "synthwave":        { word: "blur",  card: "scale", item: "slide-l", stagger: 60,  dur: 620, zoom: 0.035 },
     "jornal":           { word: "word",  card: "rise",  item: "rise",    stagger: 60,  dur: 700, zoom: 0.015 },
     "suico":            { word: "word",  card: "wipe",  item: "slide-l", stagger: 55,  dur: 560, zoom: 0.02 },
+    "guru":             { word: "pop",   card: "pop",   item: "slide-l", stagger: 70,  dur: 600, zoom: 0.03 },
     "prism-dream":      { word: "blur",  card: "rise",  item: "rise",    stagger: 85,  dur: 820, zoom: 0.03 },
   };
 
@@ -128,7 +129,7 @@
     "crypto-epic": ["base", "circuit", "clean", "dots"], "prism-dream": ["base"],
     "brutalist-tech": ["base", "dots", "diag", "rings", "bars"], "editorial-luxury": ["base", "frame", "arch", "lines"],
     "cyber-data": ["base", "radar", "scan", "dots"], "kinetic-impact": ["base", "rays", "checker", "diag"],
-    "paper-collage": ["base", "b", "c"], "synthwave": ["base", "night"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
+    "paper-collage": ["base", "b", "c"], "guru": ["base"], "synthwave": ["base", "night"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
   };
   const TRANS = ["fade-up", "push", "zoom", "wipe", "tilt", "drop"];
   const COMP = {
@@ -148,6 +149,7 @@
     "synthwave": [["#FF2BD6", "#00F0FF"], ["#FF6B00", "#FF2BD6"], ["#00F0FF", "#B026FF"]],
     "jornal": [["#D7261E", "#111111"], ["#1D4ED8", "#111111"]],
     "suico": [["#E8261C", "#0A0A0A"], ["#1F3BFF", "#0A0A0A"], ["#FF8A00", "#0A0A0A"]],
+    "guru": [["#F2C40F", "#F08A1C"]],
     "prism-dream": [["#7C5CFF", "#FF5FA2"], ["#14B8A6", "#FF5FA2"], ["#FF7A59", "#7C5CFF"]],
   };
   function enterFx(type, pe, st) {
@@ -175,6 +177,14 @@
   /* ---------------- construtores de cena ---------------- */
   // Cada construtor devolve { el, anims:[{el,kind,at,dur}], update(ts, ctx) }
   // ctx: { dur, as, ae, motion } — as/ae = início/fim da fala relativos à cena
+
+  // pena de escrever (desenho original): ponta da pena na origem (0,0)
+  const QUILL_SVG = `<svg class="quill" viewBox="-20 -300 300 320" width="300" height="320" aria-hidden="true"><g stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0 L26 -40 L40 -30 Z" fill="#2A2A2A"/>
+    <path d="M30 -36 C70 -130 150 -230 262 -292 C238 -190 170 -96 44 -26 Z" fill="#FFF6DC"/>
+    <path d="M36 -30 C110 -110 180 -200 252 -282" fill="none"/>
+    <path d="M90 -90 L60 -120 M120 -128 L92 -162 M150 -166 L128 -204 M182 -202 L168 -240 M110 -96 L150 -92 M142 -134 L184 -128 M176 -174 L214 -168" stroke-width="3" opacity=".55"/>
+    <path d="M200 -232 C214 -250 236 -272 262 -292 C252 -262 236 -240 216 -220 Z" fill="#F2C40F"/></g></svg>`;
 
   function titleWords(container, m, startAt) {
     const anims = [];
@@ -308,15 +318,52 @@
       const anims = [];
       const badge = el.querySelector(".badge");
       if (badge) anims.push({ el: badge, kind: "rise-sm", at: 0, dur: 520 });
+      const pena = sc.__var === "pena";
       const tw = titleWords(el.querySelector(".title"), m, badge ? 140 : 60);
-      anims.push(...tw.anims);
+      let quill = null, words = [], wEnd = 0;
+      if (pena) {
+        // PENA ESCREVENDO: o título surge letra a letra com uma pena caligráfica traçando
+        el.querySelector(".title").classList.add("pena");
+        el.insertAdjacentHTML("beforeend", QUILL_SVG);
+        quill = el.querySelector(".quill");
+        words = [...el.querySelectorAll(".title .w")];
+        let acc = 0; const t0 = badge ? 300 : 150;
+        words = words.map((w) => { const n = w.textContent.length + 1, a = acc; acc += n; return { w, a, b: acc }; });
+        const per = Math.min(70, 2400 / Math.max(1, acc));
+        words.forEach((o) => { o.at = t0 + o.a * per; o.bt = t0 + o.b * per; });
+        wEnd = words.length ? words[words.length - 1].bt : 0;
+        tw.markAt = wEnd + 100;
+      } else anims.push(...tw.anims);
       const lede = el.querySelector(".lede");
       if (lede) anims.push({ el: lede, kind: "rise-sm", at: tw.markAt, dur: 600 });
       const rule = el.querySelector(".rule");
+      const penaUpdate = (ts) => {
+        if (!pena) return;
+        let cur = null;
+        for (const o of words) {
+          const p = seg(ts, o.at, o.bt);
+          o.w.style.clipPath = p >= 1 ? "" : `inset(-30% ${((1 - p) * 100).toFixed(2)}% -40% -8%)`;
+          o.w.style.opacity = p > 0 ? "1" : "0";
+          if (p > 0 && p < 1) cur = { o, p };
+        }
+        if (!quill) return;
+        const sr = el.getBoundingClientRect(), k = sr.width / el.offsetWidth || 1;
+        let x, y, op = 1;
+        const last = words[words.length - 1];
+        const ref = cur || (ts < (words[0]?.at || 0) ? { o: words[0], p: 0 } : { o: last, p: 1 });
+        if (!ref.o) return;
+        const r = ref.o.w.getBoundingClientRect();
+        x = (r.left - sr.left) / k + (r.width / k) * ref.p; y = (r.top - sr.top) / k + (r.height / k) * 0.78;
+        const away = seg(ts, wEnd + 100, wEnd + 900);
+        x += away * 380; y -= away * 520; op = 1 - away;
+        const wob = Math.sin(ts / 45) * 6 * (cur ? 1 : 0);
+        quill.style.transform = `translate(${x.toFixed(1)}px, ${(y + wob).toFixed(1)}px) rotate(${(-8 + Math.sin(ts / 90) * 4).toFixed(2)}deg)`;
+        quill.style.opacity = (seg(ts, 0, 250) * op).toFixed(3);
+      };
       return {
         el, anims,
         layout() { fit(el.querySelector(".title"), (m === THEME_MOTION["kinetic-impact"] ? 210 : m === THEME_MOTION["crypto-epic"] ? 186 : 168) * (sc.__var === "giant" ? 1.22 : 1), 64, sc.__var === "boxed" ? 760 : 900); },
-        update(ts) { updateMarks(tw.marks, ts, tw.markAt); rule.style.transform = `scaleX(${E.out5(seg(ts, 200, 1400))})`; },
+        update(ts) { penaUpdate(ts); updateMarks(tw.marks, ts, tw.markAt); rule.style.transform = `scaleX(${E.out5(seg(ts, pena ? wEnd : 200, (pena ? wEnd : 200) + 1200))})`; },
       };
     },
 
@@ -568,10 +615,20 @@
     if (window.RS_ILLU && !document.getElementById("rs-paper")) stage.insertAdjacentHTML("afterbegin", window.RS_ILLU.defs);
     // apresentador (Nino/Nina) — escolhido pela voz quando "auto"; montado antes das cenas (o layout encolhe)
     const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
-    const av = job.avatar === "nino" || job.avatar === "nina" ? job.avatar : job.avatar === "auto" ? (FEM.test(job.voice || "") ? "nina" : "nino") : null;
+    const av = ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "auto" ? (theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
     if (window.RS_AVATAR) { if (av) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
     S.avatar = !!(av && window.RS_AVATAR);
     S.pointPlan = null;
+    // estilo Guru: 2.800 cenários (fundo × motivo × moldura × posição); cada cena recebe um diferente
+    S.guruPlan = null;
+    if (window.RS_GURU) {
+      if (theme === "guru") {
+        window.RS_GURU.mount(stage);
+        const rg = rngFrom(`${job.id || "job"}:guru:${job.seed || 0}`), N = window.RS_GURU.count, used = new Set();
+        let prevB = -1;
+        S.guruPlan = (job.scenes || []).map(() => { let n, tries = 0; do { n = Math.floor(rg() * N); tries++; } while ((used.has(n) || window.RS_GURU.baseOf(n) === prevB) && tries < 50); used.add(n); prevB = window.RS_GURU.baseOf(n); return n; });
+      } else window.RS_GURU.unmount(stage);
+    }
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
 
     const wins = windows(S.tl);
@@ -588,7 +645,8 @@
         || (sc0.layout === "step-list" && !(sc0.steps || []).length) || (sc0.layout === "svg-diagram" && !(sc0.nodes || []).length) || (sc0.layout === "citacao" && !sc0.title);
       if (incomplete) { sc0.layout = "hook-title"; sc0.title = sc0.title || String(sc0.text).split(/(?<=[?.!])\s/)[0].slice(0, 70); }
       const lay = sc0.layout || "hook-title";
-      const sc = { ...sc0, __var: sc0.variant || pick(COMP[lay] || ["plain"]) };
+      const pool = theme === "guru" && lay === "hook-title" ? ["pena", "pena", "center", "left", "bottom", "giant"] : (COMP[lay] || ["plain"]);
+      const sc = { ...sc0, __var: sc0.variant || pick(pool) };
       let tr = pick(TRANS); if (tr === prevT) tr = pick(TRANS); prevT = tr;
       const cam = { dir: rnd() < 0.7 ? 1 : -1, px: (rnd() - 0.5) * 36, rot: (rnd() - 0.5) * 1.4 };
       const build = BUILDERS[lay] || BUILDERS["default"];
@@ -663,6 +721,8 @@
       rs.setProperty("--bgfade", ((chgIn ? clamp(cts / 420) : 1) * (chgOut ? clamp((cur.ctx.dur - cts) / 280) : 1)).toFixed(3));
     }
     if (cur && S.bg2d && stage.dataset.bg !== S.bg2d[idx]) stage.dataset.bg = S.bg2d[idx];
+    if (cur && S.guruPlan) { const tone = window.RS_GURU.apply(S.guruPlan[idx]); if (stage.dataset.tone !== tone) stage.dataset.tone = tone; window.RS_GURU.update(t); }
+    else if (stage.dataset.tone) delete stage.dataset.tone;
     if (window.__gl) window.__gl.render(t);
 
     stage.querySelector(".progress i").style.transform = `scaleX(${clamp(t / total).toFixed(5)})`;

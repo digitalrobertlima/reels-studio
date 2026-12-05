@@ -14,6 +14,7 @@
   const API = "https://api.github.com";
 
   const THEMES = [
+    { id: "guru", name: "Guru", bg: "#F2C40F", fg: "#141414", sample: "Guru", serif: true },
     { id: "crypto-epic", name: "Bitcoin", bg: "#0A0705", fg: "#F7931A", sample: "₿" },
     { id: "prism-dream", name: "Prisma", bg: "linear-gradient(135deg,#FFD1EC,#E1D4FF 45%,#C9F3FF)", fg: "#7C5CFF", sample: "◆" },
     { id: "brutalist-tech", name: "Brutalist", bg: "#0A0A0C", fg: "#00F0FF", sample: "TECH" },
@@ -51,7 +52,7 @@
 
   function newJob() {
     return {
-      title: "", theme: "crypto-epic", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
+      title: "", theme: "guru", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
       music: "auto", sfx: "epic", avatar: "auto", seed: 0, subtitles: true, handle: "",
       scenes: [
         { text: "Sabe por que o pastel estoura no óleo? A culpa não é da massa.", layout: "hook-title", title: "Por que o pastel *estoura*?", badge: "Ciência da cozinha" },
@@ -191,7 +192,7 @@
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
-    if (["auto", "nino", "nina", "none"].includes(o.avatar)) meta.avatar = o.avatar;
+    if (["auto", "nino", "nina", "guru", "none"].includes(o.avatar)) meta.avatar = o.avatar;
     return { meta, scenes };
   }
 

@@ -483,7 +483,7 @@ mark.hl.static {
 .illu-prop .s-steel { stroke: var(--p-steel); }
 .illu-prop .s-dark { stroke: var(--p-dark); }
 .illu-prop .k-floor { fill: rgba(0,0,0,.16); }
-.illu-prop .stk { --p-red: #FFF8EC; --p-reddark: #FFF8EC; --p-yellow: #FFF8EC; --p-orange: #FFF8EC; --p-gold: #FFF8EC; --p-golddark: #FFF8EC; --p-green: #FFF8EC; --p-greendark: #FFF8EC; --p-teal: #FFF8EC; --p-blue: #FFF8EC; --p-bluedark: #FFF8EC; --p-purple: #FFF8EC; --p-pink: #FFF8EC; --p-pinkdark: #FFF8EC; --p-brown: #FFF8EC; --p-browndark: #FFF8EC; --p-skin: #FFF8EC; --p-ink: #FFF8EC; --p-paper: #FFF8EC; --p-light: #FFF8EC; --p-gray: #FFF8EC; --p-steel: #FFF8EC; --p-dark: #FFF8EC; stroke: #FFF8EC; stroke-width: 15px; stroke-linejoin: round; stroke-linecap: round; }
+.illu-prop .stk { --p-red: var(--stk-c, #FFF8EC); --p-reddark: var(--stk-c, #FFF8EC); --p-yellow: var(--stk-c, #FFF8EC); --p-orange: var(--stk-c, #FFF8EC); --p-gold: var(--stk-c, #FFF8EC); --p-golddark: var(--stk-c, #FFF8EC); --p-green: var(--stk-c, #FFF8EC); --p-greendark: var(--stk-c, #FFF8EC); --p-teal: var(--stk-c, #FFF8EC); --p-blue: var(--stk-c, #FFF8EC); --p-bluedark: var(--stk-c, #FFF8EC); --p-purple: var(--stk-c, #FFF8EC); --p-pink: var(--stk-c, #FFF8EC); --p-pinkdark: var(--stk-c, #FFF8EC); --p-brown: var(--stk-c, #FFF8EC); --p-browndark: var(--stk-c, #FFF8EC); --p-skin: var(--stk-c, #FFF8EC); --p-ink: var(--stk-c, #FFF8EC); --p-paper: var(--stk-c, #FFF8EC); --p-light: var(--stk-c, #FFF8EC); --p-gray: var(--stk-c, #FFF8EC); --p-steel: var(--stk-c, #FFF8EC); --p-dark: var(--stk-c, #FFF8EC); stroke: var(--stk-c, #FFF8EC); stroke-width: 15px; stroke-linejoin: round; stroke-linecap: round; }
 .illu-prop .shd { --p-red: #160D1F; --p-reddark: #160D1F; --p-yellow: #160D1F; --p-orange: #160D1F; --p-gold: #160D1F; --p-golddark: #160D1F; --p-green: #160D1F; --p-greendark: #160D1F; --p-teal: #160D1F; --p-blue: #160D1F; --p-bluedark: #160D1F; --p-purple: #160D1F; --p-pink: #160D1F; --p-pinkdark: #160D1F; --p-brown: #160D1F; --p-browndark: #160D1F; --p-skin: #160D1F; --p-ink: #160D1F; --p-paper: #160D1F; --p-light: #160D1F; --p-gray: #160D1F; --p-steel: #160D1F; --p-dark: #160D1F; stroke: #160D1F; stroke-width: 15px; stroke-linejoin: round; opacity: .3; }
 .illu-prop .t-ico { font: 800 26px/1 var(--font-head); }
 .illu-prop .t-tag { font: 800 21px/1 var(--font-body); letter-spacing: .06em; }
@@ -674,7 +674,7 @@ mark.hl.static {
 .avatar svg { overflow: visible; }
 .illu-prop .k-acc { fill: var(--accent); }
 .illu-prop .k-accdark { fill: color-mix(in srgb, var(--accent) 68%, #000); }
-.illu-prop .stk { --accent: #FFF8EC; }
+.illu-prop .stk { --accent: var(--stk-c, #FFF8EC); }
 .illu-prop .shd { --accent: #160D1F; }
 #stage.has-avatar .scene { bottom: 880px; }
 #stage.has-avatar .subs { left: 500px; right: 56px; bottom: 300px; height: 210px; }
@@ -713,4 +713,64 @@ mark.hl.static {
 #stage[data-theme="suico"][data-bg="stripes"] .bg-lines::before { border-radius: 0; width: 100%; height: 90px; right: 0; top: 140px; background: repeating-linear-gradient(90deg, var(--accent) 0 44px, transparent 44px 88px); }
 #stage[data-theme="suico"][data-bg="left"] .bg-lines::before { left: -320px; right: auto; top: auto; bottom: -260px; }
 #stage[data-theme="suico"][data-bg="left"] .bg-lines::after { left: auto; right: 0; }
+/* ---------------- paleta do Guru + contorno de nanquim ---------------- */
+.illu-prop .k-turban { fill: #F08A1C; }
+.illu-prop .k-turbandark { fill: #C9561A; }
+.illu-prop .k-turbanlight { fill: #FDBA4D; }
+.illu-prop .k-guruskin { fill: #C9563E; }
+.illu-prop .k-gurunose { fill: #A83A28; }
+.illu-prop .k-beard { fill: #F1EEE7; }
+.illu-prop .k-beardshade { fill: #A9A39A; }
+.illu-prop .k-robe { fill: #E2661B; }
+.illu-prop .k-robetrim { fill: #F2C40F; }
+.illu-prop .s-turban { stroke: #F08A1C; }
+.illu-prop .s-turbandark { stroke: #C9561A; }
+.illu-prop .s-turbanlight { stroke: #FDBA4D; }
+.illu-prop .s-guruskin { stroke: #C9563E; }
+.illu-prop .s-gurunose { stroke: #A83A28; }
+.illu-prop .s-beard { stroke: #F1EEE7; }
+.illu-prop .s-beardshade { stroke: #A9A39A; }
+.illu-prop .s-robe { stroke: #E2661B; }
+.illu-prop .s-robetrim { stroke: #F2C40F; }
+.illu-prop .ink { stroke: var(--ink-c, #23140C); stroke-width: var(--ink-w, 4px); stroke-linejoin: round; }
+.illu-prop .stk .k-turban, .illu-prop .stk .k-turbandark, .illu-prop .stk .k-turbanlight, .illu-prop .stk .k-guruskin, .illu-prop .stk .k-gurunose, .illu-prop .stk .k-beard, .illu-prop .stk .k-robe, .illu-prop .stk .k-robetrim { fill: var(--stk-c, #FFF8EC); }
+.illu-prop .stk { --ink-c: var(--stk-c, #FFF8EC); --ink-w: 15px; }
+.illu-prop .shd { --ink-c: #160D1F; --ink-w: 15px; }
+.illu-prop .shd .k-turban, .illu-prop .shd .k-turbandark, .illu-prop .shd .k-turbanlight, .illu-prop .shd .k-guruskin, .illu-prop .shd .k-gurunose, .illu-prop .shd .k-beard, .illu-prop .shd .k-robe, .illu-prop .shd .k-robetrim { fill: #160D1F; }
+
+/* =========================================================
+   TEMA 11 — guru (identidade do canal Guru Investidor)
+   ========================================================= */
+[data-theme="guru"] {
+  --bg: #121010; --fg: #FFF8E6; --muted: #E4D3AE; --accent: #F2C40F; --accent2: #F08A1C;
+  --card: #1B1712; --line: #F2C40F; --track: rgba(255,255,255,.16); --grid: transparent; --radius: 18px; --active-bg: rgba(242,196,15,.16);
+  --font-head: "Fraunces", Georgia, serif; --stk-c: #F2C40F; --veil: rgba(0,0,0,0); --hl-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M6 18 C60 6 140 14 210 8 C270 4 340 12 394 6 L388 30 L396 52 L386 74 L394 94 C320 88 250 96 180 92 C120 89 60 96 8 90 L14 70 L4 50 L12 32Z' fill='%23F2C40F'/%3E%3C/svg%3E"); --hl-fg: #141414;
+}
+[data-theme="guru"][data-tone="light"] { --fg: #141414; --muted: #4A3420; --card: #FFF8E6; --line: #141414; --track: rgba(0,0,0,.16); --hl-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M6 18 C60 6 140 14 210 8 C270 4 340 12 394 6 L388 30 L396 52 L386 74 L394 94 C320 88 250 96 180 92 C120 89 60 96 8 90 L14 70 L4 50 L12 32Z' fill='%23141414'/%3E%3C/svg%3E"); --hl-fg: #F2C40F; --stk-c: #141414; }
+[data-theme="guru"] .guru-bg { position: absolute; inset: 0; }
+[data-theme="guru"] .bg-grid, [data-theme="guru"] .bg-glow, [data-theme="guru"] .bg-lines { display: none; }
+[data-theme="guru"] .hud-row { color: var(--fg); font-weight: 700; }
+[data-theme="guru"] .progress { height: 10px; border-radius: 99px; background: var(--track); }
+[data-theme="guru"] .progress i { background: #F2C40F; border-radius: 99px; box-shadow: 0 0 0 2px #141414; }
+[data-theme="guru"] .w { overflow: visible; }
+[data-theme="guru"] .title, [data-theme="guru"] .ill-title, [data-theme="guru"] .quiz-q, [data-theme="guru"] .q-text, [data-theme="guru"] .sec-title { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.02; color: var(--fg); }
+[data-theme="guru"] mark.hl .w::before { display: none; }
+[data-theme="guru"] mark.hl .wi { background: var(--hl-brush) center / 100% 100% no-repeat; color: var(--hl-fg); padding: .04em .2em .1em; }
+[data-theme="guru"] mark.hl.static { background: var(--hl-brush) center / 100% 100% no-repeat; color: var(--hl-fg); padding: 0 .16em; }
+[data-theme="guru"] .badge { background: #141414; border: 3px solid #F2C40F; color: #F2C40F; font-family: "Caveat", "Fraunces", cursive; font-size: 46px; font-weight: 700; letter-spacing: 0; text-transform: none; transform: rotate(-3deg); padding: 6px 26px 10px; }
+[data-theme="guru"] .badge .dot { display: none; }
+[data-theme="guru"] .lede, [data-theme="guru"] .label, [data-theme="guru"] .q-by, [data-theme="guru"] .kicker { font-family: "Caveat", "Fraunces", cursive; font-weight: 700; font-size: 1.25em; color: var(--fg); letter-spacing: 0; text-transform: none; }
+[data-theme="guru"] .rule { width: 100%; height: 8px; border-radius: 4px; background: #F2C40F; box-shadow: 0 0 0 2px #141414; }
+[data-theme="guru"] .card, [data-theme="guru"] .node, [data-theme="guru"] .qo, [data-theme="guru"] .step { background: var(--card); border: 4px solid #141414; box-shadow: 9px 10px 0 #141414; }
+[data-theme="guru"][data-tone="dark"] .card, [data-theme="guru"][data-tone="dark"] .node, [data-theme="guru"][data-tone="dark"] .qo, [data-theme="guru"][data-tone="dark"] .step { border-color: #F2C40F; box-shadow: 9px 10px 0 #F2C40F; }
+[data-theme="guru"] .card-title, [data-theme="guru"] .step-t, [data-theme="guru"] .node-t { font-family: "Fraunces", Georgia, serif; font-weight: 900; }
+[data-theme="guru"] .stat { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-style: italic; color: #F2C40F; text-shadow: 8px 8px 0 #141414; -webkit-text-stroke: 4px #141414; paint-order: stroke fill; }
+[data-theme="guru"] .sub-line { background: #F2C40F; color: #141414; border: 4px solid #141414; border-radius: 14px; font-weight: 800; box-shadow: 6px 7px 0 #141414; transform: rotate(-1deg); }
+[data-theme="guru"] .vs { background: #F2C40F; color: #141414; border: 4px solid #141414; }
+[data-theme="guru"] .wire { stroke: #F2C40F; }
+[data-theme="guru"] .tl-t, [data-theme="guru"] .rk-v, [data-theme="guru"] .rk-n { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-style: italic; }
+/* pena escrevendo (estilo Guru) */
+.quill { position: absolute; left: 0; top: 0; width: 300px; height: 320px; margin: -300px 0 0 20px; transform-origin: 20px 300px; pointer-events: none; z-index: 3; opacity: 0; filter: drop-shadow(6px 8px 0 rgba(0,0,0,.25)); }
+.title.pena { font-family: "Dancing Script", "Caveat", cursive !important; font-style: normal !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.08 !important; }
+.title.pena mark.hl .wi { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-style: italic; text-transform: uppercase; }
 .nb { white-space: nowrap; }

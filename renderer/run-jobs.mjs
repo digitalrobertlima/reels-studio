@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
-const THEMES = ["crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
+const THEMES = ["guru", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
 const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz"];
 
@@ -62,7 +62,7 @@ export function sanitizeJob(raw, fallbackId) {
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
     sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : "epic",
-    avatar: ["nino", "nina", "auto"].includes(raw.avatar) ? raw.avatar : "none",
+    avatar: ["nino", "nina", "guru", "auto"].includes(raw.avatar) ? raw.avatar : "none",
     seed: Number.isFinite(Number(raw.seed)) ? Number(raw.seed) | 0 : 0,
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40),

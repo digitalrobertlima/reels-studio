@@ -18,6 +18,10 @@ const wanted = [
   ["fraunces", 400, "normal"],
   ["fraunces", 400, "italic"],
   ["fraunces", 700, "normal"],
+  ["fraunces", 900, "normal"],
+  ["fraunces", 900, "italic"],
+  ["caveat", 700, "normal"],
+  ["dancing-script", 700, "normal"],
 ];
 
 let missing = 0;

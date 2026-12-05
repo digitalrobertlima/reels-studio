@@ -12,7 +12,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const f = (n) => (+n).toFixed(2);
   const BOX = { x: 6, y: 972, s: 500 / 440 }; // posição do SVG (440x440) no palco 1080x1920
-  const SH_R = [306, 300], SH_L = [134, 300]; // ombros (coords do SVG)
+  let SH_R = [306, 300], SH_L = [134, 300]; // ombros (coords do SVG) — o Guru tem ombros próprios
   let root = null, el = {}, kind = "nino";
 
   function svg(k) {
@@ -49,17 +49,54 @@
     </g>`;
   }
 
+
+  // O GURU (mascote do canal): turbante laranja, rosto sereno de olhos fechados, sobrancelhas e barba de cachos brancos.
+  function spiralD(cx, cy, r, turns = 2, rot = 0) { let d = ""; const N = Math.round(turns * 20); for (let i = 0; i <= N; i++) { const q = i / N, a = rot + q * turns * Math.PI * 2; d += (i ? "L" : "M") + f(cx + Math.cos(a) * r * q) + " " + f(cy + Math.sin(a) * r * q); } return d; }
+  function guruSVG() {
+    const curls = [[176, 300, 24, 0], [222, 292, 22, 1.2], [266, 302, 24, 2.4], [150, 340, 22, 0.6], [198, 340, 26, 2], [246, 338, 26, 3], [292, 342, 22, 1], [172, 384, 24, 2.2], [222, 384, 26, 0.3], [270, 384, 24, 1.6], [198, 424, 22, 2.8], [246, 424, 22, 0.9]];
+    const arm = (side) => {
+      const [sx, sy] = side === "r" ? SH_R : SH_L;
+      return `<g data-a="${side}-up"><rect x="${sx - 22}" y="${sy - 12}" width="44" height="100" rx="22" class="k-robe ink"/>
+        <g data-a="${side}-lo"><rect x="${sx - 19}" y="${sy + 68}" width="38" height="86" rx="19" class="k-robe ink"/><rect x="${sx - 19}" y="${sy + 134}" width="38" height="14" rx="6" class="k-robetrim ink"/>
+          <g data-a="${side}-hand"><circle cx="${sx}" cy="${sy + 162}" r="22" class="k-guruskin ink"/><rect data-a="${side}-finger" x="${sx - 6}" y="${sy + 162}" width="12" height="42" rx="6" class="k-guruskin ink" opacity="0"/></g></g></g>`;
+    };
+    return `<g data-p="av-root">
+      <g data-a="body"><path d="M92 452 L104 352 Q118 300 178 292 L262 292 Q322 300 336 352 L348 452Z" class="k-robe ink"/>
+        <path d="M150 452 L170 330 L270 330 L290 452Z" class="k-robetrim ink"/></g>
+      <g data-a="head">
+        <g data-a="beard"><path d="M132 232 Q112 330 150 400 Q186 456 220 462 Q254 456 290 400 Q328 330 308 232 Q262 262 220 262 Q178 262 132 232Z" class="k-beard ink"/>
+          ${curls.map(([x, y, r, a]) => `<path d="${spiralD(x, y, r, 2.1, a)}" fill="none" class="s-beardshade" stroke-width="5" stroke-linecap="round"/>`).join("")}</g>
+        <ellipse cx="220" cy="210" rx="68" ry="58" class="k-guruskin ink"/>
+        <circle cx="180" cy="220" r="15" class="k-pink" opacity=".75"/><circle cx="260" cy="220" r="15" class="k-pink" opacity=".75"/>
+        <g data-a="eyes"><path d="M180 202 Q193 212 206 202" fill="none" class="s-ink" stroke-width="5" stroke-linecap="round"/><path d="M234 202 Q247 212 260 202" fill="none" class="s-ink" stroke-width="5" stroke-linecap="round"/>
+          <g data-a="pupils"></g><rect data-a="lid-l" x="0" y="0" width="0" height="0"/><rect data-a="lid-r" x="0" y="0" width="0" height="0"/></g>
+        <g data-a="brow-l"><ellipse cx="190" cy="186" rx="27" ry="12" class="k-beard ink"/><path d="${spiralD(176, 186, 10, 1.6, 0)}" fill="none" class="s-beardshade" stroke-width="4"/></g>
+        <g data-a="brow-r"><ellipse cx="250" cy="186" rx="27" ry="12" class="k-beard ink"/><path d="${spiralD(264, 186, 10, 1.6, 3.1)}" fill="none" class="s-beardshade" stroke-width="4"/></g>
+        <ellipse cx="220" cy="222" rx="17" ry="14" class="k-gurunose ink"/>
+        <g data-a="mouth"><ellipse data-a="mouth-o" cx="220" cy="262" rx="14" ry="3" class="k-ink"/><ellipse data-a="tongue" cx="220" cy="266" rx="7" ry="3" class="k-pinkdark" opacity="0"/><path data-a="smile" d="M210 258 Q220 264 230 258" fill="none" class="s-ink" stroke-width="4" stroke-linecap="round"/></g>
+        <g data-a="stache"><path d="M220 236 C198 230 166 232 156 252 C150 266 166 276 178 266 C188 258 200 252 220 252Z" class="k-beard ink"/><path d="M220 236 C242 230 274 232 284 252 C290 266 274 276 262 266 C252 258 240 252 220 252Z" class="k-beard ink"/>
+          <path d="${spiralD(166, 260, 11, 1.5, 3.5)}" fill="none" class="s-beardshade" stroke-width="4"/><path d="${spiralD(274, 260, 11, 1.5, 0.2)}" fill="none" class="s-beardshade" stroke-width="4"/></g>
+        <g data-a="turban"><path d="M118 184 C96 102 148 34 220 30 C292 34 344 102 322 184 C298 164 262 156 220 156 C178 156 142 164 118 184Z" class="k-turban ink"/>
+          <path d="M134 128 C176 90 248 82 306 118" fill="none" class="s-turbandark" stroke-width="14" stroke-linecap="round"/>
+          <path d="M128 162 C170 122 262 114 316 152" fill="none" class="s-turbanlight" stroke-width="10" stroke-linecap="round"/>
+          <path d="M160 74 C200 54 252 56 286 82" fill="none" class="s-turbanlight" stroke-width="9" stroke-linecap="round"/>
+          <path d="M210 38 C190 88 196 128 232 156" fill="none" class="s-turbandark" stroke-width="8" stroke-linecap="round"/></g>
+      </g>
+      ${arm("l")}${arm("r")}
+    </g>`;
+  }
   // ângulo do braço (graus, 0 = pendurado para baixo) que aponta do ombro para o alvo
   const aimDeg = (sx, sy, tx, ty) => Math.atan2(ty - sy, tx - sx) * 180 / Math.PI - 90;
   const rot = (e, a, cx, cy) => e && e.setAttribute("transform", `rotate(${f(a)} ${f(cx)} ${f(cy)})`);
 
   window.RS_AVATAR = {
     mount(stage, k) {
-      kind = k === "nina" ? "nina" : "nino";
+      kind = k === "nina" ? "nina" : k === "guru" ? "guru" : "nino";
+      if (kind === "guru") { SH_R = [312, 318]; SH_L = [128, 318]; } else { SH_R = [306, 300]; SH_L = [134, 300]; }
       stage.querySelector(".avatar")?.remove();
       const id = "rsav";
       stage.insertAdjacentHTML("beforeend", `<div class="avatar"><svg viewBox="0 0 440 440" width="500" height="500" overflow="visible">
-        <g class="illu-prop"><use href="#${id}" class="shd" transform="translate(0 10)"/><use href="#${id}" class="stk"/><g id="${id}">${svg(kind)}</g></g></svg></div>`);
+        <g class="illu-prop"><use href="#${id}" class="shd" transform="translate(0 10)"/><use href="#${id}" class="stk"/><g id="${id}">${kind === "guru" ? guruSVG() : svg(kind)}</g></g></svg></div>`);
       root = stage.querySelector(".avatar");
       el = {};
       root.querySelectorAll("[data-a]").forEach((n) => (el[n.dataset.a] = n));
@@ -99,6 +136,11 @@
       el["mouth-o"].setAttribute("opacity", open > 0.04 ? "1" : "0");
       el.tongue.setAttribute("opacity", open > 0.45 ? "1" : "0");
       el.smile.setAttribute("opacity", open > 0.04 ? "0" : "1");
+      if (kind === "guru") {
+        el.stache && el.stache.setAttribute("transform", `translate(0 ${f(-3 * open)}) rotate(${f(Math.sin(s * 7) * 2 * open)} 220 248)`);
+        el.beard && el.beard.setAttribute("transform", `translate(0 ${f(5 * open)})`);
+        el["mouth-o"].setAttribute("cy", f(258 + 4 * open));
+      }
       // braços — mistura de poses
       const g = o.gesture, w = clamp(o.gw || 0);
       const beat = Math.sin(s * 4.2) * amp * 8;
