@@ -187,7 +187,7 @@
     const meta = {};
     if (o.title) meta.title = str(o.title, 120);
     if (THEMES.some((t) => t.id === o.theme)) meta.theme = o.theme;
-    if (["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural"].includes(o.voice)) meta.voice = o.voice;
+    if (/^[a-z]{2}-[A-Z]{2}-[A-Za-z]+Neural$/.test(o.voice || "") && [...document.querySelectorAll("#f-voice option")].some((x) => x.value === o.voice)) meta.voice = o.voice;
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;

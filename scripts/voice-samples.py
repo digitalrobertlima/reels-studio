@@ -4,7 +4,7 @@ Nunca falha o deploy: se o edge-tts estiver bloqueado, só avisa."""
 import asyncio, sys, pathlib
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site/samples")
 TEXT = "Oi! Essa é a voz que vai narrar o seu vídeo. Sabe por que o pastel estoura na fritura? Eu te explico em trinta segundos."
-VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural"]
+VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"]
 
 async def main():
     import edge_tts

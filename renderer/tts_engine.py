@@ -36,7 +36,21 @@ SR = 48_000
 LEAD_IN_MS = 350     # respiro antes da primeira fala (entrada do título)
 TAIL_MS = 900        # respiro no final (última animação termina)
 
-EDGE_VOICES = {"pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural"}
+EDGE_VOICES = {
+    "pt-BR-AntonioNeural",
+    "pt-BR-FranciscaNeural",
+    "pt-BR-ThalitaMultilingualNeural",
+    "en-US-AndrewMultilingualNeural",
+    "en-US-AvaMultilingualNeural",
+    "en-US-BrianMultilingualNeural",
+    "en-US-EmmaMultilingualNeural",
+    "fr-FR-VivienneMultilingualNeural",
+    "fr-FR-RemyMultilingualNeural",
+    "de-DE-SeraphinaMultilingualNeural",
+    "de-DE-FlorianMultilingualNeural",
+    "it-IT-GiuseppeMultilingualNeural",
+    "en-AU-WilliamMultilingualNeural",
+}  # multilíngues: falam português a partir do texto (sotaque pode variar)
 # Piper não tem voz feminina pt_BR oficial; todas mapeiam para modelos masculinos.
 PIPER_VOICE_FOR = {
     "pt-BR-AntonioNeural": "pt_BR-faber-medium",
