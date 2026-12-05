@@ -5,6 +5,9 @@
 **somente licenças CC0 e domínio público** (não exigem atribuição, uso comercial liberado).
 Os dados de cada faixa (título, autor, licença, link) ficam em `credits.json`. As faixas ficam em cache entre execuções.
 
+**Trilha composta (garantida):** se não houver nenhuma faixa para o clima do tema, o render **compõe uma trilha original**
+(`renderer/music-synth.mjs`: pad de acordes, baixo pulsante, ostinato e tambores tipo taiko), sem direitos autorais.
+
 **Manual (opcional):** coloque aqui `.mp3`, `.m4a`, `.wav`, `.ogg` ou `.flac` que você tem direito de usar.
 Seus arquivos nunca são apagados e valem como trilhas normais.
 

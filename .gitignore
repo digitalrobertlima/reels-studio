@@ -12,3 +12,5 @@ renderer/assets/music/tech-*
 renderer/assets/music/luxury-*
 renderer/assets/music/data-*
 renderer/assets/music/impact-*
+renderer/assets/music/*-synth.wav
+renderer/assets/music/crypto-*

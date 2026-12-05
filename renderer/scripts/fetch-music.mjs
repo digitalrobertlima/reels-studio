@@ -55,7 +55,9 @@ async function main() {
         const url = `${API}?${new URLSearchParams({
           q, license: "cc0,pdm", category: "music", length: "short,medium", page_size: "20",
         })}`;
-        const data = await getJSON(url);
+        let data = await getJSON(url);
+        if (!(data.results || []).length) // segunda tentativa, sem filtros de categoria/duração
+          data = await getJSON(`${API}?${new URLSearchParams({ q, license: "cc0,pdm", page_size: "20" })}`);
         log(`${mood} · "${q}": ${(data.results || []).length} resultado(s)`);
         for (const it of data.results || []) {
           if (have(mood) >= PER_MOOD) break;

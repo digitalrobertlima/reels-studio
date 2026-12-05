@@ -20,6 +20,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { buildLibrary, mixSfx, planSfx, sfxLevel } from "./sfx.mjs";
+import { synthMusic } from "./music-synth.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const W = 1080, H = 1920;
@@ -35,6 +36,11 @@ const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cy
 export function pickMusic(choice, theme, seed = "") {
   if (!choice || choice === "none") return null;
   const dir = join(HERE, "assets", "music");
+  const mood0 = THEME_MOOD[theme] || "crypto";
+  // sem nenhuma trilha do clima do tema? compõe uma original (sem direitos autorais, sem rede)
+  if (choice === "auto" && (!existsSync(dir) || !readdirSync(dir).some((f) => f.startsWith(mood0 + "-")))) {
+    try { synthMusic(mood0, join(dir, `${mood0}-synth.wav`)); } catch (e) { console.warn("[music] trilha sintetizada falhou:", e.message); }
+  }
   if (!existsSync(dir)) return null;
   const files = readdirSync(dir).filter((f) => /\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(f)).sort();
   if (!files.length) return null;
