@@ -23,7 +23,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact"];
-const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao"];
+const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -41,11 +41,14 @@ export function sanitizeJob(raw, fallbackId) {
     const sc = { ...s };
     sc.text = clip(s.text, 600);
     sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
-    for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2"]) if (k in sc) sc[k] = clip(sc[k], 160);
+    for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
     if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
     if (Array.isArray(sc.nodes)) sc.nodes = sc.nodes.slice(0, 5).map((x) => clip(x, 90));
     for (const side of ["left", "right"]) if (sc[side]) sc[side] = { label: clip(sc[side].label, 40), title: clip(sc[side].title, 160), text: clip(sc[side].text, 220) };
     if (s.sfx === "none") sc.sfx = "none";
+    if (Array.isArray(s.items)) sc.items = s.items.slice(0, 5).map((x) => (typeof x === "string" ? clip(x, 120) : { t: clip(x.t ?? x.year, 20), label: clip(x.label ?? x.text, 100), value: Number(x.value) || 0 }));
+    if (Array.isArray(s.options)) sc.options = s.options.slice(0, 4).map((x) => clip(x, 80));
+    if (s.answer != null) sc.answer = Math.max(0, Math.min(3, Number(s.answer) | 0));
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;
   }).filter((s) => s.text.trim());
@@ -59,6 +62,7 @@ export function sanitizeJob(raw, fallbackId) {
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
     sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : "epic",
+    seed: Number.isFinite(Number(raw.seed)) ? Number(raw.seed) | 0 : 0,
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40),
     created_at: raw.created_at || new Date().toISOString(),

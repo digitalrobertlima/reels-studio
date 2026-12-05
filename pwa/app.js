@@ -28,6 +28,10 @@
     "step-list": "Passos",
     "svg-diagram": "Diagrama",
     "ilustracao": "Ilustração",
+    "timeline": "Linha do tempo",
+    "ranking": "Ranking",
+    "citacao": "Citação",
+    "quiz": "Quiz",
   };
   const HERO_PROPS = ["cofre", "banco", "gerente", "pessoa", "carteira", "cofrinho", "cadeado", "celular", "grafico", "moedas", "casa", "documento", "foguete", "bitcoin", "lampada", "relogio", "escudo", "impressora"];
   const ACTIONS = ["abrir", "trancar", "destrancar", "rachar", "acenar", "apontar", "negar", "esvaziar", "encher", "quebrar", "notificar", "pagar", "subir", "cair", "velas", "crescer", "chover", "construir", "comprar", "carimbar", "assinar", "decolar", "girar", "brilhar", "acender", "passar", "proteger", "imprimir", "pulsar", "tremer"];
@@ -158,11 +162,16 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao"];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const scenes = o.scenes.slice(0, 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
       for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2"]) if (x[k] != null) sc[k] = str(x[k], 160);
+      if (Array.isArray(x.items)) sc.items = x.items.slice(0, 5);
+      if (Array.isArray(x.options)) sc.options = x.options.slice(0, 4).map((v) => str(v, 80));
+      if (x.answer != null) sc.answer = Math.max(0, Math.min(3, Number(x.answer) | 0));
+      if (x.variant) sc.variant = str(x.variant, 20);
+      if (x.transition) sc.transition = str(x.transition, 20);
       if (x.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(x.action_at) || 0));
       if (x.value != null) sc.value = Number(String(x.value).replace(",", ".")) || 0;
       if (Array.isArray(x.steps)) sc.steps = x.steps.slice(0, 6).map((v) => str(v, 120));
@@ -177,6 +186,7 @@
     if (["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural"].includes(o.voice)) meta.voice = o.voice;
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
+    if (o.seed != null) meta.seed = Number(o.seed) | 0;
     return { meta, scenes };
   }
 
@@ -217,6 +227,14 @@
           <label class="field"><span>${sc.mode === "antes-depois" ? "Depois" : sc.mode === "vs" ? "Opção B" : "Fato"}</span><input data-k="right.title" value="${esc(sc.right?.title || "")}"></label>`;
       case "step-list":
         return `${inp("title", "Título", "Como evitar")}<label class="field"><span>Passos (um por linha, até 6)</span><textarea data-k="steps" rows="3">${esc((sc.steps || []).join("\n"))}</textarea></label>`;
+      case "timeline":
+        return `${inp("title", "Título", "A linha do tempo")}<label class="field"><span>Marcos (um por linha: ano | texto)</span><textarea data-k="items" rows="4">${esc((sc.items || []).map((x) => typeof x === "string" ? x : `${x.t} | ${x.label}`).join("\n"))}</textarea></label>`;
+      case "ranking":
+        return `${inp("title", "Título", "Maiores por valor")}<div class="grid2">${inp("prefix", "Prefixo", "R$")}${inp("suffix", "Sufixo", " tri")}</div><label class="field"><span>Itens (um por linha: nome | valor)</span><textarea data-k="items" rows="4">${esc((sc.items || []).map((x) => typeof x === "string" ? x : `${x.label} | ${x.value}`).join("\n"))}</textarea></label>`;
+      case "citacao":
+        return `${inp("title", "Frase (use *destaque*)", "O problema é a *confiança*")}${inp("label", "Autor", "Satoshi Nakamoto")}`;
+      case "quiz":
+        return `${inp("title", "Pergunta (use *destaque*)", "Quantos bitcoins vão *existir*?")}<label class="field"><span>Opções (uma por linha)</span><textarea data-k="options" rows="3">${esc((sc.options || []).join("\n"))}</textarea></label><label class="field"><span>Nº da certa (1, 2, 3…)</span><input data-k="answer" inputmode="numeric" value="${(sc.answer ?? 0) + 1}"></label>`;
       case "ilustracao":
         return `${inp("title", "Título (use *destaque*)", "O *cofre* do banco")}
           <div class="grid2">${inp("prop", "Objeto", "cofre", 'list="dl-props"')}${inp("action", "Ação", "abrir", 'list="dl-acts"')}</div>
@@ -261,7 +279,9 @@
     const el = e.target, card = el.closest(".scene"); if (!card || !el.dataset.k) return;
     const sc = job.scenes[+card.dataset.i], k = el.dataset.k;
     let v = el.value;
-    if (k === "steps" || k === "nodes") v = v.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (k === "steps" || k === "nodes" || k === "options") v = v.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (k === "items") v = v.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => { const [a, b = ""] = x.split("|").map((y) => y.trim()); return sc.layout === "ranking" ? { label: a, value: Number(b.replace(",", ".")) || 0 } : { t: a, label: b }; });
+    if (k === "answer") v = Math.max(0, (parseInt(v, 10) || 1) - 1);
     if (k === "value") v = v.replace(",", ".");
     setPath(sc, k, v);
     if (k === "layout" || k === "mode") { renderScenes(); }

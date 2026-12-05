@@ -497,4 +497,57 @@ mark.hl.static {
 .ill-arrow { width: 110px; height: 80px; flex: none; overflow: visible; }
 .ill-arrow path { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .l-illu .label { margin-top: 6px; }
+/* ---------------- variações de composição ---------------- */
+.l-hook[data-var="center"] { align-items: center; text-align: center; }
+.l-hook[data-var="center"] .badge { align-self: center; }
+.l-hook[data-var="center"] .rule { margin-left: auto; margin-right: auto; transform-origin: 50% 50%; }
+.l-hook[data-var="bottom"] { justify-content: flex-end; padding-bottom: 30px; }
+.l-hook[data-var="boxed"] .title { background: var(--card); border: 2px solid var(--line); border-radius: max(var(--radius), 12px); padding: .18em .26em .24em; }
+.l-stat[data-var="left"] { align-items: flex-start; text-align: left; }
+.l-stat[data-var="left"] .stat-wrap { align-items: flex-start; }
+.l-illu[data-var="bottom"] .ill-title { order: 3; margin: 12px 0 0; }
+.l-illu[data-var="bottom"] .label { order: 4; }
+.l-illu[data-var="bottom"] .kicker { order: 2; }
+.l-illu[data-var="tilt"] .ill-svg.a { rotate: -4deg; }
+.l-compare[data-var="stagger"] .card.a { margin-right: 90px; }
+.l-compare[data-var="stagger"] .card.b { margin-left: 90px; }
+.l-steps[data-var="cards"] .step { background: var(--card); border: 2px solid var(--line); border-left-width: 6px; }
+
+/* ---------------- linha do tempo ---------------- */
+.l-tl { justify-content: center; }
+.tl { position: relative; padding-left: 84px; display: flex; flex-direction: column; gap: 52px; }
+.tl-line { position: absolute; left: 25px; top: 10px; bottom: 10px; width: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.tl-line i { display: block; width: 100%; height: 100%; background: var(--accent); transform-origin: 50% 0; transform: scaleY(0); }
+.tl-it { position: relative; display: flex; flex-direction: column; gap: 6px; opacity: 0; }
+.tl-dot { position: absolute; left: -76px; top: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--bg); border: 6px solid var(--accent); }
+.tl-it.on .tl-dot { background: var(--accent); box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 25%, transparent); }
+.tl-t { font: 700 92px/1 var(--font-head); letter-spacing: -.03em; color: var(--accent); }
+.tl-l { font: 600 50px/1.18 var(--font-body); color: var(--fg); }
+.tl-it:not(.on) .tl-l { opacity: .72; }
+
+/* ---------------- ranking ---------------- */
+.l-rank { justify-content: center; }
+.rank { display: flex; flex-direction: column; gap: 54px; }
+.rk { opacity: 0; }
+.rk-top { display: flex; align-items: baseline; gap: 20px; font-family: var(--font-head); }
+.rk-n { font: 700 54px/1 var(--font-mono); color: var(--accent); width: 64px; }
+.rk-l { flex: 1; font-weight: 700; font-size: 62px; letter-spacing: -.02em; }
+.rk-v { font: 700 66px/1 var(--font-head); font-variant-numeric: tabular-nums; }
+.rk-bar { margin-top: 18px; height: 44px; background: var(--track); border-radius: max(var(--radius), 6px); overflow: hidden; }
+.rk-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); border-radius: inherit; }
+.rk:first-child .rk-bar i { background: var(--accent2); }
+
+/* ---------------- citação ---------------- */
+.l-quote { justify-content: center; }
+.l-quote[data-var="center"] { align-items: center; text-align: center; }
+.q-mark { font: 700 300px/0.7 var(--font-head); color: var(--accent); height: 160px; }
+.q-text { width: 100%; font-family: var(--font-head); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
+.q-by { margin-top: 44px; font: 600 38px/1.2 var(--font-mono); color: var(--muted); letter-spacing: .04em; }
+
+/* ---------------- quiz ---------------- */
+.l-quiz { justify-content: center; }
+.quiz-q { width: 100%; margin: 36px 0 44px; font-family: var(--font-head); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
+.quiz-o { display: flex; flex-direction: column; gap: 22px; }
+.qo { --ok: 0; --no: 0; display: flex; align-items: center; gap: 26px; padding: 26px 30px; border: 3px solid color-mix(in srgb, var(--accent) calc(var(--ok) * 100%), var(--line)); background: color-mix(in srgb, var(--accent) calc(var(--ok) * 22%), var(--card)); border-radius: max(var(--radius), 14px); opacity: 0; font: 700 46px/1.15 var(--font-body); transform: scale(calc(1 + var(--ok) * .04)); filter: opacity(calc(1 - var(--no) * .55)); }
+.qo b { flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--accent) calc(var(--ok) * 100%), var(--track)); font: 700 34px/1 var(--font-mono); color: color-mix(in srgb, var(--bg) calc(var(--ok) * 100%), var(--fg)); }
 .nb { white-space: nowrap; }

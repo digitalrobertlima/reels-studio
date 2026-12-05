@@ -15,7 +15,7 @@
 
   const W = 1080;
   const CONTENT_W = W - 72 * 2; // safe zone lateral
-  const EXIT_MS = 260;
+  const EXIT_MS = 320;
 
   /* ---------------- utilidades ---------------- */
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -109,6 +109,52 @@
     }
   }
 
+
+  /* ---------------- motor de variação (vídeos únicos) ---------------- */
+  // Semente = id do job (+ seed opcional): o mesmo vídeo renderiza igual; vídeos diferentes saem diferentes.
+  function rngFrom(str) {
+    let h = 2166136261 >>> 0;
+    for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    return () => { h = (h + 0x6D2B79F5) >>> 0; let x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  }
+  const TRANS = ["fade-up", "push", "zoom", "wipe", "tilt", "drop"];
+  const COMP = {
+    "hook-title": ["left", "center", "bottom", "boxed", "giant"],
+    "big-stat": ["center", "left"],
+    ilustracao: ["top", "bottom", "tilt"],
+    "comparison-cards": ["stack", "stagger"],
+    "step-list": ["plain", "cards"],
+    timeline: ["plain"], ranking: ["plain"], citacao: ["center", "left"], quiz: ["plain"], "svg-diagram": ["plain"],
+  };
+  const ACCENTS = {
+    "brutalist-tech": [["#00F0FF", "#FF0055"], ["#B6FF00", "#FF3D00"], ["#FF4DF0", "#00F0FF"]],
+    "editorial-luxury": [["#A8824A", "#B5532E"], ["#2F5D50", "#B5532E"], ["#7A2E3A", "#A8824A"]],
+    "cyber-data": [["#3DF5A7", "#FF4D6D"], ["#4CC9F0", "#F72585"], ["#FFD166", "#3DF5A7"]],
+    "kinetic-impact": [["#FFE600", "#FF3B30"], ["#00E5FF", "#FF2D95"], ["#7CFF00", "#FF6B00"]],
+    "prism-dream": [["#7C5CFF", "#FF5FA2"], ["#14B8A6", "#FF5FA2"], ["#FF7A59", "#7C5CFF"]],
+  };
+  function enterFx(type, pe, st) {
+    const q = E.out3(pe), r = 1 - q;
+    switch (type) {
+      case "push": return { tr: `translateX(${(r * 1080).toFixed(1)}px)`, op: 1 };
+      case "zoom": return { tr: `scale(${(1 + 0.28 * r).toFixed(4)})`, op: pe };
+      case "wipe": st.clipPath = pe < 1 ? `inset(0 ${(r * 100).toFixed(2)}% 0 0)` : ""; return { tr: "", op: 1 };
+      case "tilt": return { tr: `translateY(${(r * 90).toFixed(1)}px) rotate(${(-5 * r).toFixed(2)}deg)`, op: pe };
+      case "drop": return { tr: `translateY(${((1 - E.back(pe)) * -220).toFixed(1)}px)`, op: clamp(pe * 2) };
+      default: return { tr: `translateY(${(r * 50).toFixed(1)}px)`, op: pe };
+    }
+  }
+  function exitFx(type, xq, st) {
+    switch (type) {
+      case "push": return { tr: `translateX(${(-1080 * E.inout(xq)).toFixed(1)}px)`, op: 1 };
+      case "zoom": return { tr: `scale(${(1 + 0.45 * xq).toFixed(4)})`, op: 1 - xq };
+      case "wipe": st.clipPath = xq > 0 ? `inset(0 0 0 ${(xq * 100).toFixed(2)}%)` : ""; return { tr: "", op: 1 };
+      case "tilt": return { tr: `translateY(${(-90 * xq).toFixed(1)}px) rotate(${(4 * xq).toFixed(2)}deg)`, op: 1 - xq };
+      case "drop": return { tr: `translateY(${(260 * xq * xq).toFixed(1)}px)`, op: 1 - xq };
+      default: return { tr: `translateY(${(-40 * xq).toFixed(1)}px)`, op: 1 - xq };
+    }
+  }
+
   /* ---------------- construtores de cena ---------------- */
   // Cada construtor devolve { el, anims:[{el,kind,at,dur}], update(ts, ctx) }
   // ctx: { dur, as, ae, motion } — as/ae = início/fim da fala relativos à cena
@@ -127,6 +173,71 @@
 
   const BUILDERS = {
 
+
+    timeline(sc, m) {
+      const items = (sc.items || []).slice(0, 5).map((x) => typeof x === "string" ? { t: x.split("|")[0].trim(), label: (x.split("|")[1] || "").trim() } : { t: String(x.t ?? x.year ?? ""), label: String(x.label ?? x.text ?? "") });
+      const el = h(`<section class="scene l-tl">
+        ${sc.title ? `<h2 class="sec-title">${richHTML(sc.title)}</h2>` : ""}
+        <div class="tl"><div class="tl-line"><i></i></div>${items.map((x) => `<div class="tl-it"><span class="tl-dot"></span><b class="tl-t">${esc(x.t)}</b><span class="tl-l">${richHTML(x.label)}</span></div>`).join("")}</div>
+      </section>`);
+      const its = [...el.querySelectorAll(".tl-it")], bar = el.querySelector(".tl-line i"), t = el.querySelector(".sec-title");
+      const anims = t ? [{ el: t, kind: "rise-sm", at: 0, dur: 520 }] : [];
+      let at = [];
+      return {
+        el, anims,
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = its.map((_, i) => Math.max(300, ctx.as + span * (i / its.length) * 0.9)); its.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur })); },
+        update(ts) { bar.style.transform = `scaleY(${E.out3(seg(ts, 200, (at[at.length - 1] || 800) + 500)).toFixed(4)})`; its.forEach((it, i) => it.classList.toggle("on", ts >= at[i] && (i === its.length - 1 || ts < at[i + 1]))); },
+      };
+    },
+
+    ranking(sc, m) {
+      const items = (sc.items || []).slice(0, 5).map((x) => typeof x === "string" ? { label: x.split("|")[0].trim(), value: Number(String(x.split("|")[1] || "0").replace(",", ".")) || 0 } : { label: String(x.label ?? ""), value: Number(String(x.value ?? 0).replace(",", ".")) || 0 });
+      const max = Math.max(1, ...items.map((x) => x.value));
+      const el = h(`<section class="scene l-rank">
+        ${sc.title ? `<h2 class="sec-title">${richHTML(sc.title)}</h2>` : ""}
+        <div class="rank">${items.map((x, i) => `<div class="rk"><div class="rk-top"><span class="rk-n">${i + 1}</span><span class="rk-l">${esc(x.label)}</span><b class="rk-v">0</b></div><div class="rk-bar"><i></i></div></div>`).join("")}</div>
+      </section>`);
+      const rows = [...el.querySelectorAll(".rk")], t = el.querySelector(".sec-title");
+      const anims = t ? [{ el: t, kind: "rise-sm", at: 0, dur: 520 }] : [];
+      let at = [];
+      const dec = items.some((x) => !Number.isInteger(x.value)) ? 1 : 0;
+      return {
+        el, anims,
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = rows.map((_, i) => Math.max(250, ctx.as + span * (i / rows.length) * 0.8)); rows.forEach((r, i) => anims.push({ el: r, kind: m.item, at: at[i], dur: m.dur })); },
+        update(ts) { rows.forEach((r, i) => { const p = E.out3(seg(ts, at[i] + 150, at[i] + 1100)); r.querySelector(".rk-bar i").style.transform = `scaleX(${(p * items[i].value / max).toFixed(4)})`; r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value * p, dec)}${sc.suffix || ""}`; }); },
+      };
+    },
+
+    citacao(sc, m) {
+      const el = h(`<section class="scene l-quote" data-var="${sc.__var || "center"}">
+        <div class="q-mark">“</div>
+        <blockquote class="q-text fit">${wordsHTML(sc.title || sc.text)}</blockquote>
+        ${sc.label ? `<p class="q-by">— ${esc(sc.label)}</p>` : ""}
+      </section>`);
+      const tw = titleWords(el.querySelector(".q-text"), m, 260);
+      const anims = [{ el: el.querySelector(".q-mark"), kind: "pop", at: 0, dur: 600 }, ...tw.anims];
+      const by = el.querySelector(".q-by"); if (by) anims.push({ el: by, kind: "rise-sm", at: tw.markAt + 200, dur: 600 });
+      return { el, anims, layout() { fit(el.querySelector(".q-text"), 104, 48, 820); }, update(ts) { updateMarks(tw.marks, ts, tw.markAt); } };
+    },
+
+    quiz(sc, m) {
+      const opts = (sc.options || []).slice(0, 4).map(String);
+      const ans = Math.max(0, Math.min(opts.length - 1, Number(sc.answer ?? 0) | 0));
+      const el = h(`<section class="scene l-quiz">
+        <div class="badge"><span class="dot"></span>${esc(sc.badge || "Responda rápido")}</div>
+        <h2 class="quiz-q fit">${wordsHTML(sc.title || "")}</h2>
+        <div class="quiz-o">${opts.map((o, i) => `<div class="qo"><b>${"ABCD"[i]}</b><span>${richHTML(o)}</span></div>`).join("")}</div>
+      </section>`);
+      const os = [...el.querySelectorAll(".qo")];
+      const tw = titleWords(el.querySelector(".quiz-q"), m, 160);
+      const anims = [{ el: el.querySelector(".badge"), kind: "rise-sm", at: 0, dur: 500 }, ...tw.anims];
+      let reveal = 0;
+      return {
+        el, anims,
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, ctx.as + span * clamp(sc.action_at ?? 0.72)); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
+        update(ts) { const p = E.out3(seg(ts, reveal, reveal + 500)); os.forEach((o, i) => { o.style.setProperty("--ok", i === ans ? p.toFixed(3) : "0"); o.style.setProperty("--no", i === ans ? "0" : p.toFixed(3)); }); },
+      };
+    },
     ilustracao(sc, m) {
       const I = window.RS_ILLU;
       const prop = sc.prop || "lampada", two = !!(sc.prop2 && I && I.has(sc.prop2));
@@ -185,7 +296,7 @@
       const rule = el.querySelector(".rule");
       return {
         el, anims,
-        layout() { fit(el.querySelector(".title"), m === THEME_MOTION["kinetic-impact"] ? 210 : m === THEME_MOTION["crypto-epic"] ? 186 : 168, 64, 900); },
+        layout() { fit(el.querySelector(".title"), (m === THEME_MOTION["kinetic-impact"] ? 210 : m === THEME_MOTION["crypto-epic"] ? 186 : 168) * (sc.__var === "giant" ? 1.22 : 1), 64, sc.__var === "boxed" ? 760 : 900); },
         update(ts) { updateMarks(tw.marks, ts, tw.markAt); rule.style.transform = `scaleX(${E.out5(seg(ts, 200, 1400))})`; },
       };
     },
@@ -436,9 +547,22 @@
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
 
     const wins = windows(S.tl);
-    S.scenes = (job.scenes || []).map((sc, i) => {
-      const build = BUILDERS[sc.layout] || BUILDERS["default"];
+    const rnd = rngFrom(`${job.id || "job"}:${job.seed || 0}`);
+    const pick = (arr) => arr[Math.floor(rnd() * arr.length) % arr.length];
+    const acc = ACCENTS[theme];
+    if (acc && job.accent !== "base") { const a = (job.seed || job.accent === "random") ? pick(acc) : acc[Math.floor(rnd() * acc.length)]; stage.style.setProperty("--accent", a[0]); stage.style.setProperty("--accent2", a[1]); }
+    else { stage.style.removeProperty("--accent"); stage.style.removeProperty("--accent2"); }
+    let prevT = "";
+    S.scenes = (job.scenes || []).map((sc0, i) => {
+      const lay = sc0.layout || "hook-title";
+      const sc = { ...sc0, __var: sc0.variant || pick(COMP[lay] || ["plain"]) };
+      let tr = pick(TRANS); if (tr === prevT) tr = pick(TRANS); prevT = tr;
+      const cam = { dir: rnd() < 0.7 ? 1 : -1, px: (rnd() - 0.5) * 36, rot: (rnd() - 0.5) * 1.4 };
+      const build = BUILDERS[lay] || BUILDERS["default"];
       const b = build(sc, m);
+      b.el.dataset.var = sc.__var;
+      b.trans = i === 0 ? "fade-up" : (sc0.transition || tr);
+      b.cam = cam;
       const w = wins[i] || { vs: 0, ve: 0, as: 0, ae: 0 };
       const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m };
       b.el.dataset.layout = sc.layout || "hook-title";
@@ -488,7 +612,8 @@
     rs.setProperty("--stripe", ((k * 60) % 73.539).toFixed(2) + "px"); // período da listra a -45°
     // cenas ilustradas: o fundo 3D recua para a ilustração ser a protagonista (princípio de coerência)
     const cts = cur ? t - cur.w.vs : 0;
-    const il = cur && cur.el.dataset.layout === "ilustracao" ? clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
+    const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
+    const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
     if (window.__gl) window.__gl.render(t);
 
@@ -502,13 +627,19 @@
       const lts = t - s.w.vs;
       s.anims.forEach((a) => applyIn(a.el, a.kind, seg(lts, a.at, a.at + a.dur)));
       if (s.update) s.update(lts, s.ctx);
-      // "câmera": zoom lento + saída
-      const z = 1 + s.ctx.motion.zoom * E.inout(clamp(lts / Math.max(1, s.ctx.dur)));
+      // "câmera" (varia por cena: aproxima/afasta, desliza, inclina) + transição sorteada
+      const pr = E.inout(clamp(lts / Math.max(1, s.ctx.dur)));
+      const z = 1 + s.ctx.motion.zoom * (s.cam.dir > 0 ? pr : 1 - pr);
       const last = i === S.scenes.length - 1;
+      const next = S.scenes[i + 1];
       const xo = last ? 1 : clamp((s.ctx.dur - lts) / EXIT_MS);
       const xq = 1 - E.out3(xo);
-      s.el.style.opacity = xo.toFixed(4);
-      s.el.style.transform = `translateY(${(-40 * xq).toFixed(2)}px) scale(${(z - 0.04 * xq).toFixed(5)})`;
+      const st = s.el.style;
+      st.clipPath = "";
+      const en = i > 0 ? enterFx(s.trans, clamp(lts / 420), st) : { tr: "", op: 1 };
+      const ex = xq > 0 ? exitFx(next ? next.trans : "fade-up", xq, st) : { tr: "", op: 1 };
+      st.opacity = Math.min(en.op, ex.op).toFixed(4);
+      st.transform = `${en.tr} ${ex.tr} translateX(${(s.cam.px * pr).toFixed(2)}px) rotate(${(s.cam.rot * pr).toFixed(3)}deg) scale(${z.toFixed(5)})`;
     });
 
     // Legendas sincronizadas com a janela de fala
