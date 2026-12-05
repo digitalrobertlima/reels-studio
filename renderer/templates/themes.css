@@ -605,9 +605,9 @@ mark.hl.static {
 [data-theme="synthwave"] .progress i { background: linear-gradient(90deg, #00F0FF, #FF2BD6); box-shadow: 0 0 16px #FF2BD6; }
 [data-theme="synthwave"] .w { overflow: visible; }
 [data-theme="synthwave"] .title { text-transform: uppercase; font-style: italic; letter-spacing: -.02em; line-height: .95; }
-[data-theme="synthwave"] .title .wi { background: linear-gradient(180deg, #FFFFFF 0%, #DDE6FF 45%, #6A5CFF 52%, #FFFFFF 62%, #FF9BEA 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(255,43,214,.65)); padding-right: .08em; }
+[data-theme="synthwave"] .title .wi { background: linear-gradient(180deg, #FFFFFF 0%, #DDE6FF 45%, #6A5CFF 52%, #FFFFFF 62%, #FF9BEA 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 5px 0 #12002B) drop-shadow(0 0 3px #12002B) drop-shadow(0 0 16px rgba(255,43,214,.7)); padding-right: .08em; }
 [data-theme="synthwave"] mark.hl .w::before { display: none; }
-[data-theme="synthwave"] mark.hl .wi { background: none !important; color: var(--accent2); -webkit-background-clip: border-box; text-shadow: 0 0 18px var(--accent2), 0 0 40px var(--accent2); filter: none; }
+[data-theme="synthwave"] mark.hl .wi { background: none !important; color: var(--accent2); -webkit-background-clip: border-box; text-shadow: 0 4px 0 #12002B, 0 0 18px var(--accent2), 0 0 40px var(--accent2); filter: none; }
 [data-theme="synthwave"] mark.hl.static { background: none; color: var(--accent2); text-shadow: 0 0 16px var(--accent2); }
 [data-theme="synthwave"] .badge { border-color: var(--accent2); color: var(--accent2); border-radius: 999px; box-shadow: 0 0 20px rgba(0,240,255,.4); }
 [data-theme="synthwave"] .rule { background: linear-gradient(90deg, #00F0FF, #FF2BD6); height: 6px; width: 100%; box-shadow: 0 0 20px #FF2BD6; }
