@@ -1,0 +1,50 @@
+{
+  "title": "A História do Dinheiro Parte 1",
+  "theme": "paper-collage",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+0%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Antes de existir dinheiro, como a gente fazia compra no mercado?",
+      "layout": "hook-title",
+      "title": "Como era antes do *dinheiro*?",
+      "badge": "Parte 1 de 2",
+      "subtitle": "Entenda de um jeito bem simples"
+    },
+    {
+      "text": "Antigamente, tudo era na troca. Você dava um saco de arroz pra conseguir um par de sapatos",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "O problema é que nem sempre o dono do sapato queria arroz. Aí ninguém fazia negócio",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Então inventaram as moedas de ouro. Todo mundo aceitava porque o ouro era raro e brilhante",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Como carregar ouro pesava muito, os bancos guardavam o metal e davam um papel de recibo",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Esse papel só tinha valor porque representava o quê guardado no banco? O ouro!",
+      "layout": "quiz"
+    },
+    {
+      "text": "Mas um dia tiraram o ouro e deixaram só o papel. Curte pra ver a parte dois",
+      "layout": "hook-title",
+      "title": "Tiraram o *ouro*",
+      "subtitle": "Continua na Parte 2"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 3104,
+  "avatar": "auto",
+  "id": "job_1796509383274",
+  "created_at": "2026-12-05T22:23:03.282Z"
+}
