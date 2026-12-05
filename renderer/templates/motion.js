@@ -85,6 +85,7 @@
     "editorial-luxury": { word: "blur",  card: "rise",  item: "rise",    stagger: 95,  dur: 900, zoom: 0.018 },
     "cyber-data":       { word: "word",  card: "scale", item: "slide-l", stagger: 55,  dur: 560, zoom: 0.02 },
     "kinetic-impact":   { word: "pop",   card: "pop",   item: "pop",     stagger: 60,  dur: 480, zoom: 0.05 },
+    "crypto-epic":      { word: "blur",  card: "scale", item: "slide-l", stagger: 65,  dur: 620, zoom: 0.04 },
   };
 
   // Aplica uma entrada a um elemento, dado q∈[0,1] (já com easing) e p bruto.
@@ -141,7 +142,7 @@
       const rule = el.querySelector(".rule");
       return {
         el, anims,
-        layout() { fit(el.querySelector(".title"), m === THEME_MOTION["kinetic-impact"] ? 210 : 168, 64, 900); },
+        layout() { fit(el.querySelector(".title"), m === THEME_MOTION["kinetic-impact"] ? 210 : m === THEME_MOTION["crypto-epic"] ? 186 : 168, 64, 900); },
         update(ts) { updateMarks(tw.marks, ts, tw.markAt); rule.style.transform = `scaleX(${E.out5(seg(ts, 200, 1400))})`; },
       };
     },

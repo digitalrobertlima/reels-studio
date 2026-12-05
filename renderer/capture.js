@@ -30,7 +30,7 @@ function args() {
   return a;
 }
 
-const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact" };
+const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact", "crypto-epic": "crypto" };
 
 export function pickMusic(choice, theme, seed = "") {
   if (!choice || choice === "none") return null;

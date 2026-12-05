@@ -14,6 +14,7 @@
   const API = "https://api.github.com";
 
   const THEMES = [
+    { id: "crypto-epic", name: "Bitcoin", bg: "#0A0705", fg: "#F7931A", sample: "₿" },
     { id: "brutalist-tech", name: "Brutalist", bg: "#0A0A0C", fg: "#00F0FF", sample: "TECH" },
     { id: "editorial-luxury", name: "Editorial", bg: "#F5F2EB", fg: "#B5532E", sample: "Aa", serif: true },
     { id: "cyber-data", name: "Cyber Data", bg: "#040A12", fg: "#3DF5A7", sample: "HUD" },
@@ -37,7 +38,7 @@
 
   function newJob() {
     return {
-      title: "", theme: "brutalist-tech", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
+      title: "", theme: "crypto-epic", voice: "pt-BR-AntonioNeural", rate: "+6%", pause_ms: 250,
       music: "auto", sfx: "epic", subtitles: true, handle: "",
       scenes: [
         { text: "Sabe por que o pastel estoura no óleo? A culpa não é da massa.", layout: "hook-title", title: "Por que o pastel *estoura*?", badge: "Ciência da cozinha" },

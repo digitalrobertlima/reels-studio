@@ -116,3 +116,9 @@ Cada vídeo ganha efeitos de impacto **sintetizados pelo FFmpeg** (sem baixar na
 `boom` (impacto grave), `whoosh` (transição), `riser` (subida de tensão antes de um número) e `tick` (itens de lista).
 Eles entram automaticamente conforme o layout de cada cena. No app: **Efeitos sonoros** → Épicos, Suaves ou Sem efeitos.
 No job: `"sfx": "epic" | "soft" | "none"`; para silenciar uma cena só: `"sfx": "none"` dentro da cena.
+
+## Tema Bitcoin (`crypto-epic`)
+
+Identidade visual do canal: preto profundo, laranja Bitcoin (#F7931A) e ouro metálico; moeda ₿ gigante
+girando ao fundo, grade hexagonal, poeira dourada subindo e uma corrente de blocos no rodapé. É o tema
+padrão do app. Trilha automática desse tema busca músicas épicas/cinemáticas (clima `crypto-`).

@@ -22,7 +22,7 @@ import { capture } from "./capture.js";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
-const THEMES = ["brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact"];
+const THEMES = ["crypto-epic", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact"];
 const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram"];
 
 function args() {

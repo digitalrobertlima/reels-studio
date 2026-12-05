@@ -297,4 +297,68 @@ mark.hl.static {
 [data-theme="kinetic-impact"] .wire { stroke-width: 10; stroke-linecap: butt; }
 [data-theme="kinetic-impact"] .subs { transform: rotate(-1.5deg); }
 [data-theme="kinetic-impact"] .sub-line { background: var(--accent); color: #0B0B0B; font: 700 64px/1.04 var(--font-head); text-transform: uppercase; letter-spacing: -.03em; border-radius: 0; padding: 12px 26px 16px; }
+/* =========================================================
+   TEMA 5 — crypto-epic (Bitcoin: preto, laranja e ouro)
+   ========================================================= */
+[data-theme="crypto-epic"] {
+  --bg: #070504; --fg: #FFF6E8; --muted: #A08A6E; --accent: #F7931A; --accent2: #FFC24B;
+  --card: #120D08; --line: #3A2A17; --track: #22180D; --grid: transparent; --radius: 18px;
+  --active-bg: rgba(247,147,26,.12); --gold: linear-gradient(180deg, #FFE7A8 0%, #FFC24B 38%, #F7931A 70%, #B35F00 100%);
+  --hl-top: .1em; --hl-bottom: .06em; --hl-op: 1; --hl-static: rgba(247,147,26,.35);
+}
+[data-theme="crypto-epic"] .bg { background: radial-gradient(120% 70% at 50% 42%, #1A1007 0%, #070504 62%); }
+[data-theme="crypto-epic"] .bg-grid { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='145.5' viewBox='0 0 84 145.5'%3E%3Cpath d='M42 0L84 24.25V72.75L42 97L0 72.75V24.25ZM42 97V145.5' fill='none' stroke='%23F7931A' stroke-opacity='.075' stroke-width='1.5'/%3E%3C/svg%3E"); background-size: 84px 145.5px; opacity: 1; }
+[data-theme="crypto-epic"] .bg-glow.g1 { opacity: 1; background: radial-gradient(circle, rgba(247,147,26,.22) 0, transparent 60%); }
+[data-theme="crypto-epic"] .bg-glow.g2 { opacity: 1; background: radial-gradient(circle, rgba(255,194,75,.14) 0, transparent 60%); }
+/* moeda gigante girando ao fundo + corrente de blocos no rodapé */
+[data-theme="crypto-epic"] .bg-lines::before {
+  content: ""; position: absolute; width: 1500px; height: 1500px; left: 50%; top: 50%;
+  margin: -830px 0 0 -750px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23FFC24B'/%3E%3Cstop offset='.55' stop-color='%23F7931A'/%3E%3Cstop offset='1' stop-color='%239A4A00'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='96' fill='url(%23g)'/%3E%3Ccircle cx='100' cy='100' r='84' fill='none' stroke='%23FFD98A' stroke-opacity='.35' stroke-width='3'/%3E%3Cg transform='translate(100 100) rotate(14) translate(-57 -70)' fill='%231C0F00'%3E%3Crect x='26' y='0' width='11' height='20'/%3E%3Crect x='48' y='0' width='11' height='20'/%3E%3Crect x='26' y='120' width='11' height='20'/%3E%3Crect x='48' y='120' width='11' height='20'/%3E%3Cpath fill-rule='evenodd' d='M10 16H64C84 16 95 27 95 43C95 54 89 62 80 66C92 70 100 80 100 95C100 113 87 124 66 124H10ZM32 34V61H61C70 61 74 56 74 48C74 40 70 34 61 34ZM32 78V106H64C74 106 79 100 79 92C79 83 74 78 64 78Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .11; filter: blur(1px) saturate(1.2);
+  transform: rotate(calc(var(--t) * 4deg)) scale(calc(1 + var(--global-progress) * .08));
+}
+[data-theme="crypto-epic"] .bg-lines::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 1740px; height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='90' viewBox='0 0 200 90'%3E%3Crect x='8' y='10' width='120' height='70' rx='10' fill='%2314100A' stroke='%23F7931A' stroke-opacity='.7' stroke-width='3'/%3E%3Cpath d='M24 32H76M24 46H104M24 60H60' stroke='%23F7931A' stroke-opacity='.45' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M128 45H200' stroke='%23FFC24B' stroke-opacity='.6' stroke-width='4' stroke-dasharray='8 7'/%3E%3C/svg%3E") 0 0 / 200px 90px repeat-x;
+  background-position: calc(var(--t) * -70px) 0; opacity: .75;
+}
+[data-theme="crypto-epic"] .bg-grain {
+  opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='%23FFC24B'%3E%3Ccircle cx='40' cy='60' r='2.2' opacity='.55'/%3E%3Ccircle cx='210' cy='30' r='1.6' opacity='.4'/%3E%3Ccircle cx='300' cy='170' r='2.6' opacity='.5'/%3E%3Ccircle cx='120' cy='220' r='1.4' opacity='.35'/%3E%3Ccircle cx='70' cy='320' r='2' opacity='.45'/%3E%3Ccircle cx='250' cy='300' r='1.5' opacity='.3'/%3E%3Ccircle cx='170' cy='130' r='1.2' opacity='.3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 360px 360px repeat;
+  background-position: 0 calc(var(--t) * -38px);
+}
+[data-theme="crypto-epic"] .progress { height: 8px; }
+[data-theme="crypto-epic"] .progress i { background: linear-gradient(90deg, #F7931A, #FFC24B); box-shadow: 0 0 18px rgba(247,147,26,.8); }
+[data-theme="crypto-epic"] .hud-row { color: var(--accent2); }
+[data-theme="crypto-epic"] .title { text-transform: uppercase; line-height: .93; letter-spacing: -.045em; text-shadow: 0 6px 40px rgba(0,0,0,.6); }
+[data-theme="crypto-epic"] mark.hl .wi { color: color-mix(in srgb, #FFB238 calc(var(--hl, 0) * 100%), #FFF6E8); text-shadow: 0 0 calc(var(--hl, 0) * 34px) rgba(247,147,26,.85), 0 0 calc(var(--hl, 0) * 80px) rgba(247,147,26,.45); }
+[data-theme="crypto-epic"] .w { overflow: visible; }
+[data-theme="crypto-epic"] mark.hl .w::before { display: none; }
+[data-theme="crypto-epic"] mark.hl.static { background: none; color: var(--accent2); text-shadow: 0 0 22px rgba(247,147,26,.55); }
+[data-theme="crypto-epic"] .badge { border: none; border-radius: 999px; background: linear-gradient(90deg, #F7931A, #FFB238); color: #120A00; box-shadow: 0 0 40px rgba(247,147,26,.45); }
+[data-theme="crypto-epic"] .badge .dot { background: #120A00; animation-duration: .8s; }
+[data-theme="crypto-epic"] .rule { width: 100%; height: 4px; background: linear-gradient(90deg, #F7931A, #FFC24B 50%, transparent); box-shadow: 0 0 20px rgba(247,147,26,.7); }
+[data-theme="crypto-epic"] .lede { color: #D8C3A5; }
+[data-theme="crypto-epic"] .kicker { color: var(--accent2); }
+[data-theme="crypto-epic"] .sec-title { text-transform: uppercase; letter-spacing: -.035em; }
+[data-theme="crypto-epic"] .stat { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 50px rgba(247,147,26,.45)); letter-spacing: -.06em; }
+[data-theme="crypto-epic"] .stat .pre, [data-theme="crypto-epic"] .stat .suf { color: transparent; }
+[data-theme="crypto-epic"] .ring circle { stroke-width: 18; }
+[data-theme="crypto-epic"] .ring-bg { stroke-dasharray: 3 14; stroke: #3A2A17; }
+[data-theme="crypto-epic"] .ring-fg, [data-theme="crypto-epic"] .meter-fg { stroke: var(--accent); filter: drop-shadow(0 0 16px rgba(247,147,26,.9)); }
+[data-theme="crypto-epic"] .label { font-weight: 700; }
+[data-theme="crypto-epic"] .card { background: linear-gradient(165deg, #1A1209, #0D0906); border: 2px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,194,75,.12); }
+[data-theme="crypto-epic"] .card.b { border-color: color-mix(in srgb, var(--accent) calc(var(--glow, 0) * 100%), var(--line)); box-shadow: 0 0 calc(var(--glow, 0) * 110px) rgba(247,147,26,.45), inset 0 1px 0 rgba(255,194,75,.2); }
+[data-theme="crypto-epic"] .good .card-label { color: var(--accent2); }
+[data-theme="crypto-epic"] .bad .card-label { color: #8C7A64; }
+[data-theme="crypto-epic"] .bad .ico path { stroke: #8C7A64; }
+[data-theme="crypto-epic"] .card-title { text-transform: uppercase; letter-spacing: -.03em; }
+[data-theme="crypto-epic"] .vs { background: radial-gradient(circle at 35% 30%, #FFC24B, #F7931A 55%, #9A4A00); color: #120A00; box-shadow: 0 0 50px rgba(247,147,26,.6); font-size: 34px; }
+[data-theme="crypto-epic"] .step { border-radius: 16px; }
+[data-theme="crypto-epic"] .step-t, [data-theme="crypto-epic"] .node-t { text-transform: uppercase; letter-spacing: -.02em; }
+[data-theme="crypto-epic"] .node { background: linear-gradient(165deg, #1A1209, #0D0906); border-radius: 14px; }
+[data-theme="crypto-epic"] .node.on { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(247,147,26,.18), 0 0 50px rgba(247,147,26,.35); }
+[data-theme="crypto-epic"] .node-i { color: var(--accent2); }
+[data-theme="crypto-epic"] .wire { stroke: var(--accent); filter: drop-shadow(0 0 12px rgba(247,147,26,.9)); }
+[data-theme="crypto-epic"] .pulse { fill: #FFE7A8; filter: drop-shadow(0 0 14px #F7931A); }
+[data-theme="crypto-epic"] .sub-line { background: rgba(10,7,4,.86); border: 2px solid rgba(247,147,26,.55); border-radius: 16px; color: #FFF6E8; font-weight: 800; box-shadow: 0 0 40px rgba(247,147,26,.18); }
 .nb { white-space: nowrap; }

@@ -61,7 +61,9 @@ Use pelo menos 3 layouts diferentes. Nunca repita o mesmo layout em duas cenas s
 - Textos de tela curtos e fortes, sem ponto final (pergunta pode ter "?").
 - Contraste de ritmo: alterne cenas de impacto (hook-title, big-stat) com cenas de explicação (step-list, svg-diagram, comparison-cards).
 
-## TEMA VISUAL (campo "theme") — escolha pelo assunto
+## TEMA VISUAL (campo "theme")
+O canal é sobre CRIPTOMOEDAS. Use SEMPRE "crypto-epic" (identidade do canal: preto, laranja Bitcoin e ouro, moeda ₿ girando ao fundo, blockchain no rodapé), a menos que o usuário peça outro tema.
+Outros temas, só se pedidos:
 - "brutalist-tech": tecnologia, ciência, curiosidades, "como funciona". Visual cru e técnico.
 - "editorial-luxury": finanças, carreira, estilo de vida, gastronomia sofisticada. Visual elegante de revista.
 - "cyber-data": dados, internet, segurança, cripto, futuro. Visual neon escuro.
@@ -83,7 +85,7 @@ Use pelo menos 3 layouts diferentes. Nunca repita o mesmo layout em duas cenas s
 ```json
 {
   "title": "Nome curto do vídeo (aparece na galeria)",
-  "theme": "brutalist-tech",
+  "theme": "crypto-epic",
   "voice": "pt-BR-FranciscaNeural",
   "rate": "+6%",
   "sfx": "epic",
