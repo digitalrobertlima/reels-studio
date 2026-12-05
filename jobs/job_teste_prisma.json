@@ -1,0 +1,62 @@
+{
+  "id": "job_teste_prisma",
+  "title": "Teste tema Prisma 3D",
+  "theme": "prism-dream",
+  "handle": "",
+  "subtitles": true,
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Só vão existir 21 milhões de bitcoins. Nunca mais que isso.",
+      "title": "Escassez *absoluta*",
+      "badge": "Bitcoin"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Hoje, mais de 19 milhões já foram minerados.",
+      "value": 19.8,
+      "suffix": " mi",
+      "label": "de bitcoins já *minerados*",
+      "kicker": "Oferta atual"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Real se imprime à vontade. Bitcoin, não.",
+      "mode": "vs",
+      "left": {
+        "label": "REAL",
+        "title": "Impresso sem limite"
+      },
+      "right": {
+        "label": "BITCOIN",
+        "title": "Limite fixo no código"
+      }
+    },
+    {
+      "layout": "step-list",
+      "text": "Como começar: escolha uma carteira, compre pouco, guarde suas chaves.",
+      "title": "Como começar",
+      "steps": [
+        "Escolha uma carteira",
+        "Compre pouco",
+        "Guarde suas chaves"
+      ]
+    },
+    {
+      "layout": "svg-diagram",
+      "text": "Transação, mineração, bloco, blockchain.",
+      "title": "Como funciona",
+      "nodes": [
+        "Transação",
+        "Mineração",
+        "Novo bloco",
+        "Blockchain"
+      ]
+    }
+  ],
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+6%",
+  "sfx": "soft",
+  "music": "auto",
+  "created_at": "2026-12-05T10:22:38Z"
+}
