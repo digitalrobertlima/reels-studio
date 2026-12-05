@@ -1,12 +1,12 @@
-# Renderiza os vídeos da fila (jobs/*.json) e publica no GitHub Pages.
+# Renderiza os vídeos da fila (jobs/*.json) EM PARALELO e publica no GitHub Pages.
 #
-# Disparo: o PWA cria jobs/job_<timestamp>.json via Contents API (com o token do usuário),
-# o que gera um push na main → este workflow roda.
+#   plan    → lista os jobs ainda não renderizados (até 20)
+#   render  → matriz: 1 máquina por vídeo, todas ao mesmo tempo (grátis em repositório público)
+#   collect → junta os vídeos na branch `renders` (só os últimos 15 existem de fato)
+#   publish → republica o site (deploy-pwa.yml)
 #
-# Por que não commitamos o MP4 na gh-pages com o GITHUB_TOKEN?
-#   Commits feitos com GITHUB_TOKEN NÃO disparam build do Pages. Por isso:
-#   1) os vídeos vão para a branch `renders` (reescrita do zero → só os últimos 15 existem de fato)
-#   2) o site é publicado por actions/deploy-pages (job `publish`, reusa deploy-pwa.yml)
+# Disparo: o PWA cria jobs/job_<timestamp>.json via Contents API → push na main → este workflow.
+# Commits com GITHUB_TOKEN não disparam build do Pages; por isso o site sai via actions/deploy-pages.
 name: render-video
 
 on:
@@ -20,36 +20,51 @@ permissions:
   pages: write
   id-token: write
 
-# Um render por vez. Se o GitHub cancelar uma execução pendente (ele mantém só 1 na fila),
-# nada se perde: cada execução processa TODOS os jobs que ainda não estão em renders/index.json.
+# Uma execução por vez. Se o GitHub cancelar uma pendente (ele mantém só 1 na fila), nada se perde:
+# cada execução pega TODOS os jobs que ainda não estão em renders/index.json.
 concurrency:
   group: render-queue
   cancel-in-progress: false
 
 env:
   KEEP_RENDERS: "15"
-  MAX_JOBS_PER_RUN: "4"
+  MAX_PARALLEL: "20"
   PIPER_VOICE: pt_BR-faber-medium
   PIPER_VOICES_DIR: ${{ github.workspace }}/.piper-voices
   RENDERS_DIR: ${{ github.workspace }}/.renders-out
 
 jobs:
-  render:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 5
     outputs:
-      rendered: ${{ steps.run.outputs.rendered }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Baixar vídeos já publicados (branch renders)
+      - name: Índice atual (branch renders)
         run: |
           mkdir -p "$RENDERS_DIR"
-          if git fetch --depth=1 origin renders 2>/dev/null; then
-            git --work-tree="$RENDERS_DIR" checkout FETCH_HEAD -- .
-            git reset -q
-          fi
-          ls -la "$RENDERS_DIR"
+          if git fetch --depth=1 origin renders 2>/dev/null; then git show FETCH_HEAD:index.json > "$RENDERS_DIR/index.json" 2>/dev/null || true; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: node renderer/run-jobs.mjs --plan --jobs jobs --renders "$RENDERS_DIR" --max "$MAX_PARALLEL"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: render ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
@@ -82,7 +97,6 @@ jobs:
           for f in "$PIPER_VOICE.onnx" "$PIPER_VOICE.onnx.json"; do
             [ -s "$PIPER_VOICES_DIR/$f" ] || curl -fsSL --retry 3 -o "$PIPER_VOICES_DIR/$f" "$base/$f" || echo "aviso: não baixou $f (Piper indisponível)"
           done
-          ls -la "$PIPER_VOICES_DIR"
 
       - name: Dependências do renderer (Playwright + fontes)
         working-directory: renderer
@@ -94,21 +108,58 @@ jobs:
         uses: actions/cache@v4
         with:
           path: renderer/assets/music
-          key: music-v1-${{ hashFiles('renderer/scripts/fetch-music.mjs') }}
+          key: music-v2-${{ hashFiles('renderer/scripts/fetch-music.mjs') }}
 
       - name: Baixar trilhas livres (Openverse, CC0/domínio público)
         run: node renderer/scripts/fetch-music.mjs --per-mood 2
 
-      - name: Renderizar
-        id: run
+      - name: Renderizar ${{ matrix.id }}
         env:
           TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node renderer/run-jobs.mjs --jobs jobs --renders "$RENDERS_DIR" --work "$RUNNER_TEMP/work" --engine "$TTS_ENGINE"
+        run: node renderer/run-jobs.mjs --one "${{ matrix.id }}" --jobs jobs --out "art/${{ matrix.id }}" --work "$RUNNER_TEMP/work" --engine "$TTS_ENGINE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ matrix.id }}
+          path: art/
+          retention-days: 1
+          if-no-files-found: error
+
+  collect:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      rendered: ${{ steps.merge.outputs.rendered }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-*
+          path: arts
+          merge-multiple: true
+
+      - name: Vídeos já publicados (branch renders)
+        run: |
+          mkdir -p "$RENDERS_DIR"
+          if git fetch --depth=1 origin renders 2>/dev/null; then
+            git --work-tree="$RENDERS_DIR" checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: merge
+        run: node renderer/run-jobs.mjs --merge arts --renders "$RENDERS_DIR"
 
       - name: Publicar na branch renders (só os últimos ${{ env.KEEP_RENDERS }})
-        if: steps.run.outputs.rendered != '0'
+        if: steps.merge.outputs.rendered != '0'
         working-directory: ${{ env.RENDERS_DIR }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -119,13 +170,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "renders: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          # commit órfão + force push = histórico não cresce; vídeo apagado some do repositório
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" renders
           du -sh . --exclude=.git
 
   publish:
-    needs: render
-    if: needs.render.outputs.rendered != '0'
+    needs: collect
+    if: always() && needs.collect.outputs.rendered != '0' && needs.collect.result == 'success'
     uses: ./.github/workflows/deploy-pwa.yml
     permissions:
       contents: read

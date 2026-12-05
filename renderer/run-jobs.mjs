@@ -123,48 +123,103 @@ function prune(index, dir) {
   index.items = [...keep].sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
 }
 
-async function queueMode(a) {
-  const jobsDir = resolve(a.jobs || join(HERE, "..", "jobs"));
-  const rendersDir = resolve(a.renders);
-  mkdirSync(rendersDir, { recursive: true });
+function pendingJobs(jobsDir, rendersDir) {
   const index = readIndex(rendersDir);
   const known = new Set(index.items.map((i) => i.id));
-  const pending = readdirSync(jobsDir).filter((f) => /^job_.*\.json$/.test(f)).sort()
+  return readdirSync(jobsDir).filter((f) => /^job_[A-Za-z0-9_-]{1,60}\.json$/.test(f)).sort()
     .map((f) => ({ file: join(jobsDir, f), id: f.replace(/\.json$/, "") })).filter((j) => !known.has(j.id));
-  log(`${pending.length} job(s) pendente(s)`, pending.map((p) => p.id).join(", "));
+}
+
+/** Renderiza UM job e grava <out>/<id>.mp4, <id>.jpg e entry.json (sucesso ou falha — nunca lança). */
+async function renderToArtifact(p, outDir, a) {
+  mkdirSync(outDir, { recursive: true });
+  const started = Date.now();
+  let job, entry;
+  try {
+    job = sanitizeJob(JSON.parse(readFileSync(p.file, "utf8")), p.id);
+    job.id = p.id; // o nome do arquivo manda
+    log(`▶ ${job.id} — "${job.title}" (${job.scenes.length} cenas, ${job.theme})`);
+    const r = await renderOne(job, join(resolve(a.work || "/tmp/reels-work"), job.id), a.engine);
+    copyFileSync(r.video, join(outDir, basename(r.video)));
+    copyFileSync(r.thumb, join(outDir, basename(r.thumb)));
+    entry = {
+      id: job.id, status: "done", title: job.title, theme: job.theme,
+      duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
+      size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb),
+      created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
+    };
+    await telegram(job, r.video);
+  } catch (e) {
+    console.error(e);
+    entry = { id: p.id, status: "failed", title: job?.title || p.id, error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() };
+  }
+  writeFileSync(join(outDir, "entry.json"), JSON.stringify(entry, null, 2));
+  return entry;
+}
+
+/** Junta entradas (de vários renders) no índice, copia arquivos, poda e grava. */
+function mergeEntries(entries, rendersDir, fileDirOf) {
+  mkdirSync(rendersDir, { recursive: true });
+  const index = readIndex(rendersDir);
   const summary = [];
-  for (const p of pending.slice(0, MAX_PER_RUN)) {
-    const started = Date.now();
-    let job;
-    try {
-      job = sanitizeJob(JSON.parse(readFileSync(p.file, "utf8")), p.id);
-      job.id = p.id; // o nome do arquivo manda
-      log(`▶ ${job.id} — "${job.title}" (${job.scenes.length} cenas, ${job.theme})`);
-      const r = await renderOne(job, join(resolve(a.work || "/tmp/reels-work"), job.id), a.engine);
-      copyFileSync(r.video, join(rendersDir, basename(r.video)));
-      copyFileSync(r.thumb, join(rendersDir, basename(r.thumb)));
-      index.items.unshift({
-        id: job.id, status: "done", title: job.title, theme: job.theme,
-        duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
-        size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb),
-        created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
-      });
-      summary.push(`| ${job.id} | ✅ | ${r.seconds.toFixed(1)}s | ${r.engine} |`);
-      await telegram(job, r.video);
-    } catch (e) {
-      console.error(e);
-      index.items.unshift({ id: p.id, status: "failed", title: job?.title || p.id, error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() });
-      summary.push(`| ${p.id} | ❌ | — | ${String(e.message || e).slice(0, 80).replace(/\|/g, "/")} |`);
-    }
+  for (const { entry: e, dir } of entries) {
+    if (e.status === "done") {
+      for (const f of [e.video, e.thumb]) copyFileSync(join(dir, f), join(rendersDir, f));
+      summary.push(`| ${e.id} | ✅ | ${e.duration_s}s | ${e.engine} · ${e.render_seconds}s de render |`);
+    } else summary.push(`| ${e.id} | ❌ | — | ${String(e.error).slice(0, 80).replace(/\|/g, "/")} |`);
+    index.items = index.items.filter((i) => i.id !== e.id);
+    index.items.unshift(e);
   }
   prune(index, rendersDir);
   index.updated_at = new Date().toISOString();
   writeFileSync(join(rendersDir, "index.json"), JSON.stringify(index, null, 2));
-  if (process.env.GITHUB_STEP_SUMMARY && summary.length) {
+  if (process.env.GITHUB_STEP_SUMMARY && summary.length)
     appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Renders\n| job | status | duração | motor/erro |\n|---|---|---|---|\n${summary.join("\n")}\n`);
-  }
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `rendered=${summary.length}\n`);
-  if (pending.length > MAX_PER_RUN) log(`${pending.length - MAX_PER_RUN} job(s) ficam para a próxima execução`);
+  return summary.length;
+}
+
+// --plan: lista os pendentes para a matriz do GitHub Actions (um job paralelo por vídeo)
+function planMode(a) {
+  const max = Number(a.max || process.env.MAX_PARALLEL || 20);
+  const ids = pendingJobs(resolve(a.jobs || "jobs"), resolve(a.renders)).slice(0, max).map((p) => p.id);
+  log(`${ids.length} job(s) para renderizar em paralelo:`, ids.join(", "));
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(ids)}\ncount=${ids.length}\n`);
+  else console.log(JSON.stringify(ids));
+}
+
+// --one <id>: renderiza um job da fila para uma pasta-artefato
+async function oneMode(a) {
+  const id = String(a.one);
+  if (!/^job_[A-Za-z0-9_-]{1,60}$/.test(id)) throw new Error(`id inválido: ${id}`);
+  const e = await renderToArtifact({ id, file: join(resolve(a.jobs || "jobs"), `${id}.json`) }, resolve(a.out), a);
+  log(e.status === "done" ? `✓ ${id} pronto` : `✗ ${id} falhou: ${e.error}`);
+}
+
+// --merge <pasta>: junta os artefatos de todos os renders paralelos na branch renders
+function mergeMode(a) {
+  const root = resolve(a.merge);
+  const entries = [];
+  for (const d of existsSync(root) ? readdirSync(root) : []) {
+    const f = join(root, d, "entry.json");
+    if (existsSync(f)) entries.push({ entry: JSON.parse(readFileSync(f, "utf8")), dir: join(root, d) });
+  }
+  log(`juntando ${entries.length} render(s)`);
+  mergeEntries(entries, resolve(a.renders));
+}
+
+// modo sequencial (local): renderiza todos os pendentes, um por vez
+async function queueMode(a) {
+  const rendersDir = resolve(a.renders);
+  const pending = pendingJobs(resolve(a.jobs || join(HERE, "..", "jobs")), rendersDir);
+  log(`${pending.length} job(s) pendente(s)`, pending.map((p) => p.id).join(", "));
+  const tmp = resolve(a.work || "/tmp/reels-work", "_artifacts");
+  const entries = [];
+  for (const p of pending.slice(0, MAX_PER_RUN)) {
+    const dir = join(tmp, p.id);
+    entries.push({ entry: await renderToArtifact(p, dir, a), dir });
+  }
+  mergeEntries(entries, rendersDir);
 }
 
 async function singleMode(a) {
@@ -177,6 +232,8 @@ async function singleMode(a) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = args();
-  (a.job ? singleMode(a) : a.renders ? queueMode(a) : Promise.reject(new Error("use --job <arquivo> ou --renders <pasta>")))
+  const run = a.plan ? async () => planMode(a) : a.one ? () => oneMode(a) : a.merge ? async () => mergeMode(a)
+    : a.job ? () => singleMode(a) : a.renders ? () => queueMode(a) : () => Promise.reject(new Error("use --job, --renders, --plan, --one ou --merge"));
+  run()
     .catch((e) => { console.error(e); process.exit(1); });
 }
