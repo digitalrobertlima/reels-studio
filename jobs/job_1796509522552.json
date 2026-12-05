@@ -1,0 +1,49 @@
+{
+  "title": "A História do Dinheiro Parte 2",
+  "theme": "paper-collage",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+11%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você sabe por que um pedaço de papel compra comida no mercado hoje?",
+      "layout": "hook-title",
+      "title": "Por que papel *compra* comida?",
+      "badge": "Parte 2 de 2",
+      "subtitle": "Do papel sem ouro até o celular"
+    },
+    {
+      "text": "Lembra que o papel era um recibo de ouro? Um dia os governos cortaram o ouro e deixaram só o papel",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Sem ouro pra segurar, começaram a imprimir notas demais. É por isso que tudo sobe de preço",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Depois veio o banco no celular. Hoje seu salário virou só um número na tela, sem papel nenhum",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Aí criaram o Bitcoin, um dinheiro digital que ninguém pode imprimir a mais. Qual a grande vantagem dele? É limitado",
+      "layout": "quiz"
+    },
+    {
+      "text": "O Bitcoin funciona direto no seu celular, igual o dinheiro digital, mas protegido como o ouro de antigamente",
+      "layout": "ilustracao"
+    },
+    {
+      "text": "Agora você já sabe por que o papel compra comida e por que o Bitcoin nasceu. Salva pra não esquecer",
+      "layout": "hook-title",
+      "title": "Agora você *entendeu*"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 5892,
+  "avatar": "auto",
+  "id": "job_1796509522552",
+  "created_at": "2026-12-05T22:25:22.552Z"
+}
