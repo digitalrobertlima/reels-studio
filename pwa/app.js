@@ -79,7 +79,8 @@
       let msg = `${r.status}`;
       try { msg += " — " + (await r.json()).message; } catch {}
       if (r.status === 401) msg = "Token inválido ou expirado.";
-      if (r.status === 403 || r.status === 404) msg += " (confira o nome do repo e as permissões do token)";
+      if (r.status === 403 && /not accessible by personal access token/i.test(msg)) msg = "O token não tem permissão para isso. No GitHub, edite o token: inclua este repositório e marque Contents → Read and write e Actions → Read-only.";
+      else if (r.status === 403 || r.status === 404) msg += " (confira o nome do repo e as permissões do token)";
       throw new Error(msg);
     }
     return r.status === 204 ? null : r.json();
@@ -469,10 +470,17 @@
     st.className = "status"; st.textContent = "Testando…";
     try {
       const repo = await gh(repoPath());
-      const perm = repo.permissions || {};
-      await gh(`${repoPath()}/actions/workflows?per_page=1`);
+      // repo público: qualquer token LÊ. Para saber se pode GRAVAR, cria um blob solto
+      // (não vira commit, não dispara nada, some sozinho).
+      try {
+        await gh(`${repoPath()}/git/blobs`, { method: "POST", body: JSON.stringify({ content: "teste", encoding: "utf-8" }) });
+      } catch {
+        throw new Error("O token LÊ, mas não pode GRAVAR. No GitHub, edite o token: Repository access → inclua este repositório, e Contents → Read and write.");
+      }
+      try { await gh(`${repoPath()}/actions/runs?per_page=1`); }
+      catch { throw new Error("Falta a permissão Actions → Read-only no token (o app precisa dela para mostrar o progresso)."); }
       st.className = "status ok";
-      st.textContent = `✓ Conectado a ${repo.full_name}${perm.push === false ? " — mas o token não tem escrita!" : ""}`;
+      st.textContent = `✓ Tudo certo: ${repo.full_name} (pode gravar e acompanhar)`;
       return true;
     } catch (e) { st.className = "status err"; st.textContent = "✕ " + e.message; return false; }
     finally { settings = prev; }
