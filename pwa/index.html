@@ -30,6 +30,10 @@
       <div class="card">
         <div class="card-h"><h2>Texto corrido</h2><span class="hint">cole e divida em cenas de ~6s</span></div>
         <textarea id="raw-text" rows="5" placeholder="Cole aqui o roteiro: texto corrido OU o roteiro pronto (JSON) da sua IA roteirista. Use *asteriscos* para destacar palavras."></textarea>
+        <details class="help" id="ia-prompts"><summary>🤖 Instruções da IA roteirista (uma para cada formato)</summary>
+          <p class="muted">Copie e cole nas instruções da sua IA (Projeto no Claude, GPT ou Gem). Use uma IA para cada formato: cada uma é especialista no seu.</p>
+          <div class="row"><button class="btn ghost sm" data-prompt="prompt-shorts.md">📱 Copiar: Shorts</button><button class="btn ghost sm" data-prompt="prompt-video-longo.md">🖥️ Copiar: vídeo longo</button></div>
+        </details>
         <div class="row between"><div class="row"><button class="btn ghost sm" id="btn-paste">📋 Colar</button><button class="btn ghost sm" id="btn-clear">✕ Limpar</button></div><button class="btn ghost" id="btn-split">Dividir em cenas</button></div>
       </div>
 

@@ -3,7 +3,7 @@
  * ROTEIRO AUTOMÁTICO (recurso avançado: precisa do segredo GEMINI_API_KEY).
  *   node scripts/roteiro.mjs ideias/req_<id>.json
  * Tema → pesquisa (notícias, Wikipédia, preços conferidos) → roteiro em JSON escrito pela IA com as regras do
- * docs/prompt-roteirista.md → validação → jobs/job_<id>.json (o workflow manda renderizar em seguida).
+ * docs/prompt-shorts.md ou docs/prompt-video-longo.md → validação → jobs/job_<id>.json (o workflow manda renderizar em seguida).
  * Escreve ideias/res_<id>.json com o resultado (o app acompanha por ele).
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -54,7 +54,7 @@ function parseJSON(text) {
 export async function escrever(req) {
   const longo = req.formato === "16:9";
   const pesq = await pesquisar(req.tema, req.dias || 30, req.id || "");
-  const system = readFileSync(join(ROOT, "docs", "prompt-roteirista.md"), "utf8");
+  const system = readFileSync(join(ROOT, "docs", longo ? "prompt-video-longo.md" : "prompt-shorts.md"), "utf8"); // um especialista por formato
   const pedido = [
     briefing(pesq), "",
     `PEDIDO: escreva o roteiro sobre "${req.tema}".`,

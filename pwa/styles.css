@@ -195,3 +195,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .meter { height: 10px; margin: 0 14px; border-radius: 99px; background: rgba(127,127,127,.22); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 99px; background: #2ecc71; transition: width .4s; }
 .meter.warn i { background: #f5a623; } .meter.bad i { background: #e5484d; }
+
+#ia-prompts { margin: 10px 0 4px; }
+#ia-prompts .row { flex-wrap: wrap; gap: 8px; }

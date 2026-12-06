@@ -14,6 +14,8 @@ on:
       - "renderer/fonts/**"
       - "renderer/scripts/setup-fonts.mjs"
       - "scripts/build-site.sh"
+      - "docs/prompt-shorts.md"
+      - "docs/prompt-video-longo.md"
       - "scripts/voice-samples.py"
       - ".github/workflows/deploy-pwa.yml"
   workflow_dispatch:

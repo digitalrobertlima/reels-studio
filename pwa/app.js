@@ -888,6 +888,20 @@
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
     $("#scenes").addEventListener("click", onSceneTool);
     $("#btn-add").onclick = () => { job.scenes.push({ text: "", layout: "hook-title", title: "" }); renderScenes(); persist(); $$(".scene textarea.narr").pop()?.focus(); };
+    // prompts das IAs roteiristas: baixa ao abrir (o celular só deixa copiar logo após o toque)
+    const promptTxt = {};
+    const loadPrompt = async (f) => {
+      if (promptTxt[f]) return promptTxt[f];
+      const urls = [`prompts/${f}`, `https://raw.githubusercontent.com/${settings.repo || "digitalrobertlima/reels-studio"}/main/docs/${f}`];
+      for (const u of urls) { try { const r = await fetch(u, { cache: "no-cache" }); if (r.ok) return (promptTxt[f] = await r.text()); } catch {} }
+      throw new Error("sem conexão");
+    };
+    $("#ia-prompts").addEventListener("toggle", (e) => { if (e.target.open) $$("#ia-prompts [data-prompt]").forEach((b) => loadPrompt(b.dataset.prompt).catch(() => {})); });
+    $$("#ia-prompts [data-prompt]").forEach((b) => b.onclick = async () => {
+      const f = b.dataset.prompt, nome = /longo/.test(f) ? "vídeo longo" : "Shorts";
+      try { await navigator.clipboard.writeText(promptTxt[f] || await loadPrompt(f)); toast(`Prompt de ${nome} copiado! Cole nas instruções da sua IA.`); }
+      catch { window.open(`prompts/${f}`, "_blank"); toast("Não deu para copiar sozinho: abri o texto, selecione tudo e copie.", true); }
+    });
     $("#btn-clear").onclick = () => { $("#raw-text").value = ""; $("#raw-text").focus(); };
     $("#btn-paste").onclick = async () => {
       try {

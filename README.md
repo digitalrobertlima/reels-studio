@@ -145,7 +145,7 @@ Veja o plano completo e a base científica em [`docs/ROADMAP.md`](docs/ROADMAP.m
 | **10 estilos** | Bitcoin, Prisma, Papel, Synthwave, Jornal, Suíço, Cyber Data, Kinetic, Brutalist, Editorial. |
 | **10 tipos de cena** | Título, Número, Comparativo, Passos, Diagrama, Ilustração, Linha do tempo, Ranking, Citação, Quiz. |
 | **13 vozes** | 3 brasileiras + 10 multilíngues (ouça antes no "▶ ouvir voz real"). |
-| **IA roteirista 2.0** | Cole [`docs/prompt-roteirista.md`](docs/prompt-roteirista.md) nas instruções de um Projeto no Claude (ou GPT/Gem) e cole o JSON que ela devolver no app. |
+| **IA roteirista 2.0** | Uma IA para cada formato: cole [`docs/prompt-shorts.md`](docs/prompt-shorts.md) (Shorts verticais) ou [`docs/prompt-video-longo.md`](docs/prompt-video-longo.md) (vídeo longo 16:9) nas instruções de um Projeto no Claude (ou GPT/Gem) e cole o JSON que ela devolver no app. No app: Roteiro → *🤖 Instruções da IA roteirista* → copiar. |
 
 ## Versão 3 — explica como o NotebookLM (dez/2026)
 
@@ -155,7 +155,7 @@ Veja o plano completo e a base científica em [`docs/ROADMAP.md`](docs/ROADMAP.m
 | **Sincronia por palavra** | O motor de voz devolve o instante de cada palavra; legendas, ações das ilustrações e etapas do diagrama usam esse tempo. |
 | **Modo foco** | Em cena de dado/explicação o fundo se acalma sozinho (enfeites, motivos e 3D somem); nos momentos leves o visual completo volta. Forçar: `"foco": "alto" \| "medio" \| "baixo"`. |
 | **Estilo Caderno** | Papel creme, 3 cores, legenda manuscrita, sem enfeites — para vídeos muito explicativos. Nos outros estilos o diagrama vai para um quadro de papel (contraste garantido). |
-| **Roteirista v3** | [`docs/prompt-roteirista.md`](docs/prompt-roteirista.md) ensina a IA a escrever diagramas vivos com as palavras-gatilho. |
+| **Roteirista v3** | [`docs/prompt-shorts.md`](docs/prompt-shorts.md) e [`docs/prompt-video-longo.md`](docs/prompt-video-longo.md) ensinam a IA a escrever diagramas vivos com as palavras-gatilho. |
 
 Créditos: ícones [Phosphor](https://phosphoricons.com) (MIT) · logos de moedas [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (CC0) · [Three.js](https://threejs.org) (MIT) · músicas do [Openverse](https://openverse.org) (CC0/domínio público) ou compostas pelo próprio sistema.
 
@@ -183,7 +183,7 @@ No app, em ⚙ há o botão **Recursos avançados**. Desligado: vozes Gemini e i
 | **Onde fica o vídeo** | Nas **Releases** do GitHub (tag `videos`, arquivos até 2 GB), porque o Git bloqueia arquivos > 100 MB. A galeria do app toca e baixa de lá. |
 | **Miniatura do YouTube** | 1280×720 gerada sozinha: fundo de raios, Guru grande apontando, título curto (`"thumb_text"`, 2 a 4 palavras, `*destaque*`). Botão "Miniatura do YouTube" no player. |
 | **Efeitos sonoros** | Biblioteca sintetizada (sem direitos autorais): passos do Guru sincronizados com a caminhada, sino de capítulo, telão deslizando, pop/ding/baque/moedas nas ações dos diagramas, além de boom/whoosh/riser. Mixagem em memória (aguenta centenas de eventos). |
-| **Roteiro automático** (avançado) | Aba Pesquisa → *✨ Vídeo completo com IA*: o workflow `roteiro` pesquisa o tema, a IA (Gemini, chave grátis `GEMINI_API_KEY`) escreve o roteiro com as regras do `docs/prompt-roteirista.md`, valida e já manda renderizar. Sem a chave, o fluxo manual (colar o JSON da sua IA roteirista) continua igual. |
+| **Roteiro automático** (avançado) | Aba Pesquisa → *✨ Vídeo completo com IA*: o workflow `roteiro` pesquisa o tema, a IA (Gemini, chave grátis `GEMINI_API_KEY`) escreve o roteiro com as regras do prompt do formato escolhido (`docs/prompt-shorts.md` ou `docs/prompt-video-longo.md`), valida e já manda renderizar. Sem a chave, o fluxo manual (colar o JSON da sua IA roteirista) continua igual. |
 
 ## Limite de armazenamento (v5.1)
 

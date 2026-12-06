@@ -10,6 +10,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT/templates" "$OUT/fonts" "$OUT/renders"
 cp -r pwa/. "$OUT/"
 cp -r renderer/templates/. "$OUT/templates/"
+mkdir -p "$OUT/prompts" && cp docs/prompt-shorts.md docs/prompt-video-longo.md "$OUT/prompts/" # botões "Copiar prompt" do app
 cp renderer/fonts/fonts.css "$OUT/fonts/"
 cp renderer/fonts/*.woff2 "$OUT/fonts/" 2>/dev/null || echo "aviso: sem .woff2 (rode 'npm install' em renderer/)"
 if [ -n "$RENDERS" ] && [ -d "$RENDERS" ]; then
