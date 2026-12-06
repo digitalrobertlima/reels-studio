@@ -1,0 +1,291 @@
+{
+  "title": "Como explicar Bitcoin para qualquer brasileiro (sem palavras difíceis)",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Se você já tentou entender o Bitcoin e desistiu por causa das palavras difíceis, esse vídeo foi feito para você. Em poucos minutos, você vai entender tudo de um jeito simples, sem precisar fazer faculdade.",
+      "layout": "hook-title",
+      "title": "Bitcoin *sem* complicação",
+      "badge": "Passo a passo"
+    },
+    {
+      "text": "O Bitcoin mexe direto com o seu bolso porque ele nasceu para resolver um problema que todo brasileiro sente na pele: o dinheiro que compra cada vez menos no mercado.",
+      "layout": "ilustracao",
+      "title": "O dinheiro *encolhendo*",
+      "prop": "carrinho",
+      "action": "tremer",
+      "label": "Menos compras com o mesmo valor",
+      "quando": "mercado"
+    },
+    {
+      "text": "Hoje você vai sair daqui sabendo três coisas simples: por que o Real perde valor, o que é o Bitcoin de verdade e como não cair em armadilhas.",
+      "layout": "step-list",
+      "title": "O que você vai aprender",
+      "steps": [
+        "Por que o dinheiro perde valor",
+        "O que é o Bitcoin na prática",
+        "Como se proteger de golpes"
+      ]
+    },
+    {
+      "text": "Para entender o Bitcoin, primeiro olhe para o dinheiro comum. Quando o governo precisa pagar contas, ele pode criar mais reais. Quanto mais dinheiro existe na rua, menos cada nota vale. É por isso que cem reais hoje compram muito menos do que há dez anos.",
+      "layout": "processo",
+      "title": "A fábrica de dinheiro",
+      "base": "impressora",
+      "etapas": [
+        {
+          "quando": "governo",
+          "faz": "rotulo",
+          "texto": "Governo controla"
+        },
+        {
+          "quando": "criar",
+          "faz": "acao",
+          "nome": "imprimir"
+        },
+        {
+          "quando": "rua",
+          "faz": "moedas"
+        },
+        {
+          "quando": "menos",
+          "faz": "descer",
+          "texto": "Poder de compra cai"
+        }
+      ],
+      "capitulo": "O problema do dinheiro comum"
+    },
+    {
+      "text": "Desde que o Real foi criado em mil novecentos e noventa e quatro, ele já perdeu mais de oitenta e cinco por cento do seu poder de compra. O dinheiro parado vai derretendo aos poucos.",
+      "layout": "big-stat",
+      "value": 85,
+      "suffix": "%",
+      "label": "de perda no *poder* de compra"
+    },
+    {
+      "text": "É como comparar água da torneira com ouro debaixo da terra. Água dá para abrir o registro e encher baldes. Ouro é difícil de achar e tem limite. E aí vem a pergunta: e se existisse um dinheiro digital com limite fixo?",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Dinheiro comum",
+        "title": "Pode ser criado sem limite"
+      },
+      "right": {
+        "label": "Ouro e Bitcoin",
+        "title": "Quantidade limitada e rara"
+      }
+    },
+    {
+      "text": "Esqueça termos complicados. Pense no Bitcoin como um grande caderno de anotações na internet onde todo mundo pode ler o que está escrito, mas ninguém consegue apagar uma linha. Quando você manda Bitcoin para alguém, milhares de computadores conferem e anotam essa troca na hora.",
+      "layout": "processo",
+      "title": "O caderno sem dono",
+      "base": "corrente",
+      "etapas": [
+        {
+          "quando": "caderno",
+          "faz": "rotulo",
+          "texto": "Registro público"
+        },
+        {
+          "quando": "apagar",
+          "faz": "riscar"
+        },
+        {
+          "quando": "manda",
+          "faz": "adicionar",
+          "texto": "Transferência direta",
+          "objeto": "carteira"
+        },
+        {
+          "quando": "conferem",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "O que é o Bitcoin na prática"
+    },
+    {
+      "text": "No banco tradicional, um gerente ou um sistema pode travar a sua conta ou cobrar taxas altas. No Bitcoin, o dinheiro vai direto de você para a outra pessoa, sem pedir permissão para nenhum banco.",
+      "layout": "ilustracao",
+      "title": "Sem *intermediários* no meio",
+      "prop": "banco",
+      "action": "rachar",
+      "prop2": "carteira",
+      "action2": "brilhar",
+      "label": "Direto de pessoa para pessoa",
+      "quando": "direto"
+    },
+    {
+      "text": "E o mais importante: só vão existir vinte e um milhões de bitcoins no mundo inteiro. Ninguém consegue apertar um botão e fabricar mais. Mas tem um detalhe que quase ninguém percebe sobre o preço dele.",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " milhões",
+      "label": "*limite* máximo de bitcoins"
+    },
+    {
+      "text": "Antes de continuar, pensa aí rapidinho: para comprar Bitcoin hoje, você precisa ter dinheiro suficiente para comprar uma moeda inteira?",
+      "layout": "quiz",
+      "title": "Precisa comprar um *Bitcoin* inteiro?",
+      "options": [
+        "Sim, só vende inteiro",
+        "Não, dá para comprar pedacinhos",
+        "Só bancos podem comprar"
+      ],
+      "answer": 1,
+      "capitulo": "O preço e a paciência"
+    },
+    {
+      "text": "Se você respondeu que dá para comprar pedacinhos, acertou. O Bitcoin é como uma pizza gigante que pode ser fatiada em cem milhões de pedaços bem pequenos. Você pode começar com vinte ou cinquenta reais, do tamanho que cabe no seu bolso.",
+      "layout": "processo",
+      "title": "A pizza dividida",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "pizza",
+          "faz": "rotulo",
+          "texto": "1 Bitcoin inteiro"
+        },
+        {
+          "quando": "fatiada",
+          "faz": "numero",
+          "texto": "100 mi fatias"
+        },
+        {
+          "quando": "cinquenta",
+          "faz": "encher",
+          "valor": 25
+        },
+        {
+          "quando": "bolso",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Só que atenção: o preço do Bitcoin não sobe em linha reta. Como muita gente compra e vende o tempo todo, o valor dá saltos grandes para cima e tombos fortes para baixo. Quem coloca o dinheiro do aluguel aqui passa mal de susto.",
+      "layout": "processo",
+      "title": "Sobe e desce",
+      "base": "linha",
+      "etapas": [
+        {
+          "quando": "reta",
+          "faz": "rotulo",
+          "texto": "Não é poupança"
+        },
+        {
+          "quando": "saltos",
+          "faz": "subir",
+          "texto": "Alta forte"
+        },
+        {
+          "quando": "tombos",
+          "faz": "descer",
+          "texto": "Queda brusca"
+        },
+        {
+          "quando": "aluguel",
+          "faz": "riscar"
+        }
+      ],
+      "tendencia": "oscila"
+    },
+    {
+      "text": "Por isso, o Bitcoin não serve para o dinheiro que você vai usar semana que vem. Ele funciona melhor para quem pensa em anos lá na frente. E o maior perigo para o iniciante não é a queda do preço, mas sim os golpistas.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Jeito errado",
+        "title": "Dinheiro das contas do mês"
+      },
+      "right": {
+        "label": "Jeito certo",
+        "title": "Sobra pensada para longo prazo"
+      }
+    },
+    {
+      "text": "Sempre que algo faz sucesso, aparecem os espertinhos prometendo lucro garantido todo mês com Bitcoin. Fuja disso na hora. No Bitcoin de verdade, ninguém garante ganho fixo.",
+      "layout": "ilustracao",
+      "title": "Cuidado com *promessa* fácil",
+      "prop": "peixe",
+      "action": "tremer",
+      "label": "Lucro garantido é sempre golpe",
+      "quando": "garantido",
+      "capitulo": "Como não cair em armadilhas"
+    },
+    {
+      "text": "Outro ponto vital é a sua senha secreta. Quando você guarda Bitcoin na sua própria carteira digital, o aplicativo te entrega doze palavras. Essas palavras são a chave mestra do seu cofre. Se você perder ou mostrar para alguém, ninguém recupera o seu dinheiro.",
+      "layout": "processo",
+      "title": "A chave do cofre",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "carteira",
+          "faz": "rotulo",
+          "texto": "Seu cofre digital"
+        },
+        {
+          "quando": "doze",
+          "faz": "adicionar",
+          "texto": "12 palavras secretas",
+          "objeto": "chave"
+        },
+        {
+          "quando": "mostrar",
+          "faz": "riscar"
+        },
+        {
+          "quando": "cofre",
+          "faz": "acao",
+          "nome": "trancar"
+        }
+      ]
+    },
+    {
+      "text": "Anote essas doze palavras num papel de verdade e guarde num lugar seguro dentro de casa. Nunca tire foto nem mande no WhatsApp. Simples assim.",
+      "layout": "ilustracao",
+      "title": "Anote no *papel*",
+      "prop": "documento",
+      "action": "assinar",
+      "prop2": "escudo",
+      "action2": "proteger",
+      "label": "Nunca salve foto no celular",
+      "quando": "papel"
+    },
+    {
+      "text": "Para fechar e gravar na memória: primeiro, o Bitcoin tem limite de vinte e um milhões e não pode ser impresso. Segundo, você compra em pequenos pedaços e pensa no longo prazo. Terceiro, nunca acredite em lucro garantido.",
+      "layout": "step-list",
+      "title": "As 3 regras de ouro",
+      "steps": [
+        "Dinheiro digital com limite fixo",
+        "Comece pequeno e sem pressa",
+        "Proteja suas 12 palavras"
+      ],
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Agora que você já sabe o que é o Bitcoin sem complicação, o próximo passo é entender como guardar suas moedas com segurança total. Clica no vídeo que está aparecendo na tela e se inscreve no canal para continuar aprendendo.",
+      "layout": "hook-title",
+      "title": "Continue *aprendendo*",
+      "badge": "Próximo passo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 42,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Bitcoin explicado do jeito mais simples para brasileiros",
+    "descricao": "Entenda como o Bitcoin funciona na prática, sem palavras difíceis e direto ao ponto.\nNeste vídeo: por que o seu dinheiro perde valor no banco, como funciona o caderno digital sem dono do Bitcoin e os cuidados básicos para não cair em golpes.\n\nInscreva-se no canal para aprender sobre dinheiro e cripto de forma simples.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #EducaçãoFinanceira #Dinheiro #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Bitcoin *sem* enrolação",
+  "avancado": false,
+  "id": "job_1796540822159_01",
+  "created_at": "2026-12-06T07:07:02.159Z"
+}

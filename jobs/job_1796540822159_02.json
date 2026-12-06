@@ -1,0 +1,245 @@
+{
+  "title": "Onde comprar e guardar Bitcoin do jeito certo (passo a passo)",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Depois que você entende o que é o Bitcoin, vem a dúvida que trava todo mundo: onde eu clico para comprar meus primeiros reais e onde esse dinheiro fica guardado?",
+      "layout": "hook-title",
+      "title": "Onde *comprar* e guardar?",
+      "badge": "Na prática"
+    },
+    {
+      "text": "Muita gente acha que precisa escolher um único aplicativo para fazer tudo. Só que no dia a dia, você não usa a mesma ferramenta para guardar o dinheiro do pão e o dinheiro da sua reserva de anos.",
+      "layout": "ilustracao",
+      "title": "Cada *ferramenta* no seu lugar",
+      "prop": "carteira",
+      "action": "abrir",
+      "label": "Não misture o dinheiro do dia a dia",
+      "quando": "ferramenta"
+    },
+    {
+      "text": "Hoje eu vou te mostrar como organizar isso em três passos simples: um aplicativo para o dia a dia, uma corretora para comprar mais barato e o seu próprio cofre.",
+      "layout": "step-list",
+      "title": "Os 3 passos na prática",
+      "steps": [
+        "App para o dia a dia",
+        "Corretora para comprar barato",
+        "Seu próprio cofre digital"
+      ]
+    },
+    {
+      "text": "Vamos começar pelo mais fácil. Para quem está dando o primeiro passo e quer usar o celular no dia a dia, existem contas digitais focadas em Bitcoin, como a Bipa. Você manda um Pix simples e pode deixar o saldo rendendo em Bitcoin.",
+      "layout": "processo",
+      "title": "O bolso do dia a dia",
+      "base": "cofrinho",
+      "etapas": [
+        {
+          "quando": "fácil",
+          "faz": "rotulo",
+          "texto": "Primeiro passo"
+        },
+        {
+          "quando": "Pix",
+          "faz": "moedas"
+        },
+        {
+          "quando": "rendendo",
+          "faz": "acao",
+          "nome": "encher"
+        },
+        {
+          "quando": "Bitcoin",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "O aplicativo do dia a dia"
+    },
+    {
+      "text": "Além disso, dá para usar um cartão no dia a dia onde você monta o seu próprio limite e ainda ganha troco de volta direto em Bitcoin nas compras. É ótimo para começar sem susto.",
+      "layout": "ilustracao",
+      "title": "Troco em *Bitcoin* nas compras",
+      "prop": "cartao",
+      "action": "brilhar",
+      "prop2": "bitcoin",
+      "action2": "girar",
+      "label": "Simples como um banco digital",
+      "quando": "compras"
+    },
+    {
+      "text": "Só que tem um detalhe que quem olha só a facilidade não percebe: nesses aplicativos muito simples, a diferença entre o preço de compra e venda costuma ser maior. Para valores pequenos, tudo bem. Mas para comprar mais, vale ir direto na fonte.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "App simples",
+        "title": "Muito fácil, mas preço um pouco maior"
+      },
+      "right": {
+        "label": "Corretora grande",
+        "title": "Preço mais justo para comprar"
+      }
+    },
+    {
+      "text": "Pense na diferença entre comprar na vendinha da esquina e ir numa grande feira atacadista. Corretoras gigantes como a Binance funcionam como essa feira: tem gente do mundo inteiro negociando o tempo todo. Você manda o Pix e compra o Bitcoin pelo preço real de mercado, sem pagar caro na diferença.",
+      "layout": "processo",
+      "title": "A feira atacadista",
+      "base": "loja",
+      "etapas": [
+        {
+          "quando": "feira",
+          "faz": "rotulo",
+          "texto": "Muita gente negociando"
+        },
+        {
+          "quando": "Pix",
+          "faz": "adicionar",
+          "texto": "Entrada rápida",
+          "objeto": "dolar"
+        },
+        {
+          "quando": "mercado",
+          "faz": "numero",
+          "texto": "Preço mais justo"
+        },
+        {
+          "quando": "caro",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "Comprando mais barato"
+    },
+    {
+      "text": "É por isso que muita gente usa os dois: deixa a conta simples para o troco e os gastos do mês, e usa a corretora maior na hora de comprar mais forte com economia. Os links oficiais das duas estão aqui na descrição se você quiser abrir conta com benefícios.",
+      "layout": "ilustracao",
+      "title": "Use o *melhor* de cada uma",
+      "prop": "balanca",
+      "action": "pulsar",
+      "label": "Links seguros na descrição",
+      "quando": "dois"
+    },
+    {
+      "text": "Agora para tudo e pensa comigo: se você compra Bitcoin na corretora e deixa ele parado lá dentro por anos, quem realmente tem a chave daquele dinheiro?",
+      "layout": "quiz",
+      "title": "Quem controla o dinheiro na *corretora*?",
+      "options": [
+        "Só você tem acesso",
+        "A empresa guarda para você",
+        "Fica no seu celular"
+      ],
+      "answer": 1,
+      "capitulo": "Onde mora o perigo"
+    },
+    {
+      "text": "Se você respondeu que a empresa guarda para você, acertou. Enquanto o Bitcoin está na corretora, ele está dentro do cofre dela. Se um dia o sistema sair do ar, a empresa travar saques ou houver uma ordem bloqueando tudo, você fica de mãos atadas.",
+      "layout": "processo",
+      "title": "O cofre emprestado",
+      "base": "banco",
+      "etapas": [
+        {
+          "quando": "corretora",
+          "faz": "rotulo",
+          "texto": "Cofre da empresa"
+        },
+        {
+          "quando": "travar",
+          "faz": "acao",
+          "nome": "rachar"
+        },
+        {
+          "quando": "bloqueando",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "atadas",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "text": "É por isso que o terceiro passo é tirar da corretora e mandar para a sua própria carteira digital. Na linguagem técnica chamam isso de autocustódia, que nada mais é do que guardar o seu dinheiro no seu próprio cofre, sem depender de nenhuma empresa ou aplicativo comercial.",
+      "layout": "processo",
+      "title": "A chave na sua mão",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "tirar",
+          "faz": "rotulo",
+          "texto": "Seu próprio cofre"
+        },
+        {
+          "quando": "autocustódia",
+          "faz": "adicionar",
+          "texto": "Só você tem a chave",
+          "objeto": "chave"
+        },
+        {
+          "quando": "empresa",
+          "faz": "riscar"
+        },
+        {
+          "quando": "cofre",
+          "faz": "acao",
+          "nome": "trancar"
+        }
+      ],
+      "capitulo": "Seu próprio cofre"
+    },
+    {
+      "text": "Inclusive, eu mesmo programei um aplicativo de carteira assim, como uma caixa forte aberta, para que mesmo se todos os aplicativos de empresas pararem um dia, o dinheiro continue acessível. Se você é programador ou curioso, o código está aberto no meu GitHub na descrição.",
+      "layout": "ilustracao",
+      "title": "Código *aberto* e independente",
+      "prop": "notebook",
+      "action": "brilhar",
+      "prop2": "escudo",
+      "action2": "proteger",
+      "label": "Construído para durar",
+      "quando": "programei"
+    },
+    {
+      "text": "Olha como o caminho completo fica claro e sem mistério: você manda o Pix para a corretora, compra o Bitcoin mais barato e transfere para o seu próprio cofre.",
+      "layout": "svg-diagram",
+      "title": "O caminho completo",
+      "nodes": [
+        "Pix no celular",
+        "Compra na corretora",
+        "Seu cofre próprio"
+      ]
+    },
+    {
+      "text": "Para fechar com chave de ouro: use um aplicativo simples para o dia a dia, compre valores maiores na corretora para pagar mais barato e guarde o que é de longo prazo no seu próprio cofre.",
+      "layout": "step-list",
+      "title": "Os 3 pilares",
+      "steps": [
+        "Dia a dia: conta simples",
+        "Compra maior: corretora grande",
+        "Longo prazo: seu próprio cofre"
+      ],
+      "capitulo": "Resumo para não esquecer"
+    },
+    {
+      "text": "Agora que você já sabe onde comprar e onde guardar, falta só uma coisa para não perder dinheiro por bobeira: saber o que fazer na hora que o preço despenca. Clica no vídeo aqui da tela e se inscreve no canal para não cair na armadilha do medo.",
+      "layout": "hook-title",
+      "title": "E quando o *preço* cai?",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 400,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Onde comprar e guardar Bitcoin: o passo a passo para iniciantes",
+    "descricao": "Descubra como usar cada ferramenta do jeito certo para comprar Bitcoin pagando menos e guardar com segurança total.\nNeste vídeo: como funciona o cofrinho e o dia a dia na Bipa, por que usar a Binance para comprar mais barato no Pix e o papel da carteira própria (cofre) para sua liberdade.\n\nLinks mencionados no vídeo (abra sua conta com benefícios):\n- Bipa: [COLE SEU LINK AQUI]\n- Binance: [COLE SEU LINK AQUI]\n- Código aberto da carteira no GitHub: [COLE SEU LINK AQUI]\n\nInscreva-se no canal para dominar seu dinheiro passo a passo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #EducaçãoFinanceira #Autocustódia #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Onde *guardar* seu Bitcoin?",
+  "avancado": false,
+  "id": "job_1796540822159_02",
+  "created_at": "2026-12-06T07:07:02.159Z"
+}
