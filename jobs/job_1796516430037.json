@@ -1,0 +1,73 @@
+{
+  "title": "O Que É a Internet de Verdade",
+  "theme": "crypto-epic",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você acha que suas fotos e mensagens ficam flutuando no ar?",
+      "layout": "hook-title",
+      "title": "Suas fotos ficam no *ar*?",
+      "badge": "Aula 1 de 10",
+      "subtitle": "Descubra onde tudo fica guardado"
+    },
+    {
+      "text": "Muita gente chama de nuvem, mas não tem nada lá no céu guardando suas coisas",
+      "layout": "ilustracao",
+      "title": "Não está no *céu*",
+      "prop": "nuvem",
+      "action": "tremer"
+    },
+    {
+      "text": "Quando você manda um oi no celular, a mensagem viaja por fios bem rápidos",
+      "layout": "ilustracao",
+      "title": "Viaja pelos *fios*",
+      "prop": "celular",
+      "action": "notificar",
+      "prop2": "servidor",
+      "action2": "brilhar"
+    },
+    {
+      "text": "Ela vai parar dentro de prédios gigantes cheios de computadores ligados dia e noite",
+      "layout": "ilustracao",
+      "title": "Prédios cheios de *máquinas*",
+      "prop": "predios",
+      "action": "pulsar"
+    },
+    {
+      "text": "Então a internet é mágica ou são fios e máquinas de verdade? São fios e máquinas",
+      "layout": "quiz",
+      "title": "O que é a *internet*?",
+      "options": [
+        "Mágica no ar",
+        "Fios e máquinas",
+        "Uma nuvem no céu"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Tudo no mundo digital fica guardado num lugar físico, igual uma carta no correio",
+      "layout": "ilustracao",
+      "title": "Igual uma *carta*",
+      "prop": "email",
+      "action": "girar",
+      "prop2": "arquivo",
+      "action2": "trancar"
+    },
+    {
+      "text": "Viu como não tem bicho de sete cabeças? Salva e manda pra família",
+      "layout": "hook-title",
+      "title": "Sem bicho de *sete* cabeças"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 5092,
+  "avatar": "guru",
+  "quality": "max",
+  "id": "job_1796516430037",
+  "created_at": "2026-12-06T00:20:30.037Z"
+}
