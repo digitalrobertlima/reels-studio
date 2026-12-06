@@ -50,11 +50,14 @@
     fit() {
       if (!this.iframe) return;
       const r = this.stage.getBoundingClientRect();
-      const s = Math.min((r.width - 20) / 1080, (r.height - 20) / 1920);
+      const wide = this.job && this.job.format === "16:9", W = wide ? 1920 : 1080, H = wide ? 1080 : 1920;
+      const s = Math.min((r.width - 20) / W, (r.height - 20) / H);
       this.scale = s;
-      this.frame.style.width = 1080 * s + "px";
-      this.frame.style.height = 1920 * s + "px";
+      this.frame.style.width = W * s + "px";
+      this.frame.style.height = H * s + "px";
+      this.iframe.style.width = W + "px"; this.iframe.style.height = H + "px";
       this.iframe.style.transform = `scale(${s})`;
+      this.safe.style.display = wide ? "none" : "";
       const fr = this.frame.getBoundingClientRect(), sr = this.stage.getBoundingClientRect();
       Object.assign(this.safe.style, {
         left: fr.left - sr.left + 72 * s + "px", top: fr.top - sr.top + 180 * s + "px",

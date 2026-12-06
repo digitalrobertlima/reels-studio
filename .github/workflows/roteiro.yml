@@ -1,0 +1,50 @@
+# ROTEIRO AUTOMÁTICO (recurso avançado): o app cria ideias/req_<id>.json → este workflow pesquisa o tema,
+# escreve o roteiro com a IA (Gemini, chave grátis em GEMINI_API_KEY), grava jobs/job_<id>.json e já manda renderizar.
+name: roteiro
+
+on:
+  push:
+    branches: [main]
+    paths: ["ideias/req_*.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: roteiro
+  cancel-in-progress: false
+
+jobs:
+  escrever:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Escrever os roteiros pedidos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for f in ideias/req_*.json; do
+            [ -e "$f" ] || continue
+            id="${f#ideias/req_}"; id="${id%.json}"
+            [ -e "ideias/res_${id}.json" ] && continue
+            node scripts/roteiro.mjs "$f" || true
+          done
+      - name: Guardar e mandar renderizar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -1t ideias/res_*.json 2>/dev/null | tail -n +31 | xargs -r rm -f
+          ls -1t ideias/req_*.json 2>/dev/null | tail -n +31 | xargs -r rm -f
+          git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add ideias jobs
+          git diff --cached --quiet && exit 0
+          git commit -m "roteiro: novo(s) roteiro(s) da IA"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i*3)); done
+          # commits feitos com o GITHUB_TOKEN não disparam outros workflows: chama o render explicitamente
+          gh workflow run render-video.yml --ref main

@@ -35,6 +35,12 @@
 
       <div class="card">
         <div class="card-h"><h2>Vídeo</h2></div>
+        <div class="field"><span>Formato</span>
+          <div class="seg" id="f-format">
+            <button type="button" data-f="9:16">📱 Short <small>9:16 · até 60 s</small></button>
+            <button type="button" data-f="16:9">🖥️ Vídeo longo <small>16:9 · 3 a 5 min · Guru 3D</small></button>
+          </div>
+        </div>
         <label class="field"><span>Título (aparece na galeria)</span><input id="f-title" maxlength="120" placeholder="Ex.: Por que o pastel estoura"></label>
         <div class="field"><span>Tema</span><div class="themes" id="themes"></div></div>
         <div class="grid2">
@@ -119,6 +125,20 @@
         <div class="row end"><button class="btn primary" id="r-go">Pesquisar</button></div>
         <div id="r-status" class="status"></div>
         <p class="muted">Sem servidor: o GitHub Actions busca no Google Notícias, na Wikipédia e na CoinGecko e devolve em ~1 minuto. Nada é inventado: cada dado vem com fonte e data.</p>
+      </div>
+      <div class="card" id="card-ia">
+        <div class="card-h"><h2>✨ Vídeo completo com IA</h2><span class="hint">tema → roteiro → vídeo</span></div>
+        <p class="muted" id="ia-off">Escreve o roteiro sozinho a partir do tema acima (com a pesquisa e as regras do canal) e já manda renderizar. É um <b>recurso avançado</b>: precisa da chave grátis do Gemini (segredo <code>GEMINI_API_KEY</code> no GitHub) e de ligar ⚙ → Recursos avançados.</p>
+        <div id="ia-on" hidden>
+          <div class="seg" id="ia-format">
+            <button type="button" data-f="9:16" class="on">📱 Short <small>30 a 60 s</small></button>
+            <button type="button" data-f="16:9">🖥️ Vídeo longo <small>3 a 5 min · capítulos</small></button>
+          </div>
+          <label class="field"><span>Instruções extras (opcional)</span><textarea id="ia-extra" rows="2" maxlength="600" placeholder="Ex.: explique para iniciantes, use exemplo do dia a dia, termine com pergunta"></textarea></label>
+          <div class="row end"><button class="btn primary" id="ia-go">Criar e renderizar</button></div>
+          <div id="ia-status" class="status"></div>
+          <p class="muted">Usa o tema, o estilo, a voz e a qualidade escolhidos no app. Leva ~1–2 min para escrever; depois o vídeo aparece em Renders.</p>
+        </div>
       </div>
       <div id="r-out"></div>
     </section>
@@ -226,6 +246,7 @@
         <button class="btn primary" id="pl-share">Compartilhar</button>
         <button class="btn ghost" id="pl-download">Baixar</button>
         <button class="btn ghost" id="pl-copy">Copiar link</button>
+        <a class="btn ghost" id="pl-thumb" hidden target="_blank" rel="noopener">Miniatura do YouTube</a>
         <button class="btn ghost" id="pl-close">Fechar</button>
       </div>
     </div>

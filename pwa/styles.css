@@ -179,3 +179,13 @@ dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
 .r-kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 13px; }
 .r-kv b { font-family: var(--mono); text-align: right; }
 .r-up { color: var(--ok); } .r-down { color: var(--err); }
+
+/* formato (Short / vídeo longo) */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.seg button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--fg); font-weight: 700; font-size: 15px; text-align: left; cursor: pointer; }
+.seg button small { font-weight: 500; font-size: 11px; color: var(--muted); }
+.seg button.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0,240,255,.25) inset; }
+.scene .chap { border-left: 3px solid var(--accent); padding-left: 10px; }
+.thumb.wide { aspect-ratio: 16/9; grid-column: span 3; }
+#pl-video.wide { aspect-ratio: 16/9; max-height: 50vh; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }

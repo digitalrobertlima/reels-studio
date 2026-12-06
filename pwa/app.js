@@ -53,6 +53,7 @@
   function applyAdv() {
     const og = $("#og-gemini"); if (og) { og.hidden = !adv(); og.disabled = !adv(); }
     const v = $("#f-voice"); if (v && !adv() && v.value.startsWith("gemini:")) v.value = "pt-BR-AntonioNeural";
+    if ($("#ia-on")) { $("#ia-on").hidden = !adv(); $("#ia-off").hidden = adv(); }
   }
   let job = load(LS.draft, null) || newJob();
   let submitted = load(LS.submitted, []); // [{id, at}]
@@ -177,9 +178,10 @@
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
     const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
-    const scenes = o.scenes.slice(0, 14).map((x) => {
+    const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
+    const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
-      for (const k of ["base", "tendencia", "sufixo", "quando", "foco"]) if (x[k] != null) sc[k] = str(x[k], 60);
+      for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo"]) if (x[k] != null) sc[k] = str(x[k], 60);
       if (x.imagem && adv()) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
       if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
@@ -208,6 +210,8 @@
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
     if (["auto", "nino", "nina", "guru", "guru3d", "none"].includes(o.avatar)) meta.avatar = o.avatar;
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
+    meta.format = wideImp ? "16:9" : "9:16";
+    if (o.thumb_text || o.miniatura) meta.thumb_text = str(o.thumb_text || o.miniatura, 60);
     const yt = o.youtube || {}, yT = yt.titulo || o.titulo_youtube, yD = yt.descricao || o.descricao_youtube;
     if (yT || yD) meta.youtube = { titulo: str(yT || "", 100), descricao: str(yD || "", 5000), manual: true };
     return { meta, scenes };
@@ -291,6 +295,7 @@
           <button type="button" data-act="del" aria-label="Apagar">✕</button>
         </div>
       </div>
+      ${job.format === "16:9" ? `<label class="field chap"><span>Capítulo (opcional: começa um capítulo novo nesta cena)</span><input data-k="capitulo" value="${esc(sc.capitulo || "")}" placeholder="Ex.: O que causou a queda" maxlength="60"></label>` : ""}
       <label class="field"><span>Narração</span><textarea class="narr" data-k="text" rows="3">${esc(sc.text)}</textarea></label>
       <div class="extra">${fieldsFor(sc, i)}</div>
     </div>`).join("");
@@ -337,11 +342,12 @@
   function updateDuration() {
     const pause = job.pause_ms ?? 250;
     const ms = 350 + job.scenes.reduce((a, s) => a + estMs(s.text), 0) + Math.max(0, job.scenes.length - 1) * pause + 900;
-    const s = ms / 1000;
+    const s = ms / 1000, wide = job.format === "16:9", max = wide ? 300 : 60;
     const fill = $("#dur-fill");
-    fill.style.width = Math.min(100, (s / 60) * 100) + "%";
-    fill.classList.toggle("over", s > 60);
-    $("#dur-text").textContent = `~${s.toFixed(0)}s / 60s${s > 60 ? " · longo" : ""}`;
+    fill.style.width = Math.min(100, (s / max) * 100) + "%";
+    fill.classList.toggle("over", s > max);
+    const mmss = (x) => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, "0")}`;
+    $("#dur-text").textContent = wide ? `~${mmss(s)} / 5:00${s < 150 ? " · curto" : s > 330 ? " · longo" : ""}` : `~${s.toFixed(0)}s / 60s${s > 60 ? " · longo" : ""}`;
   }
 
   function bindJobFields() {
@@ -369,6 +375,14 @@
     $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
     $("#f-sfx").value = job.sfx || "epic";
     $("#f-sfx").onchange = (e) => { job.sfx = e.target.value; persist(); };
+    const fmt = () => $$("#f-format button").forEach((b) => b.classList.toggle("on", (job.format || "9:16") === b.dataset.f));
+    fmt();
+    $("#f-format").onclick = (e) => {
+      const b = e.target.closest("button[data-f]"); if (!b || b.dataset.f === (job.format || "9:16")) return;
+      job.format = b.dataset.f; fmt(); renderScenes(); persist();
+      toast(job.format === "16:9" ? "🖥️ Vídeo longo 16:9: estúdio com o Guru 3D andando, capítulos e miniatura do YouTube. Use 25 a 60 cenas." : "📱 Short 9:16 vertical.");
+      if (job.youtube && !job.youtube.manual) genPub(true);
+    };
     $("#f-quality").value = job.quality || "normal";
     $("#f-quality").onchange = (e) => { job.quality = e.target.value; persist(); toast(e.target.value === "fast" ? "⚡ Ultra rápido: 2D em meia resolução — pronto em ~1–2 min." : e.target.value === "max" ? "💎 Qualidade máxima: 3D em resolução cheia — demora mais (10–20 min)." : "Padrão: equilíbrio entre qualidade e tempo."); };
     $("#f-avatar").value = job.avatar || "auto";
@@ -389,7 +403,7 @@
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"],
         "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"] }[s.layout] || [];
-      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
+      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(j.format === "16:9" ? ["capitulo"] : []), ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined && !/\{\{[^}]+\}\}/.test(String(o.value))) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;
     });
@@ -516,7 +530,40 @@
     } catch (e) { say("Falhou: " + e.message, "err"); }
     finally { btn.disabled = false; }
   }
+  /* roteiro automático (recurso avançado): o GitHub pesquisa, a IA escreve e o render começa sozinho */
+  let iaFormat = "9:16";
+  async function runIA() {
+    const tema = $("#r-tema").value.trim();
+    if (tema.length < 3) return toast("Escreva o tema no campo de cima.", true);
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    const st = $("#ia-status"), btn = $("#ia-go"); btn.disabled = true;
+    const say = (m, c = "") => { st.textContent = m; st.className = "status " + c; };
+    try {
+      const id = `i${Date.now()}`;
+      const req = { id, tema, formato: iaFormat, instrucoes: $("#ia-extra").value.trim(), handle: job.handle || "", tema_visual: job.theme, voz: job.voice, qualidade: job.quality };
+      say("Enviando o pedido…");
+      await gh(`${repoPath()}/contents/ideias/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: `ideia: ${tema.slice(0, 50)}`, content: b64utf8(JSON.stringify(req)) }) });
+      const t0 = Date.now();
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 8000));
+        say(`A IA está pesquisando e escrevendo… ${Math.round((Date.now() - t0) / 1000)} s`);
+        try {
+          const f = await gh(`${repoPath()}/contents/ideias/res_${id}.json?ref=main&t=${Date.now()}`);
+          const r = JSON.parse(fromB64utf8(f.content));
+          if (!r.ok) throw new Error(r.erro || "a IA não conseguiu escrever o roteiro");
+          say(`Roteiro pronto: “${r.titulo}” · ${r.cenas} cenas · ${r.palavras} palavras${r.capitulos?.length ? ` · ${r.capitulos.length} capítulos` : ""}. Renderizando…`, "ok");
+          submitted.unshift({ id: r.job_id, at: new Date().toISOString(), title: r.titulo }); submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
+          toast("Roteiro escrito pela IA! O vídeo já está renderizando."); switchView("view-runs"); startPolling(true);
+          break;
+        } catch (e) { if (!/^404/.test(e.message)) throw e; }
+        if (Date.now() - t0 > 420000) throw new Error("Demorou mais de 7 minutos. Veja a aba Actions do repositório (workflow “roteiro”).");
+      }
+    } catch (e) { say("Falhou: " + e.message, "err"); }
+    finally { btn.disabled = false; }
+  }
   function bindResearch() {
+    $("#ia-go").onclick = runIA;
+    $("#ia-format").onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; iaFormat = b.dataset.f; $$("#ia-format button").forEach((x) => x.classList.toggle("on", x === b)); };
     $("#r-go").onclick = runResearch;
     $("#r-tema").onkeydown = (e) => { if (e.key === "Enter") runResearch(); };
     $("#r-out").addEventListener("click", (e) => { if (e.target.id === "r-copy" && research) copyText(briefing(research), "Briefing copiado. Cole na sua IA roteirista."); });
@@ -679,9 +726,10 @@
       const r = await fetch(base + "index.json?ts=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status === 404 ? "Ainda não há vídeos publicados." : "HTTP " + r.status);
       const idx = await r.json();
-      galleryItems = (idx.items || []).map((it) => ({ ...it, url: it.video ? new URL(it.video, base).href : null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null }));
+      galleryItems = (idx.items || []).map((it) => ({ ...it, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null }));
+      const dur = (x) => (x >= 90 ? `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, "0")}` : `${Math.round(x)}s`);
       box.innerHTML = galleryItems.map((it, i) => it.status === "done"
-        ? `<button class="thumb" data-i="${i}"><img loading="lazy" src="${esc(it.thumbUrl)}" alt=""><span class="dur">${Math.round(it.duration_s)}s</span><span class="cap">${esc(it.title)}</span></button>`
+        ? `<button class="thumb${it.format === "16:9" ? " wide" : ""}" data-i="${i}"><img loading="lazy" src="${esc(it.thumbUrl)}" alt=""><span class="dur">${it.format === "16:9" ? "16:9 · " : ""}${dur(it.duration_s)}</span><span class="cap">${esc(it.title)}</span></button>`
         : `<div class="thumb failed" title="${esc(it.error || "")}">✕ falhou<br>${esc(it.title)}<br><small>${esc((it.error || "").slice(0, 90))}</small></div>`).join("")
         || `<div class="empty" style="grid-column:1/-1">Nenhum vídeo ainda.</div>`;
     } catch (e) {
@@ -694,7 +742,10 @@
     current = it;
     $("#pl-video").src = it.url;
     $("#pl-title").textContent = it.title;
-    $("#pl-meta").textContent = `${it.duration_s}s · ${(it.size_bytes / 1048576).toFixed(1)} MB · voz ${it.engine === "edge" ? "neural" : it.engine}${it.music ? " · trilha" : ""} · ${ago(it.rendered_at)}`;
+    $("#pl-video").classList.toggle("wide", it.format === "16:9");
+    $("#pl-thumb").hidden = !it.thumbYtUrl;
+    if (it.thumbYtUrl) $("#pl-thumb").href = it.thumbYtUrl;
+    $("#pl-meta").textContent = `${it.duration_s >= 90 ? `${Math.floor(it.duration_s / 60)} min ${Math.round(it.duration_s % 60)} s` : `${it.duration_s}s`} · ${(it.size_bytes / 1048576).toFixed(1)} MB · voz ${it.engine === "edge" ? "neural" : it.engine}${it.music ? " · trilha" : ""} · ${ago(it.rendered_at)}`;
     const yt = it.youtube && it.youtube.titulo ? it.youtube : null;
     $("#pl-yt").hidden = !yt;
     if (yt) { $("#pl-yt-t").value = yt.titulo; $("#pl-yt-d").value = yt.descricao || ""; }
@@ -708,6 +759,7 @@
     const it = current; if (!it) return;
     const btn = $("#pl-share"); btn.disabled = true; btn.textContent = "Preparando…";
     try {
+      if (it.format === "16:9") { if (navigator.share) await navigator.share({ url: it.url, title: it.title }); else { await navigator.clipboard.writeText(it.url); toast("Link copiado."); } return; }
       const f = await fileOf(it);
       if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: it.title });
       else if (navigator.share) await navigator.share({ url: it.url, title: it.title });
@@ -717,6 +769,7 @@
   }
   async function download() {
     const it = current; if (!it) return;
+    if (it.format === "16:9") { window.open(it.url, "_blank"); return toast("Baixando o vídeo longo (o navegador salva em Downloads)."); }
     try {
       const f = await fileOf(it);
       const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;

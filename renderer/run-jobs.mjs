@@ -354,6 +354,7 @@ async function assembleMode(a) {
     const m = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")) : {};
     const caps = youtubeChapters(m.chapters || [], tl.total_ms);
     const yt = job.youtube ? { ...job.youtube } : { titulo: job.title, descricao: "" };
+    yt.descricao = String(yt.descricao || "").split("\n").filter((l) => !/^Os capítulos \(com os minutos/.test(l)).join("\n");
     if (caps) {
       const lines = String(yt.descricao || "").split("\n");
       const tagAt = lines.length && /^\s*#/.test(lines[lines.length - 1]) ? lines.length - 1 : lines.length;

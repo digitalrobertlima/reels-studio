@@ -28,6 +28,7 @@
 
   /** Hashtags relevantes ao roteiro, mais específicas primeiro. Sempre devolve `n` (completa com #Shorts e a marca do canal). */
   function hashtagsDe(job, n = 5) {
+    const longo = job.format === "16:9";
     const t = textoBase(job), achadas = [];
     for (const [tag, re] of DIC) if (re.test(t)) achadas.push(tag);
     // específicas (moedas/temas) antes das genéricas
@@ -37,8 +38,8 @@
     if (ordem.some((x) => cripto.includes(x)) && !ordem.includes("#Criptomoedas")) ordem.push("#Criptomoedas");
     const out = [...new Set(ordem)].slice(0, n);
     const fin = /dinheiro|financ|invest|cripto|bitcoin|ethereum|juros|inflacao/.test(t);
-    for (const extra of ["#Shorts", fin ? "#EducaçãoFinanceira" : "", BRAND].filter(Boolean)) if (out.length < n && !out.includes(extra)) out.push(extra);
-    if (!out.includes("#Shorts")) out.splice(Math.min(2, out.length), 0, "#Shorts");
+    for (const extra of [longo ? "" : "#Shorts", fin ? "#EducaçãoFinanceira" : "", BRAND, longo ? "#Criptomoedas" : "", longo ? "#Investimentos" : ""].filter(Boolean)) if (out.length < n && !out.includes(extra)) out.push(extra);
+    if (!longo && !out.includes("#Shorts")) out.splice(Math.min(2, out.length), 0, "#Shorts");
     return [...new Set(out)].slice(0, n);
   }
 
@@ -51,8 +52,10 @@
     const tema = tags5.find((x) => !["#Shorts", "#EducaçãoFinanceira", BRAND, "#Criptomoedas", "#Investimentos"].includes(x));
     let base = semNada ? (tema ? `${tema.slice(1)} hoje: entenda em 1 minuto` : "Entenda em 1 minuto") : semMarcas(tit || (hook.title && !temToken(hook.title) ? hook.title : "") || frases(hook.text || "")[0] || "Vídeo");
     base = base.replace(/#\S+/g, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
-    const sufixo = " " + tags3.join(" ");
-    base = corta(base, 100 - sufixo.length);
+    const longo = job.format === "16:9";
+    // vídeo longo: título limpo (sem hashtags); as 3 primeiras hashtags da descrição aparecem acima do título
+    const sufixo = longo ? "" : " " + tags3.join(" ");
+    base = corta(base, (longo ? 90 : 100) - sufixo.length);
     const titulo = base + sufixo;
 
     const prim = (String(sc[0]?.text || "").replace(/(\d)\.(\d)/g, "$1\u0001$2").match(/[^.!?…]+[.!?…]*/g) || [""])[0].replace(/\u0001/g, ".").replace(/\*/g, "").trim();
@@ -63,7 +66,8 @@
       corta(f1, 150),
       resumo ? corta(resumo, 260) : "",
       "",
-      handle ? `Siga ${handle} para aprender mais sobre cripto sem enrolação.` : "Siga o canal para aprender mais sobre cripto sem enrolação.",
+      longo ? "Os capítulos (com os minutos de cada parte) entram aqui sozinhos depois que o vídeo fica pronto." : "",
+      handle ? `${longo ? "Inscreva-se em" : "Siga"} ${handle} para aprender mais sobre cripto sem enrolação.` : "Inscreva-se no canal para aprender mais sobre cripto sem enrolação.",
       "Conteúdo educativo. Não é recomendação de investimento.",
       "",
       tags5.join(" "),
@@ -81,7 +85,9 @@
     if (titulo.length > 100) out.push({ n: "erro", m: `Título com ${titulo.length} caracteres: o YouTube aceita no máximo 100.` });
     if (/[<>]/.test(titulo)) out.push({ n: "erro", m: "O título não pode ter os sinais < ou >." });
     if (desc.length > 5000) out.push({ n: "erro", m: `Descrição com ${desc.length} caracteres: o máximo é 5.000.` });
-    if (titulo.trim() && tT.length !== 3) out.push({ n: "aviso", m: `O título tem ${tT.length} hashtag(s); o combinado é 3.` });
+    const longo = job.format === "16:9";
+    if (longo && tT.length) out.push({ n: "aviso", m: "Em vídeo longo, deixe o título sem hashtags: as 3 primeiras da descrição já aparecem acima do título." });
+    if (!longo && titulo.trim() && tT.length !== 3) out.push({ n: "aviso", m: `O título tem ${tT.length} hashtag(s); o combinado é 3.` });
     if (desc.trim() && tD.length !== 5) out.push({ n: "aviso", m: `A descrição tem ${tD.length} hashtag(s); o combinado é 5.` });
     if (semTags.length > 70) out.push({ n: "aviso", m: `O título sem hashtags tem ${semTags.length} caracteres. Acima de ~70 o YouTube corta na tela; o ideal é 20–40.` });
     if (tD.length && desc.trim().split("\n").pop().indexOf("#") !== 0) out.push({ n: "aviso", m: "Deixe as hashtags no fim da descrição, em uma linha só." });
