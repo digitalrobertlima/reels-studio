@@ -42,7 +42,7 @@
   };
   const HERO_PROPS = ["cofre", "banco", "gerente", "pessoa", "carteira", "cofrinho", "cadeado", "celular", "grafico", "moedas", "casa", "documento", "foguete", "bitcoin", "lampada", "relogio", "escudo", "impressora"];
   const ACTIONS = ["abrir", "trancar", "destrancar", "rachar", "acenar", "apontar", "negar", "esvaziar", "encher", "quebrar", "notificar", "pagar", "subir", "cair", "velas", "crescer", "chover", "construir", "comprar", "carimbar", "assinar", "decolar", "girar", "brilhar", "acender", "passar", "proteger", "imprimir", "pulsar", "tremer"];
-  const propNames = () => [...HERO_PROPS, ...Object.keys(window.RS_ICONS || {}), ...Object.keys(window.RS_COINS || {})];
+  const propNames = () => ["blockchain", "rede", "rede-central", "internet", "mineracao", "transacao", "chaves", ...HERO_PROPS, ...Object.keys(window.RS_ICONS || {}), ...Object.keys(window.RS_COINS || {})];
 
   /* ---------------- estado ---------------- */
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -269,7 +269,7 @@
           ${inp("label", "Legenda (opcional)")}`;
       case "processo":
         return `${inp("title", "Título do quadro", "Dentro do pastel")}
-          ${inp("base", "Desenho base (domo, pote, barras, linha, corrente ou objeto)", "domo", 'list="dl-props"')}
+          ${inp("base", "Desenho base (blockchain, rede, rede-central, internet, mineracao, transacao, chaves, domo, pote, barras, linha ou qualquer objeto)", "blockchain", 'list="dl-props"')}
           <label class="field"><span>Etapas — uma por linha: palavra dita | ação | texto (ações: rotulo, setas-dentro, setas-fora, calor, numero, rachar, riscar, certo, destacar, trocar, adicionar, encher, esvaziar, subir, descer, moedas, titulo, limpar…)</span>
           <textarea data-k="etapas" rows="5">${esc((sc.etapas || []).map((e) => [e.quando || "", e.faz || "", e.texto ?? e.objeto ?? e.valor ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n"))}</textarea></label>`;
       case "svg-diagram":
@@ -908,6 +908,21 @@
       try { await navigator.clipboard.writeText(promptTxt[f] || await loadPrompt(f)); toast(`Prompt de ${nome} copiado! Cole nas instruções da sua IA.`); }
       catch { window.open(`prompts/${f}`, "_blank"); toast("Não deu para copiar sozinho: abri o texto, selecione tudo e copie.", true); }
     });
+    // biblioteca de ilustrações: busca e copia o nome
+    if (window.RS_BIB) window.RS_BIB.base = "templates/";
+    let libT = 0;
+    async function libSearch() {
+      const box = $("#lib-grid"), qv = $("#lib-q").value.trim();
+      try { if (!window.RS_BIB.catalogo) await window.RS_BIB.prepare({ scenes: [] }); } catch {}
+      const ids = qv ? window.RS_BIB.buscar(qv, 48) : [];
+      if (!qv) { box.innerHTML = `<p class="muted">Digite o que procura.</p>`; return; }
+      if (!ids.length) { box.innerHTML = `<p class="muted">Nada encontrado. Tente outra palavra (em inglês também funciona).</p>`; return; }
+      await window.RS_BIB.carregar(ids).catch(() => {});
+      box.innerHTML = ids.map((id) => `<button type="button" class="lib-it" data-id="${esc(id)}"><svg viewBox="0 0 400 400"><g class="illu-prop">${window.RS_BIB.svg(id) || ""}</g></svg><small>${esc(id.slice(3))}</small></button>`).join("");
+    }
+    $("#btn-lib").onclick = () => { $("#dlg-lib").showModal(); setTimeout(() => $("#lib-q").focus(), 50); libSearch(); };
+    $("#lib-q").oninput = () => { clearTimeout(libT); libT = setTimeout(libSearch, 250); };
+    $("#lib-grid").onclick = (e) => { const b = e.target.closest(".lib-it"); if (b) copyText(b.dataset.id, `Copiado: ${b.dataset.id}. Cole no campo "Objeto".`); };
     $("#btn-clear").onclick = () => { $("#raw-text").value = ""; $("#raw-text").focus(); };
     $("#btn-paste").onclick = async () => {
       try {

@@ -77,7 +77,7 @@
   const RUIM = new Set(["off", "x", "slash", "cancel", "minus", "plus", "dashed", "question", "exclamation", "search", "heart", "star", "dollar", "up", "down", "check", "share", "pause", "pin", "cog", "spark", "bolt", "code", "2", "3", "4"]);
 
   const B = G.RS_BIB = {
-    ready: false, catalogo: null, idx: null, dados: {}, cache: {},
+    ready: false, base: "", catalogo: null, idx: null, dados: {}, cache: {},
     /** id da ilustração mais parecida com o nome (ou null). Precisa do catálogo. */
     resolve(nome) {
       if (!nome) return null;
@@ -143,13 +143,13 @@
     /** Carrega catálogo + só os pedaços com os desenhos que o roteiro usa. Nunca falha (sem biblioteca → objetos da casa). */
     async prepare(job, extra = []) {
       try {
-        if (!this.catalogo) { const c = await getJSON("lib/catalogo.json"); this.catalogo = new Map(c.itens); }
+        if (!this.catalogo) { const c = await getJSON(this.base + "lib/catalogo.json"); this.catalogo = new Map(c.itens); }
         const precisa = new Set();
         for (const n of [...this.nomesDo(job), ...extra]) {
           if (G.RS_ILLU && G.RS_ILLU.hasHouse && G.RS_ILLU.hasHouse(n)) continue;
           const id = this.resolve(n); if (id && !this.dados[id]) precisa.add(this.catalogo.get(id));
         }
-        await Promise.all([...precisa].map(async (k) => Object.assign(this.dados, await getJSON(`lib/s${String(k).padStart(2, "0")}.json`))));
+        await Promise.all([...precisa].map(async (k) => Object.assign(this.dados, await getJSON(`${this.base}lib/s${String(k).padStart(2, "0")}.json`))));
         this.ready = true;
       } catch (e) { console.warn("biblioteca:", e && e.message); }
     },
@@ -163,7 +163,7 @@
       const top = this.resolve(q);
       return [...new Set([top, ...r].filter(Boolean))].slice(0, max);
     },
-    async carregar(ids) { const ks = new Set(ids.filter((id) => !this.dados[id]).map((id) => this.catalogo.get(id))); await Promise.all([...ks].map(async (k) => Object.assign(this.dados, await getJSON(`lib/s${String(k).padStart(2, "0")}.json`)))); },
+    async carregar(ids) { const ks = new Set(ids.filter((id) => !this.dados[id]).map((id) => this.catalogo.get(id))); await Promise.all([...ks].map(async (k) => Object.assign(this.dados, await getJSON(`${this.base}lib/s${String(k).padStart(2, "0")}.json`)))); },
     dic: DIC, norm,
   };
 

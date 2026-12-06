@@ -74,6 +74,15 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
 0. "processo" — DIAGRAMA VIVO (o mais importante para explicar). Campos:
    - "title": até 4 palavras (nome do quadro). "text": 2 a 5 frases (25–70 palavras).
    - "base": o desenho base. Esquemas: "domo" (corte de algo com casca e recheio: pastel, pão, bolha, pneu) · "pote" (recipiente com nível: oferta e procura, poupança, reserva, inflação) · "barras" (comparar 2 a 4 valores; use "valores": [100, 12], "rotulos": ["1994", "Hoje"], "sufixo": "%") · "linha" (gráfico que se desenha; "tendencia": "sobe" | "desce" | "oscila") · "corrente" (blocos encadeados: blockchain). Ou QUALQUER objeto da lista de objetos (cofre, banco, carteira, bitcoin, impressora…).
+   - CENAS DE TECNOLOGIA (desenhos ricos e animados; use SEMPRE que o assunto for cripto, internet ou tecnologia, em vez de um objeto solto):
+     · "blockchain": blocos 3D encadeados; cada bloco mostra o código do anterior na mesma cor. Ações: "adicionar" (novo bloco minerado entra), "adulterar" + "alvo" (índice do bloco: ele fica vermelho e a corrente quebra dali em diante — mostra por que não dá para fraudar), "validar" (check em cada bloco), "minerar", "destacar" + "alvo".
+     · "rede": rede P2P de computadores, celulares e servidores trocando pacotes. Ações: "enviar" (a mensagem se espalha de nó em nó), "desconectar" + "alvo" (um nó cai e a rede segue), "consenso" (todos conferem), "multiplicar" (mais gente entra), "destacar" + "alvo".
+     · "rede-central": tudo passa por um banco/servidor central. Ações: "enviar", "desconectar" (o centro cai e derruba todos — ponto único de falha), "destacar". Ótima para comparar com "rede".
+     · "internet": aparelho → roteador → nuvem → servidor com pacotes viajando. Ações: "enviar" (ida e volta), "criptografar" (cadeado nos pacotes), "desconectar" (conexão cortada), "destacar" + "alvo" (0 aparelho, 1 roteador, 2 nuvem, 3 servidor).
+     · "mineracao": máquina de mineração com ventoinhas e um painel testando códigos. Ações: "calor", "minerar" (acha o código que começa com zeros, sai um bloco dourado e moedas), "multiplicar" (mais máquinas).
+     · "transacao": sua carteira → fila de espera (mempool) → bloco → destino. Ações: "enviar" (vai para a fila), "minerar" (entra no bloco), "validar" (chega confirmada). Sem ações, o caminho anima sozinho.
+     · "chaves": chave privada → chave pública → endereço, só de ida. Ações: "riscar" (mostra que a volta é impossível), "criptografar" (cadeado na privada), "destacar" + "alvo".
+     Nunca use "corrente" com 4 quadrados: "corrente" agora vira "blockchain" automaticamente.
    - "etapas": 3 a 8 passos, NA ORDEM em que a voz fala. Cada um: {"quando": "palavra dita", "faz": "ação", ...}.
      "quando" = 1 a 3 palavras COPIADAS do "text" (de preferência uma palavra que só aparece uma vez).
    - Ações ("faz"):
@@ -91,6 +100,7 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
      · "trocar" + "objeto" (o objeto vira outro: banco → carteira) · "adicionar" + "objeto" + "texto" (2º objeto ao lado com seta: origem → destino)
      · "acao" + "nome" (ação própria do objeto: abrir cofre, imprimir…) · "zoom" (aproxima)
      · "limpar" (apaga setas, rótulos e marcas anteriores: use ao virar de PROBLEMA para SOLUÇÃO)
+     · Ações das cenas de tecnologia (também funcionam nas outras bases, com um efeito parecido): "enviar", "conectar", "desconectar", "minerar", "validar", "consenso", "criptografar", "adulterar"
    - Qualquer etapa aceita "ate": "palavra" (some quando a voz disser essa palavra). Use para o quadro não acumular coisa demais.
    - Regras: no máximo 4 coisas no telão ao mesmo tempo; uma etapa a cada frase ou meia frase; o último passo deve ser o "ahá".
 1. "ilustracao" — objeto ilustrado que FAZ algo enquanto a voz explica. "prop", "action", "title" (até 5 palavras, 1 *destaque*). Opcional: "prop2" + "action2" (origem → destino), "label" (até 5 palavras), "quando" (palavra do "text" em que a ação acontece).
@@ -104,7 +114,16 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
 9. "citacao" — "title": a frase (até 12 palavras, 1 *destaque*), "label": autor e ano. Só citações reais e verificáveis.
 10. "quiz" — "title": pergunta (1 *destaque*), "options": 2 a 4 opções curtas, "answer": índice da certa (0 = primeira). A narração faz a pergunta, dá 2 segundos ("pensa aí…") e depois revela.
 
-## OBJETOS ("prop")
+## BIBLIOTECA DE ILUSTRAÇÕES (mais de 7.000 desenhos)
+Em "prop", "prop2", "base" (objeto) e "objeto" das etapas você pode pedir QUALQUER objeto pelo nome, em português ou inglês: o app acha o desenho mais parecido entre mais de 7.000 (Phosphor, Tabler e Flat Color). Seja ESPECÍFICO, varie os objetos de um vídeo para outro e evite repetir o mesmo objeto no mesmo vídeo.
+Exemplos por assunto (use estes e quaisquer outros):
+- Computação: computador, notebook, celular, tablet, monitor, teclado, servidor, data center, roteador, modem, satelite, antena, wifi, nuvem, banco de dados, chip, processador, placa de video, memoria, disco, pendrive, bateria, tomada, cabo, codigo, terminal, aplicativo, navegador, binario, robo, inteligencia artificial, cerebro, engrenagem, drone, impressora, radar.
+- Segurança: cadeado, chave, senha, impressao digital, biometria, escudo, firewall, hacker, espiao, golpe, phishing, virus, bug, alerta, caveira, cofre, identidade.
+- Cripto e dinheiro: bitcoin, ethereum, moeda, moedas, token, nft, carteira, contrato inteligente, picareta, baleia, ampulheta (escassez), tesoura (halving), banco, corretora, cartao, pix, qr code, codigo de barras, recibo, fatura, imposto, porcentagem, grafico de velas, grafico, alta, queda, cofrinho, dinheiro, dolar, euro, ouro, balanca, calculadora.
+- Mundo e pessoas: globo, mapa, bandeira, governo, lei, juiz, policia, fabrica, empresa, loja, carrinho, casa, predio, pessoa, pessoas, comunidade, estudante, professor, livro, diploma, ideia, alvo, trofeu, medalha, coroa, diamante, foguete, aviao, carro, caminhao, petroleo, gasolina, energia, raio, fogo, sol, lua, relogio, calendario, noticia, megafone.
+Também aceita o nome exato em inglês da biblioteca (ex.: "server", "router", "fingerprint", "graphics-card", "tb:server-bolt", "ph:wallet").
+
+## OBJETOS DA CASA ("prop" com ações próprias)
 Principais (com ações próprias):
 - cofre: abrir, trancar · banco: rachar, tremer, cair · gerente / pessoa: acenar, apontar, negar
 - carteira: abrir, esvaziar · cofrinho: encher, quebrar · cadeado: destrancar, trancar · celular: notificar, pagar
@@ -190,4 +209,4 @@ Escolha o objeto que é a METÁFORA VISUAL da frase (inflação → impressora i
 }
 ```
 
-Antes de responder, confira em silêncio: "format": "16:9" e "theme": "guru"; 450–750 palavras e 25–50 cenas; gancho de até 20 segundos que repete a promessa do título, sem saudação; 4–6 capítulos marcados com "capitulo" na primeira cena de cada um (a introdução sem); cada capítulo fecha com mini-conclusão + ponte; re-gancho a cada 30–45 s; 1 "quiz" no meio; "Resumo" com "step-list"; tela final de ~20 s sem informação importante; 3–6 cenas "processo"; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; textos dentro dos limites do telão; 1 *destaque* por título; nenhum asterisco no "text"; "thumb_text" com 2–4 palavras; "youtube.titulo" sem hashtags e ≤ 70 caracteres; descrição com 5 hashtags na última linha e sem minutos; preço/variação só por token {{moeda:campo}}; props, bases e ações existem nas listas; JSON válido (aspas duplas, sem vírgula sobrando).
+Antes de responder, confira em silêncio: "format": "16:9" e "theme": "guru"; 450–750 palavras e 25–50 cenas; gancho de até 20 segundos que repete a promessa do título, sem saudação; 4–6 capítulos marcados com "capitulo" na primeira cena de cada um (a introdução sem); cada capítulo fecha com mini-conclusão + ponte; re-gancho a cada 30–45 s; 1 "quiz" no meio; "Resumo" com "step-list"; tela final de ~20 s sem informação importante; 3–6 cenas "processo"; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; textos dentro dos limites do telão; 1 *destaque* por título; nenhum asterisco no "text"; "thumb_text" com 2–4 palavras; "youtube.titulo" sem hashtags e ≤ 70 caracteres; descrição com 5 hashtags na última linha e sem minutos; preço/variação só por token {{moeda:campo}}; tema de cripto/internet/tecnologia usa as cenas de tecnologia ou objetos específicos da biblioteca (nada de repetir o mesmo objeto no vídeo); ações existem nas listas; JSON válido (aspas duplas, sem vírgula sobrando).

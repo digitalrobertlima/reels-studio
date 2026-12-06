@@ -1,0 +1,13 @@
+{
+  "title": "Teste: por que o Bitcoin não pode ser fraudado",
+  "format": "9:16", "theme": "guru", "voice": "pt-BR-AntonioNeural", "rate": "+6%", "sfx": "epic", "avatar": "auto", "seed": 77,
+  "scenes": [
+    {"layout": "hook-title", "text": "Dá pra fraudar o Bitcoin? Olha o que acontece.", "title": "Dá pra *fraudar*?", "badge": "Teste"},
+    {"layout": "processo", "title": "A corrente de blocos", "base": "blockchain", "text": "Cada bloco guarda o código do anterior. Quando um novo bloco entra, ele se prende na corrente. Se alguém tenta adulterar um bloco antigo, todos os seguintes quebram. E a rede inteira percebe.",
+     "etapas": [{"quando": "anterior", "faz": "destacar", "alvo": 2}, {"quando": "novo", "faz": "adicionar"}, {"quando": "adulterar", "faz": "adulterar", "alvo": 1}, {"quando": "percebe", "faz": "rotulo", "texto": "Fraude exposta"}]},
+    {"layout": "processo", "title": "Milhares de cópias", "base": "rede", "text": "Essa corrente está em milhares de computadores. A informação se espalha por todos. Se um cai, a rede continua. E todos conferem juntos.",
+     "etapas": [{"quando": "espalha", "faz": "enviar"}, {"quando": "cai", "faz": "desconectar", "alvo": 3}, {"quando": "conferem", "faz": "consenso"}]},
+    {"layout": "ilustracao", "text": "Um hacker teria que vencer o mundo inteiro ao mesmo tempo.", "title": "Hacker contra o *mundo*", "prop": "hacker", "action": "tremer", "prop2": "data center", "action2": "pulsar"},
+    {"layout": "ilustracao", "text": "Por isso a segurança vem da matemática, não de um banco.", "title": "Segurança *matemática*", "prop": "impressao digital", "action": "pulsar", "label": "sem *banco* no meio"}
+  ]
+}

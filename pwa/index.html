@@ -30,9 +30,9 @@
       <div class="card">
         <div class="card-h"><h2>Texto corrido</h2><span class="hint">cole e divida em cenas de ~6s</span></div>
         <textarea id="raw-text" rows="5" placeholder="Cole aqui o roteiro: texto corrido OU o roteiro pronto (JSON) da sua IA roteirista. Use *asteriscos* para destacar palavras."></textarea>
-        <details class="help" id="ia-prompts"><summary>🤖 Instruções da IA roteirista (uma para cada formato)</summary>
+        <details class="help" id="ia-prompts"><summary>🤖 Instruções da IA roteirista · 🎨 biblioteca</summary>
           <p class="muted">Copie e cole nas instruções da sua IA (Projeto no Claude, GPT ou Gem). Use uma IA para cada formato: cada uma é especialista no seu.</p>
-          <div class="row"><button class="btn ghost sm" data-prompt="prompt-shorts.md">📱 Copiar: Shorts</button><button class="btn ghost sm" data-prompt="prompt-video-longo.md">🖥️ Copiar: vídeo longo</button></div>
+          <div class="row"><button class="btn ghost sm" data-prompt="prompt-shorts.md">📱 Copiar: Shorts</button><button class="btn ghost sm" data-prompt="prompt-video-longo.md">🖥️ Copiar: vídeo longo</button><button type="button" class="btn ghost sm" id="btn-lib">🎨 Ver ilustrações</button></div>
         </details>
         <div class="row between"><div class="row"><button class="btn ghost sm" id="btn-paste">📋 Colar</button><button class="btn ghost sm" id="btn-clear">✕ Limpar</button></div><button class="btn ghost" id="btn-split">Dividir em cenas</button></div>
       </div>
@@ -177,6 +177,15 @@
   </nav>
 
   <!-- configurações -->
+  <dialog id="dlg-lib">
+    <form method="dialog" class="sheet">
+      <h2>🎨 Biblioteca de ilustrações</h2>
+      <p class="muted">Mais de 7.000 desenhos. Busque em português ou inglês e toque num desenho para copiar o nome. Cole no campo "Objeto" de uma cena, ou peça à IA pelo mesmo nome.</p>
+      <input id="lib-q" class="input" placeholder="Ex.: servidor, satélite, impressão digital, baleia" autocomplete="off">
+      <div id="lib-grid" class="lib-grid"></div>
+      <div class="row end"><button type="submit" class="btn ghost" value="close">Fechar</button></div>
+    </form>
+  </dialog>
   <dialog id="dlg-queue">
     <form method="dialog" class="sheet">
       <h2>Fila de produção</h2>
@@ -260,6 +269,7 @@
   <div class="toast" id="toast" role="status"></div>
 
   <script src="templates/icons-data.js"></script>
+  <script src="templates/biblioteca.js"></script>
   <script src="preview-engine.js"></script>
   <script src="publicacao.js"></script>
   <script src="app.js"></script>
