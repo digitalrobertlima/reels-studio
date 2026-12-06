@@ -759,7 +759,10 @@ mark.hl.static {
 [data-theme="guru"] mark.hl.static { background: var(--hl-brush) center / 100% 100% no-repeat; color: var(--hl-fg); padding: 0 .16em; }
 [data-theme="guru"] .badge { background: #141414; border: 3px solid #F2C40F; color: #F2C40F; font-family: "Caveat", "Fraunces", cursive; font-size: 46px; font-weight: 700; letter-spacing: 0; text-transform: none; transform: rotate(-3deg); padding: 6px 26px 10px; }
 [data-theme="guru"] .badge .dot { display: none; }
-[data-theme="guru"] .lede, [data-theme="guru"] .label, [data-theme="guru"] .q-by, [data-theme="guru"] .kicker { font-family: "Caveat", "Fraunces", cursive; font-weight: 700; font-size: 1.25em; color: var(--fg); letter-spacing: 0; text-transform: none; }
+[data-theme="guru"] .lede, [data-theme="guru"] .label, [data-theme="guru"] .q-by, [data-theme="guru"] .kicker { font-family: "Caveat", "Fraunces", cursive; font-weight: 700; color: var(--fg); letter-spacing: 0; text-transform: none; }
+/* tamanhos explícitos (antes era 1.25em do corpo = 20px: legendas das cenas ficavam minúsculas) */
+[data-theme="guru"] .lede { font-size: 54px; } [data-theme="guru"] .label { font-size: 60px; line-height: 1.12; }
+[data-theme="guru"] .q-by { font-size: 46px; } [data-theme="guru"] .kicker { font-size: 40px; }
 [data-theme="guru"] .rule { width: 100%; height: 8px; border-radius: 4px; background: #F2C40F; box-shadow: 0 0 0 2px #141414; }
 [data-theme="guru"] .card, [data-theme="guru"] .node, [data-theme="guru"] .qo, [data-theme="guru"] .step { background: var(--card); border: 4px solid #141414; box-shadow: 9px 10px 0 #141414; }
 [data-theme="guru"][data-tone="dark"] .card, [data-theme="guru"][data-tone="dark"] .node, [data-theme="guru"][data-tone="dark"] .qo, [data-theme="guru"][data-tone="dark"] .step { border-color: #F2C40F; box-shadow: 9px 10px 0 #F2C40F; }
@@ -885,3 +888,56 @@ mark.hl.static {
 #stage.has-avatar .hk-img, #stage.has-avatar .ill-img { width: 520px; }
 .ill-img { opacity: 1; }
 [data-theme="caderno"] .hk-img, [data-theme="caderno"] .ill-img { box-shadow: 0 6px 0 rgba(58,42,32,.12); background: #FBF7EE; }
+
+/* =====================================================================
+   ESTÚDIO 16:9 (vídeos longos, 1920×1080): cenário + telão + Guru 3D andando
+   ===================================================================== */
+html.wide, html.wide body { width: 1920px; height: 1080px; }
+#stage.wide {
+  width: 1920px; height: 1080px;
+  --studio-wall: #141016; --studio-wall2: #221b24; --studio-floor: #1b1619; --studio-floor2: #08070a; --studio-line: rgba(255,255,255,.05);
+  --telao-bg: var(--bg);
+}
+#stage.wide[data-theme="guru"] { --studio-wall: #1c120c; --studio-wall2: #2e1d12; --studio-floor: #24170f; --studio-floor2: #0b0705; --telao-bg: #FFF8E6; }
+#stage.wide[data-theme="caderno"] { --studio-wall: #2a241d; --studio-wall2: #3a3128; --studio-floor: #2c251e; --studio-floor2: #120f0c; }
+#stage.wide[data-theme="crypto-epic"] { --studio-wall: #120c05; --studio-wall2: #22160a; }
+#stage.wide .studio-set { position: absolute; inset: 0; }
+#stage.wide .bg > :not(.studio-set):not(.bg-veil) { display: none !important; }
+#stage.wide .bg::before, #stage.wide .bg::after { display: none !important; }
+#stage.wide .bg-veil { z-index: 1; }
+
+.telao { position: absolute; left: 0; top: 0; width: 880px; height: 880px; z-index: 4; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 34px 90px rgba(0,0,0,.6), 0 0 0 4px var(--accent), 0 0 60px color-mix(in srgb, var(--accent) 35%, transparent); }
+.telao-bg { position: absolute; inset: 0; background: var(--telao-bg); }
+.telao-glass { position: absolute; inset: 0; pointer-events: none; z-index: 3; background: linear-gradient(140deg, rgba(255,255,255,.10), rgba(255,255,255,0) 38%); }
+#stage.wide #scenes { position: absolute; inset: auto; left: 0; top: 0; width: 1080px; height: 1080px; transform: scale(.814815); transform-origin: 0 0; z-index: 2; }
+#stage.wide .scene { left: 64px; right: 64px; top: 64px; bottom: 64px; }
+#stage.wide.no-subs .scene { bottom: 64px; }
+
+#stage.wide .hud { top: 22px; left: 44px; right: 44px; z-index: 9; }
+#stage.wide .progress, #stage.wide .counter { display: none; }
+#stage.wide .hud-row { margin-top: 0; font: 600 20px/1 var(--font-mono); letter-spacing: .12em; color: rgba(255,255,255,.62); }
+.chap-label { color: rgba(255,255,255,.85); }
+
+#stage.wide .subs { left: 220px; right: 220px; bottom: 16px; height: 100px; z-index: 9; transform: none; }
+#stage.wide .sub-line { font: 800 40px/1.16 var(--font-body); max-width: 1380px; padding: 10px 26px; background: rgba(8,8,10,.82); color: #fff; border: 0; border-radius: 14px; text-transform: none; letter-spacing: 0; box-shadow: none; }
+
+.chap-card { position: absolute; left: 0; top: 0; width: 800px; z-index: 8; opacity: 0; pointer-events: none; transform-origin: 50% 0;
+  display: flex; flex-direction: column; gap: 6px; padding: 20px 34px 24px; border-radius: 18px;
+  background: var(--accent); color: #111; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.chap-card .cc-n { font: 700 22px/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+.chap-card .cc-t { font: 800 46px/1.06 var(--font-head); letter-spacing: -.02em; }
+
+/* Guru 2D (se o 3D falhar) fica no lado esquerdo do palco */
+#stage.wide .avatar { left: 200px; top: 420px; z-index: 7; }
+
+/* miniatura do YouTube (modo 16:9) */
+#stage.thumb-mode .telao, #stage.thumb-mode .subs, #stage.thumb-mode .hud, #stage.thumb-mode .chap-card, #stage.thumb-mode .studio-set .st-cone { display: none !important; }
+.thumb-layer { position: absolute; inset: 0; z-index: 3; background: radial-gradient(circle at 30% 55%, var(--accent2) 0%, var(--accent) 55%, #120c08 140%); overflow: hidden; }
+#stage[data-theme="guru"] .thumb-layer { background: radial-gradient(circle at 28% 55%, #FFD23F 0%, #F08A1C 48%, #7A2E0B 120%); }
+.th-rays { position: absolute; inset: 0; fill: rgba(255,255,255,.10); }
+.th-text { position: absolute; left: 930px; top: 60px; width: 940px; height: 960px; display: flex; align-items: center;
+  font: 900 200px/0.98 var(--font-body); letter-spacing: -.03em; text-transform: uppercase; color: #fff; }
+.th-text span { display: block; width: 100%; -webkit-text-stroke: 12px #111; paint-order: stroke fill; text-shadow: 0 16px 0 rgba(0,0,0,.35); overflow-wrap: normal; word-break: keep-all; }
+.th-text mark { background: none; color: #FFE14D; }
+#stage[data-theme="guru"] .th-text mark { color: #FFE14D; }

@@ -610,6 +610,7 @@
         const ends = d.etapas.map((e, i) => { if (!e.ate) return null; const t = ctx.wordAt(e.ate, times[i] + 1); return t == null ? null : Math.max(times[i] + 500, t - 90); });
         d.layout(times, ctx, ends);
         cues = d.cues();
+        this.fx = d.etapas.map((e, i) => ({ at: times[i], faz: e.faz })); // instantes das ações (para os efeitos sonoros)
       },
       update(ts) { this.cues = cues; d.update(ts); },
     };
@@ -677,6 +678,11 @@
     const theme = THEME_MOTION[job.theme] ? job.theme : "brutalist-tech";
     stage.dataset.theme = theme;
     stage.classList.toggle("no-subs", job.subtitles === false);
+    // 16:9 = estúdio (vídeo longo): palco 1920x1080, cenas no telão, Guru 3D andando pelo cenário
+    const wide = (S.wide = job.format === "16:9");
+    document.documentElement.classList.toggle("wide", wide);
+    stage.classList.toggle("wide", wide);
+    if (window.RS_STUDIO) { if (wide) window.RS_STUDIO.mount(stage); else window.RS_STUDIO.unmount(stage); }
     const m = THEME_MOTION[theme];
     stage.querySelector(".handle").textContent = job.handle || "";
     const root = document.getElementById("scenes");
@@ -685,19 +691,22 @@
     // apresentador (Nino/Nina) — escolhido pela voz quando "auto"; montado antes das cenas (o layout encolhe)
     const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
     // Guru 3D (modelo GLB) só no modo 💎 máxima qualidade; "auto" no estilo Guru usa o 3D quando o modo é 💎. Se não carregar → Guru 2D.
-    const want3d = (job.avatar === "guru3d" || (job.avatar === "auto" && theme === "guru")) && job.quality === "max";
+    const want3d = wide ? ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar) && job.quality !== "fast"
+      : (job.avatar === "guru3d" || (job.avatar === "auto" && theme === "guru")) && job.quality === "max";
     let g3 = false;
-    if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage); } catch (_) { g3 = false; } }
+    if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
     const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? (theme === "caderno" ? null : theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
     if (window.RS_AVATAR) { if (av && !g3) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
-    if (g3) stage.classList.add("has-avatar");
+    if (g3 && !wide) stage.classList.add("has-avatar");
+    if (wide) stage.classList.remove("has-avatar"); // no estúdio o apresentador não divide a área das cenas
     S.avatar = !!((av && window.RS_AVATAR) || g3);
     S.avatar3d = g3;
     S.pointPlan = null;
     // estilo Guru: 2.800 cenários (fundo × motivo × moldura × posição); cada cena recebe um diferente
     S.guruPlan = null;
+    if (wide && theme === "guru") stage.dataset.tone = "light"; // telão claro no estilo Guru
     if (window.RS_GURU) {
-      if (theme === "guru") {
+      if (theme === "guru" && !wide) {
         window.RS_GURU.mount(stage);
         const rg = rngFrom(`${job.id || "job"}:guru:${job.seed || 0}`), N = window.RS_GURU.count, used = new Set();
         let prevB = -1;
@@ -720,7 +729,7 @@
         || (sc0.layout === "step-list" && !(sc0.steps || []).length) || (sc0.layout === "svg-diagram" && !(sc0.nodes || []).length) || (sc0.layout === "citacao" && !sc0.title);
       if (incomplete) { sc0.layout = "hook-title"; sc0.title = sc0.title || String(sc0.text).split(/(?<=[?.!])\s/)[0].slice(0, 70); }
       const lay = sc0.layout || "hook-title";
-      const pool = theme === "guru" && lay === "hook-title" ? ["pena", "pena", "center", "left", "bottom", "giant"] : (COMP[lay] || ["plain"]);
+      const pool = wide && lay === "big-stat" ? ["center"] : theme === "guru" && lay === "hook-title" ? ["pena", "pena", "center", "left", "bottom", "giant"] : (COMP[lay] || ["plain"]);
       const sc = { ...sc0, __var: sc0.variant || pick(pool) };
       let tr = pick(TRANS); if (tr === prevT) tr = pick(TRANS); prevT = tr;
       const calm = theme === "caderno" || lay === "processo";
@@ -759,9 +768,22 @@
     const set2d = shuffle(pool2d.length).slice(0, Math.min(3, pool2d.length)).map((i) => pool2d[i]);
     S.bg2d = S.scenes.map((_, i) => set2d[i % set2d.length]);
     // ⚡ modo rápido: sem 3D (os temas caem no fundo 2D próprio, que renderiza muito mais rápido)
-    const gl = job.quality !== "fast" && !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [], quality: job.quality }));
+    const gl = !wide && job.quality !== "fast" && !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [], quality: job.quality }));
     if (!gl && window.__gl) window.__gl.setup("none");
     stage.classList.toggle("gl-on", gl);
+    // estúdio: marcação de palco do Guru (onde fica, quando anda) e capítulos
+    if (wide && window.RS_STUDIO) {
+      let chap = 0;
+      const list = S.scenes.map((x, i) => {
+        const cap = String((job.scenes[i] || {}).capitulo || "").trim();
+        if (cap) chap++;
+        return { vs: x.w.vs, ve: x.w.ve, as: x.ctx.as, layout: x.el.dataset.layout, chapter: chap, chapterTitle: cap, chapterStart: !!cap };
+      });
+      // o título de capítulo vale até o próximo
+      let lastT = "";
+      list.forEach((x) => { if (x.chapterTitle) lastT = x.chapterTitle; else x.chapterTitle = lastT; });
+      window.RS_STUDIO.plan(list, S.tl.total_ms);
+    }
     S.subs = stage.querySelector(".sub-line");
     S.lastSub = null;
     S.ready = true;
@@ -812,8 +834,9 @@
       rs.setProperty("--bgfade", ((chgIn ? clamp(cts / 420) : 1) * (chgOut ? clamp((cur.ctx.dur - cts) / 280) : 1)).toFixed(3));
     }
     if (cur && S.bg2d && stage.dataset.bg !== S.bg2d[idx]) stage.dataset.bg = S.bg2d[idx];
+    if (S.wide && window.RS_STUDIO) { S.st = window.RS_STUDIO.at(t); window.RS_STUDIO.update(t, S.st); }
     if (cur && S.guruPlan) { const tone = window.RS_GURU.apply(S.guruPlan[idx]); if (stage.dataset.tone !== tone) stage.dataset.tone = tone; window.RS_GURU.update(t); }
-    else if (stage.dataset.tone) delete stage.dataset.tone;
+    else if (stage.dataset.tone && !(S.wide && S.job.theme === "guru")) delete stage.dataset.tone;
     if (window.__gl) window.__gl.render(t);
 
     stage.querySelector(".progress i").style.transform = `scaleX(${clamp(t / total).toFixed(5)})`;
@@ -850,20 +873,28 @@
       else { const inSp = lts >= ctx.as && lts <= ctx.ae; amp = inSp ? clamp(0.55 + 0.45 * Math.sin(t * 0.031) * Math.sin(t * 0.0137 + 1.3)) : 0; }
       const speaking = lts >= ctx.as - 100 && lts <= ctx.ae + 150 ? 1 : 0;
       let gesture = "explain", gw = 0, target = null;
-      if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
+      if (S.wide) {
+        // estúdio: acena ao chegar (depois de entrar andando) e no fim do vídeo
+        const arrive = 1900, end = S.tl.total_ms;
+        if (t < arrive + 2200) { gesture = "wave"; gw = E.out3(seg(t, arrive, arrive + 450)) * (1 - E.out3(seg(t, arrive + 1700, arrive + 2200))); }
+        else if (t > end - 2600) { gesture = "wave"; gw = E.out3(seg(t, end - 2600, end - 2150)) * (1 - E.out3(seg(t, end - 500, end))); }
+      } else if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
       // aponta com parcimônia: 1 vez por cena, só em cenas visuais, e alternando as cenas (senão vira "mão levantada" o tempo todo)
-      const POINTY = { ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
-      if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (k++ % 2 === 0) : false); }
+      const POINTY = S.wide ? { ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
+      if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (S.wide || k++ % 2 === 0) : false); }
       const cues = S.pointPlan[idx] ? (cur.cues || []).slice(0, 1) : [];
       for (const c of cues) {
         const w = E.out3(seg(lts, c.at - 300, c.at + 150)) * (1 - E.out3(seg(lts, c.at + 1100, c.at + 1500)));
         if (w > gw && c.el) {
           gw = w; gesture = "point";
-          const r = c.el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1080;
+          const r = c.el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / (S.wide ? 1920 : 1080);
           target = { x: (r.left + r.width * 0.5 - sr.left) / k, y: (r.top + r.height * 0.5 - sr.top) / k };
         }
       }
-      (S.avatar3d ? window.__guru3d : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target });
+      // não aponta enquanto anda
+      if (S.wide && S.st && S.st.walk > 0.05 && gesture === "point") gw *= 1 - clamp(S.st.walk * 2);
+      const pos = S.wide && S.st ? { x: S.st.x, walk: S.st.walk, phase: S.st.phase, yaw: S.st.yaw + (gesture === "point" ? S.st.toward * 24 * gw : 0) } : {};
+      (S.avatar3d ? window.__guru3d : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos });
     }
 
     // Legendas sincronizadas com a janela de fala
@@ -881,7 +912,43 @@
     }
   }
 
+  /* metadados para a mixagem de som do vídeo longo: passos do Guru, capítulos, telão deslizando, ações dos diagramas */
+  function meta() {
+    const m = { steps: [], chapters: [], screenMoves: [], cues: [] };
+    if (S.wide && window.RS_STUDIO) Object.assign(m, window.RS_STUDIO.meta());
+    S.scenes.forEach((s) => (s.fx || []).forEach((c) => m.cues.push({ t: Math.round(s.w.vs + c.at), faz: c.faz })));
+    return m;
+  }
+
+  /* miniatura do YouTube (só 16:9): fundo forte, título curto gigante, Guru grande apontando */
+  async function thumb(o) {
+    if (!S.wide || !S.ready) return false;
+    const stage = S.stage;
+    let txt = String(o.title || S.job.title || "").replace(/#\S+/g, "").replace(/\s+/g, " ").trim();
+    let words = txt.split(" ").filter(Boolean);
+    if (words.length > 5) words = words.slice(0, 5);
+    if (!/\*/.test(words.join(" "))) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${(words[k].match(/[?!.,]+$/) || [""])[0]}`; }
+    const html = words.join(" ").replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
+    stage.querySelector(".thumb-layer")?.remove();
+    const rays = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2, b = a + Math.PI / 20, r = 2400, cx = 560, cy = 560; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
+    stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer"><svg class="th-rays" viewBox="0 0 1920 1080" width="1920" height="1080">${rays}</svg><div class="th-text"><span>${html}</span></div></div>`);
+    stage.classList.add("thumb-mode");
+    const box = stage.querySelector(".th-text"), el = box.querySelector("span");
+    // título o maior possível em até 3 linhas, sem quebrar palavra
+    let fs = 200; box.style.fontSize = fs + "px";
+    const longest = Math.max(...words.map((w) => w.replace(/\*/g, "").length));
+    while ((el.offsetHeight > 820 || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > 80) { fs -= 6; box.style.fontSize = fs + "px"; }
+    void longest;
+    const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1920;
+    const target = { x: (r.left - sr.left) / k + 40, y: (r.top - sr.top) / k + r.height / k * 0.45 };
+    if (S.avatar3d) window.__guru3d.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target, x: 500, walk: 0, phase: 0, yaw: 26, scale: 1.18 });
+    await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    return true;
+  }
+
   window.__load = load;
+  window.__meta = meta;
+  window.__thumb = thumb;
   window.__seekTo = seekTo;
   window.__estimateTimeline = estimateTimeline;
   window.__ready = () => S.ready;

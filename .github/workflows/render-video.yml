@@ -32,6 +32,7 @@ env:
   PIPER_VOICE: pt_BR-faber-medium
   PIPER_VOICES_DIR: ${{ github.workspace }}/.piper-voices
   RENDERS_DIR: ${{ github.workspace }}/.renders-out
+  RELEASE_TAG: videos
 
 jobs:
   plan:
@@ -40,6 +41,10 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
+      long: ${{ steps.plan.outputs.long }}
+      long_count: ${{ steps.plan.outputs.long_count }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      total: ${{ steps.plan.outputs.total }}
     steps:
       - uses: actions/checkout@v4
       - name: Índice atual (branch renders)
@@ -54,7 +59,7 @@ jobs:
 
   render:
     needs: plan
-    if: needs.plan.outputs.count != '0'
+    if: needs.plan.outputs.count != '0' && needs.plan.outputs.count != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -130,9 +135,151 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  # ---------------- VÍDEO LONGO (16:9): preparar → pedaços em paralelo → montar ----------------
+  prep:
+    needs: plan
+    if: needs.plan.outputs.long_count != '0' && needs.plan.outputs.long_count != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.long) }}
+    name: preparar ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FFmpeg + TTS
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet "edge-tts>=7.3.0" "piper-tts>=1.3.0"
+      - name: Cache do modelo Piper
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PIPER_VOICES_DIR }}
+          key: piper-${{ env.PIPER_VOICE }}-v1
+      - name: Baixar voz Piper pt_BR (fallback offline)
+        run: |
+          mkdir -p "$PIPER_VOICES_DIR"
+          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
+          for f in "$PIPER_VOICE.onnx" "$PIPER_VOICE.onnx.json"; do
+            [ -s "$PIPER_VOICES_DIR/$f" ] || curl -fsSL --retry 3 -o "$PIPER_VOICES_DIR/$f" "$base/$f" || echo "aviso: não baixou $f"
+          done
+      - name: Narração, dados ao vivo e imagens
+        env:
+          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: node renderer/run-jobs.mjs --prepare "${{ matrix.id }}" --jobs jobs --out "$GITHUB_WORKSPACE/prep/${{ matrix.id }}" --engine "$TTS_ENGINE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p-${{ matrix.id }}
+          path: prep/${{ matrix.id }}
+          retention-days: 1
+
+  chunk:
+    needs: [plan, prep]
+    if: always() && needs.prep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        c: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    name: pedaço ${{ matrix.c.k }} de ${{ matrix.c.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: FFmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Dependências do renderer (Playwright + fontes)
+        working-directory: renderer
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: p-${{ matrix.c.id }}
+          path: prep/${{ matrix.c.id }}
+      - name: Renderizar o pedaço
+        run: node renderer/run-jobs.mjs --chunk "${{ matrix.c.id }}" --k ${{ matrix.c.k }} --n ${{ matrix.c.n }} --prep "$GITHUB_WORKSPACE/prep/${{ matrix.c.id }}" --out "seg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-${{ matrix.c.id }}-${{ matrix.c.k }}
+          path: seg/
+          retention-days: 1
+          if-no-files-found: ignore
+
+  assemble:
+    needs: [plan, prep, chunk]
+    if: always() && needs.prep.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.long) }}
+    name: montar ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: FFmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Dependências (só Node, sem navegador)
+        working-directory: renderer
+        run: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund
+      - name: Cache das trilhas livres
+        uses: actions/cache@v4
+        with:
+          path: renderer/assets/music
+          key: music-v2-${{ hashFiles('renderer/scripts/fetch-music.mjs') }}
+      - name: Baixar trilhas livres (Openverse, CC0/domínio público)
+        run: node renderer/scripts/fetch-music.mjs --per-mood 2
+      - uses: actions/download-artifact@v4
+        with:
+          name: p-${{ matrix.id }}
+          path: prep/${{ matrix.id }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c-${{ matrix.id }}-*
+          path: segs
+          merge-multiple: true
+      - name: Juntar pedaços e mixar o áudio
+        run: |
+          n=$(echo '${{ needs.plan.outputs.chunks }}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{console.log(JSON.parse(s).filter(c=>c.id===process.argv[1]).length)})' "${{ matrix.id }}")
+          node renderer/run-jobs.mjs --assemble "${{ matrix.id }}" --n "$n" --prep "$GITHUB_WORKSPACE/prep/${{ matrix.id }}" --segs segs --out "art/${{ matrix.id }}"
+      - name: Guardar o vídeo nas Releases do GitHub (arquivos de até 2 GB)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          f="art/${{ matrix.id }}/${{ matrix.id }}.mp4"
+          if [ -f "$f" ]; then
+            gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "Vídeos longos (Reels Studio)" --notes "Vídeos 16:9 gerados automaticamente. Cada arquivo é um vídeo pronto para o YouTube."
+            extra=""; [ -f "art/${{ matrix.id }}/${{ matrix.id }}_yt.jpg" ] && extra="art/${{ matrix.id }}/${{ matrix.id }}_yt.jpg"
+            gh release upload "$RELEASE_TAG" "$f" $extra --clobber
+            rm -f "$f"   # o mp4 grande não vai para a branch renders (limite de 100 MB por arquivo)
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ matrix.id }}
+          path: art/
+          retention-days: 1
+
   collect:
-    needs: [plan, render]
-    if: always() && needs.plan.outputs.count != '0'
+    needs: [plan, render, assemble]
+    if: always() && needs.plan.outputs.total != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:

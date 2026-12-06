@@ -38,7 +38,8 @@ export function sanitizeJob(raw, fallbackId) {
   const clip = (s, n) => String(s ?? "").slice(0, n);
   const id = /^job_[A-Za-z0-9_-]{1,60}$/.test(raw.id || "") ? raw.id : fallbackId;
   if (!/^job_[A-Za-z0-9_-]{1,60}$/.test(id)) throw new Error(`id de job inválido: ${id}`);
-  const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).slice(0, 14).map((s) => {
+  const wide = raw.format === "16:9";
+  const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).slice(0, wide ? 80 : 14).map((s) => {
     const sc = { ...s };
     sc.text = clip(s.text, s.layout === "processo" ? 900 : 600);
     sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
@@ -58,6 +59,7 @@ export function sanitizeJob(raw, fallbackId) {
       ...(e.lado ? { lado: clip(e.lado, 10) } : {}), ...(e.nome ? { nome: clip(e.nome, 20) } : {}), ...(e.em != null ? { em: Math.max(0, Math.min(1, Number(e.em) || 0)) } : {}), ...(e.alvo != null ? { alvo: Number(e.alvo) | 0 } : {}),
     }));
     for (const k of ["base", "tendencia", "sufixo", "quando"]) if (k in sc) sc[k] = clip(sc[k], 60);
+    if (wide && s.capitulo) sc.capitulo = clip(s.capitulo, 60); else delete sc.capitulo;
     if (Array.isArray(s.valores)) sc.valores = s.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
     if (Array.isArray(s.rotulos)) sc.rotulos = s.rotulos.slice(0, 4).map((x) => clip(x, 24));
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
@@ -70,6 +72,8 @@ export function sanitizeJob(raw, fallbackId) {
     theme: THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
     voice: VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
     avancado: raw.avancado === true,
+    format: wide ? "16:9" : "9:16",
+    thumb_text: clip(raw.thumb_text || raw.miniatura, 60) || undefined,
     youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,
     voice_style: clip(raw.voice_style, 300),
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
@@ -185,11 +189,11 @@ function prune(index, dir) {
   const failed = index.items.filter((i) => i.status === "failed").sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
   const keep = new Set([...done.slice(0, KEEP), ...failed.slice(0, 20)]);
   for (const it of done.slice(KEEP)) {
-    for (const f of [it.video, it.thumb]) if (f) rmSync(join(dir, basename(f)), { force: true });
+    for (const f of [it.video, it.thumb, it.thumb_yt]) if (f) rmSync(join(dir, basename(f)), { force: true });
     log(`removido (limite ${KEEP}): ${it.id}`);
   }
   // remove arquivos órfãos
-  const valid = new Set([...keep].flatMap((i) => [i.video, i.thumb].filter(Boolean).map((f) => basename(f))));
+  const valid = new Set([...keep].flatMap((i) => [i.video, i.thumb, i.thumb_yt].filter(Boolean).map((f) => basename(f))));
   for (const f of readdirSync(dir)) if (/\.(mp4|jpg)$/.test(f) && !valid.has(f)) rmSync(join(dir, f), { force: true });
   index.items = [...keep].sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
 }
@@ -235,7 +239,7 @@ function mergeEntries(entries, rendersDir, fileDirOf) {
   const summary = [];
   for (const { entry: e, dir } of entries) {
     if (e.status === "done") {
-      for (const f of [e.video, e.thumb]) copyFileSync(join(dir, f), join(rendersDir, f));
+      for (const f of [e.video, e.thumb, e.thumb_yt]) if (f && existsSync(join(dir, f))) copyFileSync(join(dir, f), join(rendersDir, f));
       summary.push(`| ${e.id} | ✅ | ${e.duration_s}s | ${e.engine} · ${e.render_seconds}s de render |`);
     } else summary.push(`| ${e.id} | ❌ | — | ${String(e.error).slice(0, 80).replace(/\|/g, "/")} |`);
     index.items = index.items.filter((i) => i.id !== e.id);
@@ -251,12 +255,126 @@ function mergeEntries(entries, rendersDir, fileDirOf) {
 }
 
 // --plan: lista os pendentes para a matriz do GitHub Actions (um job paralelo por vídeo)
+// Vídeo longo (16:9): estima a duração pelas palavras e divide em pedaços de ~40 s (cada pedaço = 1 máquina)
+export function chunkCount(raw) {
+  const words = (raw.scenes || []).reduce((n, s) => n + String(s.text || "").split(/\s+/).filter(Boolean).length, 0);
+  const secs = words / 2.6 + (raw.scenes || []).length * 0.3;
+  return Math.max(1, Math.min(12, Math.ceil(secs / 40)));
+}
 function planMode(a) {
   const max = Number(a.max || process.env.MAX_PARALLEL || 20);
-  const ids = pendingJobs(resolve(a.jobs || "jobs"), resolve(a.renders)).slice(0, max).map((p) => p.id);
-  log(`${ids.length} job(s) para renderizar em paralelo:`, ids.join(", "));
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify(ids)}\ncount=${ids.length}\n`);
-  else console.log(JSON.stringify(ids));
+  const pend = pendingJobs(resolve(a.jobs || "jobs"), resolve(a.renders)).slice(0, max);
+  const shorts = [], longs = [], chunks = [];
+  for (const p of pend) {
+    let raw = {}; try { raw = JSON.parse(readFileSync(p.file, "utf8")); } catch {}
+    if (raw.format === "16:9") { const n = chunkCount(raw); longs.push(p.id); for (let k = 0; k < n; k++) chunks.push({ id: p.id, k, n }); }
+    else shorts.push(p.id);
+  }
+  log(`${shorts.length} Short(s) e ${longs.length} vídeo(s) longo(s) (${chunks.length} pedaços) para renderizar em paralelo`);
+  // listas vazias viram um item fictício: o GitHub recusa matriz vazia mesmo em job que não vai rodar (os jobs checam os contadores)
+  const or = (arr, dummy) => JSON.stringify(arr.length ? arr : [dummy]);
+  const out = `matrix=${or(shorts, "_none")}\ncount=${shorts.length}\nlong=${or(longs, "_none")}\nlong_count=${longs.length}\nchunks=${or(chunks.slice(0, 250), { id: "_none", k: 0, n: 1 })}\ntotal=${shorts.length + longs.length}\n`;
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, out);
+  else console.log(out);
+}
+
+/* ---------------- vídeo longo: preparar → pedaços em paralelo → montar ---------------- */
+const RELEASE_TAG = process.env.RELEASE_TAG || "videos";
+function loadJob(a, id) {
+  if (!/^job_[A-Za-z0-9_-]{1,60}$/.test(id)) throw new Error(`id inválido: ${id}`);
+  const job = sanitizeJob(JSON.parse(readFileSync(join(resolve(a.jobs || "jobs"), `${id}.json`), "utf8")), id);
+  job.id = id;
+  return job;
+}
+// --prepare <id>: dados ao vivo, imagens e narração (uma vez só); o resultado vai para todas as máquinas dos pedaços
+async function prepMode(a) {
+  const id = String(a.prepare), out = resolve(a.out);
+  mkdirSync(out, { recursive: true });
+  try {
+    const job = loadJob(a, id);
+    log(`▶ preparando ${id} — "${job.title}" (${job.scenes.length} cenas, 16:9)`);
+    await resolveLive(job, { log });
+    await genImages(job, out);
+    const jobPath = join(out, "job.json");
+    writeFileSync(jobPath, JSON.stringify(job, null, 2));
+    const ttsArgs = [join(HERE, "tts_engine.py"), jobPath, out];
+    if (a.engine) ttsArgs.push("--engine", a.engine);
+    sh(process.env.PYTHON || "python3", ttsArgs, "narração (TTS)");
+    const tl = JSON.parse(readFileSync(join(out, "timeline.json"), "utf8"));
+    log(`narração pronta: ${(tl.total_ms / 1000).toFixed(1)} s`);
+  } catch (e) {
+    console.error(e);
+    writeFileSync(join(out, "error.txt"), String(e.message || e).slice(0, 400));
+  }
+}
+// --chunk <id> --k K --n N --prep <dir>: renderiza só a imagem do pedaço K (o pedaço 0 também faz a miniatura e os metadados)
+async function chunkMode(a) {
+  const prep = resolve(a.prep), out = resolve(a.out), k = Number(a.k), n = Number(a.n);
+  mkdirSync(out, { recursive: true });
+  if (existsSync(join(prep, "error.txt"))) { log("preparo falhou; pedaço não renderizado"); return; }
+  const { captureRange } = await import("./capture.js");
+  await captureRange({ job: join(prep, "job.json"), timeline: join(prep, "timeline.json"), out: join(out, `seg_${String(k).padStart(2, "0")}.mp4`), k, n,
+    meta: k === 0 ? join(out, "meta.json") : null, thumb: k === 0 ? join(out, "thumb_yt.jpg") : null });
+}
+const hms = (ms) => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? `${h}:${String(m).padStart(2, "0")}` : `${String(m).padStart(2, "0")}`) + `:${String(x).padStart(2, "0")}`; };
+/** Capítulos do YouTube: 00:00 primeiro, ao menos 3, cada um com 10 s ou mais. */
+export function youtubeChapters(chapters, totalMs, introTitle = "Introdução") {
+  const list = [...chapters].sort((x, y) => x.t - y.t).map((c) => ({ t: c.t, title: c.title }));
+  if (!list.length) return "";
+  if (list[0].t > 2000) list.unshift({ t: 0, title: introTitle }); else list[0].t = 0;
+  const ok = list.filter((c, i) => (list[i + 1] ? list[i + 1].t : totalMs) - c.t >= 10000);
+  if (ok.length < 3) return "";
+  ok[0].t = 0;
+  return ok.map((c) => `${hms(c.t)} ${c.title}`).join("\n");
+}
+// --assemble <id> --prep <dir> --segs <dir>: junta os pedaços, mixa o áudio, escreve a descrição com capítulos
+async function assembleMode(a) {
+  const id = String(a.assemble), prep = resolve(a.prep), segs = resolve(a.segs), outDir = resolve(a.out);
+  mkdirSync(outDir, { recursive: true });
+  const started = Date.now();
+  let entry, job;
+  try {
+    if (existsSync(join(prep, "error.txt"))) throw new Error(readFileSync(join(prep, "error.txt"), "utf8"));
+    job = JSON.parse(readFileSync(join(prep, "job.json"), "utf8"));
+    const files = readdirSync(segs).filter((f) => /^seg_\d+\.mp4$/.test(f)).sort();
+    const n = Number(a.n || files.length);
+    if (files.length !== n) throw new Error(`faltam pedaços: ${files.length}/${n} chegaram`);
+    const { finalize } = await import("./capture.js");
+    const video = join(outDir, `${id}.mp4`);
+    const meta = join(segs, "meta.json");
+    const r = await finalize({ job: join(prep, "job.json"), timeline: join(prep, "timeline.json"), audio: join(prep, "narration.wav"), segments: files.map((f) => join(segs, f)), out: video, meta, music: job.music, sfx: job.sfx });
+    const tl = JSON.parse(readFileSync(join(prep, "timeline.json"), "utf8"));
+    // miniaturas: a do YouTube (1280x720) e a da galeria (pequena)
+    const thumb = join(outDir, `${id}.jpg`), thumbYt = join(outDir, `${id}_yt.jpg`);
+    if (existsSync(join(segs, "thumb_yt.jpg"))) {
+      copyFileSync(join(segs, "thumb_yt.jpg"), thumbYt);
+      sh("ffmpeg", ["-y", "-v", "error", "-i", thumbYt, "-vf", "scale=480:-2", "-q:v", "4", thumb], "miniatura da galeria");
+    } else sh("ffmpeg", ["-y", "-v", "error", "-ss", "3", "-i", video, "-frames:v", "1", "-vf", "scale=480:-2", "-q:v", "4", thumb], "miniatura");
+    // descrição com capítulos
+    const m = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")) : {};
+    const caps = youtubeChapters(m.chapters || [], tl.total_ms);
+    const yt = job.youtube ? { ...job.youtube } : { titulo: job.title, descricao: "" };
+    if (caps) {
+      const lines = String(yt.descricao || "").split("\n");
+      const tagAt = lines.length && /^\s*#/.test(lines[lines.length - 1]) ? lines.length - 1 : lines.length;
+      lines.splice(tagAt, 0, ...(tagAt ? [""] : []), "Capítulos:", caps, "");
+      yt.descricao = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 5000);
+    }
+    const repo = process.env.GITHUB_REPOSITORY || "";
+    entry = {
+      id, status: "done", title: job.title, theme: job.theme, format: "16:9",
+      duration_s: Math.round(r.seconds * 10) / 10, engine: tl.engine, music: r.music,
+      size_bytes: statSync(video).size, video_file: basename(video), thumb: basename(thumb), thumb_yt: existsSync(thumbYt) ? basename(thumbYt) : undefined,
+      url: repo ? `https://github.com/${repo}/releases/download/${RELEASE_TAG}/${basename(video)}` : undefined,
+      youtube: yt, chapters: caps || undefined,
+      created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
+    };
+  } catch (e) {
+    console.error(e);
+    entry = { id, status: "failed", title: job?.title || id, format: "16:9", error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() };
+  }
+  writeFileSync(join(outDir, "entry.json"), JSON.stringify(entry, null, 2));
+  log(entry.status === "done" ? `✓ ${id} montado (${entry.duration_s}s)` : `✗ ${id}: ${entry.error}`);
 }
 
 // --one <id>: renderiza um job da fila para uma pasta-artefato
@@ -304,6 +422,7 @@ async function singleMode(a) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = args();
   const run = a.plan ? async () => planMode(a) : a.one ? () => oneMode(a) : a.merge ? async () => mergeMode(a)
+    : a.prepare ? () => prepMode(a) : a.chunk ? () => chunkMode(a) : a.assemble ? () => assembleMode(a)
     : a.job ? () => singleMode(a) : a.renders ? () => queueMode(a) : () => Promise.reject(new Error("use --job, --renders, --plan, --one ou --merge"));
   run()
     .catch((e) => { console.error(e); process.exit(1); });

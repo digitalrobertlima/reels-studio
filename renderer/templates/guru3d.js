@@ -8,7 +8,10 @@
 import * as THREE from "./vendor/three.module.js";
 import { loadGLB } from "./glb-lite.js";
 
-const BOX = { left: 0, top: 1000, w: 800, h: 920, ppu: 780, cx: 300, ty: 0.52 }; // caixa no palco 1080x1920 · pixels por unidade · x do personagem · y do topo
+// caixa do canvas no palco · pixels por unidade do modelo · x do personagem no canvas · y (do modelo) no topo do canvas
+const PORTRAIT = { left: 0, top: 1000, w: 800, h: 920, ppu: 780, cx: 300, ty: 0.52, pr: 1.5 };          // Shorts 1080x1920
+const WIDE = { left: 0, top: -32, w: 900, h: 1040, ppu: 760, cx: 450, ty: 0.8158, pr: 1.15, wide: true }; // estúdio 1920x1080 (o canvas anda junto com o Guru)
+let BOX = PORTRAIT;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const D2R = Math.PI / 180;
@@ -18,11 +21,13 @@ const REST_ANG = Math.atan2(HY - SY, HX - SHOULDER) / D2R; // direção do braç
 const MOUTH = [0, 0.208, 0.127];
 
 let R = null, canvas = null, scene = null, cam = null, model = null, geo = null, ready = false, pending = null;
-let rest, wH, wA, wF, wB, side, mouth, mouthIn, tongue;
+let rest, wH, wA, wF, wB, side, mouth, mouthIn, tongue, wL, wK, wR;
+const HIP_Y = -0.27, KNEE_Y = -0.405, HIP_X = 0.06;
 
 function weights() {
   const n = rest.length / 3;
   wH = new Float32Array(n); wA = new Float32Array(n); wF = new Float32Array(n); wB = new Float32Array(n); side = new Int8Array(n);
+  wL = new Float32Array(n); wK = new Float32Array(n); wR = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const x = rest[i * 3], y = rest[i * 3 + 1];
     // cabeça (turbante + rosto; a barba acompanha parcialmente)
@@ -39,6 +44,11 @@ function weights() {
     }
     // barba da frente: desce um pouco quando a boca abre
     wB[i] = rest[i * 3 + 2] > 0 && Math.abs(x) < 0.17 ? ss(0.205, 0.13, y) * ss(0.0, 0.06, y) : 0;
+    // pernas (caminhada): coxa gira no quadril, canela dobra no joelho; a barra da túnica acompanha de leve
+    const lat = ss(0.004, 0.05, Math.abs(x));
+    wL[i] = ss(HIP_Y + 0.01, HIP_Y - 0.075, y) * lat;
+    wK[i] = ss(KNEE_Y + 0.015, KNEE_Y - 0.03, y) * lat;
+    wR[i] = y < HIP_Y + 0.02 && y > -0.36 ? 0.35 * ss(HIP_Y + 0.12, HIP_Y - 0.02, y) : 0; // túnica (balanço)
   }
 }
 
@@ -51,11 +61,12 @@ function envMap() {
   const pm = new THREE.PMREMGenerator(R); const env = pm.fromEquirectangular(tex).texture; tex.dispose(); pm.dispose(); return env;
 }
 
-async function build(stage) {
+async function build(stage, opts = {}) {
+  BOX = opts.wide ? WIDE : PORTRAIT;
   canvas = document.createElement("canvas");
-  const PR = 1.5;
+  const PR = BOX.pr;
   canvas.width = Math.round(BOX.w * PR); canvas.height = Math.round(BOX.h * PR);
-  canvas.style.cssText = `position:absolute;left:${BOX.left}px;top:${BOX.top}px;width:${BOX.w}px;height:${BOX.h}px;z-index:5;pointer-events:none;will-change:transform`;
+  canvas.style.cssText = `position:absolute;left:${BOX.left}px;top:${BOX.top}px;width:${BOX.w}px;height:${BOX.h}px;z-index:${BOX.wide ? 7 : 5};pointer-events:none;will-change:transform`;
   canvas.className = "guru3d";
   stage.appendChild(canvas);
   R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -98,7 +109,7 @@ function pose(o) {
   const g = o.gesture, w = clamp(o.gw || 0);
   const breath = Math.sin(s * 2.1);
   // alvo (para onde olha/aponta) em coordenadas do palco → ângulo na tela a partir do ombro
-  const proj = (x, y) => { const v = new THREE.Vector3(x, y, 0).project(cam); return { x: BOX.left + (v.x + 1) / 2 * BOX.w, y: BOX.top + (1 - v.y) / 2 * BOX.h }; };
+  const proj = (x, y) => { const v = new THREE.Vector3(x, y, 0).project(cam); return { x: BOX.left + (o.ox || 0) + (v.x + 1) / 2 * BOX.w, y: BOX.top + (1 - v.y) / 2 * BOX.h }; };
   const shR = proj(SHOULDER, SY), head = proj(0, 0.3);
   let look = 0, aim = null;
   if (o.target) { look = g === "point" ? w : 0; aim = o.target; }
@@ -120,7 +131,14 @@ function pose(o) {
     const [a, b] = split(108); const sw = Math.sin(s * 9) * 20;
     r1 += (a - r1) * w; r2 += (b + sw - r2) * w;
   }
-  return { open, nod, yaw, roll, r1: r1 * D2R, r2: r2 * D2R, l1: l1 * D2R, l2: l2 * D2R, breath, s, amp };
+  // caminhada: fase pela distância percorrida (o pé não "patina"); amplitude some ao parar
+  const wa = clamp(o.walk || 0), ph = o.phase || 0;
+  if (wa > 0) { r1 *= 1 - wa * 0.7; r2 *= 1 - wa * 0.6; l1 *= 1 - wa * 0.7; l2 *= 1 - wa * 0.6; }
+  const legA = 27 * wa * D2R, leg = Math.sin(ph);
+  const legL = legA * leg, legR = -legA * leg;
+  const kneeL = Math.max(0, Math.sin(ph - 0.6)) * 42 * wa * D2R, kneeR = Math.max(0, Math.sin(ph + Math.PI - 0.6)) * 42 * wa * D2R;
+  const armSw = 16 * wa * D2R * leg; // braços balançam ao contrário das pernas
+  return { open, nod, yaw, roll, r1: r1 * D2R, r2: r2 * D2R, l1: l1 * D2R, l2: l2 * D2R, breath, s, amp, wa, legL, legR, kneeL, kneeR, armSw, ph };
 }
 
 function skin(P) {
@@ -139,6 +157,24 @@ function skin(P) {
       let x3 = px * cr - py * sr, y3 = px * sr + py * cr; px = x3; py = y3;
       x += (px + NECK[0] - x) * hw; y += (py + NECK[1] - y) * hw; z += (pz + NECK[2] - z) * hw;
     }
+    if (P.wa > 0) {
+      // pernas: rotação no plano y-z (frente = +z) em torno do quadril; joelho dobra levantando o pé
+      const lw = wL[i];
+      if (lw > 0) {
+        const sd = x >= 0 ? 1 : -1, a = (sd > 0 ? P.legR : P.legL) * lw;
+        const kw = wK[i], k = (sd > 0 ? P.kneeR : P.kneeL) * kw;
+        if (k) { const c = Math.cos(k), n0 = Math.sin(k), dy = y - KNEE_Y, dz = z; y = KNEE_Y + dy * c - dz * n0; z = dy * n0 + dz * c; }
+        if (a) { const c = Math.cos(a), n0 = Math.sin(a), dy = y - HIP_Y, dz = z; y = HIP_Y + dy * c - dz * n0; z = dy * n0 + dz * c; }
+      }
+      const rw = wR[i];
+      if (rw > 0) z += Math.sin(P.ph * 2) * 0.006 * rw * P.wa; // túnica balança no ritmo dos passos
+      // braços: balanço para frente/trás (plano y-z) em torno do ombro
+      const amw = Math.max(wA[i], wF[i]);
+      if (amw > 0 && P.armSw) {
+        const a = (side[i] > 0 ? P.armSw : -P.armSw) * amw, c = Math.cos(a), n0 = Math.sin(a), dy = y - SY, dz = z;
+        y = SY + dy * c - dz * n0; z = dy * n0 + dz * c;
+      }
+    }
     const aw = wA[i];
     if (aw > 0 || wF[i] > 0) {
       const sd = side[i], sx0 = SHOULDER * sd, a1 = (sd > 0 ? P.r1 : -P.l1) * aw, a2 = (sd > 0 ? P.r2 : -P.l2) * wF[i];
@@ -154,21 +190,34 @@ function skin(P) {
 }
 
 window.__guru3d = {
-  mount(stage) {
+  mount(stage, opts) {
     if (pending) return pending;
-    pending = Promise.race([build(stage), new Promise((r) => setTimeout(() => r(false), 25000))]).catch((e) => { console.warn("Guru 3D indisponível:", e.message); canvas?.remove(); return false; });
+    pending = Promise.race([build(stage, opts), new Promise((r) => setTimeout(() => r(false), 25000))]).catch((e) => { console.warn("Guru 3D indisponível:", e.message); canvas?.remove(); return false; });
     return pending;
   },
   unmount() { canvas?.remove(); },
+  box() { return BOX; },
   update(o) {
     if (!ready) return;
+    if (BOX.wide) o = { ...o, ox: (o.x ?? BOX.cx) - BOX.cx };
     const P = pose(o), t = o.t;
-    // entrada: sobe do rodapé
-    const ent = clamp(t / 650), eo = 1 - Math.pow(1 - ent, 3);
-    canvas.style.transform = `translateY(${((1 - eo) * 420).toFixed(1)}px)`;
     skin(P);
-    // respiração: o corpo todo "enche" um fiapo; leve balanço
-    model.scale.set(1, 1 + P.breath * 0.004, 1); model.rotation.y = Math.sin(P.s * 0.9) * 0.05 + P.yaw * 0.25; model.position.y = -0.0;
+    if (BOX.wide) {
+      // estúdio: o canvas acompanha o Guru pelo palco; ele gira para onde anda/olha; sobe e desce a cada passo
+      canvas.style.transformOrigin = "50% 96%";
+      canvas.style.transform = `translateX(${((o.x ?? BOX.cx) - BOX.cx).toFixed(1)}px)${o.scale ? ` scale(${o.scale})` : ""}`;
+      const bob = P.wa * Math.abs(Math.sin(P.ph)) * 0.012;
+      model.scale.set(1, 1 + P.breath * 0.004, 1);
+      model.rotation.y = (o.yaw || 0) * D2R + Math.sin(P.s * 0.9) * 0.04 * (1 - P.wa) + P.yaw * 0.25;
+      model.rotation.z = Math.sin(P.ph) * 0.025 * P.wa;
+      model.position.y = bob - P.wa * 0.006;
+    } else {
+      // entrada: sobe do rodapé
+      const ent = clamp(t / 650), eo = 1 - Math.pow(1 - ent, 3);
+      canvas.style.transform = `translateY(${((1 - eo) * 420).toFixed(1)}px)`;
+      // respiração: o corpo todo "enche" um fiapo; leve balanço
+      model.scale.set(1, 1 + P.breath * 0.004, 1); model.rotation.y = Math.sin(P.s * 0.9) * 0.05 + P.yaw * 0.25; model.position.y = -0.0;
+    }
     // boca acompanha a cabeça (mesma rotação em torno do pescoço)
     const e = new THREE.Euler(P.nod, P.yaw, P.roll, "YXZ");
     mouth.position.set(MOUTH[0], MOUTH[1] - 0.016 * P.open * 0.5, MOUTH[2]);

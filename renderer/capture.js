@@ -15,7 +15,7 @@
  */
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -23,7 +23,6 @@ import { buildLibrary, mixSfx, planSfx, sfxLevel } from "./sfx.mjs";
 import { synthMusic } from "./music-synth.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const W = 1080, H = 1920;
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -74,105 +73,182 @@ function audioGraph(totalS, hasMusic, sfxIdx) {
   ].join(";");
 }
 
-export async function capture(opt) {
-  const job = JSON.parse(readFileSync(opt.job, "utf8"));
-  const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
-  // padrão: tudo no processador (sem ladrilhos de GPU para reaproveitar errado). Com Guru 3D (WebGL), mantém a composição na GPU.
-  const has3d = job.quality === "max" && (job.avatar === "guru3d" || (job.avatar === "auto" && job.theme === "guru"));
-  const raster = String(job._raster || process.env.RS_RASTER || (has3d ? "cpu" : "cpu-sw"));
+const QUALITY = { fast: { dsf: 0.5, jpeg: 85, preset: "veryfast", crf: 22 }, normal: { dsf: 1, jpeg: 95, preset: "medium", crf: 20 }, max: { dsf: 1, jpeg: 97, preset: "slow", crf: 17 } };
+export const dims = (job) => (job.format === "16:9" ? { W: 1920, H: 1080 } : { W: 1080, H: 1920 });
+export function frameInfo(job, timeline, opt = {}) {
   const fps = Number(opt.fps || (job.quality === "fast" ? 24 : timeline.fps || 30));
-  const format = opt.format === "png" ? "png" : "jpeg";
-  const totalMs = timeline.total_ms;
-  // perfis de render: ⚡ rápido (meia resolução, 2D, codificação veloz) · padrão · 💎 máxima (3D cheio, codificação caprichada)
-  const QUALITY = { fast: { dsf: 0.5, jpeg: 85, preset: "veryfast", crf: 22 }, normal: { dsf: 1, jpeg: 95, preset: "medium", crf: 20 }, max: { dsf: 1, jpeg: 97, preset: "slow", crf: 17 } };
-  const Q = QUALITY[job.quality] || QUALITY.normal;
-  console.log(`[capture] qualidade: ${job.quality || "normal"}`);
-  const totalFrames = Math.ceil((totalMs / 1000) * fps);
-  const totalS = totalFrames / fps;
-  const music = pickMusic(opt.music ?? job.music ?? "auto", job.theme, job.id);
-  const out = resolve(opt.out);
+  const totalFrames = Math.ceil((timeline.total_ms / 1000) * fps);
+  return { fps, totalFrames, totalS: totalFrames / fps };
+}
+function has3d(job) {
+  if (job.format === "16:9") return job.quality !== "fast" && ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar);
+  return job.quality === "max" && (job.avatar === "guru3d" || (job.avatar === "auto" && job.theme === "guru"));
+}
 
-  console.log(`[capture] ${job.id || "job"} · ${totalFrames} quadros @ ${fps}fps (${totalS.toFixed(2)}s) · tema ${job.theme} · música: ${music ? basename(music) : "nenhuma"}`);
+// Modo de rasterização. "gpu" era o antigo: com SwiftShader, o Chromium às vezes reaproveitava ladrilhos (tiles) de
+// textura velhos entre um screenshot e outro → pedaços de um elemento (o Guru) apareciam em outro lugar.
+// "cpu": rasteriza no processador, sem raster parcial/assíncrono e roda todo o pipeline antes de desenhar.
+const BASE_FLAGS = ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"];
+const CPU = ["--disable-gpu-rasterization", "--disable-partial-raster", "--disable-checker-imaging", "--run-all-compositor-stages-before-draw", "--disable-threaded-animation", "--disable-zero-copy"];
+const FLAG_SETS = { gpu: [], cpu: CPU, "cpu-sw": [...CPU, "--disable-gpu-compositing"] };
 
-  const ffArgs = [
-    "-y", "-v", "error", "-stats_period", "5",
-    "-f", "image2pipe", "-framerate", String(fps), "-c:v", format === "png" ? "png" : "mjpeg", "-i", "-",
-    "-i", resolve(opt.audio),
-  ];
-  if (music) ffArgs.push("-stream_loop", "-1", "-i", music);
-  // efeitos sonoros: faixa única pré-mixada (sfx.mjs) como última entrada
-  let sfxPath = null, sfxCount = 0;
-  const level = sfxLevel(opt.sfx ?? job.sfx ?? "epic");
-  if (level !== "none") {
-    const lib = buildLibrary(join(dirname(out), "sfx"));
-    const events = planSfx(job, timeline, level);
-    sfxCount = events.length;
-    sfxPath = mixSfx(events, lib, totalS, join(dirname(out), "sfx_bus.wav"));
-    if (sfxPath) ffArgs.push("-i", sfxPath);
+/** Abre o navegador com o job carregado. */
+async function openPage(job, timeline, dsf) {
+  // padrão: tudo no processador (sem ladrilhos de GPU para reaproveitar errado). Com Guru 3D (WebGL), mantém a composição na GPU.
+  const raster = String(job._raster || process.env.RS_RASTER || (has3d(job) ? "cpu" : "cpu-sw"));
+  const mode = FLAG_SETS[raster] ? raster : "cpu-sw";
+  console.log(`[capture] rasterização: ${mode}`);
+  const { W, H } = dims(job);
+  const browser = await chromium.launch({ args: [...BASE_FLAGS, ...FLAG_SETS[mode]] });
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: dsf });
+  page.on("pageerror", (e) => console.error("[página]", e.message));
+  await page.goto(pathToFileURL(join(HERE, "templates", "master.html")).href, { waitUntil: "load" });
+  await page.evaluate(async ([j, t]) => { await window.__load(j, t); }, [job, timeline]);
+  const missing = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").map((f) => f.family + " " + f.weight));
+  if (missing.length) console.warn("[capture] fontes não carregadas (usando fallback):", [...new Set(missing)].join(", "));
+  const cdp = await page.context().newCDPSession(page);
+  return { browser, page, cdp };
+}
+
+/** Desenha os quadros [f0, f1) e manda para o stdin do FFmpeg. */
+async function pumpFrames({ page, cdp, ff, fps, f0, f1, format, jpeg }) {
+  const t0 = Date.now(), n = f1 - f0;
+  for (let i = f0; i < f1; i++) {
+    const t = (i * 1000) / fps;
+    await page.evaluate((ms) => {
+      for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
+      window.__seekTo(ms);
+    }, t);
+    const shot = await cdp.send("Page.captureScreenshot", { format, quality: format === "jpeg" ? jpeg : undefined, optimizeForSpeed: true, captureBeyondViewport: false });
+    if (!ff.stdin.write(Buffer.from(shot.data, "base64"))) await once(ff.stdin, "drain");
+    const k = i - f0 + 1;
+    if (k % (fps * 2) === 1 || i === f1 - 1) {
+      const el = (Date.now() - t0) / 1000, rate = k / Math.max(el, 0.001);
+      console.log(`[capture] quadro ${k}/${n} · ${rate.toFixed(1)} q/s · faltam ~${Math.round((n - k) / rate)}s`);
+    }
   }
-  const sfxIdx = sfxPath ? (music ? 3 : 2) : null;
-  console.log(`[capture] efeitos sonoros: ${level}${sfxPath ? ` (${sfxCount} eventos)` : ""}`);
-  ffArgs.push(
-    "-filter_complex", audioGraph(totalS, !!music, sfxIdx),
-    "-map", "0:v", "-map", "[aout]",
+}
+
+function encArgs(job, Q, opt, fps) {
+  const { W, H } = dims(job);
+  return [
     ...(Q.dsf < 1 ? ["-vf", `scale=${W}:${H}:flags=lanczos`] : []),
     "-c:v", "libx264", "-preset", opt.preset || Q.preset, "-crf", String(opt.crf || Q.crf), "-pix_fmt", "yuv420p",
     "-r", String(fps), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-    "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-    "-t", totalS.toFixed(3), "-movflags", "+faststart",
-    out,
-  );
-  const ff = spawn("ffmpeg", ffArgs, { stdio: ["pipe", "inherit", "inherit"] });
-  const ffDone = new Promise((res, rej) => ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg saiu com código ${c}`)))));
-  ff.stdin.on("error", () => {}); // erro real aparece no ffDone
+  ];
+}
 
-  // Modo de rasterização. "gpu" era o antigo: com SwiftShader, o Chromium às vezes reaproveitava ladrilhos (tiles) de
-  // textura velhos entre um screenshot e outro → pedaços de um elemento (o Guru) apareciam em outro lugar.
-  // "cpu": rasteriza no processador, sem raster parcial/assíncrono e roda todo o pipeline antes de desenhar.
-  const BASE_FLAGS = ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"];
-  const CPU = ["--disable-gpu-rasterization", "--disable-partial-raster", "--disable-checker-imaging", "--run-all-compositor-stages-before-draw", "--disable-threaded-animation", "--disable-zero-copy"];
-  const FLAG_SETS = { gpu: [], cpu: CPU, "cpu-sw": [...CPU, "--disable-gpu-compositing"] };
-  const mode = FLAG_SETS[raster] ? raster : "cpu-sw";
-  console.log(`[capture] rasterização: ${mode}`);
-  const browser = await chromium.launch({
-    args: [...BASE_FLAGS, ...(FLAG_SETS[mode] || [])],
-  });
-  try {
-    const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: Q.dsf });
-    page.on("pageerror", (e) => console.error("[página]", e.message));
-    await page.goto(pathToFileURL(join(HERE, "templates", "master.html")).href, { waitUntil: "load" });
-    await page.evaluate(async ([j, t]) => { await window.__load(j, t); }, [job, timeline]);
-    const missing = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").map((f) => f.family + " " + f.weight));
-    if (missing.length) console.warn("[capture] fontes não carregadas (usando fallback):", [...new Set(missing)].join(", "));
+function spawnFF(args) {
+  const ff = spawn("ffmpeg", args, { stdio: ["pipe", "inherit", "inherit"] });
+  const done = new Promise((res, rej) => ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg saiu com código ${c}`)))));
+  ff.stdin.on("error", () => {});
+  return { ff, done };
+}
 
-    const cdp = await page.context().newCDPSession(page);
-    const t0 = Date.now();
-    for (let i = 0; i < totalFrames; i++) {
-      const t = (i * 1000) / fps;
-      await page.evaluate((ms) => {
-        for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
-        window.__seekTo(ms);
-      }, t);
-      const shot = await cdp.send("Page.captureScreenshot", {
-        format, quality: format === "jpeg" ? Q.jpeg : undefined, optimizeForSpeed: true, captureBeyondViewport: false,
-      });
-      if (!ff.stdin.write(Buffer.from(shot.data, "base64"))) await once(ff.stdin, "drain");
-      if (i % (fps * 2) === 0 || i === totalFrames - 1) {
-        const el = (Date.now() - t0) / 1000, rate = (i + 1) / el;
-        console.log(`[capture] quadro ${i + 1}/${totalFrames} · ${rate.toFixed(1)} q/s · faltam ~${Math.round((totalFrames - i - 1) / rate)}s`);
-      }
-    }
-  } finally {
-    ff.stdin.end();
-    await browser.close();
+/** Prepara trilha + efeitos sonoros; devolve as entradas extras do FFmpeg e o grafo de áudio. */
+function audioInputs(job, timeline, opt, totalS, outDir, base) {
+  const music = pickMusic(opt.music ?? job.music ?? "auto", job.theme, job.id);
+  const extra = [];
+  if (music) extra.push("-stream_loop", "-1", "-i", music);
+  let sfxPath = null, sfxCount = 0;
+  const level = sfxLevel(opt.sfx ?? job.sfx ?? "epic");
+  if (level !== "none") {
+    const lib = buildLibrary(join(outDir, "sfx"));
+    const events = planSfx(job, timeline, level, opt.meta || null);
+    sfxCount = events.length;
+    sfxPath = mixSfx(events, lib, totalS, join(outDir, "sfx_bus.wav"));
+    if (sfxPath) extra.push("-i", sfxPath);
   }
-  await ffDone;
+  const sfxIdx = sfxPath ? base + (music ? 1 : 0) : null;
+  console.log(`[capture] música: ${music ? basename(music) : "nenhuma"} · efeitos sonoros: ${level}${sfxPath ? ` (${sfxCount} eventos)` : ""}`);
+  return { extra, graph: audioGraph(totalS, !!music, sfxIdx), music };
+}
+
+/** Shorts (e qualquer vídeo de uma máquina só): quadros + narração + trilha + efeitos num passe. */
+export async function capture(opt) {
+  const job = JSON.parse(readFileSync(opt.job, "utf8"));
+  const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
+  const Q = QUALITY[job.quality] || QUALITY.normal;
+  const { fps, totalFrames, totalS } = frameInfo(job, timeline, opt);
+  const format = opt.format === "png" ? "png" : "jpeg";
+  const out = resolve(opt.out);
+  console.log(`[capture] ${job.id || "job"} · ${totalFrames} quadros @ ${fps}fps (${totalS.toFixed(2)}s) · tema ${job.theme} · ${job.format || "9:16"} · qualidade ${job.quality || "normal"}`);
+  const A = audioInputs(job, timeline, opt, totalS, dirname(out), 2);
+  const { ff, done } = spawnFF([
+    "-y", "-v", "error", "-stats_period", "5",
+    "-f", "image2pipe", "-framerate", String(fps), "-c:v", format === "png" ? "png" : "mjpeg", "-i", "-",
+    "-i", resolve(opt.audio), ...A.extra,
+    "-filter_complex", A.graph, "-map", "0:v", "-map", "[aout]",
+    ...encArgs(job, Q, opt, fps),
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", totalS.toFixed(3), "-movflags", "+faststart", out,
+  ]);
+  const { browser, page, cdp } = await openPage(job, timeline, Q.dsf);
+  try { await pumpFrames({ page, cdp, ff, fps, f0: 0, f1: totalFrames, format, jpeg: Q.jpeg }); }
+  finally { ff.stdin.end(); await browser.close(); }
+  await done;
   console.log(`[capture] ok → ${out}`);
-  return { frames: totalFrames, seconds: totalS, music: music ? basename(music) : null };
+  return { frames: totalFrames, seconds: totalS, music: A.music ? basename(A.music) : null };
+}
+
+/** Vídeo longo: um PEDAÇO [k/n] só de imagem (cada pedaço roda numa máquina diferente). k=0 também grava meta.json. */
+export async function captureRange(opt) {
+  const job = JSON.parse(readFileSync(opt.job, "utf8"));
+  const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
+  const Q = QUALITY[job.quality] || QUALITY.normal;
+  const { fps, totalFrames } = frameInfo(job, timeline, opt);
+  const k = Number(opt.k || 0), n = Math.max(1, Number(opt.n || 1));
+  const f0 = Math.floor((k * totalFrames) / n), f1 = Math.floor(((k + 1) * totalFrames) / n);
+  const out = resolve(opt.out);
+  console.log(`[capture] pedaço ${k + 1}/${n}: quadros ${f0}–${f1 - 1} de ${totalFrames} @ ${fps}fps`);
+  const { ff, done } = spawnFF([
+    "-y", "-v", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-",
+    ...encArgs(job, Q, opt, fps), "-an", out,
+  ]);
+  const { browser, page, cdp } = await openPage(job, timeline, Q.dsf);
+  try {
+    if (opt.meta) writeFileSync(opt.meta, JSON.stringify(await page.evaluate(() => (window.__meta ? window.__meta() : {})), null, 1));
+    await pumpFrames({ page, cdp, ff, fps, f0, f1, format: "jpeg", jpeg: Q.jpeg });
+    if (opt.thumb) await thumbnail({ page, job, out: opt.thumb });
+  } finally { ff.stdin.end(); await browser.close(); }
+  await done;
+  return { frames: f1 - f0 };
+}
+
+/** Junta os pedaços (sem recodificar a imagem) e mixa narração + trilha + efeitos. */
+export async function finalize(opt) {
+  const job = JSON.parse(readFileSync(opt.job, "utf8"));
+  const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
+  const { totalS } = frameInfo(job, timeline, opt);
+  const out = resolve(opt.out);
+  const list = join(dirname(out), "segments.txt");
+  writeFileSync(list, opt.segments.map((f) => `file '${resolve(f).replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+  const meta = opt.meta && existsSync(opt.meta) ? JSON.parse(readFileSync(opt.meta, "utf8")) : null;
+  const A = audioInputs(job, timeline, { ...opt, meta }, totalS, dirname(out), 2);
+  const { ff, done } = spawnFF([
+    "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-i", resolve(opt.audio), ...A.extra,
+    "-filter_complex", A.graph, "-map", "0:v", "-map", "[aout]",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", totalS.toFixed(3), "-movflags", "+faststart", out,
+  ]);
+  ff.stdin.end();
+  await done;
+  console.log(`[capture] montado → ${out}`);
+  return { seconds: totalS, music: A.music ? basename(A.music) : null };
+}
+
+/** Miniatura do YouTube (1280x720): Guru grande apontando para um título curto e chamativo. */
+export async function thumbnail({ page, job, out }) {
+  const ok = await page.evaluate(async (j) => (window.__thumb ? await window.__thumb(j) : false), { title: job.thumb_text || job.title, theme: job.theme });
+  if (!ok) return false;
+  const shot = await page.screenshot({ type: "jpeg", quality: 95 });
+  const tmp = out + ".full.jpg";
+  writeFileSync(tmp, shot);
+  const p = spawn("ffmpeg", ["-y", "-v", "error", "-i", tmp, "-vf", "scale=1280:720:flags=lanczos", "-q:v", "2", out], { stdio: "inherit" });
+  await new Promise((r) => p.on("close", r));
+  return existsSync(out);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = args();
   for (const k of ["job", "timeline", "audio", "out"]) if (!a[k]) { console.error(`faltou --${k}`); process.exit(2); }
-  capture(a).catch((e) => { console.error(e); process.exit(1); });
+  (a.k != null ? captureRange(a) : capture(a)).catch((e) => { console.error(e); process.exit(1); });
 }
