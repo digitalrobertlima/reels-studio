@@ -68,8 +68,9 @@
           ${curls.map(([x, y, r, a]) => `<path d="${spiralD(x, y, r, 2.1, a)}" fill="none" class="s-beardshade" stroke-width="5" stroke-linecap="round"/>`).join("")}</g>
         <ellipse cx="220" cy="210" rx="68" ry="58" class="k-guruskin ink"/>
         <circle cx="180" cy="220" r="15" class="k-pink" opacity=".75"/><circle cx="260" cy="220" r="15" class="k-pink" opacity=".75"/>
-        <g data-a="eyes"><path d="M180 202 Q193 212 206 202" fill="none" class="s-ink" stroke-width="5" stroke-linecap="round"/><path d="M234 202 Q247 212 260 202" fill="none" class="s-ink" stroke-width="5" stroke-linecap="round"/>
-          <g data-a="pupils"></g><rect data-a="lid-l" x="0" y="0" width="0" height="0"/><rect data-a="lid-r" x="0" y="0" width="0" height="0"/></g>
+        <g data-a="eyes"><ellipse cx="187" cy="211" rx="14" ry="14" class="k-paper ink"/><ellipse cx="253" cy="211" rx="14" ry="14" class="k-paper ink"/>
+          <g data-a="pupils"><circle cx="187" cy="212" r="8.5" class="k-browndark"/><circle cx="253" cy="212" r="8.5" class="k-browndark"/><circle cx="187" cy="212" r="4.5" class="k-ink"/><circle cx="253" cy="212" r="4.5" class="k-ink"/><circle cx="190" cy="208" r="2.6" class="k-paper"/><circle cx="256" cy="208" r="2.6" class="k-paper"/></g>
+          <rect data-a="lid-l" x="168" y="192" width="38" height="40" class="k-guruskin"/><rect data-a="lid-r" x="234" y="192" width="38" height="40" class="k-guruskin"/></g>
         <g data-a="brow-l"><ellipse cx="190" cy="186" rx="27" ry="12" class="k-beard ink"/><path d="${spiralD(176, 186, 10, 1.6, 0)}" fill="none" class="s-beardshade" stroke-width="4"/></g>
         <g data-a="brow-r"><ellipse cx="250" cy="186" rx="27" ry="12" class="k-beard ink"/><path d="${spiralD(264, 186, 10, 1.6, 3.1)}" fill="none" class="s-beardshade" stroke-width="4"/></g>
         <ellipse cx="220" cy="222" rx="17" ry="14" class="k-gurunose ink"/>
