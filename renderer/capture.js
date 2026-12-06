@@ -15,7 +15,7 @@
  */
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -146,7 +146,8 @@ function spawnFF(args) {
 }
 
 /** Prepara trilha + efeitos sonoros; devolve as entradas extras do FFmpeg e o grafo de áudio. */
-function audioInputs(job, timeline, opt, totalS, outDir, base) {
+function audioInputs(job, timeline, opt, totalS, outDir0, base) {
+  const outDir = opt.work || outDir0; // arquivos temporários de áudio fora da pasta do artefato
   const music = pickMusic(opt.music ?? job.music ?? "auto", job.theme, job.id);
   const extra = [];
   if (music) extra.push("-stream_loop", "-1", "-i", music);
@@ -220,7 +221,8 @@ export async function finalize(opt) {
   const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
   const { totalS } = frameInfo(job, timeline, opt);
   const out = resolve(opt.out);
-  const list = join(dirname(out), "segments.txt");
+  mkdirSync(opt.work || dirname(out), { recursive: true });
+  const list = join(opt.work || dirname(out), "segments.txt");
   writeFileSync(list, opt.segments.map((f) => `file '${resolve(f).replace(/'/g, "'\\''")}'`).join("\n") + "\n");
   const meta = opt.meta && existsSync(opt.meta) ? JSON.parse(readFileSync(opt.meta, "utf8")) : null;
   const A = audioInputs(job, timeline, { ...opt, meta }, totalS, dirname(out), 2);

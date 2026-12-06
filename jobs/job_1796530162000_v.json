@@ -1,0 +1,6 @@
+{"title":"Teste: preço no telão","format":"16:9","theme":"guru","voice":"pt-BR-AntonioNeural","quality":"normal","avatar":"auto","handle":"@guruinvestidorbrasil","seed":5,"thumb_text":"Preço *ao vivo*",
+ "scenes":[
+  {"layout":"hook-title","text":"Quanto vale um Bitcoin agora? Vamos ver o número de hoje.","title":"Quanto vale o *Bitcoin*?"},
+  {"layout":"big-stat","capitulo":"O preço","text":"Neste momento, um Bitcoin vale cerca de {{bitcoin:preco_usd|44.000}} dólares.","value":"{{bitcoin:preco_usd|44000}}","prefix":"US$","label":"preço *agora*"},
+  {"layout":"big-stat","text":"Em reais, isso dá aproximadamente {{bitcoin:preco_brl|240.000}} reais.","value":"{{bitcoin:preco_brl|240000}}","prefix":"R$","label":"em *reais*"}
+ ]}

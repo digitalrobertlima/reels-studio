@@ -342,7 +342,7 @@ async function assembleMode(a) {
     const { finalize } = await import("./capture.js");
     const video = join(outDir, `${id}.mp4`);
     const meta = join(segs, "meta.json");
-    const r = await finalize({ job: join(prep, "job.json"), timeline: join(prep, "timeline.json"), audio: join(prep, "narration.wav"), segments: files.map((f) => join(segs, f)), out: video, meta, music: job.music, sfx: job.sfx });
+    const r = await finalize({ job: join(prep, "job.json"), timeline: join(prep, "timeline.json"), audio: join(prep, "narration.wav"), segments: files.map((f) => join(segs, f)), out: video, meta, music: job.music, sfx: job.sfx, work: join(segs, "_audio") });
     const tl = JSON.parse(readFileSync(join(prep, "timeline.json"), "utf8"));
     // miniaturas: a do YouTube (1280x720) e a da galeria (pequena)
     const thumb = join(outDir, `${id}.jpg`), thumbYt = join(outDir, `${id}_yt.jpg`);

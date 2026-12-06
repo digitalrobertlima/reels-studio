@@ -430,7 +430,7 @@
         layout() {
           num.textContent = fmtNumber(value, decimals); // mede com o valor final (não com "0")
           const st = el.querySelector(".stat"); const fs = fit(st, 300, 110, 420);
-          if (String(fmtNumber(value, decimals)).length > 6) st.style.fontSize = Math.floor(fs * 0.94) + "px"; // folga: a fonte final pode ser mais larga que a medida
+          if (String(fmtNumber(value, decimals)).length > 5) st.style.fontSize = Math.floor(fs * 0.92) + "px"; // folga para o itálico (o desenho passa da caixa medida)
           num.textContent = fmtNumber(0, decimals);
         },
         update(ts, ctx) {
@@ -713,7 +713,9 @@
         S.guruPlan = (job.scenes || []).map(() => { let n, tries = 0; do { n = Math.floor(rg() * N); tries++; } while ((used.has(n) || window.RS_GURU.baseOf(n) === prevB) && tries < 50); used.add(n); prevB = window.RS_GURU.baseOf(n); return n; });
       } else window.RS_GURU.unmount(stage);
     }
-    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (_) {} }
+    // carrega TODAS as fontes declaradas antes de medir qualquer texto (senão o "caber na tela" mede com a fonte reserva
+    // e o texto real, mais largo, estoura a caixa — foi o que cortou o preço no telão)
+    if (document.fonts) { try { await Promise.all([...document.fonts].map((f) => f.load().catch(() => null))); await document.fonts.ready; } catch (_) {} }
 
     const wins = windows(S.tl);
     const rnd = rngFrom(`${job.id || "job"}:${job.seed || 0}`);

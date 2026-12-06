@@ -1,0 +1,4 @@
+{"title":"Teste: preço no Short","theme":"guru","voice":"pt-BR-AntonioNeural","quality":"normal","avatar":"auto","handle":"@guruinvestidorbrasil",
+ "scenes":[
+  {"layout":"big-stat","text":"Neste momento, um Bitcoin vale cerca de {{bitcoin:preco_brl|240.000}} reais.","value":"{{bitcoin:preco_brl|240000}}","prefix":"R$","label":"preço *agora*"}
+ ]}

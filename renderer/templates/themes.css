@@ -936,7 +936,7 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .thumb-layer { position: absolute; inset: 0; z-index: 3; background: radial-gradient(circle at 30% 55%, var(--accent2) 0%, var(--accent) 55%, #120c08 140%); overflow: hidden; }
 #stage[data-theme="guru"] .thumb-layer { background: radial-gradient(circle at 28% 55%, #FFD23F 0%, #F08A1C 48%, #7A2E0B 120%); }
 .th-rays { position: absolute; inset: 0; fill: rgba(255,255,255,.10); }
-.th-text { position: absolute; left: 930px; top: 60px; width: 940px; height: 960px; display: flex; align-items: center;
+.th-text { position: absolute; left: 860px; top: 60px; width: 1020px; height: 960px; display: flex; align-items: center;
   font: 900 200px/0.98 var(--font-body); letter-spacing: -.03em; text-transform: uppercase; color: #fff; }
 .th-text span { display: block; width: 100%; -webkit-text-stroke: 12px #111; paint-order: stroke fill; text-shadow: 0 16px 0 rgba(0,0,0,.35); overflow-wrap: normal; word-break: keep-all; }
 .th-text mark { background: none; color: #FFE14D; }
