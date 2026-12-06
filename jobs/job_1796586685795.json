@@ -1,0 +1,364 @@
+{
+  "title": "A aposentadoria do cafezinho: como criar sua reserva sem depender do governo",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você ainda acredita que vai conseguir viver bem dependendo só da aposentadoria do governo? Hoje eu vou te mostrar a conta que ninguém te explica.",
+      "layout": "hook-title",
+      "title": "Aposentadoria *em* risco?",
+      "badge": "Abra os olhos"
+    },
+    {
+      "text": "Seja você mecânico, dona de casa ou dono de comércio, trabalhar a vida inteira para contar os centavos no fim da jornada assusta qualquer família.",
+      "layout": "ilustracao",
+      "title": "O tempo *passa* para todos",
+      "prop": "ampulheta",
+      "action": "girar",
+      "label": "Não deixe seu futuro na mão da sorte",
+      "quando": "família"
+    },
+    {
+      "text": "Mesmo caindo aqui de paraquedas, você vai sair sabendo três coisas: por que a conta atual não fecha, a aposentadoria do cafezinho e um projeto aberto.",
+      "layout": "step-list",
+      "title": "O plano de hoje",
+      "steps": [
+        "Por que a conta não fecha",
+        "A aposentadoria do cafezinho",
+        "Convite aberto para construir"
+      ]
+    },
+    {
+      "text": "Para responder logo de cara: o sistema público funciona como uma caixa onde quem trabalha hoje paga quem já parou. O problema é que o Brasil está envelhecendo rápido, entrando menos gente para contribuir e mais gente precisando receber.",
+      "layout": "processo",
+      "title": "O caixa apertado",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "caixa",
+          "faz": "rotulo",
+          "texto": "Caixa da previdência"
+        },
+        {
+          "quando": "trabalha",
+          "faz": "encher",
+          "valor": 75
+        },
+        {
+          "quando": "envelhecendo",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "receber",
+          "faz": "descer",
+          "texto": "Conta aperta"
+        }
+      ],
+      "capitulo": "A conta que não fecha"
+    },
+    {
+      "text": "Antigamente existiam muitos jovens trabalhando para sustentar cada aposentado. Hoje essa base estreitou e o modelo virou uma pirâmide que depende de cada vez mais imposto.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Décadas atrás",
+        "title": "Muitos jovens pagando para poucos"
+      },
+      "right": {
+        "label": "Hoje e no futuro",
+        "title": "Poucos trabalhadores para muitos idosos"
+      }
+    },
+    {
+      "text": "E mesmo quando o benefício cai na conta, o dinheiro em reais perde poder de compra ano após ano no mercado. Mas tem um detalhe que quase ninguém percebe.",
+      "layout": "ilustracao",
+      "title": "O salário *compra* menos",
+      "prop": "carrinho",
+      "action": "tremer",
+      "label": "Inflação corrói o benefício todo ano",
+      "quando": "mercado"
+    },
+    {
+      "text": "Menos trabalhadores ativos, mais aposentados e moeda perdendo força formam um alerta claro: você precisa construir a sua própria reserva fora desse sistema.",
+      "layout": "svg-diagram",
+      "title": "O alerta para o seu futuro",
+      "nodes": [
+        "País envelhecendo",
+        "Moeda perde força",
+        "Crie sua reserva"
+      ]
+    },
+    {
+      "text": "Muita gente acha que construir aposentadoria própria exige ganhar rios de dinheiro. Na verdade, tudo começa desviando o troco de um simples cafezinho por dia.",
+      "layout": "ilustracao",
+      "title": "Comece com um *cafezinho*",
+      "prop": "cofrinho",
+      "action": "encher",
+      "label": "Pequenos hábitos constroem patrimônio",
+      "quando": "cafezinho",
+      "capitulo": "A aposentadoria do cafezinho"
+    },
+    {
+      "text": "Se você separar apenas 5 reais por dia, no fim de um mês já juntou 150 reais sem sentir falta no orçamento da casa.",
+      "layout": "big-stat",
+      "value": 150,
+      "prefix": "R$ ",
+      "label": "guardados por *mês* com 5 reais ao dia"
+    },
+    {
+      "text": "Olha a diferença entre gastar esse troco por impulso toda tarde ou transformar esse hábito em reserva própria para o seu futuro.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Gasto no impulso",
+        "title": "Troco some sem deixar patrimônio"
+      },
+      "right": {
+        "label": "Hábito diário",
+        "title": "Reserva crescendo todos os meses"
+      }
+    },
+    {
+      "text": "Em vez de deixar esses 5 reais parados na poupança derretendo, você programa compras automáticas de Bitcoin na corretora, transformando centavos diários em patrimônio escasso.",
+      "layout": "processo",
+      "title": "Troco vira escassez",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "5 reais",
+          "faz": "enviar"
+        },
+        {
+          "quando": "automáticas",
+          "faz": "rotulo",
+          "texto": "Compra recorrente"
+        },
+        {
+          "quando": "Bitcoin",
+          "faz": "minerar"
+        },
+        {
+          "quando": "escasso",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "Diferente do real que o governo imprime sem limite, o Bitcoin tem teto fixo de 21 milhões de unidades no mundo inteiro, protegendo o seu esforço.",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " milhões",
+      "label": "*limite* máximo de bitcoins no mundo"
+    },
+    {
+      "text": "No dia a dia você ainda pode usar uma conta simples como a Bipa para ganhar troco em Bitcoin nas compras, e comprar mais barato no Pix pela Binance.",
+      "layout": "ilustracao",
+      "title": "Troco em *Bitcoin* nas compras",
+      "prop": "cartao",
+      "action": "brilhar",
+      "prop2": "bitcoin",
+      "action2": "girar",
+      "label": "Ferramentas simples para o trabalhador",
+      "quando": "compras"
+    },
+    {
+      "text": "Pensa comigo por dois segundos antes de continuar: o que protege melhor a sua velhice ao longo de vinte anos de trabalho duro?",
+      "layout": "quiz",
+      "title": "O que protege *melhor* sua velhice?",
+      "options": [
+        "Depender só do governo",
+        "Acumular aos poucos no seu cofre",
+        "Deixar parado na conta"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Se escolheu acumular aos poucos no seu cofre, acertou. Quando o saldo cresce, você manda para sua carteira própria, onde só suas 12 palavras no papel abrem tudo.",
+      "layout": "processo",
+      "title": "Cofre sem gerente",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "carteira",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "12 palavras",
+          "faz": "rotulo",
+          "texto": "Posse sem banco"
+        },
+        {
+          "quando": "papel",
+          "faz": "riscar"
+        },
+        {
+          "quando": "tudo",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Agora vem uma verdade honesta que todo mundo precisa saber sobre o token Real Soberano que eu programei na rede Polygon. Ele dá soberania, mas não valoriza sozinho.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "O que o BRLS é",
+        "title": "1 real digital livre de bloqueios"
+      },
+      "right": {
+        "label": "O que ele não é",
+        "title": "Não paga juros nem vence inflação"
+      },
+      "capitulo": "Real digital e convite aberto"
+    },
+    {
+      "text": "Cada unidade de BRLS vale exatamente 1 real com lastro público e zero botão de bloqueio. Ele serve para guardar e pagar sem banco, mas acompanha o valor do real.",
+      "layout": "processo",
+      "title": "Estabilidade soberana",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "BRLS",
+          "faz": "rotulo",
+          "texto": "1 BRLS = 1 Real"
+        },
+        {
+          "quando": "lastro",
+          "faz": "enviar"
+        },
+        {
+          "quando": "bloqueio",
+          "faz": "riscar"
+        },
+        {
+          "quando": "banco",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Por isso, para proteger o poder de compra por décadas, o Bitcoin é o caminho principal. Mas e se a gente pudesse criar também um cofre de rendimento em reais?",
+      "layout": "ilustracao",
+      "title": "E se o *cofre* rendesse?",
+      "prop": "engrenagem",
+      "action": "girar",
+      "prop2": "cofre",
+      "action2": "abrir",
+      "label": "Unindo soberania com rendimento real",
+      "quando": "rendimento"
+    },
+    {
+      "text": "Aqui vai um convite direto para os desenvolvedores que acompanham o canal: quero construir juntos um cofre aberto onde você deposita BRLS e recebe uma moeda que cresce com o lucro real.",
+      "layout": "processo",
+      "title": "Cofre de rendimento",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "desenvolvedores",
+          "faz": "rotulo",
+          "texto": "Código aberto"
+        },
+        {
+          "quando": "deposita",
+          "faz": "moedas"
+        },
+        {
+          "quando": "lucro",
+          "faz": "subir",
+          "texto": "Rendimento real"
+        },
+        {
+          "quando": "real",
+          "faz": "acao",
+          "nome": "trancar"
+        }
+      ]
+    },
+    {
+      "text": "A ideia é simples: o cofre gera resultado real, compra mais BRLS no mercado e distribui automaticamente para quem guarda esse token, batendo de frente com o rendimento dos bancos.",
+      "layout": "svg-diagram",
+      "title": "A ideia do cofre aberto",
+      "nodes": [
+        "Deposita BRLS",
+        "Cofre gera lucro",
+        "Saldo cresce só"
+      ]
+    },
+    {
+      "text": "Se você é programador ou curioso de código aberto, entra no link do GitHub na descrição para construir essa solução junto com a gente.",
+      "layout": "ilustracao",
+      "title": "Vamos *construir* juntos",
+      "prop": "codigo",
+      "action": "brilhar",
+      "prop2": "pessoas",
+      "action2": "pulsar",
+      "label": "Repositório aberto no GitHub",
+      "quando": "programador"
+    },
+    {
+      "text": "Para montar sua aposentadoria soberana sem depender de promessas políticas, siga esta ordem de prioridade no seu orçamento.",
+      "layout": "ranking",
+      "title": "Prioridades para seu futuro",
+      "items": [
+        {
+          "label": "Constância nos aportes pequenos",
+          "value": 100
+        },
+        {
+          "label": "Guardar chaves (12 palavras) com segurança",
+          "value": 99
+        },
+        {
+          "label": "Escrever 12 palavras no metal",
+          "value": 50
+        }
+      ],
+      "suffix": "%",
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Os links oficiais da Binance para compras automáticas, da Bipa para o dia a dia e do repositório do Real Soberano no GitHub estão na descrição.",
+      "layout": "ilustracao",
+      "title": "Links *oficiais* na descrição",
+      "prop": "selo",
+      "action": "brilhar",
+      "label": "Comece pequeno pelo caminho seguro",
+      "quando": "descrição"
+    },
+    {
+      "text": "Para fechar e gravar: a aposentadoria pública está apertada, 5 reais por dia em Bitcoin mudam seu futuro e suas 12 palavras garantem liberdade.",
+      "layout": "step-list",
+      "title": "As 3 chaves do futuro",
+      "steps": [
+        "Não dependa só do governo",
+        "Comece com 5 reais por dia",
+        "Guarde suas 12 palavras"
+      ]
+    },
+    {
+      "text": "Construir o seu futuro está nas suas mãos. Clica no próximo vídeo da tela para aprender como deixar seu patrimônio protegido para a família e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "Proteja sua *família* também",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 1205,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Aposentadoria do cafezinho: construa sua reserva sem depender do governo",
+    "descricao": "Entenda por que depender apenas da aposentadoria pública é arriscado e como construir sua própria reserva começando com 5 reais por dia.\nNeste vídeo: por que a conta da previdência aperta com o envelhecimento do país, como funciona a aposentadoria do cafezinho em Bitcoin e um convite aberto para desenvolvedores criarem um cofre de rendimento para o Real Soberano (BRLS).\n\nLinks oficiais mencionados no vídeo:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do Real Soberano no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para construir sua liberdade financeira passo a passo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Aposentadoria #Bitcoin #EducaçãoFinanceira #RealSoberano #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Aposentadoria *em* risco?",
+  "avancado": false,
+  "id": "job_1796586685795",
+  "created_at": "2026-12-06T19:51:25.795Z"
+}
