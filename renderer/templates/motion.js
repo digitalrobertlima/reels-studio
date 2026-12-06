@@ -408,7 +408,7 @@
 
     "big-stat"(sc, m) {
       const value = Number(String(sc.value ?? 0).replace(",", ".")) || 0;
-      const decimals = sc.decimals != null ? +sc.decimals : (Number.isInteger(value) ? 0 : 1);
+      const decimals = sc.decimals != null ? +sc.decimals : (Number.isInteger(value) || Math.abs(value) >= 1000 ? 0 : 1); // preço grande não precisa de casa decimal
       const pct = /%/.test(sc.suffix || "") && value >= 0 && value <= 100;
       const el = h(`<section class="scene l-stat">
         ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
@@ -429,7 +429,8 @@
         el, anims,
         layout() {
           num.textContent = fmtNumber(value, decimals); // mede com o valor final (não com "0")
-          fit(el.querySelector(".stat"), 300, 110, 420);
+          const st = el.querySelector(".stat"); const fs = fit(st, 300, 110, 420);
+          if (String(fmtNumber(value, decimals)).length > 6) st.style.fontSize = Math.floor(fs * 0.94) + "px"; // folga: a fonte final pode ser mais larga que a medida
           num.textContent = fmtNumber(0, decimals);
         },
         update(ts, ctx) {
