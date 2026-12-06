@@ -1,0 +1,5 @@
+Biblioteca de ilustrações do Reels Studio
+- ph: Phosphor Icons — MIT License — Copyright (c) 2020 Phosphor Icons — https://github.com/phosphor-icons/core
+- tb: Tabler Icons — MIT License — Copyright (c) 2020-2024 Paweł Kuna — https://github.com/tabler/tabler-icons
+- fc: Flat Color Icons — MIT License — Copyright (c) 2017 Icons8 — https://github.com/icons8/flat-color-icons
+Logos e marcas de empresas foram retirados de propósito.

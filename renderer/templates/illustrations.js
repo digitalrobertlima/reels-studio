@@ -308,11 +308,12 @@
   window.RS_ILLU = {
     guess(text) { for (const [re, p, a] of GUESS) if (re.test(text || "")) return { prop: p, action: a }; return { prop: "lampada", action: "acender" }; },
     names() { return [...Object.keys(HERO), ...Object.keys(window.RS_ICONS || {}), ...Object.keys(window.RS_COINS || {})]; },
-    has(n) { n = ALIAS[n] || n; return !!(HERO[n] || (window.RS_ICONS || {})[n] || (window.RS_COINS || {})[n]); },
+    hasHouse(n) { n = ALIAS[n] || n; return !!(HERO[n] || (window.RS_ICONS || {})[n] || (window.RS_COINS || {})[n]); },
+    has(n) { return this.hasHouse(n) || !!(window.RS_BIB && window.RS_BIB.has(n)); },
     actions(n) { n = ALIAS[n] || n; return [...(HERO[n]?.acts || []), ...GEN.acts]; },
     svg(n) {
       n = ALIAS[n] || n;
-      const inner = HERO[n] ? HERO[n].svg : iconSVG(n) || HERO.lampada.svg;
+      const inner = HERO[n] ? HERO[n].svg : iconSVG(n) || (window.RS_BIB && window.RS_BIB.svg(n)) || HERO.lampada.svg;
       // adesivo de papel SEM filtro (rápido): 2 cópias vivas (<use>) — sombra deslocada + borda branca grossa
       // 3 cópias REAIS (sombra, borda, cor) — sem <use>/id. No Chromium do render, <use> às vezes desenhava o
       // conteúdo de OUTRO elemento (aparecia o Guru dentro do quadro). A ação é aplicada nas 3 cópias.

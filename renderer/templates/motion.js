@@ -692,6 +692,7 @@
     const root = document.getElementById("scenes");
     root.innerHTML = "";
     if (window.RS_ILLU && !document.getElementById("rs-paper")) stage.insertAdjacentHTML("afterbegin", window.RS_ILLU.defs);
+    if (window.RS_BIB) await window.RS_BIB.prepare(job, window.RS_DIAG && window.RS_DIAG.precisa ? window.RS_DIAG.precisa(job) : []); // desenhos da biblioteca (7.000+) que o roteiro usa
     // apresentador (Nino/Nina) — escolhido pela voz quando "auto"; montado antes das cenas (o layout encolhe)
     const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
     // Guru 3D (modelo GLB) só no modo 💎 máxima qualidade; "auto" no estilo Guru usa o 3D quando o modo é 💎. Se não carregar → Guru 2D.
