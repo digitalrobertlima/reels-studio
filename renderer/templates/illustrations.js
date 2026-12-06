@@ -314,16 +314,22 @@
       n = ALIAS[n] || n;
       const inner = HERO[n] ? HERO[n].svg : iconSVG(n) || HERO.lampada.svg;
       // adesivo de papel SEM filtro (rápido): 2 cópias vivas (<use>) — sombra deslocada + borda branca grossa
-      const id = `rsp${++UID}`;
-      return `<g class="illu-prop"><ellipse cx="200" cy="376" rx="130" ry="13" class="k-floor"/><use href="#${id}" class="shd" transform="translate(0 10)"/><use href="#${id}" class="stk"/><g id="${id}" data-p="root">${inner}</g></g>`;
+      // 3 cópias REAIS (sombra, borda, cor) — sem <use>/id. No Chromium do render, <use> às vezes desenhava o
+      // conteúdo de OUTRO elemento (aparecia o Guru dentro do quadro). A ação é aplicada nas 3 cópias.
+      UID++;
+      return `<g class="illu-prop"><ellipse cx="200" cy="376" rx="130" ry="13" class="k-floor"/><g class="shd" transform="translate(0 10)"><g data-p="root">${inner}</g></g><g class="stk"><g data-p="root">${inner}</g></g><g data-p="root">${inner}</g></g>`;
     },
     act(root, n, a, q, t) {
       n = ALIAS[n] || n;
-      const r = root.querySelector('[data-p="root"]');
-      if (!r || !a) return;
+      if (!a) return;
+      const prop = root.matches && root.matches(".illu-prop") ? root : root.querySelector(".illu-prop");
+      if (!prop) return;
+      const roots = [...prop.querySelectorAll('[data-p="root"]')].filter((x) => !x.parentElement.closest('[data-p="root"]'));
       const h = HERO[n];
-      if (h && h.acts.includes(a)) h.act(r, a, clamp(q), t || 0);
-      else GEN.act(r, GEN.acts.includes(a) ? a : "pulsar", clamp(q));
+      for (const r of roots.slice(0, 3)) {
+        if (h && h.acts.includes(a)) h.act(r, a, clamp(q), t || 0);
+        else GEN.act(r, GEN.acts.includes(a) ? a : "pulsar", clamp(q));
+      }
     },
     defs: `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
       <filter id="rs-paper" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">

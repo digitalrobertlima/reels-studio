@@ -1,0 +1,72 @@
+{
+ "title": "Teste 2: Guru fantasma",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+0%",
+ "pause_ms": 250,
+ "music": "auto",
+ "subtitles": true,
+ "handle": "@guruinvestidorbrasil",
+ "scenes": [
+  {
+   "text": "Você deixaria a chave da sua casa pendurada do lado de fora?",
+   "layout": "hook-title",
+   "title": "Chave pra *fora*?",
+   "badge": "Ato 1 - Vídeo 3",
+   "subtitle": "Como proteger o seu celular"
+  },
+  {
+   "text": "No celular é igualzinho. Cada aplicativo é uma porta, e a sua senha é a chave de ferro. Quando um estranho manda mensagem pedindo código ou clique, ele tá batendo na porta pra roubar sua chave",
+   "layout": "processo",
+   "title": "Sua casa no celular",
+   "base": "casa",
+   "etapas": [
+    {
+     "quando": "senha",
+     "faz": "adicionar",
+     "texto": "Sua senha",
+     "objeto": "chave"
+    },
+    {
+     "quando": "estranho",
+     "faz": "setas-dentro"
+    },
+    {
+     "quando": "roubar",
+     "faz": "riscar"
+    },
+    {
+     "quando": "porta",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "text": "Nunca passe código pelo telefone e não clique em promessa fácil. Se trancou a porta, nenhum golpista entra",
+   "layout": "comparison-cards",
+   "mode": "mito-fato",
+   "left": {
+    "label": "PERIGO",
+    "title": "Clicar em link de estranho"
+   },
+   "right": {
+    "label": "SEGURO",
+    "title": "Guardar sua chave só com você"
+   }
+  },
+  {
+   "text": "Chave de casa não se dá pra ninguém. Salva esse aviso e protege quem você ama",
+   "layout": "hook-title",
+   "title": "Tranque sua *porta*",
+   "subtitle": "Manda pra quem precisa ver"
+  }
+ ],
+ "sfx": "soft",
+ "seed": 2233,
+ "avatar": "auto",
+ "quality": "fast",
+ "voice_style": "calm, wise storyteller, protective and clear",
+ "avancado": false,
+ "id": "job_1796524314000",
+ "created_at": "2026-12-06T01:37:05.789Z"
+}
