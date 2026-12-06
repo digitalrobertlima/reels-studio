@@ -28,11 +28,25 @@ export async function fetchCoins(ids) {
   for (const c of usd) {
     const b = brl.find((x) => x.id === c.id);
     out[c.id] = {
+      simbolo: String(c.symbol || "").toUpperCase(),
       preco_usd: c.current_price, preco_brl: b?.current_price ?? null,
       var24h: c.price_change_percentage_24h_in_currency ?? c.price_change_percentage_24h,
       var7d: c.price_change_percentage_7d_in_currency, var30d: c.price_change_percentage_30d_in_currency, var1a: c.price_change_percentage_1y_in_currency,
       mcap_bi: c.market_cap != null ? c.market_cap / 1e9 : null, maxima_usd: c.ath,
     };
+  }
+  // Conferência: o preço precisa bater com uma 2ª fonte independente (Coinbase). Diferença > 3% = dado suspeito, não usa.
+  for (const [id, d] of Object.entries(out)) {
+    try {
+      const cb = await getJson(`https://api.coinbase.com/v2/prices/${d.simbolo}-USD/spot`, 2);
+      const ref = Number(cb?.data?.amount);
+      if (Number.isFinite(ref) && ref > 0) {
+        const dif = Math.abs(d.preco_usd - ref) / ref * 100;
+        d.conferido = dif <= 3;
+        console.log(`[dados] ${id}: CoinGecko US$ ${d.preco_usd} × Coinbase US$ ${ref} (diferença ${dif.toFixed(2)}%) · 24h ${d.var24h?.toFixed?.(2)}% · 7d ${d.var7d?.toFixed?.(2)}% · 30d ${d.var30d?.toFixed?.(2)}%`);
+        if (!d.conferido) { console.log(`[dados] ${id}: fontes discordam — dado descartado`); delete out[id]; }
+      }
+    } catch (e) { console.log(`[dados] ${id}: Coinbase sem resposta (${e.message}); seguindo só com CoinGecko`); }
   }
   return out;
 }

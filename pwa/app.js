@@ -441,6 +441,19 @@
   const dBR = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
   let research = load("rs.research", null);
 
+  /* O que conta a história: a maior variação entre 24h/7d/30d/1a (não só a de 24h). */
+  function movimento(m) {
+    const w = [["24 horas", m.var24h], ["7 dias", m.var7d], ["30 dias", m.var30d], ["1 ano", m.var1a]].filter(([, v]) => v != null);
+    if (!w.length) return null;
+    const [jan, v] = w.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a));
+    return { jan, v };
+  }
+  function conferTxt(m) {
+    const c = m.conferencia || {};
+    if (c.ok === true) return `✅ Conferido: CoinGecko, Coinbase e CoinPaprika batem (diferença máx. ${String(c.diferenca_max_pct).replace(".", ",")}%).`;
+    if (c.ok === false) return `⛔ As fontes discordam (diferença ${String(c.diferenca_max_pct).replace(".", ",")}%). Não use estes números.`;
+    return "⚠️ Não deu para conferir com uma 2ª fonte. Confira antes de publicar.";
+  }
   function renderResearch() {
     const r = research, box = $("#r-out");
     if (!r) { box.innerHTML = ""; return; }
@@ -449,6 +462,8 @@
       <span>Preço (R$)</span><b>${brl(m.preco_brl)}</b><span>Preço (US$)</span><b>${brl(m.preco_usd)}</b>
       <span>24 horas</span><b>${pct(m.var24h)}</b><span>7 dias</span><b>${pct(m.var7d)}</b><span>30 dias</span><b>${pct(m.var30d)}</b><span>1 ano</span><b>${pct(m.var1a)}</b>
       <span>Máxima histórica (US$)</span><b>${brl(m.maxima_historica_usd)}</b><span>Ranking</span><b>#${m.ranking ?? "—"}</b></div>
+      ${(() => { const mv = movimento(m); return mv ? `<p><b>Movimento que conta a história:</b> ${pct(mv.v)} em ${mv.jan}.</p>` : ""; })()}
+      <p>${conferTxt(m)}${m.conferencia?.paprika_var7d != null ? ` CoinPaprika: 24h ${pct(m.conferencia.paprika_var24h)} · 7d ${pct(m.conferencia.paprika_var7d)} · 30d ${pct(m.conferencia.paprika_var30d)}.` : ""}</p>
       <p class="muted">Fonte: <a href="${esc(m.fonte)}" target="_blank" rel="noopener">CoinGecko</a> em ${new Date(r.gerado_em).toLocaleString("pt-BR")}. No roteiro use <code>{{${esc(m.id)}:preco_brl}}</code> para o número sair atualizado no momento do render.</p></div>`);
     if (r.sentimento) parts.push(`<div class="card r-sec"><h3>Humor do mercado</h3><p>Índice de Medo e Ganância: <b>${r.sentimento.valor}</b> (${esc(r.sentimento.classe)}) · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a></p></div>`);
     if (r.noticias?.length) parts.push(`<div class="card r-sec"><h3>Notícias recentes (${r.noticias.length})</h3><ul class="r-news">${r.noticias.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><small>${esc(n.fonte)} · ${dBR(n.data)}</small></li>`).join("")}</ul></div>`);
@@ -465,6 +480,8 @@
     if (m) {
       L.push(`## Mercado ao vivo — ${m.nome} (${m.simbolo}), fonte CoinGecko`,
         `- Preço: R$ ${brl(m.preco_brl)} / US$ ${brl(m.preco_usd)}`, `- Variação: 24h ${m.var24h ?? "—"}% · 7d ${m.var7d ?? "—"}% · 30d ${m.var30d ?? "—"}% · 1 ano ${m.var1a ?? "—"}%`,
+        ...(() => { const mv = movimento(m); return mv ? [`- MOVIMENTO QUE CONTA A HISTÓRIA: ${mv.v > 0 ? "+" : ""}${mv.v}% em ${mv.jan}. Se esse movimento for grande, é ELE que o vídeo deve mostrar — não fale só da variação de 24 horas, isso engana quem assiste.`] : []; })(),
+        `- Conferência: ${conferTxt(m).replace(/^\S+\s/, "")}`,
         `- Máxima histórica: US$ ${brl(m.maxima_historica_usd)}${m.data_maxima ? " em " + dBR(m.data_maxima) : ""} · Ranking de valor de mercado: #${m.ranking ?? "—"}`,
         `- Para o vídeo mostrar o número ATUAL no momento do render, escreva tokens no texto: {{${m.id}:preco_brl}}, {{${m.id}:preco_usd}}, {{${m.id}:var24h}}, {{${m.id}:var7d}}, {{${m.id}:var30d}} (opcional reserva: {{${m.id}:preco_brl|500.000}}). Em big-stat: "value": "{{${m.id}:preco_usd}}".`, "");
     }

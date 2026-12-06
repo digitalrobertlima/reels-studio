@@ -75,7 +75,26 @@ async function mercado(tema) {
     var24h: b(m.price_change_percentage_24h), var7d: b(m.price_change_percentage_7d), var30d: b(m.price_change_percentage_30d), var1a: b(m.price_change_percentage_1y),
     mcap_usd: m.market_cap?.usd ?? null, maxima_historica_usd: b(m.ath?.usd), data_maxima: m.ath_date?.usd?.slice(0, 10) || null,
     fonte: `https://www.coingecko.com/pt/moedas/${coin.id}`,
+    conferencia: await conferir(String(c.symbol || "").toUpperCase(), m.current_price?.usd),
   };
+}
+
+/* 2ª e 3ª fontes independentes: Coinbase (preço) e CoinPaprika (preço e variações). */
+async function conferir(sym, usd) {
+  const out = { ok: null };
+  try { const cb = await getText(`https://api.coinbase.com/v2/prices/${sym}-USD/spot`, { json: true, tries: 2 }); out.coinbase_usd = Number(cb?.data?.amount) || null; } catch (e) { avisos.push(`coinbase: ${e.message}`); }
+  try {
+    const list = await getText(`https://api.coinpaprika.com/v1/search?q=${encodeURIComponent(sym)}&c=currencies&limit=5`, { json: true, tries: 2 });
+    const cur = (list?.currencies || []).find((x) => String(x.symbol).toUpperCase() === sym && x.rank) || null;
+    if (cur) {
+      const t = await getText(`https://api.coinpaprika.com/v1/tickers/${cur.id}`, { json: true, tries: 2 });
+      const q = t?.quotes?.USD || {};
+      Object.assign(out, { paprika_usd: q.price ?? null, paprika_var24h: q.percent_change_24h ?? null, paprika_var7d: q.percent_change_7d ?? null, paprika_var30d: q.percent_change_30d ?? null });
+    }
+  } catch (e) { avisos.push(`coinpaprika: ${e.message}`); }
+  const refs = [out.coinbase_usd, out.paprika_usd].filter((x) => Number.isFinite(x) && x > 0);
+  if (refs.length && usd) { out.diferenca_max_pct = Math.round(Math.max(...refs.map((r) => Math.abs(usd - r) / r * 100)) * 100) / 100; out.ok = out.diferenca_max_pct <= 3; }
+  return out;
 }
 
 async function medo() {
