@@ -1,0 +1,106 @@
+{
+  "title": "Por que tudo fica mais caro",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que cem reais compravam um carrinho cheio e hoje mal enchem duas sacolas?",
+      "layout": "hook-title",
+      "title": "Por que tudo fica mais *caro*?",
+      "badge": "Aula 02 • O Problema"
+    },
+    {
+      "text": "A resposta está numa impressora que nunca para de trabalhar",
+      "layout": "ilustracao",
+      "title": "A fábrica de *papel*",
+      "prop": "impressora",
+      "action": "imprimir",
+      "quando": "impressora"
+    },
+    {
+      "text": "Imagina uma ilha com dez pães e dez moedas, onde cada pão custa uma moeda, mas o governo imprime mais dez moedas sem assar nenhum pão novo, fazendo o preço dobrar porque tem papel demais pra pouca comida",
+      "layout": "processo",
+      "title": "O efeito da impressora",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "dez moedas",
+          "faz": "encher",
+          "valor": 45
+        },
+        {
+          "quando": "cada pão",
+          "faz": "rotulo",
+          "texto": "1 pão = 1 moeda",
+          "ate": "imprime"
+        },
+        {
+          "quando": "imprime",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "mais dez moedas",
+          "faz": "encher",
+          "valor": 95
+        },
+        {
+          "quando": "preço dobrar",
+          "faz": "subir",
+          "texto": "2x mais caro"
+        },
+        {
+          "quando": "pouca comida",
+          "faz": "titulo",
+          "texto": "Dinheiro perde força"
+        }
+      ]
+    },
+    {
+      "text": "É por isso que guardar papel parado faz você perder poder de compra todo ano",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "O truque",
+        "title": "Imprimir notas não cria comida"
+      },
+      "right": {
+        "label": "O resultado",
+        "title": "Cada nota perde parte do seu valor"
+      }
+    },
+    {
+      "text": "O que acontece quando *imprimem* muito dinheiro?\nAcertou quem respondeu que os preços sobem",
+      "layout": "quiz",
+      "title": "O que acontece quando *imprimem* muito dinheiro?",
+      "options": [
+        "Todo mundo fica rico",
+        "Os preços sobem",
+        "A comida multiplica"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Salva esse vídeo pra descobrir no próximo como o dinheiro foi parar dentro do celular",
+      "layout": "hook-title",
+      "title": "Papel demais, *valor* de menos",
+      "subtitle": "Episódio 2 de 3 antes do Bitcoin"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 3241,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "youtube": {
+    "titulo": "Por que tudo fica mais caro #Inflação #Dinheiro #Shorts",
+    "descricao": "Descubra por que o seu dinheiro compra menos coisas a cada ano que passa.\nQuando fabricam dinheiro demais sem criar mais comida, o preço de tudo sobe.\n\nSiga o canal para aprender desde o zero, passo a passo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Inflação #Dinheiro #Shorts #Economia #EducaçãoFinanceira"
+  },
+  "avancado": false,
+  "id": "job_1796525821103",
+  "created_at": "2026-12-06T02:57:01.103Z"
+}
