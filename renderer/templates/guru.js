@@ -110,7 +110,7 @@
     apply(n) {
       const p = decode(n), base = BASES[p.b];
       if (svgEl && curId !== n) {
-        svgEl.querySelector('[data-g="layers"]').innerHTML = base.svg(n) + MOTIFS[p.m].svg(base.tone, p.k, p.pos) + FRAMES[p.fr].svg(base.tone, n);
+        svgEl.querySelector('[data-g="layers"]').innerHTML = `<g data-g="L-base">${base.svg(n)}</g><g data-g="L-motif">${MOTIFS[p.m].svg(base.tone, p.k, p.pos)}</g><g data-g="L-frame">${FRAMES[p.fr].svg(base.tone, n)}</g>`;
         curId = n;
       }
       return base.tone;

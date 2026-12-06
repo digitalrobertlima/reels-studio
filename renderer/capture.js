@@ -31,7 +31,7 @@ function args() {
   return a;
 }
 
-const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact", "guru": "guru", "crypto-epic": "crypto", "prism-dream": "dream", "paper-collage": "dream", "synthwave": "data", "jornal": "tech", "suico": "tech" };
+const THEME_MOOD = { "brutalist-tech": "tech", "editorial-luxury": "luxury", "cyber-data": "data", "kinetic-impact": "impact", "guru": "guru", "crypto-epic": "crypto", "prism-dream": "dream", "paper-collage": "dream", "synthwave": "data", "jornal": "tech", "suico": "tech", "caderno": "luxury" };
 
 export function pickMusic(choice, theme, seed = "") {
   if (!choice || choice === "none") return null;

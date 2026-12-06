@@ -1,0 +1,116 @@
+{
+ "id": "job_1796518000121",
+ "title": "Diagrama vivo · Caderno (teste)",
+ "theme": "caderno",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "avatar": "auto",
+ "quality": "normal",
+ "handle": "@guruinvestidorbrasil",
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "badge": "Ciência da cozinha",
+   "title": "Por que o pastel *estoura*?",
+   "text": "Por que o pastel estoura na panela? A culpa quase nunca é do óleo."
+  },
+  {
+   "layout": "processo",
+   "title": "Dentro do pastel",
+   "base": "domo",
+   "text": "Olha só o que acontece por dentro. Setenta por cento dos estouros acontecem por causa de ar preso no recheio. Quando o pastel cai no óleo, a energia é imediata e aquece esse bolsão de ar. Com a temperatura, o ar expande e exige mais espaço. Só que a fritura endurece a massa, a elasticidade some, e a pressão encontra o ponto mais fraco.",
+   "etapas": [
+    {
+     "quando": "setenta",
+     "faz": "numero",
+     "texto": "70%",
+     "ate": "energia"
+    },
+    {
+     "quando": "ar preso",
+     "faz": "rotulo",
+     "texto": "Ar preso"
+    },
+    {
+     "quando": "aquece",
+     "faz": "setas-dentro"
+    },
+    {
+     "quando": "aquece",
+     "faz": "calor"
+    },
+    {
+     "quando": "expande",
+     "faz": "setas-fora"
+    },
+    {
+     "quando": "endurece",
+     "faz": "endurecer"
+    },
+    {
+     "quando": "endurece",
+     "faz": "titulo",
+     "texto": "Crosta rígida"
+    },
+    {
+     "quando": "ponto mais fraco",
+     "faz": "rachar"
+    }
+   ]
+  },
+  {
+   "layout": "processo",
+   "title": "A solução",
+   "base": "domo",
+   "text": "A solução é tirar todo o ar antes de fechar. Sem ar, não há pressão interna, e o pastel sai perfeitamente intacto.",
+   "etapas": [
+    {
+     "quando": "tirar",
+     "faz": "esvaziar"
+    },
+    {
+     "quando": "intacto",
+     "faz": "titulo",
+     "texto": "Sem ar, sem ruptura"
+    },
+    {
+     "quando": "intacto",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "processo",
+   "title": "Inflação",
+   "base": "pote",
+   "text": "Seu dinheiro é como água num pote. Quando o governo imprime mais moeda, o pote parece encher, mas cada gota vale menos.",
+   "etapas": [
+    {
+     "quando": "pote",
+     "faz": "encher",
+     "valor": 45
+    },
+    {
+     "quando": "imprime",
+     "faz": "moedas"
+    },
+    {
+     "quando": "encher",
+     "faz": "encher",
+     "valor": 90
+    },
+    {
+     "quando": "vale menos",
+     "faz": "descer",
+     "texto": "-30%"
+    },
+    {
+     "quando": "vale menos",
+     "faz": "rotulo",
+     "texto": "Poder de compra"
+    }
+   ]
+  }
+ ],
+ "created_at": "2026-12-06T00:46:40Z"
+}

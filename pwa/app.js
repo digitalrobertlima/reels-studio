@@ -15,6 +15,7 @@
 
   const THEMES = [
     { id: "guru", name: "Guru", bg: "#F2C40F", fg: "#141414", sample: "Guru", serif: true },
+    { id: "caderno", name: "Caderno", bg: "radial-gradient(circle,#C9BBA4 1.5px,transparent 2px) 0 0/10px 10px,#EFE8D8", fg: "#C2541B", sample: "Aa" },
     { id: "crypto-epic", name: "Bitcoin", bg: "#0A0705", fg: "#F7931A", sample: "₿" },
     { id: "prism-dream", name: "Prisma", bg: "linear-gradient(135deg,#FFD1EC,#E1D4FF 45%,#C9F3FF)", fg: "#7C5CFF", sample: "◆" },
     { id: "brutalist-tech", name: "Brutalist", bg: "#0A0A0C", fg: "#00F0FF", sample: "TECH" },
@@ -28,6 +29,7 @@
   ];
   const LAYOUTS = {
     "hook-title": "Título",
+    "processo": "Diagrama vivo",
     "big-stat": "Número",
     "comparison-cards": "Comparativo",
     "step-list": "Passos",
@@ -167,10 +169,14 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz"];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const scenes = o.scenes.slice(0, 14).map((x) => {
-      const sc = { text: str(x.text || x.narracao || "", 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
+      const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
+      for (const k of ["base", "tendencia", "sufixo", "quando", "foco"]) if (x[k] != null) sc[k] = str(x[k], 60);
+      if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
+      if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
+      if (Array.isArray(x.etapas)) sc.etapas = x.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => { const o = {}; for (const k of ["quando", "faz", "texto", "objeto", "lado", "nome", "ate"]) if (e[k] != null) o[k] = str(e[k], 60); for (const k of ["valor", "em", "alvo"]) if (e[k] != null) o[k] = Number(String(e[k]).replace(",", ".")) || 0; return o; });
       for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2"]) if (x[k] != null) sc[k] = str(x[k], 160);
       if (Array.isArray(x.items)) sc.items = x.items.slice(0, 5);
       if (Array.isArray(x.options)) sc.options = x.options.slice(0, 4).map((v) => str(v, 80));
@@ -188,7 +194,8 @@
     const meta = {};
     if (o.title) meta.title = str(o.title, 120);
     if (THEMES.some((t) => t.id === o.theme)) meta.theme = o.theme;
-    if (/^[a-z]{2}-[A-Z]{2}-[A-Za-z]+Neural$/.test(o.voice || "") && [...document.querySelectorAll("#f-voice option")].some((x) => x.value === o.voice)) meta.voice = o.voice;
+    if (/^([a-z]{2}-[A-Z]{2}-[A-Za-z]+Neural|gemini:[A-Za-z]+)$/.test(o.voice || "") && [...document.querySelectorAll("#f-voice option")].some((x) => x.value === o.voice)) meta.voice = o.voice;
+    if (o.voice_style) meta.voice_style = str(o.voice_style, 300);
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
@@ -247,6 +254,11 @@
           <div class="grid2">${inp("prop", "Objeto", "cofre", 'list="dl-props"')}${inp("action", "Ação", "abrir", 'list="dl-acts"')}</div>
           <div class="grid2">${inp("prop2", "2º objeto (opcional)", "carteira", 'list="dl-props"')}${inp("action2", "Ação do 2º", "abrir", 'list="dl-acts"')}</div>
           ${inp("label", "Legenda (opcional)")}`;
+      case "processo":
+        return `${inp("title", "Título do quadro", "Dentro do pastel")}
+          ${inp("base", "Desenho base (domo, pote, barras, linha, corrente ou objeto)", "domo", 'list="dl-props"')}
+          <label class="field"><span>Etapas — uma por linha: palavra dita | ação | texto (ações: rotulo, setas-dentro, setas-fora, calor, numero, rachar, riscar, certo, destacar, trocar, adicionar, encher, esvaziar, subir, descer, moedas, titulo, limpar…)</span>
+          <textarea data-k="etapas" rows="5">${esc((sc.etapas || []).map((e) => [e.quando || "", e.faz || "", e.texto ?? e.objeto ?? e.valor ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n"))}</textarea></label>`;
       case "svg-diagram":
         return `${inp("title", "Título", "O que acontece")}<label class="field"><span>Etapas do fluxo (uma por linha, até 5)</span><textarea data-k="nodes" rows="3">${esc((sc.nodes || []).join("\n"))}</textarea></label>`;
       default:
@@ -287,6 +299,13 @@
     const sc = job.scenes[+card.dataset.i], k = el.dataset.k;
     let v = el.value;
     if (k === "steps" || k === "nodes" || k === "options") v = v.split("\n").map((x) => x.trim()).filter(Boolean);
+    if (k === "etapas") v = v.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => {
+      const [quando = "", faz = "rotulo", extra = ""] = x.split("|").map((y) => y.trim()), o = { quando, faz: faz || "rotulo" };
+      const old = (sc.etapas || []).find((e) => e.quando === quando && e.faz === o.faz) || {};
+      if (extra) { if (["trocar", "adicionar"].includes(o.faz)) o.objeto = extra; else if (["encher"].includes(o.faz) && /^\d/.test(extra)) o.valor = Number(extra.replace(",", ".")) || 0; else o.texto = extra; }
+      for (const k2 of ["ate", "lado", "nome", "alvo", "em"]) if (old[k2] != null) o[k2] = old[k2];
+      return o;
+    });
     if (k === "items") v = v.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => { const [a, b = ""] = x.split("|").map((y) => y.trim()); return sc.layout === "ranking" ? { label: a, value: Number(b.replace(",", ".")) || 0 } : { t: a, label: b }; });
     if (k === "answer") v = Math.max(0, (parseInt(v, 10) || 1) - 1);
     if (k === "value") v = v.replace(",", ".");
@@ -330,10 +349,10 @@
       const btn = e.currentTarget;
       window.__sample?.pause();
       if (btn.dataset.on === "1") { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; return; }
-      const a = (window.__sample = new Audio(`samples/${$("#f-voice").value}.mp3`));
+      const vv = $("#f-voice").value, a = (window.__sample = new Audio(vv.startsWith("gemini:") ? `samples/gemini-${vv.slice(7)}.wav` : `samples/${vv}.mp3`));
       btn.dataset.on = "1"; btn.textContent = "■ parar";
       a.onended = a.onerror = () => { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; };
-      try { await a.play(); } catch { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; toast?.("Amostra ainda não disponível. Tente de novo em alguns minutos."); }
+      try { await a.play(); } catch { btn.dataset.on = ""; btn.textContent = "▶ ouvir voz real"; toast?.($("#f-voice").value.startsWith("gemini:") ? "Amostra do Gemini aparece depois que a chave GEMINI_API_KEY estiver no GitHub." : "Amostra ainda não disponível. Tente de novo em alguns minutos."); }
     };
     $("#f-rate").oninput = (e) => { const v = +e.target.value; job.rate = (v >= 0 ? "+" : "") + v + "%"; $("#o-rate").textContent = job.rate; renderScenes(); persist(); };
     $("#f-handle").oninput = (e) => { job.handle = e.target.value; persist(); };
@@ -358,8 +377,9 @@
         "comparison-cards": ["mode", "title", "left", "right"], "step-list": ["title", "steps"], "svg-diagram": ["title", "nodes"],
         "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
-        "quiz": ["title", "options", "answer", "badge", "action_at"] }[s.layout] || [];
-      for (const k of [...keep, "variant", "transition", "sfx"]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
+        "quiz": ["title", "options", "answer", "badge", "action_at"],
+        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"] }[s.layout] || [];
+      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando"]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;
     });

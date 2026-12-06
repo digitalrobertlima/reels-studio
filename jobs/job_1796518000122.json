@@ -1,0 +1,85 @@
+{
+ "title": "Diagrama vivo · Guru (teste)",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "auto",
+ "seed": 0,
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Por que o pastel estoura na panela? A culpa não é do óleo.",
+   "title": "Por que o pastel *estoura*?",
+   "badge": "Ciência da cozinha"
+  },
+  {
+   "layout": "processo",
+   "title": "Dentro do pastel",
+   "base": "domo",
+   "text": "Olha o que acontece por dentro. Quase sempre o culpado é o ar preso no recheio. No óleo quente, esse ar aquece e expande. Só que a fritura endurece a massa, e a pressão escapa pelo ponto mais fraco.",
+   "etapas": [
+    {
+     "quando": "ar preso",
+     "faz": "rotulo",
+     "texto": "Ar preso"
+    },
+    {
+     "quando": "aquece",
+     "faz": "calor"
+    },
+    {
+     "quando": "aquece",
+     "faz": "setas-dentro",
+     "ate": "expande"
+    },
+    {
+     "quando": "expande",
+     "faz": "setas-fora"
+    },
+    {
+     "quando": "endurece",
+     "faz": "endurecer"
+    },
+    {
+     "quando": "endurece",
+     "faz": "titulo",
+     "texto": "Crosta rígida"
+    },
+    {
+     "quando": "ponto mais fraco",
+     "faz": "rachar"
+    }
+   ]
+  },
+  {
+   "layout": "processo",
+   "title": "A solução",
+   "base": "domo",
+   "text": "A solução é simples: aperte as bordas e tire todo o ar antes de fechar. Sem ar, não tem pressão, e o pastel sai intacto.",
+   "etapas": [
+    {
+     "quando": "tire",
+     "faz": "esvaziar"
+    },
+    {
+     "quando": "pressão",
+     "faz": "titulo",
+     "texto": "Sem ar, sem ruptura"
+    },
+    {
+     "quando": "intacto",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora você sabe. Salva pra não errar no próximo pastel.",
+   "title": "Sem ar, sem *estouro*"
+  }
+ ],
+ "id": "job_1796518000122",
+ "handle": "@guruinvestidorbrasil",
+ "created_at": "2026-12-06T00:46:40Z"
+}

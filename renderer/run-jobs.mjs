@@ -21,9 +21,9 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
-const THEMES = ["guru", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
+const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
-const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz"];
+const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -39,7 +39,7 @@ export function sanitizeJob(raw, fallbackId) {
   if (!/^job_[A-Za-z0-9_-]{1,60}$/.test(id)) throw new Error(`id de job inválido: ${id}`);
   const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).slice(0, 14).map((s) => {
     const sc = { ...s };
-    sc.text = clip(s.text, 600);
+    sc.text = clip(s.text, s.layout === "processo" ? 900 : 600);
     sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
     for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
     if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
@@ -49,6 +49,14 @@ export function sanitizeJob(raw, fallbackId) {
     if (Array.isArray(s.items)) sc.items = s.items.slice(0, 5).map((x) => (typeof x === "string" ? clip(x, 120) : { t: clip(x.t ?? x.year, 20), label: clip(x.label ?? x.text, 100), value: Number(x.value) || 0 }));
     if (Array.isArray(s.options)) sc.options = s.options.slice(0, 4).map((x) => clip(x, 80));
     if (s.answer != null) sc.answer = Math.max(0, Math.min(3, Number(s.answer) | 0));
+    if (Array.isArray(s.etapas)) sc.etapas = s.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => ({
+      faz: clip(e.faz ?? e.acao, 24), quando: clip(e.quando ?? e.palavra, 60), texto: clip(e.texto, 40), ...(e.ate ? { ate: clip(e.ate, 60) } : {}),
+      ...(e.valor != null ? { valor: Number(String(e.valor).replace(",", ".")) || 0 } : {}), ...(e.objeto ? { objeto: clip(e.objeto, 30) } : {}),
+      ...(e.lado ? { lado: clip(e.lado, 10) } : {}), ...(e.nome ? { nome: clip(e.nome, 20) } : {}), ...(e.em != null ? { em: Math.max(0, Math.min(1, Number(e.em) || 0)) } : {}), ...(e.alvo != null ? { alvo: Number(e.alvo) | 0 } : {}),
+    }));
+    for (const k of ["base", "tendencia", "sufixo", "quando"]) if (k in sc) sc[k] = clip(sc[k], 60);
+    if (Array.isArray(s.valores)) sc.valores = s.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
+    if (Array.isArray(s.rotulos)) sc.rotulos = s.rotulos.slice(0, 4).map((x) => clip(x, 24));
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;
   }).filter((s) => s.text.trim());
@@ -57,7 +65,8 @@ export function sanitizeJob(raw, fallbackId) {
     id,
     title: clip(raw.title || scenes[0].title || scenes[0].text, 120),
     theme: THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
-    voice: VOICES.includes(raw.voice) ? raw.voice : "pt-BR-AntonioNeural",
+    voice: VOICES.includes(raw.voice) || /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "") ? raw.voice : "pt-BR-AntonioNeural",
+    voice_style: clip(raw.voice_style, 300),
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),

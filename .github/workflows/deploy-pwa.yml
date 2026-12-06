@@ -70,6 +70,20 @@ jobs:
           pip install --quiet "edge-tts>=7.3.0"
           python scripts/voice-samples.py _site/samples
 
+      - name: Cache das amostras Gemini
+        uses: actions/cache@v4
+        with:
+          path: .gemini-samples
+          key: gemini-samples-v1
+
+      - name: Amostras das vozes Google Gemini (só se o segredo GEMINI_API_KEY existir)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/voice-samples.py --gemini .gemini-samples
+          mkdir -p _site/samples && cp .gemini-samples/*.wav _site/samples/ 2>/dev/null || true
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

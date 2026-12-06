@@ -3,11 +3,11 @@
  * - renders/index.json: sempre da rede (galeria fresca), cache só como reserva offline
  * - vídeos .mp4 e API do GitHub: nunca passam pelo cache (range requests / dados ao vivo)
  */
-const VERSION = "rs-v18";
+const VERSION = "rs-v19";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "preview-engine.js", "manifest.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
-  "templates/master.html", "templates/themes.css", "templates/motion.js", "fonts/fonts.css",
+  "templates/master.html", "templates/themes.css", "templates/motion.js", "templates/diagram.js", "fonts/fonts.css",
 ];
 
 self.addEventListener("install", (e) => {

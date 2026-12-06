@@ -774,3 +774,102 @@ mark.hl.static {
 .title.pena { font-family: "Dancing Script", "Caveat", cursive !important; font-style: normal !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.08 !important; }
 .title.pena mark.hl .wi { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-style: italic; text-transform: uppercase; }
 .nb { white-space: nowrap; }
+
+/* =====================================================================================
+ * DIAGRAMA VIVO (layout "processo") — um desenho que se constrói na palavra exata
+ * ===================================================================================== */
+:where(#stage) { --dg-ink: var(--fg); --dg-accent: var(--accent); --dg-good: #2BC48A; --dg-bad: #E5484D; --dg-paper: #FFF8EC; --dg-labbg: rgba(255,253,247,.96); --dg-labfg: #1E1B2E; }
+.l-proc { justify-content: flex-start; }
+.dg-head { position: relative; flex: 0 0 150px; }
+.dg-title { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font: 800 66px/1.05 var(--font-head); color: var(--dg-accent); letter-spacing: -.02em; opacity: 0; }
+.dg-svg { flex: 1 1 auto; min-height: 0; width: 100%; overflow: visible; }
+.dg-ground { stroke: var(--dg-ink); stroke-width: 8; stroke-linecap: round; opacity: .75; }
+.dg-shell { stroke: rgba(40,20,10,.18); stroke-width: 3; }
+.dg-core { fill: #5B3A29; }
+.dg-arrow { fill: none; stroke: var(--dg-accent); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.dg-arrow.out { stroke-width: 10; }
+.dg-arrow.big { stroke-width: 22; }
+.dg-arrow.good { stroke: var(--dg-good); } .dg-arrow.bad { stroke: var(--dg-bad); }
+.dg-arrow.mid { stroke: var(--dg-ink); stroke-width: 10; }
+.dg-heat { fill: none; stroke: var(--dg-accent); stroke-width: 9; stroke-linecap: round; }
+.dg-num { font: 900 150px/1 var(--font-head); fill: var(--dg-ink); paint-order: stroke; stroke: var(--bg); stroke-width: 14px; stroke-linejoin: round; letter-spacing: -.03em; }
+.dg-crack { fill: none; stroke: #2A1A10; stroke-width: 9; stroke-dasharray: 100; stroke-linejoin: round; stroke-linecap: round; }
+.dg-bit { fill: #D9894A; stroke: #2A1A10; stroke-width: 3; }
+.dg-x { stroke: var(--dg-bad); stroke-width: 34; stroke-linecap: round; stroke-dasharray: 100; }
+.dg-okc { fill: var(--dg-good); }
+.dg-ok { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+.dg-ring { fill: none; stroke: var(--dg-accent); stroke-width: 8; stroke-dasharray: 4 2.5; stroke-linecap: round; }
+.dg-leader { fill: none; stroke: var(--dg-ink); stroke-width: 5; stroke-dasharray: 100; opacity: .75; }
+.dg-pin { fill: var(--dg-accent); }
+.dg-labbg { fill: var(--dg-labbg); stroke: var(--dg-accent); stroke-width: 4; }
+.dg-lab { font: 800 46px var(--font-body); fill: var(--dg-labfg); letter-spacing: -.01em; }
+.dg-obj2 .dg-lab { fill: var(--dg-ink); }
+.dg-tag { font: 900 66px var(--font-head); } .dg-tag.good { fill: var(--dg-good); } .dg-tag.bad { fill: var(--dg-bad); }
+.dg-coinc { fill: #F7B32B; stroke: #C98A12; stroke-width: 5; } .dg-coini { fill: none; stroke: #C98A12; stroke-width: 4; }
+.dg-glass { fill: rgba(255,255,255,.28); }
+.dg-glassline, .dg-lid { fill: none; stroke: var(--dg-ink); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.dg-liq, .dg-liq2 { fill: var(--dg-accent); } .dg-liq { opacity: .85; }
+.dg-shine { stroke: #fff; stroke-width: 12; stroke-linecap: round; opacity: .45; }
+.dg-bar { fill: var(--dg-accent); } .dg-bar.b2 { fill: var(--accent2); }
+.dg-barv { font: 900 58px var(--font-head); fill: var(--dg-ink); }
+.dg-barl { font: 700 40px var(--font-body); fill: var(--dg-ink); }
+.dg-axis { fill: none; stroke: var(--dg-ink); stroke-width: 6; opacity: .55; stroke-linecap: round; }
+.dg-line { fill: none; stroke: var(--dg-accent); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+.dg-area { fill: var(--dg-accent); }
+.dg-dot { fill: var(--dg-accent); stroke: var(--bg); stroke-width: 6; }
+.dg-block { fill: var(--dg-paper); stroke: var(--dg-ink); stroke-width: 8; }
+.dg-blockt { font: 800 46px var(--font-mono); fill: #1E1B2E; }
+.dg-link { stroke: var(--dg-accent); stroke-width: 12; stroke-linecap: round; }
+#stage.has-avatar .dg-head { flex-basis: 120px; } #stage.has-avatar .dg-title { font-size: 52px; }
+
+/* =====================================================================================
+ * TEMA CADERNO — calmo, papel, 3 cores, nada competindo com a explicação (princípio da coerência)
+ * ===================================================================================== */
+[data-theme="caderno"] {
+  --bg: #EFE8D8; --fg: #3A2A20; --muted: #8C7B6B; --accent: #C2541B; --accent2: #7A9A5B;
+  --card: #F8F3E8; --line: #D9CDB8; --track: #DCD2BF; --grid: transparent; --active-bg: rgba(194,84,27,.08);
+  --font-head: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --dg-good: #5E8C4A; --dg-bad: #B83A2E; --dg-paper: #FBF7EE; --dg-labbg: #FBF7EE; --dg-labfg: #3A2A20;
+  --p-red: #C2541B; --p-reddark: #94401A; --p-yellow: #E9B44C; --p-orange: #D9894A; --p-gold: #E0A93B; --p-golddark: #B7832A;
+  --p-green: #7A9A5B; --p-greendark: #5A7742; --p-teal: #6E9C93; --p-blue: #5B7FA3; --p-bluedark: #3F5F80; --p-purple: #8A6A9E;
+  --p-pink: #D99A8C; --p-pinkdark: #B9786B; --p-ink: #3A2A20; --p-paper: #FBF7EE; --p-light: #E6DECD; --p-gray: #B9B2A4; --p-steel: #8E877A; --p-dark: #4A3B30;
+}
+[data-theme="caderno"] .bg { background: radial-gradient(circle, rgba(58,42,32,.14) 2.2px, transparent 2.8px) 0 0 / 38px 38px, #EFE8D8; }
+[data-theme="caderno"] .bg-grid, [data-theme="caderno"] .bg-glow, [data-theme="caderno"] .bg-lines { display: none; }
+[data-theme="caderno"] .bg-grain { opacity: 1; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(120,90,60,.10) 100%); }
+[data-theme="caderno"] .progress { height: 4px; background: rgba(58,42,32,.12); }
+[data-theme="caderno"] .progress i { background: var(--accent); }
+[data-theme="caderno"] .hud-row { color: #9C8A78; font-weight: 400; }
+[data-theme="caderno"] .counter { display: none; }
+[data-theme="caderno"] .subs { bottom: 300px; }
+[data-theme="caderno"] .sub-line { background: #E4DCC8; color: #3A2A20; font: 700 62px/1.1 "Caveat", "Comic Sans MS", cursive; border-radius: 3px; padding: 6px 30px 10px; box-shadow: 0 3px 0 rgba(58,42,32,.12); transform: rotate(-.6deg); }
+[data-theme="caderno"] .title, [data-theme="caderno"] .ill-title, [data-theme="caderno"] .sec-title, [data-theme="caderno"] .quiz-q { color: #3A2A20; letter-spacing: -.025em; }
+[data-theme="caderno"] .badge { background: transparent; border: 2.5px solid var(--accent); color: var(--accent); }
+[data-theme="caderno"] .card, [data-theme="caderno"] .node, [data-theme="caderno"] .qo, [data-theme="caderno"] .step { background: #F8F3E8; border-color: #D9CDB8; box-shadow: 0 4px 0 rgba(58,42,32,.08); }
+[data-theme="caderno"] .rule { background: var(--accent); height: 6px; }
+[data-theme="caderno"] .illu-prop .shd { opacity: .12; }
+[data-theme="caderno"] .stat { color: var(--accent); }
+[data-theme="caderno"] .k-floor { opacity: .35; }
+
+/* Diagrama vivo nos temas escuros/coloridos: vai para um "quadro de papel" (contraste garantido em qualquer fundo) */
+#stage:not([data-theme="caderno"]) .l-proc { --dg-ink: #2A2233; --dg-labfg: #2A2233; --dg-labbg: #FFFFFF; --dg-accent: var(--dg-accent-panel, #D9480F); }
+#stage:not([data-theme="caderno"]) .l-proc .dg-svg { background: #FFFCF5; border-radius: 40px; box-shadow: 0 18px 0 rgba(0,0,0,.18), 0 0 0 4px rgba(255,255,255,.35); }
+#stage:not([data-theme="caderno"]) .l-proc .dg-num { stroke: #FFFCF5; }
+#stage:not([data-theme="caderno"]) .l-proc .dg-dot { stroke: #FFFCF5; }
+.l-proc .dg-title { color: var(--dg-title, var(--fg)); }
+[data-theme="caderno"] .l-proc .dg-title { color: var(--accent); }
+[data-theme="crypto-epic"] { --dg-accent-panel: #E07800; }
+[data-theme="guru"] { --dg-accent-panel: #E2620B; }
+[data-theme="prism-dream"] { --dg-accent-panel: #7C5CFF; }
+[data-theme="synthwave"] { --dg-accent-panel: #D4148F; }
+[data-theme="cyber-data"] { --dg-accent-panel: #0E9F6E; }
+
+/* =====================================================================================
+ * MODO FOCO — dado/explicação na tela = fundo calmo; momentos leves = visual completo.
+ * --focus (0..1) é escrito pelo motion.js por cena (sobe quando a fala começa, desce na saída).
+ * ===================================================================================== */
+.bg-veil { position: absolute; inset: 0; background: var(--veil-c, var(--bg)); opacity: calc(var(--focus, 0) * var(--veil-k, .74)); pointer-events: none; }
+[data-theme="guru"], [data-theme="caderno"] { --veil-k: 0; }
+[data-theme="guru"] .guru-bg [data-g="L-motif"] { opacity: calc(1 - .92 * var(--focus, 0)); }
+[data-theme="guru"] .guru-bg [data-g="L-frame"] { opacity: calc(1 - .75 * var(--focus, 0)); }
+[data-theme="paper-collage"] { --veil-c: #F1E6D2; }

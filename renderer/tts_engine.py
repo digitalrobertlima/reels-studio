@@ -75,13 +75,32 @@ def ffprobe_ms(path: Path) -> float:
     return float(out.strip()) * 1000.0
 
 
-def normalize(src: Path, dst: Path) -> None:
-    """Qualquer formato → WAV 48k mono s16, com silêncio das pontas aparado."""
-    trim = (
-        "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,"
-        "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse"
-    )
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", trim, "-ar", str(SR), "-ac", "1", "-sample_fmt", "s16", str(dst)])
+THR = int(32768 * 10 ** (-50 / 20))  # -50 dBFS
+
+
+def normalize(src: Path, dst: Path) -> float:
+    """Qualquer formato → WAV 48k mono s16, com silêncio das pontas aparado.
+    Devolve quantos ms foram cortados do início (para alinhar os tempos das palavras)."""
+    import array
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True)
+    if raw.returncode != 0 or not raw.stdout:
+        raise RuntimeError(f"ffmpeg não decodificou {src.name}: {raw.stderr[-500:]!r}")
+    a = array.array("h"); a.frombytes(raw.stdout[: len(raw.stdout) // 2 * 2])
+    n = len(a)
+    i = 0
+    while i < n and abs(a[i]) <= THR:
+        i += 1
+    j = n - 1
+    while j > i and abs(a[j]) <= THR:
+        j -= 1
+    if i >= n:  # tudo silêncio
+        i, j = 0, n - 1
+    start = max(0, i - int(SR * 0.02))
+    end = min(n, j + 1 + int(SR * 0.05))
+    with wave.open(str(dst), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes(a[start:end].tobytes())
+    return start * 1000.0 / SR
 
 
 def parse_rate(rate: str | None) -> int:
@@ -96,22 +115,32 @@ def strip_marks(text: str) -> str:
 
 
 # ---------------------------------------------------------------- edge-tts
-async def _edge_one(text: str, voice: str, rate: str, out_mp3: Path) -> None:
+async def _edge_one(text: str, voice: str, rate: str, out_mp3: Path) -> list:
     import edge_tts  # import tardio: só exige o pacote se for usar
 
-    comm = edge_tts.Communicate(text, voice, rate=rate)
-    await comm.save(str(out_mp3))
-    if not out_mp3.exists() or out_mp3.stat().st_size < 1000:
+    try:
+        comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    except TypeError:  # versões antigas: já mandavam WordBoundary por padrão
+        comm = edge_tts.Communicate(text, voice, rate=rate)
+    words, audio = [], bytearray()
+    async for ch in comm.stream():
+        if ch["type"] == "audio":
+            audio += ch["data"]
+        elif ch["type"] == "WordBoundary":
+            s0 = ch["offset"] / 10_000
+            words.append({"w": ch["text"], "s": round(s0, 1), "e": round(s0 + ch["duration"] / 10_000, 1)})
+    out_mp3.write_bytes(bytes(audio))
+    if len(audio) < 1000:
         raise RuntimeError("edge-tts não retornou áudio")
+    return words
 
 
-def edge_scene(text: str, voice: str, rate: str, out_mp3: Path, attempts: int = 4) -> None:
+def edge_scene(text: str, voice: str, rate: str, out_mp3: Path, attempts: int = 4) -> list:
     delay = 2.0
     last = None
     for i in range(1, attempts + 1):
         try:
-            asyncio.run(_edge_one(text, voice, rate, out_mp3))
-            return
+            return asyncio.run(_edge_one(text, voice, rate, out_mp3))
         except Exception as e:  # 403 do WebSocket, NoAudioReceived, timeout...
             last = e
             msg = f"{type(e).__name__}: {e}"
@@ -172,40 +201,164 @@ def silent_scene(text: str, rate_pct: int, out_wav: Path) -> None:
         w.writeframes(b"\x00\x00" * n)
 
 
+# ---------------------------------------------------------------- Google Gemini TTS (precisa de GEMINI_API_KEY)
+# Vozes prontas do Gemini (falam português a partir do texto). Gênero só para escolher a reserva do edge-tts.
+GEMINI_VOICES = {
+    "Sadaltager": "m", "Charon": "m", "Algenib": "m", "Puck": "m", "Achird": "m", "Rasalgethi": "m", "Iapetus": "m",
+    "Orus": "m", "Fenrir": "m", "Enceladus": "m", "Umbriel": "m", "Algieba": "m", "Alnilam": "m", "Schedar": "m",
+    "Zubenelgenubi": "m", "Sadachbia": "m",
+    "Gacrux": "f", "Sulafat": "f", "Kore": "f", "Vindemiatrix": "f", "Aoede": "f", "Leda": "f", "Zephyr": "f",
+    "Callirrhoe": "f", "Autonoe": "f", "Despina": "f", "Erinome": "f", "Laomedeia": "f", "Achernar": "f", "Pulcherrima": "f",
+}
+GEMINI_MODELS = [m for m in os.environ.get("GEMINI_TTS_MODELS", "gemini-2.5-flash-preview-tts,gemini-3.1-flash-tts-preview").split(",") if m]
+GEMINI_STYLE = ("Read the following text aloud in Brazilian Portuguese, exactly as written, as the narrator of a short educational video: "
+                "warm, wise, confident and didactic, natural conversational rhythm{pace}. Text:")
+
+
+def gemini_voice(voice: str) -> str | None:
+    if voice.startswith("gemini:"):
+        v = voice.split(":", 1)[1]
+        return v if v in GEMINI_VOICES else None
+    return None
+
+
+def gemini_scene(text: str, voice: str, rate_pct: int, out_wav: Path, style: str = "") -> None:
+    import base64, re, urllib.request, urllib.error
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY ausente")
+    pace = ", slightly fast pace" if rate_pct >= 5 else (", calm pace" if rate_pct <= -5 else "")
+    prompt = (style.strip() + "\n" if style.strip() else "") + GEMINI_STYLE.format(pace=pace) + "\n" + text
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    last = None
+    for model in GEMINI_MODELS:
+        for attempt in range(1, 5):
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    j = json.loads(r.read())
+                part = next(p for c in j.get("candidates", []) for p in c.get("content", {}).get("parts", []) if "inlineData" in p)
+                data = base64.b64decode(part["inlineData"]["data"])
+                mime = part["inlineData"].get("mimeType", "")
+                if data[:4] == b"RIFF":
+                    out_wav.write_bytes(data)
+                else:  # PCM 16 bits cru (audio/L16;rate=24000)
+                    m = re.search(r"rate=(\d+)", mime)
+                    with wave.open(str(out_wav), "wb") as w:
+                        w.setnchannels(1); w.setsampwidth(2); w.setframerate(int(m.group(1)) if m else 24000)
+                        w.writeframes(data)
+                if out_wav.stat().st_size < 4000:
+                    raise RuntimeError("áudio vazio")
+                return
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode("utf-8", "ignore")[:600]
+                last = f"{model} HTTP {e.code}: {msg}"
+                if e.code == 429:
+                    m = re.search(r'"retryDelay":\s*"(\d+)', msg)
+                    wait = min(65, int(m.group(1)) + 2) if m else 20 * attempt
+                    if "PerDay" in msg or "per day" in msg.lower():
+                        log(f"gemini: cota diária esgotada em {model}")
+                        break
+                    log(f"gemini: limite por minuto, esperando {wait}s")
+                    time.sleep(wait)
+                    continue
+                if e.code in (500, 502, 503, 504):
+                    time.sleep(4 * attempt)
+                    continue
+                break  # 400/403/404: modelo indisponível → próximo modelo
+            except Exception as e:
+                last = f"{model}: {type(e).__name__}: {e}"
+                time.sleep(3 * attempt)
+    raise RuntimeError(f"gemini TTS falhou: {last}")
+
+
+# ---------------------------------------------------------------- tempos das palavras (quando o motor não informa)
+def estimate_words(text: str, wav_path: Path) -> list:
+    """Distribui as palavras só pelos trechos com voz (pausas de vírgula/ponto ficam de fora)."""
+    import array
+    with wave.open(str(wav_path), "rb") as w:
+        a = array.array("h"); a.frombytes(w.readframes(w.getnframes()))
+    hop = SR // 100  # quadros de 10 ms
+    env = [max((abs(x) for x in a[k:k + hop:8]), default=0) for k in range(0, len(a), hop)]
+    if not env:
+        return []
+    ref = sorted(env)[int(len(env) * 0.9)] or 1
+    voiced = [i for i, e in enumerate(env) if e > ref * 0.12] or list(range(len(env)))
+    toks = [t for t in text.split() if t.strip()]
+    wts = [max(1, len(re_word(t))) + 1 for t in toks]
+    tot = sum(wts) or 1
+    out, acc = [], 0
+    for t, wt in zip(toks, wts):
+        a0, acc = acc / tot, acc + wt
+        a1 = acc / tot
+        i0 = voiced[min(len(voiced) - 1, int(a0 * len(voiced)))]
+        i1 = voiced[min(len(voiced) - 1, max(0, int(a1 * len(voiced)) - 1))]
+        out.append({"w": re_word(t) or t, "s": i0 * 10.0, "e": max(i0 + 1, i1 + 1) * 10.0})
+    return out
+
+
+def re_word(t: str) -> str:
+    import re
+    return re.sub(r"^[^\w]+|[^\w]+$", "", t)
+
+
 # ---------------------------------------------------------------- pipeline
-def synth_all(job: dict, out: Path, engine: str) -> str:
+def synth_all(job: dict, out: Path, engine: str) -> tuple:
     scenes = job["scenes"]
     voice = job.get("voice") or "pt-BR-AntonioNeural"
-    if voice not in EDGE_VOICES:
-        voice = "pt-BR-AntonioNeural"
+    gvoice = gemini_voice(voice)
+    if gvoice:  # reserva do Gemini: voz neural do edge-tts do mesmo gênero
+        edge_voice = "pt-BR-FranciscaNeural" if GEMINI_VOICES[gvoice] == "f" else "pt-BR-AntonioNeural"
+    else:
+        edge_voice = voice if voice in EDGE_VOICES else "pt-BR-AntonioNeural"
     rate_pct = max(-50, min(50, parse_rate(job.get("rate"))))
     rate = f"{rate_pct:+d}%"
 
-    order = {"auto": ["edge", "piper"], "edge": ["edge"], "piper": ["piper"], "silent": ["silent"]}[engine]
+    order = {"auto": ["edge", "piper"], "edge": ["edge"], "piper": ["piper"], "silent": ["silent"], "gemini": ["gemini", "edge", "piper"]}[engine]
+    if gvoice and engine == "auto" and os.environ.get("GEMINI_API_KEY"):
+        order = ["gemini"] + order
+    elif gvoice and engine == "auto":
+        log("voz do Gemini escolhida, mas o segredo GEMINI_API_KEY não existe → usando a voz neural de reserva")
     errors = []
     for eng in order:
         try:
-            log(f"motor: {eng} (voz {voice}, rate {rate})")
-            piper = PiperEngine(piper_model_path(PIPER_VOICE_FOR.get(voice, PIPER_DEFAULT)), rate_pct) if eng == "piper" else None
+            log(f"motor: {eng} (voz {gvoice if eng == 'gemini' else edge_voice}, rate {rate})")
+            piper = PiperEngine(piper_model_path(PIPER_VOICE_FOR.get(edge_voice, PIPER_DEFAULT)), rate_pct) if eng == "piper" else None
+            all_words = []
             for i, sc in enumerate(scenes):
                 text = strip_marks(sc.get("text", ""))
                 if not text:
                     raise ValueError(f"cena {i + 1} sem texto de narração")
                 raw = out / f"raw_{i:03d}.{'mp3' if eng == 'edge' else 'wav'}"
+                words = None
                 if eng == "edge":
-                    edge_scene(text, voice, rate, raw)
+                    words = edge_scene(text, edge_voice, rate, raw)
                     time.sleep(0.4)  # gentileza com o serviço → menos 403
+                elif eng == "gemini":
+                    gemini_scene(text, gvoice, rate_pct, raw, job.get("voice_style", ""))
                 elif eng == "piper":
                     piper.synth(text, raw)
                 else:
                     silent_scene(text, rate_pct, raw)
+                dst = out / f"scene_{i:03d}.wav"
                 if eng == "silent":
-                    shutil.copy(raw, out / f"scene_{i:03d}.wav")
+                    shutil.copy(raw, dst); cut = 0.0
                 else:
-                    normalize(raw, out / f"scene_{i:03d}.wav")
+                    cut = normalize(raw, dst)
                 raw.unlink(missing_ok=True)
-                log(f"  cena {i + 1}/{len(scenes)} ok")
-            return eng
+                with wave.open(str(dst), "rb") as w:
+                    dur = w.getnframes() * 1000.0 / SR
+                if words:  # tempos do próprio motor, alinhados ao corte do silêncio inicial
+                    words = [{"w": x["w"], "s": round(max(0.0, x["s"] - cut), 1), "e": round(min(dur, max(0.0, x["e"] - cut)), 1)} for x in words]
+                else:
+                    words = estimate_words(text, dst)
+                all_words.append(words)
+                log(f"  cena {i + 1}/{len(scenes)} ok ({len(words)} palavras marcadas)")
+            return eng, all_words
         except Exception as e:
             errors.append(f"{eng}: {e}")
             log(f"motor {eng} falhou → {e}")
@@ -214,7 +367,7 @@ def synth_all(job: dict, out: Path, engine: str) -> str:
     raise RuntimeError("todos os motores de TTS falharam:\n" + "\n".join(errors))
 
 
-def build_timeline(job: dict, out: Path, engine: str) -> dict:
+def build_timeline(job: dict, out: Path, engine: str, words: list | None = None) -> dict:
     pause_ms = int(job.get("pause_ms", 250))
     pause_n = round(SR * pause_ms / 1000)
     lead_n = round(SR * LEAD_IN_MS / 1000)
@@ -240,6 +393,7 @@ def build_timeline(job: dict, out: Path, engine: str) -> dict:
             "duration_ms": round(n * 1000 / SR, 3),
             "audio_ms": round(n * 1000 / SR, 3),
             "ffprobe_ms": round(probe, 1),
+            "words": (words[i] if words and i < len(words) else []),
         })
         if i < len(job["scenes"]) - 1:
             pcm += b"\x00\x00" * pause_n
@@ -280,7 +434,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("job")
     ap.add_argument("out")
-    ap.add_argument("--engine", default=os.environ.get("TTS_ENGINE", "auto"), choices=["auto", "edge", "piper", "silent"])
+    ap.add_argument("--engine", default=os.environ.get("TTS_ENGINE", "auto"), choices=["auto", "edge", "piper", "silent", "gemini"])
     a = ap.parse_args()
 
     job = json.loads(Path(a.job).read_text(encoding="utf-8"))
@@ -289,8 +443,8 @@ def main() -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    engine = synth_all(job, out, a.engine)
-    tl = build_timeline(job, out, engine)
+    engine, words = synth_all(job, out, a.engine)
+    tl = build_timeline(job, out, engine, words)
     (out / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=2), encoding="utf-8")
     log(f"ok: {len(tl['scenes'])} cenas, {tl['total_ms'] / 1000:.2f}s, motor {engine}")
     return 0

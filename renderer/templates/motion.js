@@ -56,6 +56,39 @@
     return chunks.join(" ");
   }
   const plain = (text) => String(text ?? "").replace(/\*/g, "");
+  // palavra normalizada (sem acento/pontuação) para casar o roteiro com a fala
+  const normW = (w) => String(w ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9%$]+/g, "");
+  /** Palavras da cena em ms relativos à cena. Usa os tempos reais do TTS; sem eles, estima pelo tamanho. */
+  function sceneWords(text, tlScene, as, ae) {
+    const raw = tlScene && Array.isArray(tlScene.words) && tlScene.words.length ? tlScene.words : null;
+    if (raw) return raw.map((w) => ({ n: normW(w.w), s: as + Number(w.s), e: as + Number(w.e) })).filter((w) => w.n);
+    const toks = plain(text).split(/\s+/).filter(Boolean);
+    const wts = toks.map((t) => normW(t).length + 1 + (/[.!?]$/.test(t) ? 5 : /[,;:]$/.test(t) ? 2 : 0));
+    const sum = wts.reduce((a, b) => a + b, 0) || 1, span = Math.max(400, ae - as);
+    let acc = 0;
+    return toks.map((t, i) => { const a = acc / sum; acc += wts[i]; return { n: normW(t), s: as + a * span, e: as + (acc / sum) * span }; }).filter((w) => w.n);
+  }
+  /** Momento (ms da cena) em que a voz começa a dizer `query` (uma ou mais palavras), depois de `after`. */
+  function wordAt(words, query, after = -Infinity) {
+    const q = plain(query).split(/\s+/).map(normW).filter(Boolean);
+    if (!q.length || !words.length) return null;
+    const eq = (a, b) => a === b || (b.length >= 4 && a.startsWith(b)) || (a.length >= 4 && b.startsWith(a));
+    for (const pass of [0, 1]) {
+      for (let i = 0; i < words.length; i++) {
+        if (words[i].s < after - 1) continue;
+        if (pass === 0 ? q.every((qq, k) => words[i + k] && eq(words[i + k].n, qq)) : eq(words[i].n, q[0])) return words[i].s;
+      }
+    }
+    return after > -Infinity ? wordAt(words, query) : null;
+  }
+  /** Tempo de início de cada token do texto (para legendas exatas). */
+  function tokenTimes(text, words) {
+    const toks = plain(text).split(/\s+/).filter(Boolean), out = new Array(toks.length).fill(null);
+    let j = 0;
+    toks.forEach((t, i) => { const n = normW(t); if (!n) return; for (let k = j; k < Math.min(words.length, j + 5); k++) if (words[k].n === n || (n.length >= 3 && (words[k].n.startsWith(n) || n.startsWith(words[k].n)))) { out[i] = words[k].s; j = k + 1; return; } });
+    for (let i = 0; i < out.length; i++) if (out[i] == null) { let a = i - 1, b = i + 1; while (b < out.length && out[b] == null) b++; const ta = a >= 0 ? out[a] : (words[0] ? words[0].s : 0), tb = b < out.length ? out[b] : (words.length ? words[words.length - 1].e : ta); out[i] = ta + (tb - ta) * ((i - a) / (b - a)); }
+    return out;
+  }
   const richHTML = (text) => esc(text).replace(/\*([^*]+)\*/g, '<mark class="hl static">$1</mark>');
 
   const nf = {};
@@ -95,6 +128,7 @@
     "suico":            { word: "word",  card: "wipe",  item: "slide-l", stagger: 55,  dur: 560, zoom: 0.02 },
     "guru":             { word: "pop",   card: "pop",   item: "slide-l", stagger: 70,  dur: 600, zoom: 0.03 },
     "prism-dream":      { word: "blur",  card: "rise",  item: "rise",    stagger: 85,  dur: 820, zoom: 0.03 },
+    "caderno":          { word: "rise-sm", card: "rise", item: "rise",   stagger: 80,  dur: 700, zoom: 0.012 },
   };
 
   // Aplica uma entrada a um elemento, dado q∈[0,1] (já com easing) e p bruto.
@@ -129,7 +163,7 @@
     "crypto-epic": ["base", "circuit", "clean", "dots"], "prism-dream": ["base"],
     "brutalist-tech": ["base", "dots", "diag", "rings", "bars"], "editorial-luxury": ["base", "frame", "arch", "lines"],
     "cyber-data": ["base", "radar", "scan", "dots"], "kinetic-impact": ["base", "rays", "checker", "diag"],
-    "paper-collage": ["base", "b", "c"], "guru": ["base"], "synthwave": ["base", "night"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
+    "paper-collage": ["base", "b", "c"], "guru": ["base"], "caderno": ["base"], "synthwave": ["base", "night"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
   };
   const TRANS = ["fade-up", "push", "zoom", "wipe", "tilt", "drop"];
   const COMP = {
@@ -150,6 +184,7 @@
     "jornal": [["#D7261E", "#111111"], ["#1D4ED8", "#111111"]],
     "suico": [["#E8261C", "#0A0A0A"], ["#1F3BFF", "#0A0A0A"], ["#FF8A00", "#0A0A0A"]],
     "guru": [["#F2C40F", "#F08A1C"]],
+    "caderno": [["#C2541B", "#7A9A5B"]],
     "prism-dream": [["#7C5CFF", "#FF5FA2"], ["#14B8A6", "#FF5FA2"], ["#FF7A59", "#7C5CFF"]],
   };
   function enterFx(type, pe, st) {
@@ -295,7 +330,8 @@
         update(ts, ctx) {
           updateMarks(tw.marks, ts, tw.markAt);
           const span = Math.max(600, ctx.ae - ctx.as);
-          const at = Math.max(700, ctx.as + clamp(sc.action_at ?? 0.25) * span);
+          const qa = sc.quando ? ctx.wordAt(sc.quando) : null;
+          const at = qa != null ? Math.max(500, qa - 90) : Math.max(700, ctx.as + clamp(sc.action_at ?? 0.25) * span);
           const dur = LONG.includes(sc.action) ? 2600 : 1600;
           const q = seg(ts, at, at + dur);
           this.cues = [{ at, el: A }].concat(B ? [{ at: at + 700, el: B }] : []);
@@ -551,20 +587,49 @@
       };
     },
   };
+  // DIAGRAMA VIVO: um desenho que se constrói na palavra exata (diagram.js)
+  BUILDERS.processo = function (sc) {
+    if (!window.RS_DIAG) return BUILDERS["hook-title"](sc, THEME_MOTION["brutalist-tech"]);
+    const d = window.RS_DIAG.build(sc);
+    let cues = [];
+    return {
+      el: d.el, anims: [],
+      layout(ctx) {
+        const n = d.etapas.length, span = Math.max(800, ctx.ae - ctx.as);
+        let prev = -Infinity;
+        const times = d.etapas.map((e, i) => {
+          let t = e.quando ? ctx.wordAt(e.quando, prev === -Infinity ? -Infinity : prev + 1) : null;
+          if (t == null) t = ctx.as + span * (e.em != null ? clamp(Number(e.em)) : (i + 0.5) / Math.max(1, n));
+          t = Math.max(t - 90, prev === -Infinity ? 0 : prev + 200); // aparece no instante em que a palavra começa
+          prev = t; return t;
+        });
+        const ends = d.etapas.map((e, i) => { if (!e.ate) return null; const t = ctx.wordAt(e.ate, times[i] + 1); return t == null ? null : Math.max(times[i] + 500, t - 90); });
+        d.layout(times, ctx, ends);
+        cues = d.cues();
+      },
+      update(ts) { this.cues = cues; d.update(ts); },
+    };
+  };
   BUILDERS["default"] = BUILDERS["hook-title"];
 
   /* ---------------- legendas ---------------- */
-  function chunkText(text) {
+  function chunkText(text, ctx) {
     const words = plain(text).split(/\s+/).filter(Boolean);
     const chunks = [];
-    let cur = [];
-    for (const w of words) {
+    let cur = [], idx = [], first = 0;
+    words.forEach((w, i) => {
+      if (!cur.length) first = i;
       cur.push(w);
       const len = cur.join(" ").length;
-      if (cur.length >= 4 || len >= 22 || /[.!?;:]$/.test(w)) { chunks.push(cur.join(" ")); cur = []; }
+      if (cur.length >= 4 || len >= 22 || /[.!?;:]$/.test(w)) { chunks.push(cur.join(" ")); idx.push(first); cur = []; }
+    });
+    if (cur.length) { chunks.push(cur.join(" ")); idx.push(first); }
+    // com os tempos das palavras: cada pedaço entra exatamente quando a voz começa a dizê-lo
+    if (ctx && ctx.words && ctx.words.length) {
+      const tt = tokenTimes(text, ctx.words), span = Math.max(1, ctx.ae - ctx.as);
+      return chunks.map((c, i) => ({ text: c, a: (tt[idx[i]] - ctx.as) / span, b: i + 1 < chunks.length ? (tt[idx[i + 1]] - ctx.as) / span : 1 }));
     }
-    if (cur.length) chunks.push(cur.join(" "));
-    // tempo proporcional ao nº de caracteres (+ peso para pontuação)
+    // sem tempos: proporcional ao nº de caracteres (+ peso para pontuação)
     const weights = chunks.map((c) => c.length + (/[.!?]$/.test(c) ? 6 : /[,;:]$/.test(c) ? 3 : 0));
     const sum = weights.reduce((a, b) => a + b, 0) || 1;
     let acc = 0;
@@ -619,7 +684,7 @@
     const want3d = (job.avatar === "guru3d" || (job.avatar === "auto" && theme === "guru")) && job.quality === "max";
     let g3 = false;
     if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage); } catch (_) { g3 = false; } }
-    const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? (theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
+    const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? (theme === "caderno" ? null : theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
     if (window.RS_AVATAR) { if (av && !g3) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
     if (g3) stage.classList.add("has-avatar");
     S.avatar = !!((av && window.RS_AVATAR) || g3);
@@ -654,21 +719,28 @@
       const pool = theme === "guru" && lay === "hook-title" ? ["pena", "pena", "center", "left", "bottom", "giant"] : (COMP[lay] || ["plain"]);
       const sc = { ...sc0, __var: sc0.variant || pick(pool) };
       let tr = pick(TRANS); if (tr === prevT) tr = pick(TRANS); prevT = tr;
-      const cam = { dir: rnd() < 0.7 ? 1 : -1, px: (rnd() - 0.5) * 36, rot: (rnd() - 0.5) * 1.4 };
+      const calm = theme === "caderno" || lay === "processo";
+      if (theme === "caderno") tr = "fade-up";
+      const cam = { dir: rnd() < 0.7 ? 1 : -1, px: calm ? 0 : (rnd() - 0.5) * 36, rot: calm ? 0 : (rnd() - 0.5) * 1.4 };
       const build = BUILDERS[lay] || BUILDERS["default"];
       const b = build(sc, m);
       b.el.dataset.var = sc.__var;
       b.trans = i === 0 ? "fade-up" : (sc0.transition || tr);
       b.cam = cam;
       const w = wins[i] || { vs: 0, ve: 0, as: 0, ae: 0 };
-      const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m };
+      const words = sceneWords(sc0.text, S.tl.scenes[i], w.as, w.ae);
+      const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m, words, wordAt: (q, after) => wordAt(words, q, after) };
       b.el.dataset.layout = sc.layout || "hook-title";
+      // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
+      const FOCUS = { "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
+      const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
+      b.focus = fz ?? Math.max(FOCUS[lay] ?? 0.5, lay === "hook-title" && /\d/.test(sc0.title || "") ? 0.5 : 0);
       b.el.style.visibility = "hidden";
       root.appendChild(b.el);
       if (b.layout) b.layout(ctx);
       b.el.style.visibility = "";
       b.el.style.display = "none";
-      return { ...b, ctx, w, subs: chunkText(sc.text) };
+      return { ...b, ctx, w, subs: chunkText(sc.text, ctx) };
     });
     // camada 3D (Three.js) — opcional: se não carregar, o tema continua 100% em CSS
     if (window.__glLoading) { try { await window.__glLoading; } catch (_) {} }
@@ -723,6 +795,12 @@
     const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
     const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
+    // MODO FOCO: em momento de dado/explicação o fundo se acalma (enfeites somem); nos momentos leves, volta tudo
+    if (cur) {
+      const F = cur.focus ?? 0;
+      const on = clamp((cts - (cur.ctx.as - 250)) / 500) * clamp((cur.ctx.dur - cts) / 380);
+      rs.setProperty("--focus", (F * on).toFixed(3));
+    }
     // troca de cenário: fundo 3D esmaece na saída e volta na entrada quando o cenário muda
     if (cur && S.bgPlan) {
       const pl = S.bgPlan, chgIn = idx > 0 && pl[idx - 1] !== pl[idx], chgOut = idx < pl.length - 1 && pl[idx + 1] !== pl[idx];
