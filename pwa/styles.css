@@ -198,3 +198,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 
 #ia-prompts { margin: 10px 0 4px; }
 #ia-prompts .row { flex-wrap: wrap; gap: 8px; }
+.r-cob { font-size: 13px; color: var(--muted); }
+.r-cob b { color: var(--fg); }
+.r-kv small { font-weight: 400; color: var(--muted); font-size: 11px; margin-left: 4px; }

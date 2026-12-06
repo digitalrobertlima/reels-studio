@@ -1,147 +1,422 @@
 #!/usr/bin/env node
-/* Pesquisa sem chave de API: Google Notícias (RSS), Wikipédia (pt), CoinGecko (sem chave) e Fear & Greed.
+/* Pesquisa de QUALQUER tema, sem chave de API.
+ *  1. Notícias: Google Notícias (RSS pt-BR) + Bing Notícias (RSS) → manchetes, filtradas por relevância.
+ *  2. Matérias: abre as mais relevantes (link real do Google decodificado ou do Bing), lê o texto
+ *     (JSON-LD / parágrafos) e extrai resumo + frases com números (fatos), sempre com fonte e data.
+ *  3. Contexto: Wikipédia (pt), só verbetes ligados às palavras do tema.
+ *  4. Dados ao vivo/oficiais, quando o tema pede: cripto (CoinGecko, conferido com Coinbase e CoinPaprika),
+ *     Medo e Ganância, economia do Brasil (Banco Central: Selic, IPCA, CDI, dólar, desemprego),
+ *     câmbio (AwesomeAPI) e ações/índices/commodities (Yahoo Finance).
  * Uso: node scripts/pesquisa.mjs pesquisas/req_<id>.json  → grava pesquisas/res_<id>.json
  * Cada fonte é independente: se uma falhar, as outras seguem e o motivo vai em `avisos`. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
-const UA = "ReelsStudio/1.0 (pesquisa educativa; github.com/digitalrobertlima/reels-studio)";
+const UA = "ReelsStudio/2.0 (pesquisa educativa; github.com/digitalrobertlima/reels-studio)";
+const UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const avisos = [];
+let avisos = [];
+const aviso = (m) => { avisos.push(m); console.error("aviso:", m); };
 
-async function getText(url, { tries = 3, timeout = 15000, json = false } = {}) {
+/* ---------------- rede ---------------- */
+async function getRaw(url, { tries = 3, timeout = 15000, web = false, headers = {}, method = "GET", body } = {}) {
   let last;
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: json ? "application/json" : "*/*" }, signal: AbortSignal.timeout(timeout) });
-      if (r.status === 429 || r.status >= 500) { last = new Error("HTTP " + r.status); await sleep(2500 * (i + 1)); continue; }
+      const r = await fetch(url, {
+        method, body, redirect: "follow", signal: AbortSignal.timeout(timeout),
+        headers: { "User-Agent": web ? UA_WEB : UA, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.6", ...headers },
+      });
+      if (r.status === 429 || r.status >= 500) { last = new Error("HTTP " + r.status); await sleep(2000 * (i + 1)); continue; }
       if (!r.ok) throw new Error("HTTP " + r.status);
-      return json ? await r.json() : await r.text();
-    } catch (e) { last = e; await sleep(1200 * (i + 1)); }
+      const buf = Buffer.from(await r.arrayBuffer());
+      // respeita o charset (sites antigos em ISO-8859-1)
+      let cs = (r.headers.get("content-type") || "").match(/charset=([\w-]+)/i)?.[1];
+      if (!cs) cs = buf.subarray(0, 3000).toString("latin1").match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1];
+      let text;
+      try { text = new TextDecoder(cs && !/utf-?8/i.test(cs) ? cs : "utf-8").decode(buf); } catch { text = buf.toString("utf8"); }
+      return { text, url: r.url, type: r.headers.get("content-type") || "" };
+    } catch (e) { last = e; if (/HTTP 4\d\d/.test(e.message)) break; await sleep(1000 * (i + 1)); }
   }
   throw last;
 }
+const getText = async (url, o) => (await getRaw(url, o)).text;
+const getJSON = async (url, o) => JSON.parse(await getText(url, { ...o, headers: { Accept: "application/json", ...(o?.headers || {}) } }));
 
-const decode = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/<[^>]+>/g, "").trim();
-const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? decode(m[1]) : ""; };
+/* ---------------- texto ---------------- */
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»", ordm: "º", ordf: "ª", deg: "°", euro: "€", copy: "©", reg: "®", middot: "·", bull: "•",
+  aacute: "á", eacute: "é", iacute: "í", oacute: "ó", uacute: "ú", agrave: "à", acirc: "â", ecirc: "ê", ocirc: "ô", atilde: "ã", otilde: "õ", ccedil: "ç", uuml: "ü",
+  Aacute: "Á", Eacute: "É", Iacute: "Í", Oacute: "Ó", Uacute: "Ú", Agrave: "À", Acirc: "Â", Ecirc: "Ê", Ocirc: "Ô", Atilde: "Ã", Otilde: "Õ", Ccedil: "Ç" };
+export const ent = (s) => String(s || "").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? m);
+export const limpa = (s) => ent(String(s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? limpa(m[1]) : ""; };
+export const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const STOP = new Set("a o as os e de da do das dos em no na nos nas um uma uns umas para pra por com sem que se sobre como mais menos ao aos à às é ser foi sao são está esta este essa esse isso isto qual quais quando onde porque por que pelo pela pelos pelas entre ate até hoje agora ja já nao não sim seu sua seus suas ele ela eles elas voce você vai vao vão tem ter the of and to in on for is new noticias notícia notícias ultimas últimas".split(" ").map(norm));
+/** Palavras do tema que importam (sem acento, sem palavras vazias). */
+export function palavras(tema) { return [...new Set(norm(tema).split(/[^a-z0-9$%]+/).filter((w) => (w.length >= 3 || /\d/.test(w)) && !STOP.has(w)))].slice(0, 8); }
+/** Raiz curta (4 letras) para casar "movimentam" com "movidos", "antigas" com "antiga". */
+export const raiz = (w) => (w.length >= 6 && !/\d/.test(w) ? w.slice(0, 4) : w);
+export function relevancia(texto, raizes) { const t = " " + norm(texto).replace(/[^a-z0-9$%]+/g, " ") + " "; return raizes.filter((r) => t.includes(" " + r)).length; }
 
-async function noticias(tema, dias) {
-  const q = encodeURIComponent(`${tema} when:${dias}d`);
-  const xml = await getText(`https://news.google.com/rss/search?q=${q}&hl=pt-BR&gl=BR&ceid=BR:pt-419`);
-  const itens = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+/* ---------------- 1. notícias ---------------- */
+async function googleNews(q, dias) {
+  const xml = await getText(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:${dias}d`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`);
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
     const x = m[1], fonte = tag(x, "source"); let titulo = tag(x, "title");
     if (fonte && titulo.endsWith(" - " + fonte)) titulo = titulo.slice(0, -(fonte.length + 3));
     const d = new Date(tag(x, "pubDate"));
-    return { titulo, fonte, data: isNaN(d) ? null : d.toISOString().slice(0, 10), link: tag(x, "link") };
-  }).filter((n) => n.titulo && !/previs[aã]o de pre[cç]o|price prediction|\b20\d\d\s*[-–]\s*20\d\d\b/i.test(n.titulo)); // SEO de "previsão" não é notícia
+    return { titulo, fonte, data: isNaN(d) ? null : d.toISOString().slice(0, 10), link: tag(x, "link"), via: "google" };
+  });
+}
+async function bingNews(q, dias) {
+  const iv = dias <= 1 ? 7 : dias <= 7 ? 8 : 9; // 7 = 24 h, 8 = 7 dias, 9 = 30 dias
+  const xml = await getText(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=pt-br&cc=BR&mkt=pt-BR&qft=${encodeURIComponent(`interval="${iv}"`)}`, { web: true });
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+    const x = m[1]; let link = tag(x, "link");
+    try { const u = new URL(link); if (u.searchParams.get("url")) link = u.searchParams.get("url"); } catch {}
+    const d = new Date(tag(x, "pubDate"));
+    return { titulo: tag(x, "title"), fonte: tag(x, "News:Source") || hostDe(link), data: isNaN(d) ? null : d.toISOString().slice(0, 10), link, url: /^https?:/.test(link) && !/bing\.com/.test(link) ? link : null, resumo: tag(x, "description").slice(0, 400), via: "bing" };
+  });
+}
+const hostDe = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const SEO = /previs[aã]o de pre[cç]o|price prediction|\b20\d\d\s*[-–]\s*20\d\d\b|cota[cç][aã]o hoje ao vivo|hor[oó]scopo/i;
+
+async function noticias(tema, dias, kws) {
+  const raizes = kws.map(raiz);
+  const lotes = [];
+  try { lotes.push(...(await googleNews(tema, dias))); } catch (e) { aviso(`Google Notícias: ${e.message}`); }
+  if (kws.length >= 3 && lotes.length < 8) { try { lotes.push(...(await googleNews(kws.slice(0, 4).join(" "), dias))); } catch {} }
+  try { lotes.push(...(await bingNews(tema, dias))); } catch (e) { aviso(`Bing Notícias: ${e.message}`); }
+  const min = raizes.length >= 3 ? 2 : 1;
   const vistos = new Set();
-  return itens.filter((n) => { const k = n.titulo.toLowerCase().slice(0, 60); if (vistos.has(k)) return false; vistos.add(k); return true; })
-    .sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 10);
+  const todas = lotes.filter((n) => n.titulo && !SEO.test(n.titulo)).map((n) => ({ ...n, score: relevancia(n.titulo + " " + (n.resumo || ""), raizes) }))
+    .filter((n) => { const k = norm(n.titulo).replace(/[^a-z0-9]/g, "").slice(0, 50); if (vistos.has(k)) return false; vistos.add(k); return true; });
+  const fortes = todas.filter((n) => n.score >= min), fracas = todas.filter((n) => n.score > 0 && n.score < min);
+  const ord = (a, b) => b.score - a.score || String(b.data).localeCompare(String(a.data));
+  return [...fortes.sort(ord), ...fracas.sort(ord)].slice(0, 14);
 }
 
-async function wikipedia(tema) {
-  const s = await getText(`https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(tema)}&srlimit=3&format=json&origin=*`, { json: true });
+/* Link real de uma notícia do Google (o RSS só traz um link codificado do news.google.com). */
+async function linkGoogle(link) {
+  const id = link.match(/articles\/([^?/]+)/)?.[1]; if (!id) return null;
+  // formato antigo: a URL está dentro do base64
+  try { const raw = Buffer.from(id.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("latin1"); const m = raw.match(/https?:\/\/[^\s\x00-\x1f"]+/); if (m && !/AU_yqL/.test(id)) return m[0]; } catch {}
+  let sg, ts;
+  for (const u of [`https://news.google.com/articles/${id}?hl=pt-BR&gl=BR&ceid=BR:pt-419`, `https://news.google.com/rss/articles/${id}?hl=pt-BR&gl=BR&ceid=BR:pt-419`]) {
+    try { const html = await getText(u, { web: true, tries: 1, timeout: 10000 }); sg = html.match(/data-n-a-sg="([^"]+)"/)?.[1]; ts = html.match(/data-n-a-ts="([^"]+)"/)?.[1]; if (sg && ts) break; } catch {}
+  }
+  if (!sg || !ts) return null;
+  const req = [[["Fbv4je", `["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"${id}",${ts},"${sg}"]`, null, "generic"]]];
+  const out = await getText("https://news.google.com/_/DotsSplashUi/data/batchexecute", { web: true, tries: 2, timeout: 10000, method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: "f.req=" + encodeURIComponent(JSON.stringify(req)) });
+  const m = out.match(/garturlres\\",\\"(https?:[^"\\]+)/);
+  return m ? m[1] : null;
+}
+
+/* ---------------- 2. matérias ---------------- */
+const LIXO = /cookie|newsletter|assine|assinante|inscreva|todos os direitos|copyright|leia (tamb[eé]m|mais)|clique aqui|publicidade|siga (o|a|nosso|nossa)|whatsapp|telegram|baixe o app|termos de uso|pol[ií]tica de privacidade|cadastre|fa[cç]a login|receba (as|nossas)|compartilhe|este conte[uú]do|reprodu[cç][aã]o/i;
+/** Extrai título, data, descrição e texto principal de uma página de notícia (sem bibliotecas). */
+export function extrair(html) {
+  const meta = (p) => {
+    for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+      const t = m[0], k = t.match(/(?:property|name|itemprop)\s*=\s*["']([^"']+)["']/i)?.[1];
+      if (k && k.toLowerCase() === p) return limpa(t.match(/content\s*=\s*"([^"]*)"/i)?.[1] ?? t.match(/content\s*=\s*'([^']*)'/i)?.[1] ?? "");
+    }
+    return "";
+  };
+  let corpo = "", data = "", titulo = "", desc = "";
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let j; try { j = JSON.parse(m[1].trim().replace(/[\u0000-\u001f]+/g, " ")); } catch { continue; }
+    const fila = [j].flat();
+    while (fila.length) {
+      const o = fila.shift(); if (!o || typeof o !== "object") continue;
+      if (Array.isArray(o["@graph"])) fila.push(...o["@graph"]);
+      const t = [o["@type"]].flat().join(" ");
+      if (/Article|Posting|Report/i.test(t)) {
+        if (o.articleBody && String(o.articleBody).length > corpo.length) corpo = limpa(o.articleBody);
+        data = data || String(o.datePublished || o.dateCreated || "").slice(0, 10);
+        titulo = titulo || limpa(o.headline || ""); desc = desc || limpa(o.description || "");
+      }
+    }
+  }
+  titulo = titulo || meta("og:title") || tag(html, "title");
+  desc = desc || meta("og:description") || meta("description");
+  data = data || meta("article:published_time").slice(0, 10);
+  if (corpo.length < 400) {
+    const artigo = html.match(/<article[\s\S]*?<\/article>/i)?.[0] || html;
+    const ps = [...artigo.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => limpa(m[1])).filter((p) => p.length >= 60 && !LIXO.test(p));
+    const txt = ps.join("\n");
+    if (txt.length > corpo.length) corpo = txt;
+  }
+  return { titulo, data, desc, texto: corpo.slice(0, 6000) };
+}
+/** Frases que carregam fato: têm número/valor e (de preferência) falam do tema. */
+export function fatosDe(texto, raizes, max = 4) {
+  const frases = String(texto).replace(/\n+/g, " ").split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú"“0-9])/).map((s) => s.trim()).filter((s) => s.length >= 40 && s.length <= 320 && !LIXO.test(s));
+  return frases.map((s, i) => {
+    const num = /\d/.test(s) || /\b(mil|milh|bilh|trilh)/i.test(s);
+    let p = num ? 2 : 0; p += Math.min(2, relevancia(s, raizes)); if (/%|R\$|US\$|€|\bBTC\b/.test(s)) p += 1; if (i < 6) p += 1;
+    return { s, p, num, i };
+  }).filter((x) => x.num && x.p >= 3).sort((a, b) => b.p - a.p || a.i - b.i).slice(0, max).sort((a, b) => a.i - b.i).map((x) => x.s);
+}
+async function materias(lista, raizes) {
+  const escolhidas = [], dominios = new Set();
+  for (const n of lista) {
+    if (escolhidas.length >= 8) break;
+    if (n.score < 1) continue;
+    escolhidas.push(n);
+  }
   const out = [];
-  for (const hit of (s?.query?.search || []).slice(0, 2)) {
+  let i = 0;
+  async function worker() {
+    while (i < escolhidas.length && out.length < 6) {
+      const n = escolhidas[i++];
+      try {
+        let url = n.url;
+        if (!url && n.via === "google") url = await linkGoogle(n.link).catch(() => null);
+        if (!url) continue;
+        const dom = hostDe(url); if (dominios.has(dom)) continue; dominios.add(dom);
+        const pg = await getRaw(url, { web: true, tries: 2, timeout: 12000 });
+        if (!/html/i.test(pg.type)) continue;
+        const a = extrair(pg.text);
+        const texto = a.texto.length >= 200 ? a.texto : "";
+        const resumo = (a.desc && a.desc.length > 60 ? a.desc : texto.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ")).slice(0, 420);
+        if (!resumo && !texto) continue;
+        out.push({ titulo: n.titulo || a.titulo, fonte: n.fonte || dom, data: a.data || n.data, url: pg.url || url, resumo, fatos: fatosDe(texto || resumo, raizes), lido: texto.length > 0, caracteres: texto.length });
+      } catch (e) { /* matéria fechada, paywall ou fora do ar: segue com as outras */ }
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  return out.sort((a, b) => String(b.data).localeCompare(String(a.data)));
+}
+
+/* ---------------- 3. Wikipédia ---------------- */
+async function wikipedia(tema, kws) {
+  const raizes = kws.map(raiz);
+  // nomes próprios do tema ("Banco Central", "Satoshi Nakamoto", "Bitcoin"), sem a 1ª palavra da frase
+  const toks = tema.split(/\s+/), proprios = [];
+  for (let i = 0; i < toks.length; i++) {
+    const cap = (w) => /^[A-ZÁÉÍÓÚÂÊÔÃÕ0-9]/.test(w) && !STOP.has(norm(w));
+    if (!cap(toks[i]) || (i === 0 && toks.length > 1 && !cap(toks[1]))) continue;
+    let j = i; while (j + 1 < toks.length && cap(toks[j + 1])) j++;
+    proprios.push(toks.slice(i, j + 1).join(" ").replace(/[^\wÀ-ú .&-]/g, "")); i = j;
+  }
+  const buscas = [...proprios.slice(0, 3), kws.join(" ")].filter(Boolean);
+  const titulos = [];
+  for (const q of buscas) {
+    if (titulos.length >= 3) break;
     try {
-      const d = await getText(`https://pt.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`, { json: true, tries: 2 });
-      if (d?.extract && d.type !== "disambiguation") out.push({ titulo: d.title, texto: d.extract.slice(0, 900), link: d.content_urls?.desktop?.page || "" });
-    } catch (e) { avisos.push(`wikipédia (${hit.title}): ${e.message}`); }
+      const s = await getJSON(`https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=4&format=json&origin=*`);
+      const hit = (s?.query?.search || []).find((h) => relevancia(h.title, raizes) > 0 && !titulos.includes(h.title));
+      if (hit) titulos.push(hit.title);
+    } catch (e) { aviso(`Wikipédia (${q}): ${e.message}`); }
+  }
+  const out = [];
+  for (const t of titulos) {
+    try {
+      const d = await getJSON(`https://pt.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g, "_"))}`, { tries: 2 });
+      if (d?.extract && d.type !== "disambiguation") out.push({ titulo: d.title, texto: d.extract.slice(0, 800), link: d.content_urls?.desktop?.page || "" });
+    } catch (e) { aviso(`Wikipédia (${t}): ${e.message}`); }
   }
   return out;
 }
 
-async function mercado(tema) {
-  const b = (n) => (n == null ? null : Math.round(n * 100) / 100);
-  const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  // procura cada palavra do tema (até 4) e só aceita moeda cujo id, nome ou símbolo seja EXATAMENTE essa palavra; fica a de maior ranking
-  const palavras = [...new Set(norm(tema).split(/[^a-z0-9]+/).filter((w) => w.length >= 3))].slice(0, 4);
+/* ---------------- 4. dados ---------------- */
+const r2 = (n) => (n == null || !Number.isFinite(+n) ? null : Math.round(n * 100) / 100);
+const CRIPTO = /cripto|bitcoin|\bbtc\b|ethereum|\beth\b|solana|blockchain|altcoin|stablecoin|satoshi|halving|minera[cç][aã]o|\bdefi\b|\bnft|binance|coinbase|memecoin|token/i;
+
+async function cripto(tema, kws) {
   let coin = null;
-  for (const w of palavras) {
+  for (const w of kws.slice(0, 5)) {
     try {
-      const s = await getText(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(w)}`, { json: true });
+      const s = await getJSON(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(w)}`);
       for (const c of s?.coins || []) {
-        if ([c.id, c.name, c.symbol].some((x) => norm(x) === w) && c.market_cap_rank && (!coin || c.market_cap_rank < coin.market_cap_rank)) coin = c;
+        // só aceita moeda cujo id, nome ou símbolo seja EXATAMENTE a palavra, e que seja relevante (top 300)
+        if ([c.id, c.name, c.symbol].some((x) => norm(x) === w) && c.market_cap_rank && c.market_cap_rank <= (CRIPTO.test(tema) ? 300 : 30) && (!coin || c.market_cap_rank < coin.market_cap_rank)) coin = c;
       }
-    } catch (e) { avisos.push(`mercado (${w}): ${e.message}`); }
-    await sleep(500);
+    } catch (e) { aviso(`CoinGecko (${w}): ${e.message}`); }
+    await sleep(400);
   }
+  if (!coin && CRIPTO.test(tema)) coin = { id: "bitcoin" }; // assunto cripto sem moeda citada: Bitcoin como referência
   if (!coin) return null;
-  const c = await getText(`https://api.coingecko.com/api/v3/coins/${coin.id}?localization=false&tickers=false&community_data=false&developer_data=false`, { json: true });
+  const c = await getJSON(`https://api.coingecko.com/api/v3/coins/${coin.id}?localization=false&tickers=false&community_data=false&developer_data=false`);
   const m = c.market_data || {};
   return {
-    id: coin.id, nome: c.name, simbolo: String(c.symbol || "").toUpperCase(), ranking: c.market_cap_rank,
-    preco_brl: b(m.current_price?.brl), preco_usd: b(m.current_price?.usd),
-    var24h: b(m.price_change_percentage_24h), var7d: b(m.price_change_percentage_7d), var30d: b(m.price_change_percentage_30d), var1a: b(m.price_change_percentage_1y),
-    mcap_usd: m.market_cap?.usd ?? null, maxima_historica_usd: b(m.ath?.usd), data_maxima: m.ath_date?.usd?.slice(0, 10) || null,
-    fonte: `https://www.coingecko.com/pt/moedas/${coin.id}`,
+    id: c.id, nome: c.name, simbolo: String(c.symbol || "").toUpperCase(), ranking: c.market_cap_rank,
+    preco_brl: r2(m.current_price?.brl), preco_usd: r2(m.current_price?.usd),
+    var24h: r2(m.price_change_percentage_24h), var7d: r2(m.price_change_percentage_7d), var30d: r2(m.price_change_percentage_30d), var1a: r2(m.price_change_percentage_1y),
+    mcap_usd: m.market_cap?.usd ?? null, maxima_historica_usd: r2(m.ath?.usd), data_maxima: m.ath_date?.usd?.slice(0, 10) || null,
+    fonte: `https://www.coingecko.com/pt/moedas/${c.id}`,
     conferencia: await conferir(String(c.symbol || "").toUpperCase(), m.current_price?.usd),
   };
 }
-
 /* 2ª e 3ª fontes independentes: Coinbase (preço) e CoinPaprika (preço e variações). */
 async function conferir(sym, usd) {
   const out = { ok: null };
-  try { const cb = await getText(`https://api.coinbase.com/v2/prices/${sym}-USD/spot`, { json: true, tries: 2 }); out.coinbase_usd = Number(cb?.data?.amount) || null; } catch (e) { avisos.push(`coinbase: ${e.message}`); }
+  try { const cb = await getJSON(`https://api.coinbase.com/v2/prices/${sym}-USD/spot`, { tries: 2 }); out.coinbase_usd = Number(cb?.data?.amount) || null; } catch (e) { aviso(`Coinbase: ${e.message}`); }
   try {
-    const list = await getText(`https://api.coinpaprika.com/v1/search?q=${encodeURIComponent(sym)}&c=currencies&limit=5`, { json: true, tries: 2 });
+    const list = await getJSON(`https://api.coinpaprika.com/v1/search?q=${encodeURIComponent(sym)}&c=currencies&limit=5`, { tries: 2 });
     const cur = (list?.currencies || []).find((x) => String(x.symbol).toUpperCase() === sym && x.rank) || null;
     if (cur) {
-      const t = await getText(`https://api.coinpaprika.com/v1/tickers/${cur.id}`, { json: true, tries: 2 });
-      const q = t?.quotes?.USD || {};
+      const q = (await getJSON(`https://api.coinpaprika.com/v1/tickers/${cur.id}`, { tries: 2 }))?.quotes?.USD || {};
       Object.assign(out, { paprika_usd: q.price ?? null, paprika_var24h: q.percent_change_24h ?? null, paprika_var7d: q.percent_change_7d ?? null, paprika_var30d: q.percent_change_30d ?? null });
     }
-  } catch (e) { avisos.push(`coinpaprika: ${e.message}`); }
+  } catch (e) { aviso(`CoinPaprika: ${e.message}`); }
   const refs = [out.coinbase_usd, out.paprika_usd].filter((x) => Number.isFinite(x) && x > 0);
-  if (refs.length && usd) { out.diferenca_max_pct = Math.round(Math.max(...refs.map((r) => Math.abs(usd - r) / r * 100)) * 100) / 100; out.ok = out.diferenca_max_pct <= 3; }
+  if (refs.length && usd) { out.diferenca_max_pct = r2(Math.max(...refs.map((r) => Math.abs(usd - r) / r * 100))); out.ok = out.diferenca_max_pct <= 3; }
+  return out;
+}
+async function medo() {
+  const x = (await getJSON("https://api.alternative.me/fng/?limit=1", { tries: 2 }))?.data?.[0];
+  return x ? { valor: Number(x.value), classe: x.value_classification, fonte: "https://alternative.me/crypto/fear-and-greed-index/" } : null;
+}
+
+/* Economia do Brasil — séries oficiais do Banco Central (SGS). */
+const ECON = /selic|juros|infla[cç]|ipca|igp|d[oó]lar|c[aâ]mbio|\bcdi\b|poupan|desemprego|pib\b|copom|banco central|tesouro|renda fixa|economia|recess|custo de vida|sal[aá]rio m[ií]nimo|real\b|endividamento|cr[eé]dito|financiamento|im[oó]ve|aluguel|gasolina|combust/i;
+const SERIES = [
+  ["selic", 432, "Selic (meta, % ao ano)", 1],
+  ["ipca_12m", 13522, "IPCA acumulado em 12 meses (%)", 1],
+  ["ipca_mes", 433, "IPCA do mês (%)", 1],
+  ["cdi", 4389, "CDI (% ao ano)", 1],
+  ["dolar_ptax", 1, "Dólar PTAX venda (R$)", 23],
+  ["desemprego", 24369, "Taxa de desemprego, PNAD (%)", 1],
+];
+async function economia() {
+  const out = {};
+  for (const [k, cod, nome, n] of SERIES) {
+    try {
+      const d = await getJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cod}/dados/ultimos/${n}?formato=json`, { tries: 2, timeout: 12000 });
+      const ult = d.at(-1); if (!ult) continue;
+      const item = { nome, valor: Number(String(ult.valor).replace(",", ".")), data: ult.data, fonte: `https://www3.bcb.gov.br/sgspub (série ${cod})` };
+      if (n > 1 && d.length > 1) item.var_30d = r2((item.valor / Number(String(d[0].valor).replace(",", ".")) - 1) * 100);
+      out[k] = item;
+    } catch (e) { aviso(`Banco Central (${nome}): ${e.message}`); }
+  }
+  return Object.keys(out).length ? out : null;
+}
+async function cambio() {
+  const d = await getJSON("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL", { tries: 2 });
+  const f = (x) => x && { valor: r2(+x.bid), var_dia: r2(+x.pctChange), quando: x.create_date };
+  return { dolar: f(d.USDBRL), euro: f(d.EURBRL), fonte: "https://economia.awesomeapi.com.br" };
+}
+
+/* Ações, índices e commodities — Yahoo Finance (gráfico diário de 1 ano). */
+const ATIVOS_FIXOS = [
+  [/\bouro\b/i, "GC=F", "Ouro (US$ por onça)"], [/petr[oó]leo|\bbrent\b/i, "BZ=F", "Petróleo Brent (US$ por barril)"], [/\bprata\b/i, "SI=F", "Prata (US$ por onça)"],
+  [/ibovespa|\bb3\b|bolsa brasileira|bolsa de valores/i, "^BVSP", "Ibovespa (pontos)"], [/s&p|\bsp ?500\b/i, "^GSPC", "S&P 500 (pontos)"], [/nasdaq/i, "^IXIC", "Nasdaq (pontos)"], [/dow jones/i, "^DJI", "Dow Jones (pontos)"],
+];
+const BOLSA = /a[cç][aã]o|a[cç][oõ]es|bolsa|lucro|preju[ií]zo|balan[cç]o|dividend|empresa|valor de mercado|\bipo\b|investid|papel|pap[eé]is|resultado trimestral|big tech/i;
+async function grafico(sym, nome) {
+  const d = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1y&interval=1d`, { web: true, tries: 2 });
+  const r = d?.chart?.result?.[0]; if (!r) return null;
+  const pts = (r.timestamp || []).map((t, i) => [t, r.indicators?.quote?.[0]?.close?.[i]]).filter(([, c]) => Number.isFinite(c));
+  if (pts.length < 2) return null;
+  const [lt] = pts.at(-1), preco = r.meta.regularMarketPrice ?? pts.at(-1)[1];
+  const antes = (dias) => { const alvo = lt - dias * 86400; let c = null; for (const [t, v] of pts) if (t <= alvo) c = v; return c; };
+  const v = (c) => (c ? r2((preco / c - 1) * 100) : null);
+  const closes = pts.map(([, c]) => c);
+  return { simbolo: sym, nome: nome || r.meta.longName || r.meta.shortName || sym, moeda: r.meta.currency, preco: r2(preco), data: new Date(lt * 1000).toISOString().slice(0, 10),
+    var1d: v(pts.at(-2)[1]), var7d: v(antes(7)), var30d: v(antes(30)), var1a: v(pts[0][1]), max_52s: r2(Math.max(...closes)), min_52s: r2(Math.min(...closes)),
+    fonte: `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}` };
+}
+async function ativos(tema, kws, temCripto) {
+  const alvo = new Map();
+  for (const [re, s, n] of ATIVOS_FIXOS) if (re.test(tema)) alvo.set(s, n);
+  for (const t of tema.match(/\b[A-Z]{4}(?:3|4|5|6|11)\b/g) || []) alvo.set(t + ".SA", null);
+  if (BOLSA.test(tema) || alvo.size) {
+    const nomes = [...new Set((tema.match(/\b[A-Z][\wÀ-ú&.-]{2,}/g) || []))].filter((w) => !STOP.has(norm(w)) && !(temCripto && CRIPTO.test(w))).slice(0, 3);
+    for (const w of nomes) {
+      if (alvo.size >= 4) break;
+      try {
+        const s = await getJSON(`https://query2.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(w)}&quotesCount=6&newsCount=0&lang=pt-BR&region=BR`, { web: true, tries: 2 });
+        const qs = (s?.quotes || []).filter((q) => ["EQUITY", "ETF", "INDEX"].includes(q.quoteType) && norm(`${q.shortname} ${q.longname}`).includes(norm(w)));
+        const q = qs.find((x) => x.exchange === "SAO") || qs[0];
+        if (q) alvo.set(q.symbol, q.longname || q.shortname);
+      } catch (e) { aviso(`Yahoo (${w}): ${e.message}`); }
+    }
+  }
+  const out = [];
+  for (const [s, n] of [...alvo].slice(0, 4)) { try { const g = await grafico(s, n); if (g) out.push(g); } catch (e) { aviso(`Yahoo Finance (${s}): ${e.message}`); } }
   return out;
 }
 
-async function medo() {
-  const d = await getText("https://api.alternative.me/fng/?limit=1", { json: true, tries: 2 });
-  const x = d?.data?.[0]; return x ? { valor: Number(x.value), classe: x.value_classification } : null;
-}
-
-/** Pesquisa completa de um tema (usada pelo app e pelo roteiro automático). */
+/* ---------------- pesquisa completa ---------------- */
 export async function pesquisar(tema0, dias0 = 30, id = "") {
-  avisos.length = 0;
-  const tema = String(tema0 || "").replace(/\s+/g, " ").trim().slice(0, 120);
+  avisos = [];
+  const tema = String(tema0 || "").replace(/\s+/g, " ").trim().slice(0, 140);
   const dias = [1, 7, 30, 90, 365].includes(Number(dias0)) ? Number(dias0) : 30;
   if (tema.length < 2) throw new Error("tema vazio");
-  const res = { id, tema, dias, gerado_em: new Date().toISOString(), noticias: [], wikipedia: [], mercado: null, sentimento: null, avisos: [...avisos] };
-  const tarefas = {
-    noticias: async () => (res.noticias = await noticias(tema, dias)),
-    wikipedia: async () => (res.wikipedia = await wikipedia(tema)),
-    mercado: async () => (res.mercado = await mercado(tema)),
-    sentimento: async () => (res.sentimento = res.mercado || /cripto|bitcoin|crypto|ethereum|btc|eth/i.test(tema) ? await medo() : null),
-  };
-  for (const [nome, fn] of Object.entries(tarefas)) {
-    try { await fn(); } catch (e) { avisos.push(`${nome}: ${e.message}`); console.error(nome, e.message); }
-    await sleep(600);
-  }
+  const kws = palavras(tema), raizes = kws.map(raiz);
+  const res = { id, tema, dias, palavras: kws, gerado_em: new Date().toISOString(), noticias: [], materias: [], fatos: [], wikipedia: [], mercado: null, sentimento: null, economia: null, cambio: null, ativos: [], avisos: [] };
+  const tenta = async (nome, fn) => { try { return await fn(); } catch (e) { aviso(`${nome}: ${e.message}`); return null; } };
+
+  const [nots, wiki, merc] = await Promise.all([tenta("notícias", () => noticias(tema, dias, kws)), tenta("Wikipédia", () => wikipedia(tema, kws)), tenta("cripto", () => cripto(tema, kws))]);
+  res.noticias = (nots || []).map(({ score, via, ...n }) => ({ ...n, relevancia: score }));
+  res.wikipedia = wiki || [];
+  res.mercado = merc;
+  res.materias = (await tenta("matérias", () => materias(nots || [], raizes))) || [];
+  res.fatos = res.materias.flatMap((m) => m.fatos.map((texto) => ({ texto, fonte: m.fonte, data: m.data, url: m.url }))).slice(0, 14);
+  if (res.mercado || CRIPTO.test(tema)) res.sentimento = await tenta("Medo e Ganância", medo);
+  if (ECON.test(tema)) { res.economia = await tenta("Banco Central", economia); res.cambio = await tenta("câmbio", cambio); }
+  res.ativos = (await tenta("ações e índices", () => ativos(tema, kws, !!res.mercado))) || [];
+
+  const fontes = new Set([...res.noticias.map((n) => n.fonte), ...res.materias.map((m) => m.fonte)].filter(Boolean));
+  res.cobertura = { manchetes: res.noticias.length, materias_lidas: res.materias.filter((m) => m.lido).length, fatos: res.fatos.length, veiculos: fontes.size };
+  if (res.noticias.length && !res.materias.length) aviso("Não deu para abrir nenhuma matéria (sites fechados ou fora do ar). O briefing tem só as manchetes.");
+  if (res.noticias.length < 3) aviso(`Poucas notícias sobre "${tema}" nos últimos ${dias} dias. Tente um período maior ou palavras mais simples.`);
   res.avisos = [...avisos];
-  res.ok = res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado;
+  res.ok = res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
+  res.briefing = briefing(res);
   return res;
 }
 
-/** Texto do briefing (o mesmo que o app copia para a IA roteirista). */
+/* ---------------- briefing (o texto que vai para a IA roteirista) ---------------- */
+const dBR = (iso) => (iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? iso.slice(0, 10).split("-").reverse().join("/") : iso || "s/ data");
+const nBR = (v, d) => (v == null ? "—" : Number(v).toLocaleString("pt-BR", { maximumFractionDigits: d ?? (Math.abs(v) >= 100 ? 0 : 2) }));
+const pBR = (v) => (v == null ? "—" : `${v > 0 ? "+" : ""}${nBR(v, 1)}%`);
 export function briefing(r) {
-  const n = (v) => (v == null ? "—" : Number(v).toLocaleString("pt-BR", { maximumFractionDigits: Math.abs(v) >= 100 ? 0 : 2 }));
-  const L = [`BRIEFING DE PESQUISA — tema: ${r.tema} (gerado em ${r.gerado_em}, notícias dos últimos ${r.dias} dias)`,
-    "REGRAS: use SOMENTE estes fatos para números, datas e afirmações sobre o presente; preço e variação SEMPRE por token {{moeda:campo}}; nada de promessa de ganho.", ""];
-  const m = r.mercado;
-  if (m) {
-    const w = [["24 horas", m.var24h], ["7 dias", m.var7d], ["30 dias", m.var30d], ["1 ano", m.var1a]].filter(([, v]) => v != null);
-    const big = w.length ? w.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a)) : null;
-    L.push(`## Mercado — ${m.nome} (${m.simbolo}), CoinGecko${m.conferencia?.ok ? ", conferido com Coinbase e CoinPaprika" : ""}`,
-      `- Preço: R$ ${n(m.preco_brl)} / US$ ${n(m.preco_usd)}`, `- Variação: 24h ${m.var24h}% · 7d ${m.var7d}% · 30d ${m.var30d}% · 1 ano ${m.var1a}%`,
-      ...(big ? [`- MOVIMENTO QUE CONTA A HISTÓRIA: ${big[1]}% em ${big[0]} (é este que o vídeo deve mostrar).`] : []),
-      `- Máxima histórica: US$ ${n(m.maxima_historica_usd)}${m.data_maxima ? " em " + m.data_maxima : ""}`,
-      `- Tokens: {{${m.id}:preco_brl}} {{${m.id}:preco_usd}} {{${m.id}:var24h}} {{${m.id}:var7d}} {{${m.id}:var30d}} {{${m.id}:var1a}} (sufixo _abs = sem sinal)`, "");
+  const quando = new Date(r.gerado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+  const c = r.cobertura || {};
+  const L = [`BRIEFING DE PESQUISA`, `Tema: ${r.tema}`, `Gerado em ${quando} (horário de Brasília), notícias dos últimos ${r.dias} dias.`,
+    `Cobertura: ${c.manchetes ?? r.noticias?.length ?? 0} manchetes, ${c.materias_lidas ?? 0} matérias lidas, ${c.veiculos ?? 0} veículos diferentes.`, "",
+    "REGRAS PARA A IA ROTEIRISTA",
+    "- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.",
+    "- Diga quando o fato aconteceu se não for de hoje (\"na última sexta\", \"em novembro\").",
+    "- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".",
+    "- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).",
+    "- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.", ""];
+  let s = 1;
+  if (r.fatos?.length) {
+    L.push(`## ${s++}. PRINCIPAIS FATOS (frases tiradas das matérias)`);
+    r.fatos.forEach((f) => L.push(`- ${f.texto} [${f.fonte}, ${dBR(f.data)}]`)); L.push("");
   }
-  if (r.sentimento) L.push(`## Humor do mercado: Medo e Ganância ${r.sentimento.valor} (${r.sentimento.classe})`, "");
-  if (r.noticias?.length) { L.push("## Notícias (data · fonte · manchete)"); r.noticias.forEach((x) => L.push(`- ${x.data} · ${x.fonte} · ${x.titulo}`)); L.push(""); }
-  if (r.wikipedia?.length) { L.push("## Contexto (Wikipédia)"); r.wikipedia.forEach((w) => L.push(`- ${w.titulo}: ${w.texto}`)); }
+  if (r.materias?.length) {
+    L.push(`## ${s++}. O QUE AS MATÉRIAS DIZEM`);
+    r.materias.forEach((m) => L.push(`- ${dBR(m.data)} · ${m.fonte} — ${m.titulo}`, `  Resumo: ${m.resumo}`, `  Link: ${m.url}`)); L.push("");
+  }
+  const lidas = new Set((r.materias || []).map((m) => norm(m.titulo).slice(0, 40)));
+  const outras = (r.noticias || []).filter((n) => !lidas.has(norm(n.titulo).slice(0, 40)));
+  if (outras.length) { L.push(`## ${s++}. OUTRAS MANCHETES (só o título; confirme antes de usar como fato)`); outras.slice(0, 10).forEach((n) => L.push(`- ${dBR(n.data)} · ${n.fonte} · ${n.titulo}`)); L.push(""); }
+  const m = r.mercado;
+  if (m || r.sentimento || r.economia || r.cambio || r.ativos?.length) {
+    L.push(`## ${s++}. DADOS (ao vivo ou oficiais, com data)`);
+    if (m) {
+      const w = [["24 horas", m.var24h], ["7 dias", m.var7d], ["30 dias", m.var30d], ["1 ano", m.var1a]].filter(([, v]) => v != null);
+      const big = w.length ? w.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a)) : null;
+      L.push(`- ${m.nome} (${m.simbolo}), CoinGecko${m.conferencia?.ok ? " conferido com Coinbase e CoinPaprika" : m.conferencia?.ok === false ? " — ATENÇÃO: as fontes discordam, não use o preço" : ""}: R$ ${nBR(m.preco_brl)} / US$ ${nBR(m.preco_usd)}; variação 24h ${pBR(m.var24h)} · 7 dias ${pBR(m.var7d)} · 30 dias ${pBR(m.var30d)} · 1 ano ${pBR(m.var1a)}; máxima histórica US$ ${nBR(m.maxima_historica_usd)}${m.data_maxima ? " em " + dBR(m.data_maxima) : ""}; ranking #${m.ranking ?? "—"}.`);
+      if (big) L.push(`  MOVIMENTO QUE CONTA A HISTÓRIA: ${pBR(big[1])} em ${big[0]}. Se for grande, é ele que o vídeo mostra (não só as 24 horas).`);
+      L.push(`  Tokens: {{${m.id}:preco_brl}} {{${m.id}:preco_usd}} {{${m.id}:var24h}} {{${m.id}:var7d}} {{${m.id}:var30d}} {{${m.id}:var1a}} {{${m.id}:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{${m.id}:preco_brl|${nBR(m.preco_brl)}}}).`);
+    }
+    if (r.sentimento) L.push(`- Índice de Medo e Ganância (cripto): ${r.sentimento.valor} de 100 (${r.sentimento.classe}), alternative.me.`);
+    if (r.economia) Object.values(r.economia).forEach((e) => L.push(`- ${e.nome}: ${nBR(e.valor, 2)} em ${e.data}${e.var_30d != null ? ` (${pBR(e.var_30d)} em 30 dias)` : ""} — Banco Central.`));
+    if (r.cambio?.dolar) L.push(`- Câmbio agora: dólar R$ ${nBR(r.cambio.dolar.valor, 2)} (${pBR(r.cambio.dolar.var_dia)} no dia)${r.cambio.euro ? `, euro R$ ${nBR(r.cambio.euro.valor, 2)}` : ""} — AwesomeAPI, ${r.cambio.dolar.quando}.`);
+    (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
+    L.push("");
+  }
+  if (r.wikipedia?.length) { L.push(`## ${s++}. CONTEXTO (Wikipédia)`); r.wikipedia.forEach((w) => L.push(`- ${w.titulo}: ${w.texto}`)); L.push(""); }
+  const lim = [...(r.avisos || [])];
+  if (!r.fatos?.length) lim.push("Nenhuma frase com número foi extraída das matérias: trate os números das manchetes com cuidado e mande-os para \"checar\".");
+  if (lim.length) { L.push(`## ${s++}. LIMITES DESTA PESQUISA`); lim.forEach((x) => L.push(`- ${x}`)); L.push(""); }
+  L.push("Com base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\".");
   return L.join("\n");
 }
 
@@ -152,5 +427,5 @@ if (process.argv[1] && process.argv[1].endsWith("pesquisa.mjs")) {
   const id = String(req.id || basename(reqFile).replace(/^req_|\.json$/g, "")).replace(/[^\w-]/g, "").slice(0, 40);
   const res = await pesquisar(req.tema, req.dias, id);
   writeFileSync(join(dirname(reqFile), `res_${id}.json`), JSON.stringify(res, null, 2));
-  console.log(`pesquisa "${res.tema}": ${res.noticias.length} notícias, ${res.wikipedia.length} verbetes, mercado=${!!res.mercado}, avisos=${res.avisos.length}`);
+  console.log(`pesquisa "${res.tema}": ${res.noticias.length} manchetes, ${res.materias.length} matérias, ${res.fatos.length} fatos, ${res.wikipedia.length} verbetes, cripto=${!!res.mercado}, economia=${!!res.economia}, ativos=${res.ativos.length}, avisos=${res.avisos.length}`);
 }

@@ -481,7 +481,13 @@
       <p>${conferTxt(m)}${m.conferencia?.paprika_var7d != null ? ` CoinPaprika: 24h ${pct(m.conferencia.paprika_var24h)} · 7d ${pct(m.conferencia.paprika_var7d)} · 30d ${pct(m.conferencia.paprika_var30d)}.` : ""}</p>
       <p class="muted">Fonte: <a href="${esc(m.fonte)}" target="_blank" rel="noopener">CoinGecko</a> em ${new Date(r.gerado_em).toLocaleString("pt-BR")}. No roteiro use <code>{{${esc(m.id)}:preco_brl}}</code> para o número sair atualizado no momento do render.</p></div>`);
     if (r.sentimento) parts.push(`<div class="card r-sec"><h3>Humor do mercado</h3><p>Índice de Medo e Ganância: <b>${r.sentimento.valor}</b> (${esc(r.sentimento.classe)}) · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a></p></div>`);
-    if (r.noticias?.length) parts.push(`<div class="card r-sec"><h3>Notícias recentes (${r.noticias.length})</h3><ul class="r-news">${r.noticias.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><small>${esc(n.fonte)} · ${dBR(n.data)}</small></li>`).join("")}</ul></div>`);
+    const cob = r.cobertura;
+    if (cob) parts.unshift(`<div class="card r-sec r-cob"><b>${cob.manchetes}</b> manchetes · <b>${cob.materias_lidas}</b> matérias lidas · <b>${cob.fatos}</b> fatos com fonte · <b>${cob.veiculos}</b> veículos</div>`);
+    if (r.fatos?.length) parts.push(`<div class="card r-sec"><h3>Principais fatos (${r.fatos.length})</h3><ul class="r-news">${r.fatos.map((f) => `<li>${esc(f.texto)}<small><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.fonte)}</a> · ${dBR(f.data)}</small></li>`).join("")}</ul></div>`);
+    if (r.materias?.length) parts.push(`<div class="card r-sec"><h3>O que as matérias dizem (${r.materias.length})</h3><ul class="r-news">${r.materias.map((m) => `<li><a href="${esc(m.url)}" target="_blank" rel="noopener"><b>${esc(m.titulo)}</b></a><br>${esc(m.resumo)}<small>${esc(m.fonte)} · ${dBR(m.data)}${m.lido ? "" : " · só o resumo (site fechado)"}</small></li>`).join("")}</ul></div>`);
+    if (r.economia || r.cambio?.dolar) parts.push(`<div class="card r-sec"><h3>Economia do Brasil (dados oficiais)</h3><div class="r-kv">${Object.values(r.economia || {}).map((e) => `<span>${esc(e.nome)}</span><b>${brl(e.valor)} <small>${esc(e.data)}</small></b>`).join("")}${r.cambio?.dolar ? `<span>Dólar agora (R$)</span><b>${brl(r.cambio.dolar.valor)} ${pct(r.cambio.dolar.var_dia)}</b>` : ""}</div><p class="muted">Fontes: Banco Central (SGS) e AwesomeAPI.</p></div>`);
+    for (const a of r.ativos || []) parts.push(`<div class="card r-sec"><h3>${esc(a.nome)} · ${esc(a.simbolo)}</h3><div class="r-kv"><span>Preço (${esc(a.moeda || "")})</span><b>${brl(a.preco)}</b><span>1 dia</span><b>${pct(a.var1d)}</b><span>7 dias</span><b>${pct(a.var7d)}</b><span>30 dias</span><b>${pct(a.var30d)}</b><span>1 ano</span><b>${pct(a.var1a)}</b><span>Faixa de 52 semanas</span><b>${brl(a.min_52s)} a ${brl(a.max_52s)}</b></div><p class="muted">Fonte: <a href="${esc(a.fonte)}" target="_blank" rel="noopener">Yahoo Finance</a>, fechamento de ${dBR(a.data)}.</p></div>`);
+    if (r.noticias?.length) parts.push(`<div class="card r-sec"><h3>Manchetes (${r.noticias.length})</h3><ul class="r-news">${r.noticias.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><small>${esc(n.fonte)} · ${dBR(n.data)}</small></li>`).join("")}</ul></div>`);
     if (r.wikipedia?.length) parts.push(`<div class="card r-sec"><h3>Contexto (Wikipédia)</h3>${r.wikipedia.map((w) => `<p><b>${esc(w.titulo)}.</b> ${esc(w.texto)} <a href="${esc(w.link)}" target="_blank" rel="noopener">fonte</a></p>`).join("")}</div>`);
     if (!r.ok) parts.push(`<div class="empty">A pesquisa não encontrou nada utilizável.${r.avisos?.length ? " Motivos: " + esc(r.avisos.join("; ")) : ""}</div>`);
     else if (r.avisos?.length) parts.push(`<p class="muted">Algumas fontes falharam e foram ignoradas: ${esc(r.avisos.join("; "))}</p>`);
@@ -525,7 +531,7 @@
           research = JSON.parse(fromB64utf8(f.content)); save("rs.research", research); renderResearch();
           say(research.ok ? "Pronto!" : "Terminou, mas sem resultados.", research.ok ? "ok" : "err"); break;
         } catch (e) { if (!/^404/.test(e.message)) throw e; }
-        if (Date.now() - t0 > 240000) throw new Error("Demorou mais de 4 minutos. Veja a aba Actions do repositório e tente de novo.");
+        if (Date.now() - t0 > 360000) throw new Error("Demorou mais de 6 minutos. Veja a aba Actions do repositório e tente de novo.");
       }
     } catch (e) { say("Falhou: " + e.message, "err"); }
     finally { btn.disabled = false; }
@@ -566,7 +572,7 @@
     $("#ia-format").onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; iaFormat = b.dataset.f; $$("#ia-format button").forEach((x) => x.classList.toggle("on", x === b)); };
     $("#r-go").onclick = runResearch;
     $("#r-tema").onkeydown = (e) => { if (e.key === "Enter") runResearch(); };
-    $("#r-out").addEventListener("click", (e) => { if (e.target.id === "r-copy" && research) copyText(briefing(research), "Briefing copiado. Cole na sua IA roteirista."); });
+    $("#r-out").addEventListener("click", (e) => { if (e.target.id === "r-copy" && research) copyText(research.briefing || briefing(research), "Briefing copiado. Cole na sua IA roteirista."); });
     if (research) { $("#r-tema").value = research.tema || ""; renderResearch(); }
   }
 
