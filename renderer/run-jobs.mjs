@@ -16,7 +16,7 @@
 import { spawnSync } from "node:child_process";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
@@ -49,6 +49,8 @@ export function sanitizeJob(raw, fallbackId) {
     if (Array.isArray(s.items)) sc.items = s.items.slice(0, 5).map((x) => (typeof x === "string" ? clip(x, 120) : { t: clip(x.t ?? x.year, 20), label: clip(x.label ?? x.text, 100), value: Number(x.value) || 0 }));
     if (Array.isArray(s.options)) sc.options = s.options.slice(0, 4).map((x) => clip(x, 80));
     if (s.answer != null) sc.answer = Math.max(0, Math.min(3, Number(s.answer) | 0));
+    delete sc.__img; delete sc.__var;
+    if (s.imagem) sc.imagem = clip(s.imagem, 400);
     if (Array.isArray(s.etapas)) sc.etapas = s.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => ({
       faz: clip(e.faz ?? e.acao, 24), quando: clip(e.quando ?? e.palavra, 60), texto: clip(e.texto, 40), ...(e.ate ? { ate: clip(e.ate, 60) } : {}),
       ...(e.valor != null ? { valor: Number(String(e.valor).replace(",", ".")) || 0 } : {}), ...(e.objeto ? { objeto: clip(e.objeto, 30) } : {}),
@@ -86,8 +88,55 @@ function sh(cmd, argv, label) {
   if (r.status !== 0) throw new Error(`${label} falhou (código ${r.status})`);
 }
 
+/* Ilustração do gancho por IA (opcional). Cloudflare Workers AI (FLUX, cota grátis diária) ou Gemini (precisa de faturamento).
+   Sem chave ou com erro: segue com as ilustrações do próprio app — o vídeo nunca trava por causa disso. */
+const IMG_STYLE = "Hand-drawn ink and soft watercolor illustration, warm muted palette (cream, terracotta, ochre, sage green), editorial explainer style like a premium educational video, cream paper background, clean composition, one clear subject, generous empty space around it, absolutely no text, no letters, no numbers, no words, no watermark, no logo.";
+async function cfImage(prompt, file, seed) {
+  const acc = process.env.CF_ACCOUNT_ID, tok = process.env.CF_API_TOKEN;
+  if (!acc || !tok) return false;
+  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/@cf/black-forest-labs/flux-1-schnell`, {
+    method: "POST", headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, steps: 8, seed }), signal: AbortSignal.timeout(90_000),
+  });
+  const j = await r.json().catch(() => ({}));
+  const b64 = j?.result?.image;
+  if (!r.ok || !b64) { log(`imagem (Cloudflare) falhou: HTTP ${r.status} ${JSON.stringify(j?.errors || "").slice(0, 200)}`); return false; }
+  writeFileSync(file, Buffer.from(b64, "base64"));
+  return true;
+}
+async function geminiImage(prompt, file) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return false;
+  for (const model of ["gemini-2.5-flash-image"]) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" }, signal: AbortSignal.timeout(90_000),
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "1:1" } } }),
+    });
+    const j = await r.json().catch(() => ({}));
+    const part = (j?.candidates?.[0]?.content?.parts || []).find((p) => p.inlineData);
+    if (r.ok && part) { writeFileSync(file, Buffer.from(part.inlineData.data, "base64")); return true; }
+    log(`imagem (Gemini) indisponível: HTTP ${r.status} ${(j?.error?.message || "").slice(0, 160)}`);
+  }
+  return false;
+}
+async function genImages(job, outDir) {
+  const want = job.scenes.map((sc, i) => [sc, i]).filter(([sc]) => sc.imagem && ["hook-title", "ilustracao"].includes(sc.layout)).slice(0, 3);
+  if (!want.length) return 0;
+  if (!(process.env.CF_ACCOUNT_ID && process.env.CF_API_TOKEN) && !process.env.GEMINI_API_KEY) { log("imagens: nenhuma chave configurada → usando as ilustrações do app"); return 0; }
+  let n = 0;
+  for (const [sc, i] of want) {
+    const file = join(outDir, `img_${i}.png`), prompt = `${sc.imagem}. ${IMG_STYLE}`;
+    try {
+      const ok = (await cfImage(prompt, file, 1000 + i + (job.seed || 0))) || (await geminiImage(prompt, file));
+      if (ok) { sc.__img = pathToFileURL(file).href; n++; log(`imagem da cena ${i + 1} gerada`); }
+    } catch (e) { log(`imagem da cena ${i + 1}: ${e.message}`); }
+  }
+  return n;
+}
+
 export async function renderOne(job, outDir, engine) {
   mkdirSync(outDir, { recursive: true });
+  await genImages(job, outDir);
   const jobPath = join(outDir, "job.json");
   writeFileSync(jobPath, JSON.stringify(job, null, 2));
   const py = process.env.PYTHON || "python3";

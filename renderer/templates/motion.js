@@ -308,7 +308,7 @@
         ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
         ${sc.title ? `<h2 class="ill-title fit">${wordsHTML(sc.title)}</h2>` : ""}
         <div class="ill-stage ${two ? "two" : ""}">
-          <svg class="ill-svg a" viewBox="0 0 400 400">${I ? I.svg(prop) : ""}</svg>
+          ${sc.__img ? `<figure class="ill-img a"><img src="${esc(sc.__img)}" alt=""></figure>` : `<svg class="ill-svg a" viewBox="0 0 400 400">${I ? I.svg(prop) : ""}</svg>`}
           ${two ? `<svg class="ill-arrow" viewBox="0 0 110 80"><path d="M8 40 H96 M74 16 L98 40 L74 64" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><svg class="ill-svg b" viewBox="0 0 400 400">${I.svg(sc.prop2)}</svg>` : ""}
         </div>
         ${sc.label ? `<p class="label">${richHTML(sc.label)}</p>` : ""}
@@ -318,7 +318,7 @@
       const t = el.querySelector(".ill-title");
       const tw = t ? titleWords(t, m, 80) : { anims: [], marks: [], markAt: 0 };
       anims.push(...tw.anims);
-      const A = el.querySelector(".ill-svg.a"), B = el.querySelector(".ill-svg.b"), arrow = el.querySelector(".ill-arrow path");
+      const A = el.querySelector(".ill-svg.a") || el.querySelector(".ill-img.a"), B = el.querySelector(".ill-svg.b"), arrow = el.querySelector(".ill-arrow path");
       anims.push({ el: A, kind: "pop", at: 140, dur: 700 });
       if (B) anims.push({ el: B, kind: "pop", at: 420, dur: 700 });
       const lab = el.querySelector(".label"); if (lab) anims.push({ el: lab, kind: "rise-sm", at: 900, dur: 600 });
@@ -335,7 +335,8 @@
           const dur = LONG.includes(sc.action) ? 2600 : 1600;
           const q = seg(ts, at, at + dur);
           this.cues = [{ at, el: A }].concat(B ? [{ at: at + 700, el: B }] : []);
-          if (I) I.act(A, prop, sc.action || "pulsar", q, ts);
+          if (I && !sc.__img) I.act(A, prop, sc.action || "pulsar", q, ts);
+          if (sc.__img) A.firstElementChild.style.transform = `scale(${(1.03 + ts * 0.000014).toFixed(4)})`;
           if (B && I) I.act(B, sc.prop2, sc.action2 || "pulsar", seg(ts, at + 700, at + 700 + dur), ts);
           if (arrow) arrow.setAttribute("stroke-dashoffset", (100 * (1 - E.out3(seg(ts, at - 300, at + 400)))).toFixed(2));
           const bob = Math.sin(ts / 520) * 8;
@@ -345,13 +346,15 @@
       };
     },
     "hook-title"(sc, m) {
-      const el = h(`<section class="scene l-hook">
+      const el = h(`<section class="scene l-hook${sc.__img ? " has-img" : ""}">
+        ${sc.__img ? `<figure class="hk-img"><img src="${esc(sc.__img)}" alt=""></figure>` : ""}
         ${sc.badge ? `<div class="badge"><span class="dot"></span>${esc(sc.badge)}</div>` : ""}
         <h1 class="title fit">${wordsHTML(sc.title || sc.text)}</h1>
         ${sc.subtitle ? `<p class="lede">${richHTML(sc.subtitle)}</p>` : ""}
         <div class="rule"></div>
       </section>`);
       const anims = [];
+      const img = el.querySelector(".hk-img");
       const badge = el.querySelector(".badge");
       if (badge) anims.push({ el: badge, kind: "rise-sm", at: 0, dur: 520 });
       const pena = sc.__var === "pena";
@@ -398,8 +401,8 @@
       };
       return {
         el, anims,
-        layout() { fit(el.querySelector(".title"), (m === THEME_MOTION["kinetic-impact"] ? 210 : m === THEME_MOTION["crypto-epic"] ? 186 : 168) * (sc.__var === "giant" ? 1.22 : 1), 64, sc.__var === "boxed" ? 760 : 900); },
-        update(ts) { penaUpdate(ts); updateMarks(tw.marks, ts, tw.markAt); rule.style.transform = `scaleX(${E.out5(seg(ts, pena ? wEnd : 200, (pena ? wEnd : 200) + 1200))})`; },
+        layout() { fit(el.querySelector(".title"), (m === THEME_MOTION["kinetic-impact"] ? 210 : m === THEME_MOTION["crypto-epic"] ? 186 : 168) * (sc.__var === "giant" ? 1.22 : 1) * (sc.__img ? 0.62 : 1), 54, sc.__img ? 360 : sc.__var === "boxed" ? 760 : 900); },
+        update(ts) { if (img) { const p = E.out3(seg(ts, 0, 700)); img.style.opacity = p.toFixed(3); img.style.transform = `translateY(${((1 - p) * 40).toFixed(1)}px) rotate(-1.2deg)`; img.firstElementChild.style.transform = `scale(${(1.04 + ts * 0.000012).toFixed(4)})`; } penaUpdate(ts); updateMarks(tw.marks, ts, tw.markAt); rule.style.transform = `scaleX(${E.out5(seg(ts, pena ? wEnd : 200, (pena ? wEnd : 200) + 1200))})`; },
       };
     },
 
@@ -743,6 +746,7 @@
       return { ...b, ctx, w, subs: chunkText(sc.text, ctx) };
     });
     // camada 3D (Three.js) — opcional: se não carregar, o tema continua 100% em CSS
+    await Promise.all([...root.querySelectorAll("img")].map((im) => (im.decode ? im.decode().catch(() => {}) : null)));
     if (window.__glLoading) { try { await window.__glLoading; } catch (_) {} }
     // cenários: cada vídeo sorteia 3 cenários do estilo e alterna entre eles a cada cena
     const shuffle = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

@@ -873,3 +873,13 @@ mark.hl.static {
 [data-theme="guru"] .guru-bg [data-g="L-motif"] { opacity: calc(1 - .92 * var(--focus, 0)); }
 [data-theme="guru"] .guru-bg [data-g="L-frame"] { opacity: calc(1 - .75 * var(--focus, 0)); }
 [data-theme="paper-collage"] { --veil-c: #F1E6D2; }
+
+/* Ilustração gerada por IA (gancho / ilustração): moldura de papel, leve aproximação contínua */
+.hk-img, .ill-img { margin: 0 auto; width: 720px; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: #FFFCF5; padding: 14px; box-shadow: 0 16px 0 rgba(0,0,0,.16); opacity: 0; }
+.hk-img img, .ill-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; transform-origin: 50% 50%; }
+.l-hook.has-img { justify-content: center; gap: 24px; }
+.l-hook.has-img .hk-img { width: 640px; flex: 0 0 auto; margin-bottom: 18px; }
+.l-hook.has-img .rule { display: none; }
+#stage.has-avatar .hk-img, #stage.has-avatar .ill-img { width: 520px; }
+.ill-img { opacity: 1; }
+[data-theme="caderno"] .hk-img, [data-theme="caderno"] .ill-img { box-shadow: 0 6px 0 rgba(58,42,32,.12); background: #FBF7EE; }

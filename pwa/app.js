@@ -174,6 +174,7 @@
     const scenes = o.scenes.slice(0, 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
       for (const k of ["base", "tendencia", "sufixo", "quando", "foco"]) if (x[k] != null) sc[k] = str(x[k], 60);
+      if (x.imagem) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
       if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
       if (Array.isArray(x.etapas)) sc.etapas = x.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => { const o = {}; for (const k of ["quando", "faz", "texto", "objeto", "lado", "nome", "ate"]) if (e[k] != null) o[k] = str(e[k], 60); for (const k of ["valor", "em", "alvo"]) if (e[k] != null) o[k] = Number(String(e[k]).replace(",", ".")) || 0; return o; });
@@ -379,7 +380,7 @@
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"],
         "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"] }[s.layout] || [];
-      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando"]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
+      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", "imagem"]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;
     });

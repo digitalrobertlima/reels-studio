@@ -77,6 +77,7 @@ Use pelo menos 3 tipos diferentes; não repita o mesmo tipo em cenas seguidas (e
    - "prop": objeto (lista abaixo). "action": ação (lista abaixo). "title": até 6 palavras com 1 *destaque*.
    - Opcional: "prop2" + "action2" (aparece ao lado com uma seta: origem → destino, ex.: banco → carteira); "label": legenda curta; "quando": palavra do "text" em que a ação acontece (melhor que "action_at").
 2. "hook-title" — título gigante. "title" (até 7 palavras, 1 *destaque*), "badge" (até 3 palavras), "subtitle" opcional.
+   - Opcional "imagem": descrição EM INGLÊS de uma ilustração em aquarela para o gancho (ex.: "a golden fried pastry bursting open in a pan of hot oil, steam and droplets"). Use em no máximo 2 cenas (gancho e virada). Só a cena, sem texto. Se o app não tiver chave de imagem, ele usa o título sozinho.
 3. "big-stat" — número que conta até o valor. "value" (só número), "prefix" ("R$" ou ""), "suffix" ("%", " mil", " mi"…), "label" (até 10 palavras, 1 *destaque*). A narração DIZ o número.
 4. "comparison-cards" — "mode": "mito-fato" | "antes-depois" | "vs"; "left": {"label","title"}, "right": {"label","title"} (títulos até 9 palavras).
 5. "step-list" — "title" (até 5 palavras), "steps": 2 a 5 itens com até 5 palavras, começando por verbo. A narração cita na mesma ordem.
