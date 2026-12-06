@@ -50,7 +50,7 @@ export function sanitizeJob(raw, fallbackId) {
     if (Array.isArray(s.options)) sc.options = s.options.slice(0, 4).map((x) => clip(x, 80));
     if (s.answer != null) sc.answer = Math.max(0, Math.min(3, Number(s.answer) | 0));
     delete sc.__img; delete sc.__var;
-    if (s.imagem) sc.imagem = clip(s.imagem, 400);
+    if (s.imagem && raw.avancado === true) sc.imagem = clip(s.imagem, 400);
     if (Array.isArray(s.etapas)) sc.etapas = s.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => ({
       faz: clip(e.faz ?? e.acao, 24), quando: clip(e.quando ?? e.palavra, 60), texto: clip(e.texto, 40), ...(e.ate ? { ate: clip(e.ate, 60) } : {}),
       ...(e.valor != null ? { valor: Number(String(e.valor).replace(",", ".")) || 0 } : {}), ...(e.objeto ? { objeto: clip(e.objeto, 30) } : {}),
@@ -67,7 +67,8 @@ export function sanitizeJob(raw, fallbackId) {
     id,
     title: clip(raw.title || scenes[0].title || scenes[0].text, 120),
     theme: THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
-    voice: VOICES.includes(raw.voice) || /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "") ? raw.voice : "pt-BR-AntonioNeural",
+    voice: VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
+    avancado: raw.avancado === true,
     voice_style: clip(raw.voice_style, 300),
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),

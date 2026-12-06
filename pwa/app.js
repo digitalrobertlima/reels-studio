@@ -48,7 +48,12 @@
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-  let settings = load(LS.settings, { repo: "", token: "" });
+  let settings = load(LS.settings, { repo: "", token: "", avancado: false });
+  const adv = () => !!settings.avancado;
+  function applyAdv() {
+    const og = $("#og-gemini"); if (og) { og.hidden = !adv(); og.disabled = !adv(); }
+    const v = $("#f-voice"); if (v && !adv() && v.value.startsWith("gemini:")) v.value = "pt-BR-AntonioNeural";
+  }
   let job = load(LS.draft, null) || newJob();
   let submitted = load(LS.submitted, []); // [{id, at}]
 
@@ -174,7 +179,7 @@
     const scenes = o.scenes.slice(0, 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
       for (const k of ["base", "tendencia", "sufixo", "quando", "foco"]) if (x[k] != null) sc[k] = str(x[k], 60);
-      if (x.imagem) sc.imagem = str(x.imagem, 400);
+      if (x.imagem && adv()) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
       if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
       if (Array.isArray(x.etapas)) sc.etapas = x.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => { const o = {}; for (const k of ["quando", "faz", "texto", "objeto", "lado", "nome", "ate"]) if (e[k] != null) o[k] = str(e[k], 60); for (const k of ["valor", "em", "alvo"]) if (e[k] != null) o[k] = Number(String(e[k]).replace(",", ".")) || 0; return o; });
@@ -195,7 +200,7 @@
     const meta = {};
     if (o.title) meta.title = str(o.title, 120);
     if (THEMES.some((t) => t.id === o.theme)) meta.theme = o.theme;
-    if (/^([a-z]{2}-[A-Z]{2}-[A-Za-z]+Neural|gemini:[A-Za-z]+)$/.test(o.voice || "") && [...document.querySelectorAll("#f-voice option")].some((x) => x.value === o.voice)) meta.voice = o.voice;
+    if (/^([a-z]{2}-[A-Z]{2}-[A-Za-z]+Neural|gemini:[A-Za-z]+)$/.test(o.voice || "") && [...document.querySelectorAll("#f-voice option")].some((x) => x.value === o.voice && !x.disabled)) meta.voice = o.voice;
     if (o.voice_style) meta.voice_style = str(o.voice_style, 300);
     if (/^[+-]?\d{1,2}%$/.test(o.rate || "")) meta.rate = o.rate;
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
@@ -380,10 +385,12 @@
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"],
         "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"] }[s.layout] || [];
-      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", "imagem"]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
+      for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;
     });
+    j.avancado = adv();
+    if (!adv() && String(j.voice || "").startsWith("gemini:")) j.voice = "pt-BR-AntonioNeural";
     j.title = (j.title || "").trim() || String(j.scenes[0]?.title || j.scenes[0]?.text || "Vídeo").replace(/\*/g, "").slice(0, 80);
     return j;
   }
@@ -522,6 +529,7 @@
   function openSettings() {
     $("#s-repo").value = settings.repo || guessRepo();
     $("#s-token").value = settings.token || "";
+    $("#s-adv").checked = adv();
     $("#s-status").textContent = ""; $("#s-status").className = "status";
     $("#dlg-settings").showModal();
   }
@@ -531,7 +539,7 @@
     return m && seg ? `${m[1]}/${seg}` : "";
   }
   function readSettingsForm() {
-    return { repo: $("#s-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, ""), token: $("#s-token").value.trim() };
+    return { repo: $("#s-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, ""), token: $("#s-token").value.trim(), avancado: $("#s-adv").checked };
   }
   async function testSettings() {
     const prev = settings; settings = readSettingsForm();
@@ -616,11 +624,11 @@
 
     $("#btn-settings").onclick = openSettings;
     $("#s-test").onclick = testSettings;
-    $("#s-forget").onclick = () => { settings = { repo: settings.repo, token: "" }; save(LS.settings, settings); $("#s-token").value = ""; updateConn(); toast("Token apagado deste aparelho."); };
+    $("#s-forget").onclick = () => { settings = { repo: settings.repo, token: "", avancado: adv() }; save(LS.settings, settings); $("#s-token").value = ""; updateConn(); toast("Token apagado deste aparelho."); };
     $("#dlg-settings").addEventListener("close", async () => {
       if ($("#dlg-settings").returnValue !== "save") return;
       const ok = await testSettings();
-      settings = readSettingsForm(); save(LS.settings, settings); updateConn();
+      settings = readSettingsForm(); save(LS.settings, settings); updateConn(); applyAdv();
       toast(ok ? "Conectado!" : "Salvo, mas o teste falhou — confira o token.", !ok);
     });
 
@@ -630,6 +638,7 @@
     $("#pv-voice").onclick = (e) => { e.currentTarget.classList.toggle("off"); if (e.currentTarget.classList.contains("off")) speechSynthesis?.cancel(); };
     $("#pv-safe-btn").onclick = () => { $("#pv-safe").hidden = !$("#pv-safe").hidden; pv?.fit(); };
 
+    applyAdv();
     if (!settings.token) setTimeout(openSettings, 400);
     else startPolling();
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

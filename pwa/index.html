@@ -43,7 +43,7 @@
               <option value="pt-BR-AntonioNeural">Antonio (masc.)</option>
               <option value="pt-BR-FranciscaNeural">Francisca (fem.)</option>
               <option value="pt-BR-ThalitaMultilingualNeural">Thalita (fem.)</option>
-              <optgroup label="Google Gemini — mais humanas (precisa da chave no GitHub)">
+              <optgroup id="og-gemini" label="Google Gemini — mais humanas (Recursos avançados)" hidden disabled>
                 <option value="gemini:Sadaltager">Gemini · Sadaltager (masc., sábio)</option>
                 <option value="gemini:Charon">Gemini · Charon (masc., informativo)</option>
                 <option value="gemini:Algenib">Gemini · Algenib (masc., grave)</option>
@@ -134,6 +134,10 @@
           <li>Copie o token (começa com <code>github_pat_</code>) e cole acima.</li>
         </ol>
       </details>
+      <label class="field adv"><span><b>Recursos avançados</b> (precisam de chave de API)</span>
+        <span class="row"><input id="s-adv" type="checkbox"> <span class="muted">Ligar vozes Gemini e ilustração em aquarela no gancho</span></span>
+      </label>
+      <p class="muted" id="s-adv-note">Desligado por padrão. Só ligue depois de criar os segredos <code>GEMINI_API_KEY</code> e, para as imagens, <code>CF_ACCOUNT_ID</code> + <code>CF_API_TOKEN</code> no GitHub. Sem as chaves, o app continua normal com a voz comum.</p>
       <div id="s-status" class="status"></div>
       <div class="row between">
         <button type="button" class="btn danger ghost sm" id="s-forget">Apagar token</button>

@@ -158,3 +158,8 @@ Veja o plano completo e a base científica em [`docs/ROADMAP.md`](docs/ROADMAP.m
 | **Roteirista v3** | [`docs/prompt-roteirista.md`](docs/prompt-roteirista.md) ensina a IA a escrever diagramas vivos com as palavras-gatilho. |
 
 Créditos: ícones [Phosphor](https://phosphoricons.com) (MIT) · logos de moedas [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (CC0) · [Three.js](https://threejs.org) (MIT) · músicas do [Openverse](https://openverse.org) (CC0/domínio público) ou compostas pelo próprio sistema.
+
+
+## Recursos avançados (chaves de API) — desligados por padrão
+
+No app, em ⚙ há o botão **Recursos avançados**. Desligado: vozes Gemini e imagens em aquarela ficam escondidas e são ignoradas (o job vai com `avancado:false`). Para ligar no futuro: crie os segredos `GEMINI_API_KEY` (e `CF_ACCOUNT_ID` + `CF_API_TOKEN` para imagens) no GitHub e marque o botão.
