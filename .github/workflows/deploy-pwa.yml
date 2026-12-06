@@ -92,6 +92,16 @@ jobs:
           name: pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # o Pages às vezes responde "Deployment failed, try again later" (outra publicação em andamento): tenta de novo
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
