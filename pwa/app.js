@@ -612,6 +612,7 @@
     if (sending) return;
     if (!queue.length) return toast("A fila está vazia.", true);
     if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    if (!(await guardBudget())) return;
     sending = true;
     const btns = [$("#btn-queue-send"), $("#q-send")]; btns.forEach((b) => (b.disabled = true, b.textContent = "Enviando…"));
     try {
@@ -644,6 +645,7 @@
     const j = cleanJob();
     if (!j.scenes.length) return toast("Adicione ao menos uma cena com narração.", true);
     if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    if (!(await guardBudget())) return;
     const btn = $("#btn-render"); btn.disabled = true; btn.textContent = "Enviando…";
     try {
       const id = `job_${Date.now()}`;
@@ -659,11 +661,45 @@
     finally { btn.disabled = false; btn.textContent = "Renderizar"; }
   }
 
+  /* ---------------- limite de armazenamento (repositório ≤ 1 GB) ---------------- */
+  const REPO_LIMIT_MB = 1024, REPO_BLOCK_MB = 950, REPO_WARN_MB = 800;
+  let budgetCache = null;
+  async function repoBudget(force) {
+    if (!force && budgetCache && Date.now() - budgetCache.at < 60000) return budgetCache;
+    const r = await gh(repoPath());
+    let rel = 0;
+    try { rel = ((await gh(`${repoPath()}/releases/tags/videos`)).assets || []).reduce((a, x) => a + x.size, 0) / 1048576; } catch {}
+    budgetCache = { at: Date.now(), repo: (r.size || 0) / 1024, rel };
+    return budgetCache;
+  }
+  async function refreshStorage() {
+    const box = $("#storage"); if (!box) return;
+    if (!settings.token) { box.hidden = true; return; }
+    try {
+      const b = await repoBudget(true), pct = Math.min(100, Math.round(b.repo / REPO_LIMIT_MB * 100));
+      const cls = b.repo >= REPO_BLOCK_MB ? "bad" : b.repo >= REPO_WARN_MB ? "warn" : "ok";
+      box.hidden = false;
+      box.innerHTML = `<div class="card-h"><h2>Armazenamento</h2><span class="hint">limite do GitHub: 1 GB</span></div>
+        <div class="meter ${cls}"><i style="width:${pct}%"></i></div>
+        <p class="hint" style="padding:6px 14px 12px">Repositório: <b>${Math.round(b.repo)} MB</b> de 1024 MB (${pct}%) · vídeos longos nas Releases: ${Math.round(b.rel)} MB.
+        ${cls === "ok" ? "Os vídeos mais antigos são apagados sozinhos para nunca passar do limite." : cls === "warn" ? "Chegando perto do limite: a limpeza automática vai apagar os mais antigos." : "Limite quase atingido: novos envios ficam bloqueados até a limpeza automática liberar espaço."}</p>`;
+    } catch { box.hidden = true; }
+  }
+  /** Impede enviar trabalho novo quando o repositório está quase cheio. */
+  async function guardBudget() {
+    try {
+      const b = await repoBudget();
+      if (b.repo >= REPO_BLOCK_MB) { toast(`Repositório com ${Math.round(b.repo)} MB (limite 1 GB). Espere a limpeza automática ou apague vídeos antigos.`, true); return false; }
+    } catch {}
+    return true;
+  }
+
   /* ---------------- monitor de renders ---------------- */
   let pollTimer = 0, pollUntil = 0;
   const STEP_HINT = { "Narração": "narrando", "Renderizar": "renderizando quadros", "Publicar": "publicando" };
 
   async function refreshRuns() {
+    refreshStorage();
     const box = $("#runs");
     if (!settings.token) { box.innerHTML = `<div class="empty">Conecte ao GitHub (⚙) para acompanhar as renderizações.</div>`; return false; }
     let runs;

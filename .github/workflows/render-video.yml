@@ -28,6 +28,9 @@ concurrency:
 
 env:
   KEEP_RENDERS: "25"
+  KEEP_LONG: "8"           # vídeos longos guardados nas Releases
+  MAX_RENDERS_MB: "400"    # teto da branch renders (o repositório todo nunca passa de 1 GB)
+  MAX_RELEASE_MB: "3000"   # teto das Releases (fora do limite de 1 GB do repositório)
   MAX_PARALLEL: "20"
   PIPER_VOICE: pt_BR-faber-medium
   PIPER_VOICES_DIR: ${{ github.workspace }}/.piper-voices
@@ -322,6 +325,12 @@ jobs:
           git commit -q -m "renders: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" renders
           du -sh . --exclude=.git
+
+      - name: Limpar vídeos antigos das Releases (mantém só o que está na galeria)
+        if: steps.merge.outputs.rendered != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/limpar-releases.mjs keep-ids.txt "$RELEASE_TAG" "${MAX_RELEASE_MB:-3000}" || true
 
       - name: Arquivar jobs renderizados em jobs/done (a fila só guarda o que falta)
         if: steps.merge.outputs.rendered != '0'

@@ -184,3 +184,12 @@ No app, em ⚙ há o botão **Recursos avançados**. Desligado: vozes Gemini e i
 | **Miniatura do YouTube** | 1280×720 gerada sozinha: fundo de raios, Guru grande apontando, título curto (`"thumb_text"`, 2 a 4 palavras, `*destaque*`). Botão "Miniatura do YouTube" no player. |
 | **Efeitos sonoros** | Biblioteca sintetizada (sem direitos autorais): passos do Guru sincronizados com a caminhada, sino de capítulo, telão deslizando, pop/ding/baque/moedas nas ações dos diagramas, além de boom/whoosh/riser. Mixagem em memória (aguenta centenas de eventos). |
 | **Roteiro automático** (avançado) | Aba Pesquisa → *✨ Vídeo completo com IA*: o workflow `roteiro` pesquisa o tema, a IA (Gemini, chave grátis `GEMINI_API_KEY`) escreve o roteiro com as regras do `docs/prompt-roteirista.md`, valida e já manda renderizar. Sem a chave, o fluxo manual (colar o JSON da sua IA roteirista) continua igual. |
+
+## Limite de armazenamento (v5.1)
+
+O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa disso:
+
+- **Branch `renders`** (Shorts): máximo de 25 vídeos **e** 400 MB; ela é reescrita do zero a cada publicação, então o que é apagado some de verdade.
+- **Vídeos longos 16:9** ficam nas Releases (fora do repositório): os 8 mais recentes, no máximo 3 GB. O que sai da galeria é apagado da Release automaticamente.
+- **No app**, aba Renders, o medidor **Armazenamento** mostra quanto do 1 GB está em uso. Com 950 MB ou mais, novos envios ficam bloqueados até a limpeza liberar espaço.
+- Os limites ficam no começo de `.github/workflows/render-video.yml` (`KEEP_RENDERS`, `KEEP_LONG`, `MAX_RENDERS_MB`, `MAX_RELEASE_MB`).

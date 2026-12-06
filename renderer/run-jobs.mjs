@@ -21,6 +21,8 @@ import { resolveLive, hasToken } from "./live-data.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
+const KEEP_LONG = Number(process.env.KEEP_LONG || 8);            // vídeos longos (Releases) guardados
+const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos arquivos da branch renders
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
@@ -184,18 +186,35 @@ function readIndex(dir) {
   try { const j = JSON.parse(readFileSync(f, "utf8")); return { items: [], ...j }; } catch { return { updated_at: null, items: [] }; }
 }
 
+function sizeOf(it, dir) {
+  return [it.video, it.thumb, it.thumb_yt].filter(Boolean).reduce((a, f) => { try { return a + statSync(join(dir, basename(f))).size; } catch { return a; } }, 0);
+}
+
+/** Limites: no máximo KEEP vídeos, KEEP_LONG longos e MAX_RENDERS_MB na branch. Apaga sempre os mais antigos. */
 function prune(index, dir) {
-  const done = index.items.filter((i) => i.status === "done").sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
-  const failed = index.items.filter((i) => i.status === "failed").sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
-  const keep = new Set([...done.slice(0, KEEP), ...failed.slice(0, 20)]);
-  for (const it of done.slice(KEEP)) {
-    for (const f of [it.video, it.thumb, it.thumb_yt]) if (f) rmSync(join(dir, basename(f)), { force: true });
-    log(`removido (limite ${KEEP}): ${it.id}`);
+  const byNew = (a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || "");
+  const done = index.items.filter((i) => i.status === "done").sort(byNew);
+  const failed = index.items.filter((i) => i.status === "failed").sort(byNew);
+  const drop = new Set();
+  done.slice(KEEP).forEach((i) => drop.add(i));
+  done.filter((i) => i.url).slice(KEEP_LONG).forEach((i) => drop.add(i)); // vídeo longo: o mp4 está nas Releases
+  let total = 0; // tamanho só do que ainda está na branch
+  for (const it of done) { if (drop.has(it)) continue; total += sizeOf(it, dir); }
+  for (const it of [...done].reverse()) { // do mais antigo ao mais novo
+    if (total <= MAX_RENDERS_MB * 1048576) break;
+    if (drop.has(it)) continue;
+    total -= sizeOf(it, dir); drop.add(it);
   }
+  for (const it of drop) {
+    for (const f of [it.video, it.thumb, it.thumb_yt]) if (f) rmSync(join(dir, basename(f)), { force: true });
+    log(`removido (limite de espaço/quantidade): ${it.id}`);
+  }
+  const keep = new Set([...done.filter((i) => !drop.has(i)), ...failed.slice(0, 20)]);
   // remove arquivos órfãos
   const valid = new Set([...keep].flatMap((i) => [i.video, i.thumb, i.thumb_yt].filter(Boolean).map((f) => basename(f))));
   for (const f of readdirSync(dir)) if (/\.(mp4|jpg)$/.test(f) && !valid.has(f)) rmSync(join(dir, f), { force: true });
-  index.items = [...keep].sort((a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || ""));
+  index.items = [...keep].sort(byNew);
+  writeFileSync(join(dirname(resolve(dir)), "keep-ids.txt"), index.items.map((i) => i.id).join("\n") + "\n"); // usado pela limpeza das Releases
 }
 
 function pendingJobs(jobsDir, rendersDir) {

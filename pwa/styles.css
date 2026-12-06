@@ -189,3 +189,9 @@ dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
 .thumb.wide { aspect-ratio: 16/9; grid-column: span 3; }
 #pl-video.wide { aspect-ratio: 16/9; max-height: 50vh; }
 a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+
+/* medidor de armazenamento */
+#storage { margin: 0 0 12px; }
+.meter { height: 10px; margin: 0 14px; border-radius: 99px; background: rgba(127,127,127,.22); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: #2ecc71; transition: width .4s; }
+.meter.warn i { background: #f5a623; } .meter.bad i { background: #e5484d; }
