@@ -1,0 +1,68 @@
+{
+  "title": "O Banco É Um Guarda-Volumes",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+0%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você acha que o banco guarda suas notas num cofre com seu nome?",
+      "layout": "hook-title",
+      "title": "O cofre tá *vazio*?",
+      "badge": "Ato 1 - Vídeo 5",
+      "subtitle": "Fechando o Ato 1"
+    },
+    {
+      "text": "Quando você deposita seu suor no balcão, o banco não tranca esse dinheiro parado. Ele pega suas notas e empresta pra outras pessoas cobrando juros altos, deixando só uma pequena parte no cofre",
+      "layout": "processo",
+      "title": "O que o banco faz",
+      "base": "banco",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "moedas"
+        },
+        {
+          "quando": "não tranca",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "empresta",
+          "faz": "adicionar",
+          "texto": "Empresta caro",
+          "objeto": "pessoas"
+        },
+        {
+          "quando": "pequena parte",
+          "faz": "rotulo",
+          "texto": "Quase vazio"
+        }
+      ]
+    },
+    {
+      "text": "Se todo mundo correr pro banco hoje pra sacar tudo junto, não tem dinheiro pra todo mundo",
+      "layout": "ilustracao",
+      "title": "Não dá pra *todos*",
+      "prop": "cofre",
+      "action": "abrir",
+      "quando": "sacar"
+    },
+    {
+      "text": "Agora você já sabe como o dinheiro funciona e por que o Bitcoin nasceu. Vamos pro Ato Dois?",
+      "layout": "hook-title",
+      "title": "Fim do *Ato 1*",
+      "subtitle": "Salva a série completa"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 4523,
+  "avatar": "auto",
+  "quality": "fast",
+  "voice_style": "calm, wise storyteller, warm and clear",
+  "avancado": false,
+  "id": "job_1796521165879",
+  "created_at": "2026-12-06T01:39:25.879Z"
+}
