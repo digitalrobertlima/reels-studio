@@ -1,0 +1,98 @@
+{
+  "title": "O Dinheiro Que Derrete",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+0%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que cem reais hoje enchem só o fundo do carrinho?",
+      "layout": "hook-title",
+      "title": "Por que o carrinho ficou *vazio*?",
+      "badge": "Entenda Fácil",
+      "subtitle": "O segredo do dinheiro no seu bolso"
+    },
+    {
+      "text": "Olha o que acontece. Quando o governo gasta demais, ele liga a impressora e faz dinheiro novo sem parar. Com muito papel na praça, cada nota perde a força, e o mercado sobe os preços.",
+      "layout": "processo",
+      "title": "A fábrica de notas",
+      "base": "impressora",
+      "etapas": [
+        {
+          "quando": "impressora",
+          "faz": "acao",
+          "nome": "imprimir"
+        },
+        {
+          "quando": "dinheiro novo",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "perde a força",
+          "faz": "descer",
+          "texto": "-Valor"
+        },
+        {
+          "quando": "sobe os preços",
+          "faz": "rotulo",
+          "texto": "Tudo mais caro"
+        }
+      ]
+    },
+    {
+      "text": "E se existisse um dinheiro no celular que ninguém pudesse imprimir a mais? Esse é o Bitcoin. Qual o limite dele? Só 21 milhões de moedas.",
+      "layout": "quiz",
+      "title": "Quantos bitcoins vão *existir*?",
+      "options": [
+        "Infinitos",
+        "21 milhões",
+        "1 bilhão"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "O Bitcoin funciona como ouro no celular. Ninguém fabrica moeda extra, ninguém mexe na regra, e você guarda direto na sua carteira sem depender de gerente.",
+      "layout": "processo",
+      "title": "Cofre digital",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "ouro no celular",
+          "faz": "moedas"
+        },
+        {
+          "quando": "ninguém fabrica",
+          "faz": "rotulo",
+          "texto": "Limite travado"
+        },
+        {
+          "quando": "sua carteira",
+          "faz": "adicionar",
+          "texto": "Seu controle",
+          "objeto": "carteira"
+        },
+        {
+          "quando": "gerente",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Agora seu trabalho fica protegido e o carrinho volta a encher. Salva e manda pra família.",
+      "layout": "hook-title",
+      "title": "Proteja o seu *suor*",
+      "subtitle": "Salva e compartilha com quem você ama"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 4719,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, warm and clear",
+  "avancado": false,
+  "id": "job_1796519870104",
+  "created_at": "2026-12-06T01:17:50.105Z"
+}
