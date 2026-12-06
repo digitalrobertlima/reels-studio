@@ -1,0 +1,99 @@
+{
+  "title": "As tecnologias por trás do Bitcoin",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Muita gente acha que o Bitcoin é a tecnologia, mas ele é só a moeda",
+      "layout": "hook-title",
+      "title": "Bitcoin é só a *moeda*",
+      "badge": "Aula 05 • Bastidores"
+    },
+    {
+      "text": "Por trás dessa moeda existe um motor gigante formado por quatro tecnologias trabalhando juntas",
+      "layout": "ilustracao",
+      "title": "A ponta do *iceberg*",
+      "prop": "bitcoin",
+      "action": "girar",
+      "quando": "motor"
+    },
+    {
+      "text": "Primeiro vem a rede ponto a ponto que liga computadores sem chefes, depois a criptografia que cria cofres matemáticos, seguida pela prova de trabalho que exige energia real pra validar tudo e pela blockchain que sela os registros pra sempre",
+      "layout": "processo",
+      "title": "Os 4 pilares do motor",
+      "base": "corrente",
+      "etapas": [
+        {
+          "quando": "ponto a ponto",
+          "faz": "rotulo",
+          "texto": "1. Rede P2P"
+        },
+        {
+          "quando": "criptografia",
+          "faz": "titulo",
+          "texto": "2. Cofres digitais"
+        },
+        {
+          "quando": "prova de trabalho",
+          "faz": "moedas"
+        },
+        {
+          "quando": "energia real",
+          "faz": "rotulo",
+          "texto": "3. Mineração",
+          "lado": "direita"
+        },
+        {
+          "quando": "blockchain",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Cada engrenagem garante segurança, transparência e independência sem precisar confiar em nenhuma empresa",
+      "layout": "step-list",
+      "title": "O papel de cada *peça*",
+      "steps": [
+        "Conectar pessoas direto sem banco",
+        "Trancar saldos com senha matemática",
+        "Provar esforço real pra validar",
+        "Gravar blocos que ninguém apaga"
+      ]
+    },
+    {
+      "text": "Qual tecnologia trava o histórico para ninguém apagar?\n\nAcertou quem lembrou da blockchain",
+      "layout": "quiz",
+      "title": "Qual tecnologia *trava* o histórico para ninguém apagar?",
+      "options": [
+        "O aplicativo do banco",
+        "A blockchain",
+        "A senha do Wi-Fi"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Salva esse vídeo porque agora você conhece o motor por trás das criptomoedas",
+      "layout": "hook-title",
+      "title": "O motor da *liberdade*",
+      "subtitle": "Episódio 5 • A engenharia do Bitcoin"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 7412,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "youtube": {
+    "titulo": "Bitcoin não é a tecnologia entenda #Blockchain #Bitcoin #Shorts",
+    "descricao": "Descubra as quatro tecnologias invisíveis que nasceram juntas para fazer o Bitcoin funcionar.\nA moeda é só a ponta do iceberg de uma engenharia criada para eliminar intermediários.\n\nSiga o canal para aprender o mundo cripto desde o zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Blockchain #Bitcoin #Shorts #Tecnologia #Criptomoedas"
+  },
+  "format": "9:16",
+  "avancado": false,
+  "id": "job_1796533605280_01",
+  "created_at": "2026-12-06T05:06:45.280Z"
+}
