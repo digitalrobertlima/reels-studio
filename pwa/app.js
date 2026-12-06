@@ -10,7 +10,7 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const LS = { settings: "rs.settings", draft: "rs.draft", submitted: "rs.submitted" };
+  const LS = { settings: "rs.settings", draft: "rs.draft", submitted: "rs.submitted", queue: "rs.queue", qauto: "rs.qauto" };
   const API = "https://api.github.com";
 
   const THEMES = [
@@ -56,6 +56,7 @@
   }
   let job = load(LS.draft, null) || newJob();
   let submitted = load(LS.submitted, []); // [{id, at}]
+  let queue = load(LS.queue, []); // roteiros prontos esperando envio (só neste aparelho)
 
   function newJob() {
     return {
@@ -522,6 +523,75 @@
     if (research) { $("#r-tema").value = research.tema || ""; renderResearch(); }
   }
 
+  /* ---------------- fila de produção ---------------- */
+  const QMAX = 20; // o workflow renderiza até 20 em paralelo
+  function renderQueue() {
+    const n = queue.length;
+    $("#queue-strip").hidden = !n; document.body.classList.toggle("has-queue", !!n);
+    $("#q-count").textContent = `${n} vídeo${n === 1 ? "" : "s"}`;
+    $("#btn-queue-send").textContent = `Gerar todos (${n})`;
+    $("#q-send").textContent = `Gerar todos (${n})`;
+    $("#q-list").innerHTML = n ? queue.map((q, i) => `<div class="q-item"><div><b>${i + 1}. ${esc(q.title || "Sem título")}</b><span class="muted">${q.scenes.length} cenas · ${esc(q.theme)} · ${q.quality === "max" ? "💎 máxima" : q.quality === "fast" ? "⚡ rápida" : "padrão"}</span></div><button type="button" class="btn ghost sm" data-qdel="${i}" aria-label="Remover">✕</button></div>`).join("") : `<div class="empty">A fila está vazia. Monte um vídeo e toque em "+ Fila".</div>`;
+  }
+  function addToQueue() {
+    const j = cleanJob();
+    if (!j.scenes.length) return toast("Adicione ao menos uma cena com narração.", true);
+    if (queue.length >= QMAX) return toast(`A fila já tem ${QMAX} vídeos (o máximo por envio). Toque em "Gerar todos".`, true);
+    queue.push(j); save(LS.queue, queue);
+    // limpa o editor para o próximo roteiro, mantendo estilo, voz e qualidade
+    job.scenes = []; job.title = ""; job.youtube = null;
+    $("#raw-text").value = ""; bindJobFields(); renderScenes(); save(LS.draft, job);
+    renderQueue();
+    const auto = +load(LS.qauto, 0);
+    if (auto && queue.length >= auto) { toast(`Fila cheia (${queue.length}). Enviando todos…`); return sendQueue(); }
+    toast(`Na fila: ${queue.length}${auto ? `/${auto}` : ""}. Cole o próximo roteiro.`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  /* Um único commit com todos os jobs (API Git Data): uma execução do workflow renderiza todos em paralelo. */
+  async function commitJobs(files, message) {
+    const repo = await gh(repoPath());
+    const branch = repo.default_branch || "main";
+    for (let tent = 0; tent < 4; tent++) {
+      const ref = await gh(`${repoPath()}/git/ref/heads/${branch}`);
+      const base = await gh(`${repoPath()}/git/commits/${ref.object.sha}`);
+      const tree = await gh(`${repoPath()}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree: files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })) }) });
+      const commit = await gh(`${repoPath()}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: tree.sha, parents: [ref.object.sha] }) });
+      try { await gh(`${repoPath()}/git/refs/heads/${branch}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha, force: false }) }); return commit.sha; }
+      catch (e) { if (!/^422/.test(e.message) || tent === 3) throw e; await new Promise((r) => setTimeout(r, 1500 * (tent + 1))); } // alguém (o robô) mexeu na main no meio: tenta de novo
+    }
+  }
+  let sending = false;
+  async function sendQueue() {
+    if (sending) return;
+    if (!queue.length) return toast("A fila está vazia.", true);
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    sending = true;
+    const btns = [$("#btn-queue-send"), $("#q-send")]; btns.forEach((b) => (b.disabled = true, b.textContent = "Enviando…"));
+    try {
+      const t0 = Date.now(), at = new Date().toISOString();
+      const items = queue.map((j, i) => ({ ...j, id: `job_${t0}_${String(i + 1).padStart(2, "0")}`, created_at: at }));
+      await commitJobs(items.map((j) => ({ path: `jobs/${j.id}.json`, content: JSON.stringify(j, null, 2) })), `render: fila com ${items.length} vídeo(s)`);
+      for (const j of items) submitted.unshift({ id: j.id, at, title: j.title });
+      submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
+      queue = []; save(LS.queue, queue); renderQueue();
+      if ($("#dlg-queue").open) $("#dlg-queue").close();
+      toast(`${items.length} vídeo(s) enviados de uma vez! Renderizando em paralelo.`);
+      switchView("view-runs"); startPolling(true);
+    } catch (e) { toast("Falha ao enviar a fila (ela continua guardada): " + e.message, true); }
+    finally { sending = false; btns.forEach((b) => (b.disabled = false)); renderQueue(); }
+  }
+  function bindQueue() {
+    $("#btn-queue-add").onclick = addToQueue;
+    $("#btn-queue-send").onclick = sendQueue;
+    $("#q-send").onclick = sendQueue;
+    $("#btn-queue-open").onclick = () => { renderQueue(); $("#dlg-queue").showModal(); };
+    $("#q-auto").value = String(load(LS.qauto, 0));
+    $("#q-auto").onchange = (e) => { save(LS.qauto, +e.target.value); toast(+e.target.value ? `Vai gerar sozinho quando a fila chegar a ${e.target.value}.` : "Só gera quando você tocar em Gerar todos."); };
+    $("#q-clear").onclick = () => { if (queue.length && confirm("Apagar todos os vídeos da fila?")) { queue = []; save(LS.queue, queue); renderQueue(); } };
+    $("#q-list").onclick = (e) => { const b = e.target.closest("[data-qdel]"); if (!b) return; queue.splice(+b.dataset.qdel, 1); save(LS.queue, queue); renderQueue(); };
+    renderQueue();
+  }
+
   /* ---------------- envio ---------------- */
   async function submit() {
     const j = cleanJob();
@@ -720,7 +790,7 @@
   /* ---------------- init ---------------- */
   function init() {
     document.body.insertAdjacentHTML("beforeend", `<datalist id="dl-props">${propNames().map((n) => `<option value="${n}">`).join("")}</datalist><datalist id="dl-acts">${ACTIONS.map((n) => `<option value="${n}">`).join("")}</datalist>`);
-    renderThemes(); bindJobFields(); renderScenes(); updateConn(); bindPub(); bindResearch();
+    renderThemes(); bindJobFields(); renderScenes(); updateConn(); bindPub(); bindResearch(); bindQueue();
     $("#scenes").addEventListener("input", onSceneInput);
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
     $("#scenes").addEventListener("click", onSceneTool);

@@ -34,6 +34,7 @@ main { max-width: 640px; margin: 0 auto; padding: 14px; }
 .row.wrap { flex-wrap: wrap; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spacer { height: 30px; }
+body.has-queue .spacer { height: 90px; }
 
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .field > span { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
@@ -83,6 +84,12 @@ output { color: var(--accent); font-family: var(--mono); }
 .action-bar { position: fixed; left: 0; right: 0; bottom: calc(62px + var(--safe-b)); z-index: 15; display: flex; align-items: center; gap: 12px; justify-content: space-between;
   padding: 10px 14px; background: rgba(19,19,25,.92); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
 .action-bar.hidden { display: none; }
+.action-bar { flex-wrap: wrap; }
+.queue-strip { flex-basis: 100%; display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+.queue-strip[hidden] { display: none; }
+.q-item { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--panel2); border-radius: 12px; font-size: 13px; }
+.q-item b { display: block; font-size: 14px; }
+.q-item .muted { font-size: 12px; }
 .dur { flex: 1; min-width: 0; }
 .dur-bar { height: 5px; background: var(--panel2); border-radius: 3px; overflow: hidden; margin-bottom: 5px; }
 .dur-bar i { display: block; height: 100%; width: 0; background: var(--ok); }

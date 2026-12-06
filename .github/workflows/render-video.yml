@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KEEP_RENDERS: "15"
+  KEEP_RENDERS: "25"
   MAX_PARALLEL: "20"
   PIPER_VOICE: pt_BR-faber-medium
   PIPER_VOICES_DIR: ${{ github.workspace }}/.piper-voices

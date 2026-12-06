@@ -134,8 +134,13 @@
   <div class="action-bar" id="action-bar">
     <div class="dur"><div class="dur-bar"><i id="dur-fill"></i></div><span id="dur-text">0s / 60s</span></div>
     <div class="row">
-      <button class="btn ghost" id="btn-preview">▶ Preview</button>
+      <button class="btn ghost" id="btn-preview" aria-label="Preview">▶</button>
+      <button class="btn ghost" id="btn-queue-add">+ Fila</button>
       <button class="btn primary" id="btn-render">Renderizar</button>
+    </div>
+    <div class="queue-strip" id="queue-strip" hidden>
+      <button class="btn ghost sm" id="btn-queue-open">🎬 Fila: <b id="q-count">0</b></button>
+      <button class="btn primary sm" id="btn-queue-send">Gerar todos</button>
     </div>
   </div>
 
@@ -147,6 +152,20 @@
   </nav>
 
   <!-- configurações -->
+  <dialog id="dlg-queue">
+    <form method="dialog" class="sheet">
+      <h2>Fila de produção</h2>
+      <p class="muted">Os vídeos ficam guardados neste aparelho. Ao gerar, vão todos num único envio e o GitHub renderiza todos ao mesmo tempo (até 20).</p>
+      <div id="q-list" class="list"></div>
+      <label class="field"><span>Gerar automaticamente quando a fila chegar a</span>
+        <select id="q-auto"><option value="0">Nunca (só no botão)</option><option value="3">3 vídeos</option><option value="5">5 vídeos</option><option value="10">10 vídeos</option><option value="20">20 vídeos</option></select></label>
+      <div class="row between">
+        <button type="button" class="btn danger ghost sm" id="q-clear">Esvaziar fila</button>
+        <div class="row"><button type="submit" class="btn ghost" value="close">Fechar</button><button type="button" class="btn primary" id="q-send">Gerar todos</button></div>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="dlg-settings">
     <form method="dialog" class="sheet">
       <h2>Conectar ao GitHub</h2>
