@@ -431,6 +431,10 @@
           num.textContent = fmtNumber(value, decimals); // mede com o valor final (não com "0")
           const st = el.querySelector(".stat"); const fs = fit(st, 300, 110, 420);
           if (String(fmtNumber(value, decimals)).length > 5) st.style.fontSize = Math.floor(fs * 0.92) + "px"; // folga para o itálico (o desenho passa da caixa medida)
+          // trava final: mede o desenho de verdade (prefixo+número+sufixo) e encolhe até caber com folga no cartão/telão
+          const scn = el.closest(".scene") || el; const sw = scn.getBoundingClientRect().width || 1;
+          const used = () => { let a = 1e9, b = -1e9; for (const k of st.children) { const r = k.getBoundingClientRect(); if (r.width) { a = Math.min(a, r.left); b = Math.max(b, r.right); } } return (b - a) / sw; };
+          for (let i = 0; i < 25 && used() > 0.86; i++) st.style.fontSize = Math.max(40, Math.floor(parseFloat(st.style.fontSize) * 0.95)) + "px";
           num.textContent = fmtNumber(0, decimals);
         },
         update(ts, ctx) {
