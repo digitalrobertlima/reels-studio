@@ -677,7 +677,11 @@
       if (!steps.length) return;
       const done = steps.filter((s) => s.status === "completed").length;
       const cur = steps.find((s) => s.status === "in_progress");
-      prog[r.id] = { pct: Math.round((done / steps.length) * 100), step: cur?.name || "" };
+      const jobs = details[i]?.jobs || [], pcs = jobs.filter((j) => /^pedaço /.test(j.name));
+      const pdone = pcs.filter((j) => j.status === "completed").length;
+      const stage = jobs.some((j) => /^montar /.test(j.name) && j.status === "in_progress") ? "montando o vídeo e mixando o som"
+        : pcs.length ? `vídeo longo: ${pdone}/${pcs.length} pedaços prontos` : jobs.some((j) => /^preparar /.test(j.name) && j.status !== "completed") ? "vídeo longo: gravando a narração" : "";
+      prog[r.id] = { pct: pcs.length ? Math.round(10 + (pdone / pcs.length) * 80) : Math.round((done / steps.length) * 100), step: stage || cur?.name || "" };
     });
     // jobs enviados que ainda não apareceram como execução
     const shown = new Set(runs.map((r) => (r.display_title || "").replace("render: ", "")));
