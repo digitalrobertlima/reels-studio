@@ -941,3 +941,5 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .th-text span { display: block; width: 100%; -webkit-text-stroke: 12px #111; paint-order: stroke fill; text-shadow: 0 16px 0 rgba(0,0,0,.35); overflow-wrap: normal; word-break: keep-all; }
 .th-text mark { background: none; color: #FFE14D; }
 #stage[data-theme="guru"] .th-text mark { color: #FFE14D; }
+.telao-sweep { position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 4; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }

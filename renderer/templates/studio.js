@@ -50,6 +50,7 @@
       <rect y="868" width="${W}" height="5" fill="var(--accent)" opacity=".55"/>
       <g class="st-cone"><path d="M-70 0 H70 L300 ${FEET} H-300 Z" fill="url(#st-cone)"/></g>
       <g class="st-pool"><ellipse cx="0" cy="${FEET - 4}" rx="330" ry="64" fill="url(#st-pool)"/></g>
+      <g class="st-dust">${Array.from({ length: 28 }, (_, i) => `<circle r="${(1.6 + (i * 37 % 10) / 4).toFixed(1)}" fill="#fff3c4"/>`).join("")}</g>
       <g class="st-shadow"><ellipse cx="0" cy="${FEET - 2}" rx="150" ry="22" fill="url(#st-shadow)"/></g>
     </svg>`;
   }
@@ -65,7 +66,7 @@
       telao = stage.querySelector(".telao");
       if (!telao) {
         telao = document.createElement("div"); telao.className = "telao";
-        telao.innerHTML = `<div class="telao-bg"></div><div class="telao-glass"></div>`;
+        telao.innerHTML = `<div class="telao-bg"></div><div class="telao-glass"></div><div class="telao-sweep"></div>`;
         stage.insertBefore(telao, stage.querySelector("#scenes"));
         telao.insertBefore(stage.querySelector("#scenes"), telao.querySelector(".telao-glass"));
       }
@@ -176,6 +177,19 @@
       spot.setAttribute("transform", `translate(${f(gx)} 0)`);
       const lift = st.walk * Math.abs(Math.sin(st.phase)) * 0.12;
       shadow.setAttribute("transform", `translate(${f(gx)} 0) scale(${(1 - lift).toFixed(3)} 1)`);
+      // poeira dourada flutuando no facho do holofote (determinística: só depende de t)
+      const dust = stage.querySelectorAll(".st-dust circle"), s = t / 1000;
+      dust.forEach((c, i) => {
+        const r1 = ((i * 9301 + 49297) % 233280) / 233280, r2 = ((i * 4421 + 1663) % 9973) / 9973;
+        const yy = 900 - ((r1 * 900 + s * (14 + r2 * 22)) % 900);
+        const spread = 40 + (yy / FEET) * 230;
+        const xx = gx + (r2 - 0.5) * 2 * spread + Math.sin(s * (0.4 + r1) + i) * 18;
+        c.setAttribute("cx", f(xx)); c.setAttribute("cy", f(yy));
+        c.setAttribute("opacity", (0.18 + 0.5 * Math.abs(Math.sin(s * (0.7 + r2) + i * 1.7))).toFixed(2));
+      });
+      // brilho que atravessa o telão no começo de cada capítulo
+      const sw = telao.querySelector(".telao-sweep");
+      if (sw) { const ch0 = st.chapter, lt = ch0 ? t - ch0.t : 1e9, q = clamp((lt - 350) / 900); sw.style.transform = `translateX(${(-120 + q * 260).toFixed(1)}%) skewX(-18deg)`; sw.style.opacity = q > 0 && q < 1 ? "1" : "0"; }
       // halo da parede acompanha o telão
       stage.querySelector(".st-halo").setAttribute("transform", `translate(${f(st.screenX + SCREEN.w / 2 - 1400)} 0)`);
       // capítulo: rótulo no topo + cartão que entra no começo de cada capítulo
