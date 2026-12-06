@@ -725,6 +725,14 @@
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
     $("#scenes").addEventListener("click", onSceneTool);
     $("#btn-add").onclick = () => { job.scenes.push({ text: "", layout: "hook-title", title: "" }); renderScenes(); persist(); $$(".scene textarea.narr").pop()?.focus(); };
+    $("#btn-clear").onclick = () => { $("#raw-text").value = ""; $("#raw-text").focus(); };
+    $("#btn-paste").onclick = async () => {
+      try {
+        const t = await navigator.clipboard.readText();
+        if (!t.trim()) return toast("A área de transferência está vazia.", true);
+        $("#raw-text").value = t; toast("Colado no lugar do texto anterior.");
+      } catch { $("#raw-text").value = ""; $("#raw-text").focus(); toast("O navegador não deixou colar sozinho: o campo foi limpo, segure nele e toque em Colar.", true); }
+    };
     $("#btn-split").onclick = () => {
       const txt = $("#raw-text").value.trim(); if (!txt) return toast("Cole um texto primeiro.", true);
       if (job.scenes.some((s) => s.text) && !confirm("Substituir as cenas atuais pelas do texto?")) return;
