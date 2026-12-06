@@ -18,11 +18,11 @@ const REST_ANG = Math.atan2(HY - SY, HX - SHOULDER) / D2R; // direção do braç
 const MOUTH = [0, 0.208, 0.127];
 
 let R = null, canvas = null, scene = null, cam = null, model = null, geo = null, ready = false, pending = null;
-let rest, wH, wA, wB, side, mouth, mouthIn, tongue;
+let rest, wH, wA, wF, wB, side, mouth, mouthIn, tongue;
 
 function weights() {
   const n = rest.length / 3;
-  wH = new Float32Array(n); wA = new Float32Array(n); wB = new Float32Array(n); side = new Int8Array(n);
+  wH = new Float32Array(n); wA = new Float32Array(n); wF = new Float32Array(n); wB = new Float32Array(n); side = new Int8Array(n);
   for (let i = 0; i < n; i++) {
     const x = rest[i * 3], y = rest[i * 3 + 1];
     // cabeça (turbante + rosto; a barba acompanha parcialmente)
@@ -33,7 +33,9 @@ function weights() {
       const sx = SHOULDER * s, dx = HX * s - sx, dy = HY - SY, l2 = dx * dx + dy * dy;
       const t = ((x - sx) * dx + (y - SY) * dy) / l2, tc = clamp(t);
       const dist = Math.hypot(x - (sx + dx * tc), y - (SY + dy * tc));
-      wA[i] = (1 - ss(0.05, 0.085, dist)) * ss(0.06, 0.4, t);
+      const dw = 1 - ss(0.05, 0.085, dist);
+      wA[i] = dw * ss(0.02, 0.34, t);   // ombro: transição longa e suave (evita o 'braço quebrado')
+      wF[i] = dw * ss(0.38, 0.62, t);   // antebraço: dobra no cotovelo (t≈0,5)
     }
     // barba da frente: desce um pouco quando a boca abre
     wB[i] = rest[i * 3 + 2] > 0 && Math.abs(x) < 0.17 ? ss(0.205, 0.13, y) * ss(0.0, 0.06, y) : 0;
@@ -105,16 +107,20 @@ function pose(o) {
   const nod = (-amp * 3.2 + Math.sin(s * 1.3) * 0.8 + lookY * 5) * D2R;
   const yaw = (lookX * 14 + Math.sin(s * 0.8) * 2.2) * D2R;
   const roll = (-lookX * 4 + Math.sin(s * 1.1) * 1.2 + amp * Math.sin(s * 9) * 1.2) * D2R;
-  // braços (graus acima da posição de repouso; direito/esquerdo = lado da tela)
+  // braços em 2 ossos: ombro (até ~58°) + cotovelo (o resto). Ângulos em graus acima da posição de repouso.
   const beat = Math.sin(s * 4.2) * amp;
-  let dR = sp > 0.2 ? 8 + beat * 8 : 2 + Math.sin(s) * 1.2, dL = sp > 0.2 ? 7 - beat * 7 : 2 - Math.sin(s) * 1.2;
+  let r1 = sp > 0.2 ? 7 + beat * 6 : 2 + Math.sin(s) * 1.2, r2 = sp > 0.2 ? 16 + beat * 16 : 4 + Math.sin(s) * 2;
+  let l1 = sp > 0.2 ? 6 - beat * 5 : 2 - Math.sin(s) * 1.2, l2 = sp > 0.2 ? 12 - beat * 14 : 4 - Math.sin(s) * 2;
+  const split = (tot) => { const a = Math.min(tot * 0.5, 58); return [a, tot - a]; };
   if (g === "point" && aim) {
-    const phi = clamp(Math.atan2(-(aim.y - shR.y), aim.x - shR.x) / D2R, -25, 78);
-    dR += (phi - REST_ANG - dR) * w; dL += (4 - dL) * w;
+    const phi = clamp(Math.atan2(-(aim.y - shR.y), aim.x - shR.x) / D2R, -25, 70);
+    const [a, b] = split(clamp(phi - REST_ANG, 12, 112));
+    r1 += (a - r1) * w; r2 += (b - r2) * w; l1 += (3 - l1) * w; l2 += (6 - l2) * w;
   } else if (g === "wave") {
-    dR += (118 + Math.sin(s * 9) * 14 - dR) * w;
+    const [a, b] = split(108); const sw = Math.sin(s * 9) * 20;
+    r1 += (a - r1) * w; r2 += (b + sw - r2) * w;
   }
-  return { open, nod, yaw, roll, dR: dR * D2R, dL: dL * D2R, breath, s, amp };
+  return { open, nod, yaw, roll, r1: r1 * D2R, r2: r2 * D2R, l1: l1 * D2R, l2: l2 * D2R, breath, s, amp };
 }
 
 function skin(P) {
@@ -134,10 +140,12 @@ function skin(P) {
       x += (px + NECK[0] - x) * hw; y += (py + NECK[1] - y) * hw; z += (pz + NECK[2] - z) * hw;
     }
     const aw = wA[i];
-    if (aw > 0) {
-      const sd = side[i], ang = (sd > 0 ? P.dR : -P.dL) * aw, ca = Math.cos(ang), sa = Math.sin(ang), sx0 = SHOULDER * sd;
-      const dx = x - sx0, dy = y - SY;
-      x = sx0 + dx * ca - dy * sa; y = SY + dx * sa + dy * ca;
+    if (aw > 0 || wF[i] > 0) {
+      const sd = side[i], sx0 = SHOULDER * sd, a1 = (sd > 0 ? P.r1 : -P.l1) * aw, a2 = (sd > 0 ? P.r2 : -P.l2) * wF[i];
+      // cotovelo (posição de repouso, ao longo do eixo ombro→mão)
+      const ex = sx0 + (HX * sd - sx0) * 0.5, ey = SY + (HY - SY) * 0.5;
+      if (a2) { const c = Math.cos(a2), n2 = Math.sin(a2), dx = x - ex, dy = y - ey; x = ex + dx * c - dy * n2; y = ey + dx * n2 + dy * c; }
+      if (a1) { const c = Math.cos(a1), n1 = Math.sin(a1), dx = x - sx0, dy = y - SY; x = sx0 + dx * c - dy * n1; y = SY + dx * n1 + dy * c; }
     }
     pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
   }
