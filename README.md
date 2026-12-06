@@ -91,6 +91,8 @@ O app gera isso para você, mas dá para escrever à mão (`examples/demo-job.js
 - **Trilha sonora**: coloque arquivos em `renderer/assets/music/` (veja o README da pasta).
 - **Telegram**: crie os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` (Settings → Secrets → Actions) e cada vídeo pronto chega no seu chat.
 - **Forçar motor de voz**: variável de repositório `TTS_ENGINE` = `edge` ou `piper` (padrão `auto`).
+- **Vozes Google Gemini** (mais humanas, grátis): secret `GEMINI_API_KEY` (chave do aistudio.google.com/apikey). Sem a chave, a voz Gemini escolhida vira a neural do mesmo gênero.
+- **Ilustração do gancho por IA**: secrets `CF_ACCOUNT_ID` + `CF_API_TOKEN` (Cloudflare Workers AI, modelo FLUX, cota grátis diária). Sem eles, o gancho usa o título e as ilustrações do app.
 
 ## Rodar localmente
 
@@ -144,5 +146,15 @@ Veja o plano completo e a base científica em [`docs/ROADMAP.md`](docs/ROADMAP.m
 | **10 tipos de cena** | Título, Número, Comparativo, Passos, Diagrama, Ilustração, Linha do tempo, Ranking, Citação, Quiz. |
 | **13 vozes** | 3 brasileiras + 10 multilíngues (ouça antes no "▶ ouvir voz real"). |
 | **IA roteirista 2.0** | Cole [`docs/prompt-roteirista.md`](docs/prompt-roteirista.md) nas instruções de um Projeto no Claude (ou GPT/Gem) e cole o JSON que ela devolver no app. |
+
+## Versão 3 — explica como o NotebookLM (dez/2026)
+
+| Recurso | Como funciona |
+|---|---|
+| **Diagrama vivo** (`"layout": "processo"`) | Um único desenho fica na tela e se constrói peça por peça **na palavra exata** em que a voz fala (rótulos, setas de força/pressão, calor, rachadura, número, encher/esvaziar, trocar objeto, certo/errado…). Bases: domo, pote, barras, linha, corrente ou qualquer objeto. |
+| **Sincronia por palavra** | O motor de voz devolve o instante de cada palavra; legendas, ações das ilustrações e etapas do diagrama usam esse tempo. |
+| **Modo foco** | Em cena de dado/explicação o fundo se acalma sozinho (enfeites, motivos e 3D somem); nos momentos leves o visual completo volta. Forçar: `"foco": "alto" \| "medio" \| "baixo"`. |
+| **Estilo Caderno** | Papel creme, 3 cores, legenda manuscrita, sem enfeites — para vídeos muito explicativos. Nos outros estilos o diagrama vai para um quadro de papel (contraste garantido). |
+| **Roteirista v3** | [`docs/prompt-roteirista.md`](docs/prompt-roteirista.md) ensina a IA a escrever diagramas vivos com as palavras-gatilho. |
 
 Créditos: ícones [Phosphor](https://phosphoricons.com) (MIT) · logos de moedas [cryptocurrency-icons](https://github.com/spothq/cryptocurrency-icons) (CC0) · [Three.js](https://threejs.org) (MIT) · músicas do [Openverse](https://openverse.org) (CC0/domínio público) ou compostas pelo próprio sistema.
