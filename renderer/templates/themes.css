@@ -943,3 +943,72 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 #stage[data-theme="guru"] .th-text mark { color: #FFE14D; }
 .telao-sweep { position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 4; pointer-events: none; opacity: 0;
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); }
+
+/* ---------------- cenas de tecnologia (diagram-tech.js) ---------------- */
+.l-proc { --tk-acc: var(--dg-accent); }
+.tk-dark { fill: #2B2D42; stroke: var(--dg-ink); stroke-width: 6; stroke-linejoin: round; }
+.tk-body { fill: #FFFFFF; stroke: var(--dg-ink); stroke-width: 6; stroke-linejoin: round; }
+.tk-scr { fill: color-mix(in srgb, var(--tk-acc) 70%, #3A86FF); }
+.tk-code { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.tk-notch { fill: #11121c; }
+.tk-led { fill: #2BC48A; }
+.tk-slot { stroke: #C9CCD8; stroke-width: 6; stroke-linecap: round; }
+.tk-acc { fill: var(--tk-acc); stroke: var(--dg-ink); stroke-width: 6; stroke-linejoin: round; }
+.tk-keypriv { fill: #FF5A5F; stroke: var(--dg-ink); stroke-width: 6; stroke-linejoin: round; }
+.tk-hole { fill: #fff; stroke: var(--dg-ink); stroke-width: 4; }
+.tk-holel { stroke: var(--dg-ink); stroke-width: 6; stroke-linecap: round; }
+.tk-shackle { fill: none; stroke: var(--dg-ink); stroke-width: 12; stroke-linecap: round; }
+.tk-wire2 { fill: none; stroke: var(--dg-ink); stroke-width: 7; stroke-linecap: round; }
+.tk-wifi { fill: none; stroke: var(--tk-acc); stroke-width: 7; stroke-linecap: round; }
+.tk-cloud { fill: #EEF3FF; stroke: var(--dg-ink); stroke-width: 6; stroke-linejoin: round; }
+.tk-globe { fill: color-mix(in srgb, #2EC4B6 75%, white); stroke: var(--dg-ink); stroke-width: 6; }
+.tk-meri { fill: none; stroke: var(--dg-ink); stroke-width: 4; opacity: .7; }
+.tk-wal { fill: color-mix(in srgb, var(--tk-acc) 85%, #000); stroke: var(--dg-ink); stroke-width: 6; }
+.tk-wal-l { fill: none; stroke: var(--dg-ink); stroke-width: 5; opacity: .6; }
+.tk-asic { fill: #3D4160; }
+.tk-fanring { fill: #1d1f30; stroke: #6B7091; stroke-width: 5; }
+.tk-blade { fill: #A9AFC2; }
+.tk-hub { fill: var(--tk-acc); stroke: var(--dg-ink); stroke-width: 4; }
+.tk-qr { fill: var(--dg-ink); }
+.tk-badge { fill: #fff; stroke: var(--dg-ink); stroke-width: 6; }
+.tk-ring { fill: none; stroke: var(--tk-acc); stroke-width: 8; stroke-dasharray: 14 10; }
+.tk-dim { fill: rgba(255,255,255,.72); }
+.tk-xs { fill: none; stroke: var(--dg-bad); stroke-width: 14; stroke-linecap: round; }
+.tk-xs.big { stroke-width: 18; }
+.tk-okc { fill: var(--dg-good); stroke: #fff; stroke-width: 4; }
+.tk-okp { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.tk-edge { fill: none; stroke: var(--dg-ink); stroke-width: 7; stroke-linecap: round; opacity: .55; stroke-dasharray: 100; }
+.tk-edge.dead { stroke: var(--dg-bad); stroke-dasharray: 3 4 !important; opacity: .3; }
+.tk-pktb { fill: var(--tk-acc); stroke: var(--dg-ink); stroke-width: 3; }
+.tk-mail { fill: #fff; stroke: var(--dg-ink); stroke-width: 3.5; }
+.tk-mailf { fill: none; stroke: var(--dg-ink); stroke-width: 3; stroke-linejoin: round; }
+.tk-route { fill: none; stroke: var(--dg-ink); stroke-width: 12; stroke-linecap: round; opacity: .35; stroke-dasharray: 100; }
+.tk-route.sm { stroke-width: 8; opacity: .3; }
+.tk-route-dash { fill: none; stroke: var(--tk-acc); stroke-width: 4; stroke-dasharray: 2 14; stroke-linecap: round; opacity: .7; }
+.tk-face-t { fill: color-mix(in srgb, var(--tk-acc) 45%, white); }
+.tk-face-l { fill: var(--tk-acc); }
+.tk-face-r { fill: color-mix(in srgb, var(--tk-acc) 72%, #000); }
+.tk-face-t.gold { fill: #FFE08A; } .tk-face-l.gold { fill: #F7B32B; } .tk-face-r.gold { fill: #C98A12; }
+.tk-cube-line { fill: none; stroke: var(--dg-ink); stroke-width: 5; stroke-linejoin: round; }
+.tk-shadow { fill: rgba(0,0,0,.12); }
+.tk-chip { stroke: rgba(0,0,0,.35); stroke-width: 1.5; }
+.tk-hash { font: 700 19px var(--font-mono, monospace); fill: #fff; letter-spacing: .02em; }
+.tk-hash.sm { font-size: 15px; }
+.tk-tx { fill: rgba(255,255,255,.55); }
+.tk-badf { fill: var(--dg-bad); }
+.tk-sparkl { stroke: #F7B32B; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 30; }
+.tk-chain { fill: none; stroke: var(--dg-ink); stroke-width: 7; }
+.tk-link.is-broken .tk-chain { stroke: var(--dg-bad); }
+.tk-timeline { fill: none; stroke: var(--dg-ink); stroke-width: 4; opacity: .25; stroke-linecap: round; stroke-linejoin: round; }
+.tk-term { fill: #0E1A14; }
+.tk-roll { font: 800 52px var(--font-mono, monospace); fill: #7CF5B0; letter-spacing: .12em; }
+.tk-roll.win { fill: #FFD23F; }
+.tk-target { font: 600 26px var(--font-body); fill: #9FB8AA; }
+.tk-heatl { fill: none; stroke: #FF7A45; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 40 60; }
+.tk-coinc { fill: #F7B32B; stroke: #C98A12; stroke-width: 4; } .tk-coini { fill: none; stroke: #C98A12; stroke-width: 3; }
+.tk-pend { fill: color-mix(in srgb, var(--tk-acc) 60%, white); stroke: var(--dg-ink); stroke-width: 3; }
+.tk-cap { font: 800 32px var(--font-body); fill: var(--dg-ink); }
+.tk-cap.sm { font-size: 24px; font-weight: 600; opacity: .7; }
+.tk-oneway { fill: none; stroke: var(--dg-good); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+.tk-backw { fill: none; stroke: var(--dg-bad); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; opacity: .8; }
+.tk-crackl { fill: none; stroke: var(--dg-bad); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }

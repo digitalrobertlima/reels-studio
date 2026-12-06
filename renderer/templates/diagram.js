@@ -27,8 +27,13 @@
   const D2R = Math.PI / 180;
 
   const C = { x: 500, y: 560 }, R = 235; // centro e raio do objeto no viewBox 1000×1000
-  const ACTIONS = ["mostrar", "titulo", "rotulo", "setas-dentro", "setas-fora", "subir", "descer", "calor", "numero", "rachar", "explodir", "riscar", "certo", "destacar", "trocar", "adicionar", "multiplicar", "encolher", "crescer", "moedas", "encher", "esvaziar", "endurecer", "limpar", "acao", "zoom"];
-  const ALIAS = { seta: "setas-dentro", pressao: "setas-fora", "pressão": "setas-fora", expandir: "setas-fora", aquecer: "calor", label: "rotulo", "rótulo": "rotulo", "título": "titulo", quebrar: "rachar", errado: "riscar", ok: "certo", "número": "numero", valor: "numero", aparecer: "mostrar", sumir: "limpar", "ação": "acao", transformar: "trocar" };
+  const ACTIONS = ["mostrar", "titulo", "rotulo", "setas-dentro", "setas-fora", "subir", "descer", "calor", "numero", "rachar", "explodir", "riscar", "certo", "destacar", "trocar", "adicionar", "multiplicar", "encolher", "crescer", "moedas", "encher", "esvaziar", "endurecer", "limpar", "acao", "zoom",
+    "enviar", "conectar", "desconectar", "minerar", "validar", "consenso", "criptografar", "adulterar"]; // as 8 últimas: cenas de tecnologia (diagram-tech.js)
+  const ALIAS = { seta: "setas-dentro", pressao: "setas-fora", "pressão": "setas-fora", expandir: "setas-fora", aquecer: "calor", label: "rotulo", "rótulo": "rotulo", "título": "titulo", quebrar: "rachar", errado: "riscar", ok: "certo", "número": "numero", valor: "numero", aparecer: "mostrar", sumir: "limpar", "ação": "acao", transformar: "trocar",
+    transmitir: "enviar", transferir: "enviar", broadcast: "enviar", propagar: "enviar", "novo-bloco": "adicionar", offline: "desconectar", derrubar: "desconectar", hackear: "adulterar", fraudar: "adulterar",
+    alterar: "adulterar", confirmar: "validar", verificar: "validar", proteger: "criptografar", cifrar: "criptografar", criptografia: "criptografar" };
+  // ação de tecnologia numa base que não a entende → efeito genérico equivalente
+  const FALLBACK = { enviar: "setas-fora", conectar: "mostrar", desconectar: "riscar", minerar: "calor", validar: "certo", consenso: "certo", criptografar: "destacar", adulterar: "rachar" };
   const TRANSIENT = new Set(["setas-dentro", "setas-fora", "subir", "descer", "calor", "rachar", "explodir", "riscar", "certo", "destacar", "multiplicar", "moedas", "rotulo", "numero", "endurecer"]);
 
   /* ------------------------------------------------ bases ------------------------------------------------ */
@@ -135,13 +140,16 @@
       const faz0 = String(e.faz || e.acao || e.action || "mostrar").toLowerCase().trim();
       return { ...e, faz: ACTIONS.includes(faz0) ? faz0 : ALIAS[faz0] || "destacar", quando: String(e.quando || e.palavra || e.on || "") };
     });
-    let baseName = String(sc.base || "").toLowerCase();
-    const I = window.RS_ILLU;
-    if (!BASES[baseName] && !(I && I.has(baseName))) baseName = I ? I.guess(sc.text).prop : "lampada";
-    const B = BASES[baseName] ? BASES[baseName](sc) : null;
+    let baseName = String(sc.base || "").toLowerCase().trim().replace(/\s+/g, "-");
+    const I = window.RS_ILLU, EX = window.RS_DIAG_EXTRA || {}, BA = window.RS_DIAG_ALIAS || {};
+    if (BA[baseName]) baseName = BA[baseName];
+    if (!BASES[baseName] && !EX[baseName] && !(I && I.has(baseName))) baseName = I ? I.guess(sc.text).prop : "lampada";
+    const B = BASES[baseName] ? BASES[baseName](sc) : EX[baseName] ? EX[baseName](sc) : null;
+    const HANDLES = (B && B.handles) || new Set();
+    for (const e of etapas) if (!HANDLES.has(e.faz) && FALLBACK[e.faz]) e.faz = FALLBACK[e.faz];
     // contorno do objeto (elipse) e centro de interesse — tudo se posiciona em relação a eles
     const GEO = { domo: { x: 500, y: 822, rx: 292, ry: 335, mx: 500, my: 655, top: 487, up: true }, pote: { x: 500, y: 534, rx: 247, ry: 325, mx: 500, my: 580, top: 196 },
-      barras: { x: 500, y: 560, rx: 330, ry: 230, mx: 500, my: 560, top: 330 }, linha: { x: 500, y: 560, rx: 330, ry: 230, mx: 500, my: 560, top: 330 }, corrente: { x: 500, y: 560, rx: 340, ry: 120, mx: 500, my: 560, top: 470 } }[baseName]
+      barras: { x: 500, y: 560, rx: 330, ry: 230, mx: 500, my: 560, top: 330 }, linha: { x: 500, y: 560, rx: 330, ry: 230, mx: 500, my: 560, top: 330 }, corrente: { x: 500, y: 560, rx: 340, ry: 120, mx: 500, my: 560, top: 470 } }[baseName] || (B && B.geo)
       || { x: 500, y: 560, rx: 258, ry: 258, mx: 500, my: 560, top: 300 };
     const C = { x: GEO.mx, y: GEO.my }, R = Math.min(GEO.rx, GEO.ry);
     const onEdge = (deg, k = 1) => [GEO.x + Math.cos(deg * D2R) * GEO.rx * k, GEO.y + Math.sin(deg * D2R) * GEO.ry * k];
@@ -151,6 +159,7 @@
     const usedSlots = new Set();
     const fx = etapas.map((e, i) => {
       const id = `${uid}e${i}`;
+      if (HANDLES.has(e.faz) && e.faz !== "rotulo" && e.faz !== "numero" && e.faz !== "titulo") return `<g data-e="${i}"></g>`; // a própria cena anima
       switch (e.faz) {
         case "setas-dentro": {
           const angs = GEO.up ? [-165, -128, -90, -52, -15] : [-150, -110, -70, -30, 10, 170];
@@ -208,13 +217,13 @@
     const obj = q(".dg-obj"), objw = q(".dg-objw"), cam = q(".dg-cam");
     const fxEls = etapas.map((_, i) => el.querySelector(`[data-e="${i}"]`));
     const titles = [...el.querySelectorAll(".dg-title")];
-    let T = [], clearAt = [], showAt = 150;
+    let T = [], clearAt = [], showAt = 150, durMs = 8000;
 
     return {
       el, etapas,
       /** times: ms (relativos à cena) de cada etapa, já calculados pelo motion.js a partir das palavras */
       layout(times, ctx, ends = []) {
-        T = times; showAt = Math.max(60, (etapas.findIndex((e) => e.faz === "mostrar") >= 0 ? T[etapas.findIndex((e) => e.faz === "mostrar")] : Math.min(500, ctx.as)) - 60);
+        T = times; durMs = (ctx && (ctx.dur || ctx.ae)) || durMs; showAt = Math.max(60, (etapas.findIndex((e) => e.faz === "mostrar") >= 0 ? T[etapas.findIndex((e) => e.faz === "mostrar")] : Math.min(500, ctx.as)) - 60);
         clearAt = etapas.map((e, i) => {
           let c = Infinity;
           if (TRANSIENT.has(e.faz)) for (let j = i + 1; j < etapas.length; j++) if (etapas[j].faz === "limpar") { c = T[j]; break; }
@@ -237,10 +246,11 @@
       cues() { return etapas.map((e, i) => ({ at: T[i], el: e.faz === "rotulo" ? fxEls[i] : obj, faz: e.faz })).filter((c) => ["rotulo", "mostrar", "numero", "rachar", "explodir", "trocar", "adicionar", "destacar"].includes(c.faz)); },
       update(ts) {
         // estado acumulado da base
-        const st = { t: ts, t0: showAt, heat: 0, hard: 0, empty: 0, fill: 0.15, hi: -1 };
+        const st = { t: ts, t0: showAt, heat: 0, hard: 0, empty: 0, fill: 0.15, hi: -1, dur: durMs, ev: etapas.map((e, i) => ({ faz: e.faz, t: T[i], alvo: e.alvo, end: clearAt[i] })) };
         let scale = 1, dx = 0, zoom = 1, shake = 0, swap = 0, side = 0;
         etapas.forEach((e, i) => {
           const p = out3(seg(ts, T[i], T[i] + 900)), on = ts >= T[i] ? 1 : 0, clr = 1 - seg(ts, clearAt[i], clearAt[i] + 450);
+          if (HANDLES.has(e.faz) && !(e.faz === "destacar" && baseName === "barras")) return;
           switch (e.faz) {
             case "calor": st.heat = Math.max(st.heat, p); break;
             case "endurecer": st.hard = Math.max(st.hard, p); break;
@@ -266,6 +276,7 @@
 
         etapas.forEach((e, i) => {
           const g = fxEls[i]; if (!g || !g.getAttribute) return;
+          if (HANDLES.has(e.faz) && !["rotulo", "numero", "titulo"].includes(e.faz)) return;
           const t0 = T[i], p = seg(ts, t0, t0 + 700), clr = 1 - seg(ts, clearAt[i], clearAt[i] + 450);
           const vis = ts >= t0 ? clr : 0;
           g.style.opacity = f(vis);
@@ -303,5 +314,5 @@
     };
   }
 
-  window.RS_DIAG = { build, actions: ACTIONS, bases: Object.keys(BASES) };
+  window.RS_DIAG = { build, actions: ACTIONS, get bases() { return [...Object.keys(BASES), ...Object.keys(window.RS_DIAG_EXTRA || {})]; } };
 })();
