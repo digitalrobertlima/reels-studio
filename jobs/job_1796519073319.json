@@ -1,0 +1,75 @@
+{
+  "title": "O Que É a Internet?",
+  "theme": "guru",
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Pra onde vai a foto do neto que você manda no WhatsApp?",
+      "layout": "hook-title",
+      "title": "Pra onde vai a *foto*?",
+      "badge": "Aula 1 de 10",
+      "subtitle": "Entenda de um jeito bem simples"
+    },
+    {
+      "text": "Quando você aperta enviar, a foto sai do seu celular igual uma carta saindo de casa.",
+      "layout": "ilustracao",
+      "title": "Sai igual uma *carta*",
+      "prop": "celular",
+      "action": "notificar",
+      "prop2": "email",
+      "action2": "girar"
+    },
+    {
+      "text": "Ela passa por cabos escondidos embaixo da rua e até no fundo do mar, bem rápido.",
+      "layout": "ilustracao",
+      "title": "Passa por *cabos* reais",
+      "prop": "raio",
+      "action": "pulsar"
+    },
+    {
+      "text": "E chega num galpão gigante cheio de máquinas que guardam tudo e entregam no celular do seu filho.",
+      "layout": "ilustracao",
+      "title": "Chega num *galpão* de máquinas",
+      "prop": "predios",
+      "action": "brilhar",
+      "prop2": "celular",
+      "action2": "notificar"
+    },
+    {
+      "text": "Então a internet fica solta no vento ou passa por cabos e máquinas? Por cabos e máquinas.",
+      "layout": "quiz",
+      "title": "Onde a internet *passa*?",
+      "options": [
+        "Solta no vento",
+        "Por cabos e máquinas",
+        "Dentro da televisão"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "A internet é só uma estrada invisível que liga o seu celular ao celular de quem você ama.",
+      "layout": "ilustracao",
+      "title": "Uma *estrada* entre celulares",
+      "prop": "conversa",
+      "action": "pulsar",
+      "prop2": "coracao",
+      "action2": "brilhar"
+    },
+    {
+      "text": "Viu como é fácil de entender? Salva e manda no grupo da família.",
+      "layout": "hook-title",
+      "title": "Fácil de *entender*"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 8612,
+  "avatar": "auto",
+  "quality": "max",
+  "id": "job_1796519073319",
+  "created_at": "2026-12-06T01:04:33.319Z"
+}
