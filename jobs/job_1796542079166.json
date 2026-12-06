@@ -1,0 +1,345 @@
+{
+  "title": "Estou caindo 17% no Bitcoin e continuo comprando (veja o porquê)",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Minha carteira de Bitcoin está caindo 17% agora, e mesmo assim eu não desliguei minha compra automática. Se você tem medo de comprar e cair, presta atenção.",
+      "layout": "hook-title",
+      "title": "Caindo *17%* e comprando",
+      "badge": "Na prática"
+    },
+    {
+      "text": "Quando o mercado cai, a maioria entra em pânico e vende no prejuízo. Mas existe um jeito simples de usar a queda a seu favor.",
+      "layout": "ilustracao",
+      "title": "Não venda no *pânico*",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Queda é oportunidade para quem tem método",
+      "quando": "pânico"
+    },
+    {
+      "text": "Hoje você vai ver três coisas: o que aconteceu na minha carteira na queda, por que comprar aos poucos vence comprar tudo junto e como acumular Bitcoin.",
+      "layout": "step-list",
+      "title": "O que você vai ver",
+      "steps": [
+        "O que aconteceu na queda",
+        "Aos poucos vs. tudo junto",
+        "Rumo ao primeiro Bitcoin"
+      ]
+    },
+    {
+      "text": "Eu vi o Bitcoin sair de 80 mil dólares e cair até 60 mil dólares. Ali coloquei 100 reais numa compra automática de 56 centavos a cada 1 hora.",
+      "layout": "timeline",
+      "title": "A descida do preço",
+      "items": [
+        "80 mil dólares | Topo acompanhado",
+        "60 mil dólares | Início das compras",
+        "56 centavos | Compra a cada 1 hora"
+      ],
+      "capitulo": "O que aconteceu na queda"
+    },
+    {
+      "text": "Só que o preço continuou caindo. Passou por 50 mil dólares, bateu 40 mil dólares e hoje gira perto de 44 mil dólares. Mesmo comprando na descida, minha carteira marca 17% de queda.",
+      "layout": "processo",
+      "title": "Comprando na descida",
+      "base": "linha",
+      "etapas": [
+        {
+          "quando": "caindo",
+          "faz": "rotulo",
+          "texto": "Mercado em queda"
+        },
+        {
+          "quando": "40 mil",
+          "faz": "descer",
+          "texto": "Bateu 40 mil"
+        },
+        {
+          "quando": "comprando",
+          "faz": "moedas"
+        },
+        {
+          "quando": "17%",
+          "faz": "numero",
+          "texto": "-17% atual"
+        }
+      ],
+      "tendencia": "desce"
+    },
+    {
+      "text": "Mesmo vendo esses 17% negativos na tela, isso não dói no meu bolso e eu não parei. Na queda é a hora que eu mais acumulo.",
+      "layout": "big-stat",
+      "value": 17,
+      "suffix": "%",
+      "label": "de queda *atual* na minha carteira"
+    },
+    {
+      "text": "Enquanto muita gente corre assustada, meu robô segue comprando de hora em hora e pegando Bitcoin mais barato. Mas por que isso ganha de comprar tudo de uma vez?",
+      "layout": "ilustracao",
+      "title": "Pegando Bitcoin *mais barato*",
+      "prop": "relogio",
+      "action": "passar",
+      "prop2": "bitcoin",
+      "action2": "girar",
+      "label": "O robô não sente medo",
+      "quando": "barato"
+    },
+    {
+      "text": "Imagina se eu tivesse pegado aqueles 100 reais e comprado tudo de uma vez nos 50 mil dólares. Eu ficaria preso lá em cima torcendo para subir.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Tudo de uma vez",
+        "title": "Preso no preço alto de 50 mil"
+      },
+      "right": {
+        "label": "Aos poucos na queda",
+        "title": "Aproveita cada degrau mais barato"
+      },
+      "capitulo": "Comprar tudo ou aos poucos"
+    },
+    {
+      "text": "Quando você divide o dinheiro em compras automáticas, a matemática trabalha por você. Conforme o preço cai até 40 mil dólares, os mesmos centavos compram uma fatia maior. Seu preço médio vai descendo junto.",
+      "layout": "processo",
+      "title": "O preço médio cai",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "divide",
+          "faz": "rotulo",
+          "texto": "Compras em fatias"
+        },
+        {
+          "quando": "40 mil",
+          "faz": "descer",
+          "texto": "Preço cai"
+        },
+        {
+          "quando": "fatia",
+          "faz": "encher",
+          "valor": 70
+        },
+        {
+          "quando": "descendo",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "É igual no mercado: se o arroz que você sempre compra entra em promoção pela metade do preço, você não chora. Você aproveita para encher o carrinho.",
+      "layout": "ilustracao",
+      "title": "Bitcoin em *promoção*",
+      "prop": "carrinho",
+      "action": "brilhar",
+      "label": "Mesmo dinheiro leva mais quantidade",
+      "quando": "promoção"
+    },
+    {
+      "text": "Por isso a queda não assusta quem compra aos poucos: o preço cai, seus centavos rendem mais moedas e o custo médio diminui. Testa agora.",
+      "layout": "svg-diagram",
+      "title": "A lógica da compra recorrente",
+      "nodes": [
+        "Preço cai",
+        "Compra mais fatias",
+        "Média diminui"
+      ]
+    },
+    {
+      "text": "Pensa comigo por dois segundos: se você coloca sempre o mesmo valor em reais e o Bitcoin cai, você compra mais ou menos Bitcoin?",
+      "layout": "quiz",
+      "title": "Na queda, você compra *mais* ou menos?",
+      "options": [
+        "Compro menos Bitcoin",
+        "Compro mais Bitcoin",
+        "Fica exatamente igual"
+      ],
+      "answer": 1,
+      "capitulo": "Teste rápido sobre a queda"
+    },
+    {
+      "text": "Se respondeu que compra mais, acertou. Com o preço baixo, até 56 centavos rendem mais frações de Bitcoin na sua conta.",
+      "layout": "big-stat",
+      "value": 56,
+      "prefix": "R$ 0,",
+      "label": "compra *mínima* recorrente na corretora"
+    },
+    {
+      "text": "Quando o mercado voltar a subir, você não precisa de recorde novo para lucrar, porque a sua média de compra ficou lá embaixo.",
+      "layout": "ilustracao",
+      "title": "Sua *média* fica lá embaixo",
+      "prop": "balanca",
+      "action": "pulsar",
+      "label": "Recuperação muito mais rápida",
+      "quando": "média"
+    },
+    {
+      "text": "Mas calma nessa hora. Você não precisa fazer compras de hora em hora como eu faço. E aqui mora o principal cuidado com seu bolso.",
+      "layout": "ilustracao",
+      "title": "Respeite o *seu* ritmo",
+      "prop": "alerta",
+      "action": "tremer",
+      "label": "Não precisa fazer de hora em hora",
+      "quando": "cuidado"
+    },
+    {
+      "text": "Comprar a cada 1 hora é só para quem acompanha de perto com dinheiro de sobra. Para quem trabalha o dia todo, o ideal é comprar toda semana ou todo mês.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Meu teste agressivo",
+        "title": "Centavos a cada 1 hora"
+      },
+      "right": {
+        "label": "Ideal para trabalhar em paz",
+        "title": "1 vez por semana ou por mês"
+      },
+      "capitulo": "Como fazer no seu ritmo"
+    },
+    {
+      "text": "Na Binance, você programa a compra recorrente no dia do salário ou toda sexta-feira. O aplicativo compra o Bitcoin no piloto automático no valor que couber no seu bolso, sem emoção.",
+      "layout": "processo",
+      "title": "Piloto automático",
+      "base": "calendario",
+      "etapas": [
+        {
+          "quando": "programa",
+          "faz": "rotulo",
+          "texto": "Agenda automática"
+        },
+        {
+          "quando": "salário",
+          "faz": "moedas"
+        },
+        {
+          "quando": "automático",
+          "faz": "acao",
+          "nome": "girar"
+        },
+        {
+          "quando": "emoção",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "A regra continua firme: nunca use o dinheiro do aluguel ou das contas do mês. Use apenas uma sobra pensada para o longo prazo.",
+      "layout": "ilustracao",
+      "title": "Proteja o dinheiro do *aluguel*",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Invista só o que não faz falta",
+      "quando": "aluguel"
+    },
+    {
+      "text": "Conforme o saldo cresce na corretora, você transfere para o seu próprio cofre digital. Assim você junta preço baixo com segurança total.",
+      "layout": "ilustracao",
+      "title": "Da corretora para o *cofre*",
+      "prop": "cofre",
+      "action": "trancar",
+      "prop2": "carteira",
+      "action2": "brilhar",
+      "label": "Autocustódia é liberdade",
+      "quando": "cofre"
+    },
+    {
+      "text": "Agora quero abrir para você a minha meta pessoal aqui no canal: a jornada rumo ao primeiro Bitcoin inteiro.",
+      "layout": "hook-title",
+      "title": "Rumo ao *primeiro* Bitcoin",
+      "badge": "Nossa jornada",
+      "capitulo": "Rumo ao primeiro Bitcoin"
+    },
+    {
+      "text": "Muita gente olha o preço de 1 Bitcoin cheio e acha impossível. Mas construindo tijolo por tijolo, cada compra recorrente enche um pouco mais esse pote, faça chuva ou faça sol.",
+      "layout": "processo",
+      "title": "Tijolo por tijolo",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "impossível",
+          "faz": "rotulo",
+          "texto": "Meta: 1 Bitcoin"
+        },
+        {
+          "quando": "tijolo",
+          "faz": "encher",
+          "valor": 35
+        },
+        {
+          "quando": "recorrente",
+          "faz": "encher",
+          "valor": 75
+        },
+        {
+          "quando": "pote",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Qualquer pessoa consegue subir essa escada aos poucos, começando com pouco e aumentando conforme o seu trabalho permite.",
+      "layout": "ranking",
+      "title": "A escada da acumulação",
+      "items": [
+        {
+          "label": "1 Bitcoin inteiro",
+          "value": 100
+        },
+        {
+          "label": "Meio caminho andado",
+          "value": 50
+        },
+        {
+          "label": "Primeiros centavos",
+          "value": 10
+        }
+      ],
+      "suffix": "%"
+    },
+    {
+      "text": "No longo prazo, não vence quem tenta adivinhar o fundo perfeito, mas quem tem constância para acumular quando todo mundo desiste.",
+      "layout": "ilustracao",
+      "title": "A *constância* vence a sorte",
+      "prop": "trofeu",
+      "action": "brilhar",
+      "label": "Foco na quantidade de moedas",
+      "quando": "constância"
+    },
+    {
+      "text": "Para gravar: queda de preço baixa sua média, compras automáticas cabem em qualquer bolso e o foco é acumular rumo ao seu primeiro Bitcoin.",
+      "layout": "step-list",
+      "title": "As 3 lições de hoje",
+      "steps": [
+        "Queda baixa seu preço médio",
+        "Programe no ritmo do seu bolso",
+        "Acumule rumo a 1 Bitcoin"
+      ],
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Os links seguros da Binance, da Bipa e do código da minha carteira estão aqui na descrição para você começar com calma. Agora clica no próximo vídeo da tela para aprender a fugir dos golpes no dia a dia e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "Proteja-se dos *golpes*",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 103,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Estou caindo 17% no Bitcoin e continuo comprando (veja o porquê)",
+    "descricao": "Veja na prática por que uma queda de 17% no Bitcoin não assusta quem compra aos poucos no piloto automático.\nNeste vídeo: o que aconteceu na minha carteira entre 80 mil e 40 mil dólares, por que comprar em pequenas fatias ganha de entrar com tudo de uma vez e a jornada rumo ao primeiro Bitcoin.\n\nLinks mencionados no vídeo (comece com segurança):\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Código aberto da carteira no GitHub: [COLE SEU LINK AQUI]\n\nInscreva-se no canal para construir seu patrimônio passo a passo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #EducaçãoFinanceira #Investimentos #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Caindo *17%* e comprando?",
+  "avancado": false,
+  "id": "job_1796542079166",
+  "created_at": "2026-12-06T07:27:59.166Z"
+}
