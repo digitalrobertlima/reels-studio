@@ -95,13 +95,18 @@
       kind = k === "nina" ? "nina" : k === "guru" ? "guru" : "nino";
       if (kind === "guru") { SH_R = [312, 318]; SH_L = [128, 318]; } else { SH_R = [306, 300]; SH_L = [134, 300]; }
       stage.querySelector(".avatar")?.remove();
-      const id = "rsav";
+      // 3 cópias REAIS (sombra, borda branca, cor) — sem <use>. Com <use> apontando para um grupo que muda a cada quadro,
+      // o Chromium do render às vezes ligava o <use> de OUTRO desenho (o objeto da cena) ao Guru: aparecia um Guru
+      // "fantasma" dentro do quadro. Agora não existe id nenhum para confundir.
+      const inner = kind === "guru" ? guruSVG() : svg(kind);
       stage.insertAdjacentHTML("beforeend", `<div class="avatar"><svg viewBox="0 0 440 440" width="500" height="500" overflow="visible">
-        <g class="illu-prop"><use href="#${id}" class="shd" transform="translate(0 10)"/><use href="#${id}" class="stk"/><g id="${id}">${kind === "guru" ? guruSVG() : svg(kind)}</g></g></svg></div>`);
+        <g class="illu-prop"><g class="shd" transform="translate(0 10)">${inner}</g><g class="stk">${inner}</g><g class="av-main">${inner}</g></g></svg></div>`);
       root = stage.querySelector(".avatar");
       el = {};
-      root.querySelectorAll("[data-a]").forEach((n) => (el[n.dataset.a] = n));
-      el.root = root.querySelector('[data-p="av-root"]');
+      const groups = {};
+      root.querySelectorAll("[data-a]").forEach((n) => (groups[n.dataset.a] = groups[n.dataset.a] || []).push(n));
+      for (const [k, list] of Object.entries(groups)) el[k] = { setAttribute: (a, v) => { for (const n of list) n.setAttribute(a, v); } };
+      el.root = root.querySelector('.av-main [data-p="av-root"]');
       stage.classList.add("has-avatar");
     },
     unmount(stage) { stage.querySelector(".avatar")?.remove(); stage.classList.remove("has-avatar"); root = null; },
