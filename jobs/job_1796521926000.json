@@ -1,0 +1,6 @@
+{"id":"job_1796521926000","title":"Bitcoin hoje","theme":"caderno","voice":"pt-BR-AntonioNeural","quality":"fast","avatar":"none","handle":"@guruinvestidorbrasil",
+ "youtube":{"titulo":"Bitcoin hoje: o que mudou #Bitcoin #Cripto #Shorts","descricao":"Veja o preço do Bitcoin e o que mudou.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Cripto #Shorts #Preço #Mercado"},
+ "scenes":[
+  {"layout":"hook-title","text":"Quanto vale o Bitcoin agora? Vamos ver os números de hoje.","title":"Bitcoin *agora*"},
+  {"layout":"big-stat","text":"Hoje o Bitcoin vale {{bitcoin:preco_usd}} dólares, e nas últimas vinte e quatro horas variou {{bitcoin:var24h}} por cento.","value":"{{bitcoin:preco_usd}}","prefix":"US$","label":"preço *ao vivo* do Bitcoin"}
+ ]}
