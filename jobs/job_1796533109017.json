@@ -1,0 +1,102 @@
+{
+  "title": "Dinheiro sem Banco?",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O motivo pelo qual o Bitcoin foi criado para resolver os dois maiores problemas do dinheiro",
+      "layout": "hook-title",
+      "title": "A solução para o *dinheiro*",
+      "badge": "Aula 04 • O Bitcoin"
+    },
+    {
+      "text": "Esse é o Bitcoin, um dinheiro criado na internet pra devolver o controle pro próprio dono",
+      "layout": "ilustracao",
+      "title": "Nasce o *Bitcoin*",
+      "prop": "bitcoin",
+      "action": "brilhar",
+      "quando": "Bitcoin"
+    },
+    {
+      "text": "Em vez de um banco guardar o caderno de anotações sozinho, milhares de computadores espalhados pelo mundo guardam uma cópia igual e conferem cada envio juntos sem deixar ninguém trapacear",
+      "layout": "processo",
+      "title": "Como ele funciona",
+      "base": "corrente",
+      "etapas": [
+        {
+          "quando": "milhares de computadores",
+          "faz": "rotulo",
+          "texto": "Rede mundial"
+        },
+        {
+          "quando": "cópia igual",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "conferem cada envio",
+          "faz": "titulo",
+          "texto": "Todos conferem juntos"
+        },
+        {
+          "quando": "trapacear",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Além disso, uma regra matemática garante que só vão existir 21 milhões de moedas no mundo todo",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " mi",
+      "label": "Limite máximo de *moedas* que vão existir"
+    },
+    {
+      "text": "Assim você tem a praticidade do digital sem depender de intermediários nem sofrer com impressão infinita",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Dinheiro comum",
+        "title": "Um banco manda e o governo imprime sem limite"
+      },
+      "right": {
+        "label": "Bitcoin",
+        "title": "A rede confere tudo e a quantidade é limitada"
+      }
+    },
+    {
+      "text": "Qual é o limite máximo de Bitcoins que podem existir?\nAcertou quem lembrou dos 21 milhões de moedas",
+      "layout": "quiz",
+      "title": "Qual é o *limite* máximo de Bitcoins que podem existir?",
+      "options": [
+        "Infinito",
+        "21 milhões",
+        "1 bilhão"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Agora você já sabe mais que a maioria sobre o que é Bitcoin",
+      "layout": "hook-title",
+      "title": "Você entendeu o *Bitcoin*",
+      "subtitle": "Salva e manda pra quem precisa aprender"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 5891,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "youtube": {
+    "titulo": "O que é o Bitcoin explicado fácil #Bitcoin #Criptomoedas #Shorts",
+    "descricao": "Entenda o que é o Bitcoin juntando tudo o que você aprendeu até aqui.\nUm dinheiro digital sem dono e com limite fixo que ninguém pode imprimir à vontade.\n\nSiga o canal para dominar o mundo cripto desde o zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #Shorts #Dinheiro #EducaçãoFinanceira"
+  },
+  "format": "9:16",
+  "avancado": false,
+  "id": "job_1796533109017",
+  "created_at": "2026-12-06T04:58:29.017Z"
+}
