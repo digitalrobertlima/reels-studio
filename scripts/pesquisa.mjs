@@ -33,7 +33,7 @@ async function noticias(tema, dias) {
     if (fonte && titulo.endsWith(" - " + fonte)) titulo = titulo.slice(0, -(fonte.length + 3));
     const d = new Date(tag(x, "pubDate"));
     return { titulo, fonte, data: isNaN(d) ? null : d.toISOString().slice(0, 10), link: tag(x, "link") };
-  }).filter((n) => n.titulo);
+  }).filter((n) => n.titulo && !/previs[aã]o de pre[cç]o|price prediction|\b20\d\d\s*[-–]\s*20\d\d\b/i.test(n.titulo)); // SEO de "previsão" não é notícia
   const vistos = new Set();
   return itens.filter((n) => { const k = n.titulo.toLowerCase().slice(0, 60); if (vistos.has(k)) return false; vistos.add(k); return true; })
     .sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 10);
@@ -53,10 +53,20 @@ async function wikipedia(tema) {
 
 async function mercado(tema) {
   const b = (n) => (n == null ? null : Math.round(n * 100) / 100);
-  const s = await getText(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(tema)}`, { json: true });
-  const coin = (s?.coins || [])[0];
-  const norm = (x) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  if (!coin || !(norm(tema).includes(norm(coin.name)) || norm(tema).includes(norm(coin.symbol)) || norm(coin.id) === norm(tema))) return null;
+  const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // procura cada palavra do tema (até 4) e só aceita moeda cujo id, nome ou símbolo seja EXATAMENTE essa palavra; fica a de maior ranking
+  const palavras = [...new Set(norm(tema).split(/[^a-z0-9]+/).filter((w) => w.length >= 3))].slice(0, 4);
+  let coin = null;
+  for (const w of palavras) {
+    try {
+      const s = await getText(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(w)}`, { json: true });
+      for (const c of s?.coins || []) {
+        if ([c.id, c.name, c.symbol].some((x) => norm(x) === w) && c.market_cap_rank && (!coin || c.market_cap_rank < coin.market_cap_rank)) coin = c;
+      }
+    } catch (e) { avisos.push(`mercado (${w}): ${e.message}`); }
+    await sleep(500);
+  }
+  if (!coin) return null;
   const c = await getText(`https://api.coingecko.com/api/v3/coins/${coin.id}?localization=false&tickers=false&community_data=false&developer_data=false`, { json: true });
   const m = c.market_data || {};
   return {
