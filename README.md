@@ -171,3 +171,16 @@ No app, em ⚙ há o botão **Recursos avançados**. Desligado: vozes Gemini e i
 | **Aba Pesquisa** | O app grava `pesquisas/req_<id>.json`; o workflow `pesquisa` busca no Google Notícias (RSS), Wikipédia e CoinGecko (sem chave) e grava `pesquisas/res_<id>.json`. O app mostra o resultado com fontes/datas e copia um *briefing* para a IA roteirista. Cada fonte falha sozinha, sem derrubar as outras. |
 | **Dados ao vivo no render** | Tokens `{{bitcoin:preco_brl}}` no roteiro viram o valor real (CoinGecko) no momento do render, antes da narração. Reserva: `{{bitcoin:preco_brl\|500.000}}`. Em `big-stat`: `"value": "{{bitcoin:preco_usd}}"`. Sem dado e sem reserva, o job falha com mensagem clara (nunca sai `{{...}}` no vídeo). |
 | **Painel Publicação** | Título (≤ 100 caracteres, 3 hashtags) e descrição (5 hashtags no fim) com contadores e avisos: tamanho, quantidade de hashtags, hashtag sem relação com o roteiro, promessa de ganho. Vêm do campo `youtube` do JSON da roteirista ou são gerados do roteiro. Ficam salvos em cada vídeo e podem ser copiados na galeria. |
+
+## Estúdio 16:9 — vídeos longos para o YouTube (versão 5)
+
+| Recurso | Como funciona |
+|---|---|
+| **Formato** | No app, em *Vídeo → Formato*, escolha **🖥️ Vídeo longo (16:9)**. No JSON: `"format": "16:9"`. Até 80 cenas. |
+| **Estúdio + Guru 3D** | Palco 1920×1080 com parede, piso e holofote que segue o apresentador. As cenas aparecem num **telão**. O Guru 3D entra andando, vai até o telão nas explicações, aponta, volta para o centro e **atravessa o palco a cada capítulo** (o telão muda de lado). Caminhada procedural (pernas, braços, giro do corpo) — determinística. |
+| **Capítulos** | `"capitulo": "Título"` na primeira cena de cada capítulo → cartão na tela, rótulo no topo e, depois do render, os capítulos com os minutos na descrição do YouTube (regras: começa em 00:00, ao menos 3, cada um ≥ 10 s). |
+| **Render em paralelo** | `prep` (narração + dados ao vivo + imagens, uma vez) → `chunk` (o vídeo é dividido em pedaços de ~40 s, cada um numa máquina) → `assemble` (junta sem recodificar e mixa narração, trilha e efeitos). |
+| **Onde fica o vídeo** | Nas **Releases** do GitHub (tag `videos`, arquivos até 2 GB), porque o Git bloqueia arquivos > 100 MB. A galeria do app toca e baixa de lá. |
+| **Miniatura do YouTube** | 1280×720 gerada sozinha: fundo de raios, Guru grande apontando, título curto (`"thumb_text"`, 2 a 4 palavras, `*destaque*`). Botão "Miniatura do YouTube" no player. |
+| **Efeitos sonoros** | Biblioteca sintetizada (sem direitos autorais): passos do Guru sincronizados com a caminhada, sino de capítulo, telão deslizando, pop/ding/baque/moedas nas ações dos diagramas, além de boom/whoosh/riser. Mixagem em memória (aguenta centenas de eventos). |
+| **Roteiro automático** (avançado) | Aba Pesquisa → *✨ Vídeo completo com IA*: o workflow `roteiro` pesquisa o tema, a IA (Gemini, chave grátis `GEMINI_API_KEY`) escreve o roteiro com as regras do `docs/prompt-roteirista.md`, valida e já manda renderizar. Sem a chave, o fluxo manual (colar o JSON da sua IA roteirista) continua igual. |
