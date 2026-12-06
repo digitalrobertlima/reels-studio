@@ -1,0 +1,379 @@
+{
+  "title": "Expliquei Bitcoin e contratos inteligentes para uma advogada",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Ontem numa mesa de bar, uma amiga advogada me disse que não entende nada de finanças e pediu para eu explicar tudo sobre Bitcoin. Como o papo desviou na hora, gravei esse vídeo para responder.",
+      "layout": "hook-title",
+      "title": "Bitcoin para uma *advogada*",
+      "badge": "Papo de bar"
+    },
+    {
+      "text": "Ela atua na área criminal, onde o cliente já chega preso e precisa resolver tudo rápido. Mesmo sem gostar de números, entender como o dinheiro digital funciona muda a visão de qualquer profissional.",
+      "layout": "ilustracao",
+      "title": "Direito e *dinheiro* digital",
+      "prop": "martelo-juiz",
+      "action": "pulsar",
+      "prop2": "bitcoin",
+      "action2": "girar",
+      "label": "Explicado sem palavras difíceis",
+      "quando": "dinheiro digital"
+    },
+    {
+      "text": "Mesmo que você tenha caído aqui de paraquedas, hoje vai entender três pilares: o que é dinheiro na blockchain, como funcionam contratos inteligentes e como ter posse real do seu patrimônio.",
+      "layout": "step-list",
+      "title": "Os 3 pilares de hoje",
+      "steps": [
+        "Dinheiro e rastro na rede",
+        "Contratos inteligentes na prática",
+        "Posse real e proteção"
+      ]
+    },
+    {
+      "text": "Para começar do zero, esqueça o banco tradicional onde um gerente manda na sua conta. No Bitcoin, milhares de computadores espalhados pelo mundo conferem cada transferência juntos, sem dono e sem horário para fechar.",
+      "layout": "processo",
+      "title": "Rede sem banco",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "banco",
+          "faz": "rotulo",
+          "texto": "Sem gerente"
+        },
+        {
+          "quando": "transferência",
+          "faz": "enviar"
+        },
+        {
+          "quando": "juntos",
+          "faz": "consenso"
+        },
+        {
+          "quando": "fechar",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "O dinheiro digital na prática"
+    },
+    {
+      "text": "Na conversa no bar, ela comentou que muita fiança é paga em dinheiro vivo, sem ninguém saber de onde a nota veio. Muita gente acha que o Bitcoin esconde tudo igual ao papel, mas é o oposto.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito comum",
+        "title": "Bitcoin é dinheiro invisível"
+      },
+      "right": {
+        "label": "Fato real",
+        "title": "Todo movimento fica gravado"
+      }
+    },
+    {
+      "text": "O Bitcoin roda numa tecnologia chamada blockchain, que funciona como um livro de registros aberto onde cada bloco carrega a assinatura do anterior. Se alguém tentar adulterar um centavo antigo, a corrente inteira denuncia a fraude.",
+      "layout": "processo",
+      "title": "O livro imutável",
+      "base": "blockchain",
+      "etapas": [
+        {
+          "quando": "livro",
+          "faz": "rotulo",
+          "texto": "Registro público"
+        },
+        {
+          "quando": "bloco",
+          "faz": "adicionar"
+        },
+        {
+          "quando": "adulterar",
+          "faz": "adulterar",
+          "alvo": 1
+        },
+        {
+          "quando": "denuncia",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "Uma nota de papel passada de mão em mão não deixa histórico. Já na blockchain, cada transferência deixa um rastro público que qualquer perito ou juiz consegue auditar.",
+      "layout": "ilustracao",
+      "title": "Rastro *eterno* na rede",
+      "prop": "detetive",
+      "action": "pulsar",
+      "prop2": "dinheiro",
+      "action2": "tremer",
+      "label": "Papel some, blockchain registra tudo",
+      "quando": "rastro"
+    },
+    {
+      "text": "Além disso, enquanto o governo pode imprimir reais à vontade, o Bitcoin tem limite de 21 milhões de moedas, divididas em pedacinhos para qualquer bolso. Mas registrar pagamentos é só o começo.",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " milhões",
+      "label": "*limite* máximo de moedas no mundo"
+    },
+    {
+      "text": "Agora pensa na dor de cabeça de qualquer advogado: duas pessoas assinam um acordo no papel, uma delas descumpre e o caso leva anos na Justiça. Os contratos inteligentes nasceram para resolver isso.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Contrato comum",
+        "title": "Depende de cobrança e processo"
+      },
+      "right": {
+        "label": "Contrato inteligente",
+        "title": "Código executa a regra sozinho"
+      },
+      "capitulo": "O que são contratos inteligentes"
+    },
+    {
+      "text": "Um contrato inteligente é um programa guardado na blockchain que segura o dinheiro e só libera quando a regra combinada acontece. Se o serviço for entregue, o pagamento cai na hora; se não for, o dinheiro volta.",
+      "layout": "processo",
+      "title": "Acordo em código",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "programa",
+          "faz": "rotulo",
+          "texto": "Regra automática"
+        },
+        {
+          "quando": "segura",
+          "faz": "enviar"
+        },
+        {
+          "quando": "entregue",
+          "faz": "minerar"
+        },
+        {
+          "quando": "cai",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "É como um cofre digital imparcial que não aceita desculpa, não pede favor e não cobra honorários para cumprir o combinado entre duas pessoas.",
+      "layout": "ilustracao",
+      "title": "Regra *cumprida* sem burocracia",
+      "prop": "balanca",
+      "action": "pulsar",
+      "prop2": "cofre",
+      "action2": "trancar",
+      "label": "O código garante os dois lados",
+      "quando": "combinado"
+    },
+    {
+      "text": "Na prática, o cliente trava o pagamento no contrato, o profissional entrega o trabalho e o sistema libera o valor. Simples assim. Mas quem manda no dinheiro que está na sua carteira?",
+      "layout": "svg-diagram",
+      "title": "Como o acordo funciona",
+      "nodes": [
+        "Valor travado",
+        "Serviço entregue",
+        "Pagamento liberado"
+      ]
+    },
+    {
+      "text": "Pensa aí comigo por 2 segundos: se um juiz mandar bloquear hoje os bens de uma pessoa, onde ele consegue travar o saldo em um clique?",
+      "layout": "quiz",
+      "title": "Onde a Justiça *bloqueia* na hora?",
+      "options": [
+        "Na corretora cadastrada",
+        "Na carteira própria no papel",
+        "Em nenhum lugar"
+      ],
+      "answer": 0,
+      "capitulo": "Posse digital e bloqueios"
+    },
+    {
+      "text": "Se você respondeu na corretora cadastrada, acertou. No Direito existe diferença entre ser dono e deixar guardado com terceiros. Quando o saldo fica em banco ou corretora, uma ordem eletrônica congela tudo num segundo.",
+      "layout": "processo",
+      "title": "O ponto de bloqueio",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "corretora",
+          "faz": "rotulo",
+          "texto": "Guarda de terceiros"
+        },
+        {
+          "quando": "ordem",
+          "faz": "enviar"
+        },
+        {
+          "quando": "congela",
+          "faz": "desconectar"
+        },
+        {
+          "quando": "segundo",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "text": "Já na sua carteira própria, quem garante o seu direito de propriedade é a matemática. Você recebe 12 palavras secretas que funcionam como chave única, sem gerente nem empresa com botão para travar seu dinheiro.",
+      "layout": "processo",
+      "title": "A posse na sua mão",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "carteira",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "12 palavras",
+          "faz": "rotulo",
+          "texto": "Chave privada única"
+        },
+        {
+          "quando": "empresa",
+          "faz": "riscar"
+        },
+        {
+          "quando": "dinheiro",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Por isso, anotar essas 12 palavras no papel e guardar em segurança é o que separa quem depende de autorização de quem tem posse real.",
+      "layout": "ilustracao",
+      "title": "Suas *12 palavras* no papel",
+      "prop": "cadeado",
+      "action": "trancar",
+      "label": "Nunca tire foto nem salve na nuvem",
+      "quando": "papel"
+    },
+    {
+      "text": "E para uma advogada, conhecer isso virou ferramenta de trabalho, porque processos de divórcio, herança e cobrança já envolvem carteiras digitais todos os dias.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Sem esse saber",
+        "title": "Fica perdido diante de bens digitais"
+      },
+      "right": {
+        "label": "Dominando o tema",
+        "title": "Atua na frente do Direito Digital"
+      }
+    },
+    {
+      "text": "Mas você não precisa virar programadora nem olhar gráfico toda hora para usar essa proteção no seu dia a dia. Dá para começar simples e sem susto.",
+      "layout": "ilustracao",
+      "title": "Proteção *simples* no cotidiano",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Sem precisar acompanhar gráficos",
+      "quando": "proteção",
+      "capitulo": "Direito digital no dia a dia"
+    },
+    {
+      "text": "Com apenas 20 ou 50 reais no Pix, qualquer trabalhador consegue comprar frações de Bitcoin aos poucos e ir construindo sua reserva com calma.",
+      "layout": "big-stat",
+      "value": 20,
+      "prefix": "R$ ",
+      "label": "já permitem *começar* aos poucos"
+    },
+    {
+      "text": "E para usar contratos inteligentes sem a oscilação do Bitcoin, eu programei o token Real Soberano na rede Polygon, onde 1 unidade vale 1 real com lastro público e taxas de centavos.",
+      "layout": "processo",
+      "title": "Real digital sem banco",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "contratos inteligentes",
+          "faz": "rotulo",
+          "texto": "1 BRLS = 1 Real"
+        },
+        {
+          "quando": "Polygon",
+          "faz": "enviar"
+        },
+        {
+          "quando": "lastro",
+          "faz": "consenso"
+        },
+        {
+          "quando": "centavos",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Nesse sistema aberto, até um serviço presencial ou remoto pode ser contratado com pagamento travado em código e árbitros escolhidos pelas partes, sem depender de ninguém.",
+      "layout": "ilustracao",
+      "title": "Trabalho com *pagamento* garantido",
+      "prop": "documento",
+      "action": "assinar",
+      "prop2": "moeda",
+      "action2": "girar",
+      "label": "Contrato inteligente na vida real",
+      "quando": "contratado"
+    },
+    {
+      "text": "Então, seja você advogada, comerciante ou trabalhador, a ordem certa para começar com segurança é bem clara.",
+      "layout": "ranking",
+      "title": "Por onde começar hoje",
+      "items": [
+        {
+          "label": "Guardar 12 palavras no papel",
+          "value": 100
+        },
+        {
+          "label": "Comprar aos poucos sem pressa",
+          "value": 80
+        },
+        {
+          "label": "Entender contratos e posse digital",
+          "value": 60
+        }
+      ],
+      "suffix": "%",
+      "capitulo": "O que levar dessa conversa"
+    },
+    {
+      "text": "Os links oficiais da Binance para compras pequenas, da Bipa para o dia a dia e do código aberto do Real Soberano no GitHub estão na descrição.",
+      "layout": "ilustracao",
+      "title": "Links *oficiais* na descrição",
+      "prop": "selo",
+      "action": "brilhar",
+      "label": "Acesse sempre pelo caminho seguro",
+      "quando": "descrição"
+    },
+    {
+      "text": "Fechando o papo do bar: a blockchain registra tudo com transparência, contratos inteligentes automatizam acordos e suas 12 palavras garantem posse real.",
+      "layout": "step-list",
+      "title": "Resumo da nossa conversa",
+      "steps": [
+        "Blockchain é registro auditável",
+        "Contratos inteligentes cumprem regras",
+        "12 palavras garantem posse real"
+      ]
+    },
+    {
+      "text": "Agora sim a explicação está completa. Se você conhece alguma advogada ou amigo que quer entender finanças e direito digital sem enrolação, manda esse vídeo no WhatsApp agora. Clica no próximo vídeo da tela para ver como começar com pouco dinheiro e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "Mande para quem *precisa* ver",
+      "badge": "Compartilhe"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 628,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Bitcoin, contratos inteligentes e direito digital explicados do zero",
+    "descricao": "Uma amiga advogada me pediu para explicar tudo sobre finanças e Bitcoin depois de uma conversa de bar. Esse vídeo responde tudo sem palavras difíceis.\nNeste vídeo: como funciona o dinheiro digital na blockchain, o que são contratos inteligentes na prática e como a posse privada protege o patrimônio contra bloqueios.\n\nLinks oficiais mencionados no vídeo:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do Real Soberano no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para aprender sobre dinheiro e tecnologia de forma simples.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #ContratosInteligentes #DireitoDigital #EducaçãoFinanceira #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Direito e *Bitcoin* na prática",
+  "avancado": false,
+  "id": "job_1796547997501",
+  "created_at": "2026-12-06T09:06:37.501Z"
+}
