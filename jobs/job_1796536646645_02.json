@@ -1,0 +1,101 @@
+{
+  "title": "O motor invisível do Bitcoin",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você não precisa ser mecânico para dirigir um carro, mas deveria conhecer o motor do Bitcoin",
+      "layout": "hook-title",
+      "title": "Você conhece o *motor*?",
+      "badge": "Aula 05 • O Motor"
+    },
+    {
+      "text": "Quando você envia um Bitcoin, está apenas dirigindo o carro pela estrada da internet",
+      "layout": "ilustracao",
+      "title": "A moeda que você *dirige*",
+      "prop": "carro",
+      "action": "pulsar",
+      "prop2": "bitcoin",
+      "action2": "girar",
+      "quando": "carro"
+    },
+    {
+      "text": "Debaixo do capô existem quatro peças trabalhando juntas, começando pela rede que liga computadores sem chefes, a criptografia que tranca os cofres, a mineração que dá energia ao sistema e a blockchain que grava toda a viagem",
+      "layout": "processo",
+      "title": "Abrindo o capô",
+      "base": "corrente",
+      "etapas": [
+        {
+          "quando": "rede que liga",
+          "faz": "rotulo",
+          "texto": "1. Rede P2P"
+        },
+        {
+          "quando": "criptografia",
+          "faz": "titulo",
+          "texto": "2. Cofres matemáticos"
+        },
+        {
+          "quando": "mineração",
+          "faz": "moedas"
+        },
+        {
+          "quando": "energia ao sistema",
+          "faz": "rotulo",
+          "texto": "3. Prova de trabalho",
+          "lado": "direita"
+        },
+        {
+          "quando": "blockchain",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Sem essas quatro engrenagens girando em sincronia, a moeda simplesmente não sairia do lugar",
+      "layout": "step-list",
+      "title": "As quatro *engrenagens*",
+      "steps": [
+        "Conectar pessoas direto sem banco",
+        "Proteger saldos com senha matemática",
+        "Gastar energia pra validar tudo",
+        "Registrar blocos que ninguém apaga"
+      ]
+    },
+    {
+      "text": "Qual peça do *motor* grava todas as transações para sempre?\n\nAcertou quem lembrou da blockchain",
+      "layout": "quiz",
+      "title": "Qual peça do *motor* grava todas as transações para sempre?",
+      "options": [
+        "O painel do carro",
+        "A blockchain",
+        "A chave de fenda"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Salva esse vídeo porque agora você já sabe o que existe debaixo do capô",
+      "layout": "hook-title",
+      "title": "Você conhece o *motor*",
+      "subtitle": "Episódio 5 • A engenharia do Bitcoin"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8245,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "youtube": {
+    "titulo": "O Bitcoin é só o carro entenda o motor #Bitcoin #Blockchain #Shorts",
+    "descricao": "Você não precisa ser mecânico para dirigir, mas precisa conhecer o motor por trás do Bitcoin.\nEntenda as quatro tecnologias que fazem o dinheiro digital funcionar sem bancos.\n\nSiga o canal para dominar o mundo cripto desde o zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Blockchain #Shorts #Criptomoedas #Tecnologia"
+  },
+  "format": "9:16",
+  "avancado": false,
+  "id": "job_1796536646645_02",
+  "created_at": "2026-12-06T05:57:26.645Z"
+}

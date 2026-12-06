@@ -1,0 +1,102 @@
+{
+  "title": "Como o dinheiro viaja pelo celular",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Quando você faz um Pix, alguma nota de papel voa pelo ar até o celular do outro?",
+      "layout": "hook-title",
+      "title": "O dinheiro *voa* pelo ar?",
+      "badge": "Aula 03 • O Digital"
+    },
+    {
+      "text": "A maior parte do dinheiro do mundo nem existe em papel e mora só como números num computador",
+      "layout": "ilustracao",
+      "title": "Só números na *tela*",
+      "prop": "celular",
+      "action": "pagar",
+      "quando": "números"
+    },
+    {
+      "text": "Pensa no banco como o dono de um caderno gigante onde ele anota quanto cada pessoa tem, e quando você paga um café, ele só risca cem reais da sua linha e escreve cem na linha da padaria",
+      "layout": "processo",
+      "title": "O caderno do banco",
+      "base": "banco",
+      "etapas": [
+        {
+          "quando": "caderno gigante",
+          "faz": "rotulo",
+          "texto": "Caderno de saldos"
+        },
+        {
+          "quando": "paga um café",
+          "faz": "adicionar",
+          "texto": "Você → Padaria",
+          "objeto": "celular"
+        },
+        {
+          "quando": "risca cem reais",
+          "faz": "descer",
+          "texto": "- R$ 100"
+        },
+        {
+          "quando": "linha da padaria",
+          "faz": "subir",
+          "texto": "+ R$ 100"
+        },
+        {
+          "quando": "padaria",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Isso é super prático, mas significa que você sempre precisa pedir permissão pro dono do caderno mexer no seu saldo",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "A facilidade",
+        "title": "Você paga tudo em segundos sem andar com papel"
+      },
+      "right": {
+        "label": "O detalhe",
+        "title": "O banco é o único dono desse caderno"
+      }
+    },
+    {
+      "text": "Quem controla as anotações do seu dinheiro digital hoje?\n\nAcertou quem respondeu que é o banco",
+      "layout": "quiz",
+      "title": "Quem controla as *anotações* do seu dinheiro digital hoje?",
+      "options": [
+        "Só você",
+        "O banco",
+        "Ninguém"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Salva esse vídeo porque no próximo episódio a gente finalmente conhece o Bitcoin!",
+      "layout": "hook-title",
+      "title": "E se o caderno não tivesse *dono*?",
+      "subtitle": "Episódio 3 de 3 • Próximo: Bitcoin"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 5451,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "youtube": {
+    "titulo": "Como o dinheiro viaja pelo celular #Bitcoin #EducaçãoFinanceira #Criptomoedas",
+    "descricao": "Quando você faz um Pix, alguma nota de papel voa pelo ar até o celular do outro?\nA maior parte do dinheiro do mundo nem existe em papel e mora só como números num computador Pensa no banco como o dono de um caderno gigante onde ele anota quanto cada pessoa tem, e quando você paga um café, ele só risca cem reais da sua linha e escreve cem…\n\nSiga @guruinvestidorbrasil para aprender mais sobre cripto sem enrolação.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #EducaçãoFinanceira #Criptomoedas #Shorts #GuruInvestidor"
+  },
+  "format": "9:16",
+  "avancado": false,
+  "id": "job_1796536646645_01",
+  "created_at": "2026-12-06T05:57:26.645Z"
+}
