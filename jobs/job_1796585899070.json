@@ -1,0 +1,356 @@
+{
+  "title": "Como deixar seu Bitcoin de herança para a família (sem burocracia)",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Se você faltar amanhã, sua família sabe como resgatar o Bitcoin que você guardou com tanto esforço? Hoje você vai aprender a proteger quem você ama.",
+      "layout": "hook-title",
+      "title": "Sua *família* resgata?",
+      "badge": "Proteção familiar"
+    },
+    {
+      "text": "Você trabalha duro, economiza e aprende a guardar seu dinheiro longe de bloqueios. Mas se todo esse esforço ficar trancado só na sua cabeça, ninguém acessa depois.",
+      "layout": "ilustracao",
+      "title": "Não deixe seu *esforço* trancado",
+      "prop": "coracao",
+      "action": "pulsar",
+      "prop2": "cofre",
+      "action2": "trancar",
+      "label": "Segurança sem plano vira bloqueio",
+      "quando": "esforço"
+    },
+    {
+      "text": "Até o fim deste vídeo você vai dominar três pontos: o perigo do cofre mudo, o erro que entrega tudo antes da hora e o envelope da família.",
+      "layout": "step-list",
+      "title": "O plano de hoje",
+      "steps": [
+        "O perigo do cofre mudo",
+        "O erro que entrega tudo",
+        "O envelope da família"
+      ]
+    },
+    {
+      "text": "Quem acompanha processos de família sabe que deixar bens no banco gera inventário demorado e caro. Mas no Bitcoin sem aviso, o saldo fica perdido para sempre.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Banco tradicional",
+        "title": "Inventário caro, lento e burocrático"
+      },
+      "right": {
+        "label": "Carteira sem aviso",
+        "title": "Dinheiro perdido para sempre na rede"
+      },
+      "capitulo": "O perigo do cofre mudo"
+    },
+    {
+      "text": "Na sua carteira própria, as 12 palavras secretas são a única chave matemática que abre o cofre. Não existe gerente, telefone de suporte nem botão para recuperar senha esquecida.",
+      "layout": "processo",
+      "title": "A chave insubstituível",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "12 palavras",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "chave",
+          "faz": "rotulo",
+          "texto": "Acesso único"
+        },
+        {
+          "quando": "gerente",
+          "faz": "riscar"
+        },
+        {
+          "quando": "esquecida",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Se você guardar suas palavras tão escondidas que nem sua esposa, seu marido ou seus filhos encontrem, a perda para a sua família é de 100%.",
+      "layout": "big-stat",
+      "value": 100,
+      "suffix": "%",
+      "label": "de *perda* se ninguém achar a chave"
+    },
+    {
+      "text": "No meio de uma emergência médica ou perda na família, ninguém tem cabeça para estudar tecnologia do zero. Quem fica precisa de clareza e um caminho pronto.",
+      "layout": "ilustracao",
+      "title": "Quem fica *precisa* de clareza",
+      "prop": "pessoas",
+      "action": "tremer",
+      "label": "Na emergência ninguém estuda tecnologia",
+      "quando": "clareza"
+    },
+    {
+      "text": "Sem um plano escrito, o excesso de segredo vira bloqueio contra a própria família. Mas tem um detalhe que quase ninguém percebe na hora de anotar essas palavras.",
+      "layout": "svg-diagram",
+      "title": "O que acontece sem plano",
+      "nodes": [
+        "Segredo total",
+        "Emergência surge",
+        "Patrimônio sumiu"
+      ]
+    },
+    {
+      "text": "Para tentar ajudar a família, muita gente tira foto das 12 palavras ou manda no WhatsApp de alguém de confiança. Isso deixa seu cofre exposto no celular.",
+      "layout": "ilustracao",
+      "title": "Nunca mande no *celular*",
+      "prop": "peixe",
+      "action": "tremer",
+      "prop2": "celular",
+      "action2": "notificar",
+      "label": "Foto ou mensagem facilita o roubo",
+      "quando": "celular",
+      "capitulo": "O erro que entrega tudo"
+    },
+    {
+      "text": "Outro erro comum é deixar um papel solto na gaveta dizendo quanto dinheiro tem ali e como sacar. Qualquer pessoa que achar aquele papel limpa sua conta.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Jeito arriscado",
+        "title": "Papel escrito com saldo e instruções"
+      },
+      "right": {
+        "label": "Jeito inteligente",
+        "title": "Informação separada em duas partes"
+      }
+    },
+    {
+      "text": "A solução usada por quem entende de segurança é simples: enquanto você está vivo, ninguém precisa ter acesso ao cofre inteiro sozinho. Você separa a chave do mapa de instruções.",
+      "layout": "processo",
+      "title": "A divisão segura",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "vivo",
+          "faz": "rotulo",
+          "texto": "Proteção em vida"
+        },
+        {
+          "quando": "sozinho",
+          "faz": "riscar"
+        },
+        {
+          "quando": "separa",
+          "faz": "adicionar",
+          "texto": "Duas partes",
+          "objeto": "chave"
+        },
+        {
+          "quando": "instruções",
+          "faz": "acao",
+          "nome": "trancar"
+        }
+      ]
+    },
+    {
+      "text": "Pense nisso como duas chaves de um cofre antigo: uma peça sem a outra não abre nada. E o mais curioso vem agora: como montar isso em casa?",
+      "layout": "ilustracao",
+      "title": "Segurança em *vida* e depois",
+      "prop": "escudo-ok",
+      "action": "brilhar",
+      "label": "Uma peça sem a outra não abre nada",
+      "quando": "peça"
+    },
+    {
+      "text": "Pensa aí por dois segundos: se você deixar apenas uma folha com 12 palavras em inglês na gaveta, sua mãe ou seu filho vão saber o que fazer?",
+      "layout": "quiz",
+      "title": "O que sua *família* precisa encontrar?",
+      "options": [
+        "Só 12 palavras soltas",
+        "Um guia simples em português",
+        "Senha do seu celular"
+      ],
+      "answer": 1,
+      "capitulo": "O envelope da família"
+    },
+    {
+      "text": "Se você pensou no guia simples em português, acertou. Uma folha com palavras soltas não diz qual aplicativo baixar nem como transformar aquilo em dinheiro na conta.",
+      "layout": "ilustracao",
+      "title": "Escreva um *mapa* em português",
+      "prop": "documento",
+      "action": "assinar",
+      "label": "Linguagem simples para qualquer pessoa",
+      "quando": "folha"
+    },
+    {
+      "text": "Na folha de instruções, escreva três passos curtos: primeiro, qual carteira instalar no celular; segundo, como digitar as palavras secretas; terceiro, como enviar para a corretora e sacar no Pix.",
+      "layout": "processo",
+      "title": "Os 3 passos da folha",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "folha",
+          "faz": "rotulo",
+          "texto": "Guia em 3 passos"
+        },
+        {
+          "quando": "instalar",
+          "faz": "enviar"
+        },
+        {
+          "quando": "palavras",
+          "faz": "minerar"
+        },
+        {
+          "quando": "Pix",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "Você guarda o papel com as 12 palavras num lugar seguro da sua casa, e deixa a folha de instruções em outro canto ou com alguém de confiança.",
+      "layout": "ilustracao",
+      "title": "Guarde em *dois* lugares",
+      "prop": "casa",
+      "action": "construir",
+      "prop2": "cadeado",
+      "action2": "trancar",
+      "label": "Uma parte em casa e outra com confiança",
+      "quando": "casa"
+    },
+    {
+      "text": "Assim, se acontecer qualquer imprevisto com você, a família junta as duas partes, segue o roteiro escrito e resgata cada centavo sem depender de advogado ou juiz.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Sem protocolo",
+        "title": "Pânico, dúvida e risco de perder tudo"
+      },
+      "right": {
+        "label": "Com o envelope",
+        "title": "Passo a passo claro para resgatar"
+      }
+    },
+    {
+      "text": "Em poucos minutos, quem você ama recupera o patrimônio que você construiu durante anos. E existe um jeito ainda mais simples de deixar uma parte pronta para uso.",
+      "layout": "svg-diagram",
+      "title": "Como o resgate acontece",
+      "nodes": [
+        "Junta as partes",
+        "Abre a carteira",
+        "Saca no Pix"
+      ]
+    },
+    {
+      "text": "Se você quer deixar uma reserva de emergência que não oscila como o Bitcoin, pode usar o Real Soberano na rede Polygon, onde cada unidade vale exatamente 1 real.",
+      "layout": "processo",
+      "title": "Reserva estável em real",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "emergência",
+          "faz": "rotulo",
+          "texto": "Sem oscilação"
+        },
+        {
+          "quando": "Polygon",
+          "faz": "enviar"
+        },
+        {
+          "quando": "1 real",
+          "faz": "consenso"
+        },
+        {
+          "quando": "unidade",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "Facilitando o resgate na prática"
+    },
+    {
+      "text": "Como 1 unidade do Real Soberano vale sempre 1 real com lastro público e taxas de centavos, sua família não corre o risco de precisar sacar bem numa queda.",
+      "layout": "big-stat",
+      "value": 1,
+      "prefix": "R$ ",
+      "label": "paridade *fixa* do Real Soberano"
+    },
+    {
+      "text": "Outra dica de ouro: faça um treino ainda em vida com seu cônjuge ou filho usando 20 reais, mostrando na prática como funciona o aplicativo e o saque.",
+      "layout": "ilustracao",
+      "title": "Faça um *treino* ainda em vida",
+      "prop": "pessoa",
+      "action": "acenar",
+      "prop2": "cartao",
+      "action2": "brilhar",
+      "label": "Ensine alguém de confiança com 20 reais",
+      "quando": "treino"
+    },
+    {
+      "text": "Quando você testa o processo junto com quem ama, o medo da tecnologia desaparece e vira tranquilidade para toda a casa.",
+      "layout": "ranking",
+      "title": "Prioridades do protocolo familiar",
+      "items": [
+        {
+          "label": "Anotar 12 palavras no papel",
+          "value": 100
+        },
+        {
+          "label": "Escrever guia simples em português",
+          "value": 85
+        },
+        {
+          "label": "Fazer um treino prático em vida",
+          "value": 70
+        }
+      ],
+      "suffix": "%"
+    },
+    {
+      "text": "Os links oficiais da Binance, da Bipa e do código aberto do Real Soberano no GitHub estão organizados na descrição para você montar sua estrutura segura.",
+      "layout": "ilustracao",
+      "title": "Links *oficiais* na descrição",
+      "prop": "selo",
+      "action": "brilhar",
+      "label": "Corretora, conta do dia a dia e código aberto",
+      "quando": "descrição"
+    },
+    {
+      "text": "Para gravar hoje: primeiro, não leve suas senhas em segredo absoluto. Segundo, separe a chave de 12 palavras do mapa de instruções. Terceiro, treine o resgate em vida.",
+      "layout": "step-list",
+      "title": "As 3 regras da herança",
+      "steps": [
+        "Nunca guarde segredo absoluto",
+        "Separe chave e instruções",
+        "Treine o resgate em vida"
+      ],
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Construir patrimônio é bom, mas garantir que ele chegue intacto nas mãos da sua família é sabedoria de verdade. Manda esse vídeo para quem divide a vida com você.",
+      "layout": "hook-title",
+      "title": "Proteja quem *você* ama",
+      "badge": "Compartilhe"
+    },
+    {
+      "text": "No próximo vídeo vamos abrir os números reais da aposentadoria no Brasil e mostrar como montar a sua própria reserva soberana. Clica na tela e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "A farsa da *aposentadoria*",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 1328,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Como deixar seu Bitcoin de herança para a família (sem burocracia)",
+    "descricao": "Se você faltar amanhã, sua família sabe como resgatar o Bitcoin que você guardou com tanto esforço?\nVocê trabalha duro, economiza e aprende a guardar seu dinheiro longe de bloqueios. Até o fim deste vídeo você vai dominar três pontos: o perigo do cofre mudo, o erro que entrega tudo antes da hora e o envelope da família. Quem acompanha processos de família…\n\nOs capítulos (com os minutos de cada parte) entram aqui sozinhos depois que o vídeo fica pronto.\nInscreva-se em @guruinvestidorbrasil para aprender mais sobre cripto sem enrolação.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #EducaçãoFinanceira #Criptomoedas #GuruInvestidor #Investimentos"
+  },
+  "format": "16:9",
+  "thumb_text": "Sua *família* resgata?",
+  "avancado": false,
+  "id": "job_1796585899070",
+  "created_at": "2026-12-06T19:38:19.070Z"
+}
