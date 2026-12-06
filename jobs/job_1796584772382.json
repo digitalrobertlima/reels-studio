@@ -1,0 +1,369 @@
+{
+  "title": "Comprei 50 reais de Bitcoin: a Receita Federal vai me cobrar?",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Comprou 50 reais de Bitcoin e ficou com medo da Receita Federal cobrar imposto de você? Fica tranquilo que hoje eu te explico tudo sem enrolação.",
+      "layout": "hook-title",
+      "title": "*R$50* paga imposto?",
+      "badge": "Sem medo"
+    },
+    {
+      "text": "Esse medo trava muita gente que trabalha duro e quer começar pequeno, principalmente agora que o Bitcoin caiu {{bitcoin:var1a_abs|48,6}}% em um ano e está custando cerca de {{bitcoin:preco_brl|262.728}} reais.",
+      "layout": "ilustracao",
+      "title": "Não trave por *medo* bobo",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Entenda as regras reais antes de agir",
+      "quando": "medo"
+    },
+    {
+      "text": "Até o fim deste vídeo você vai saber três coisas: quando você não paga nada, a regra dos 35 mil reais e o papel das corretoras.",
+      "layout": "step-list",
+      "title": "O que você vai aprender",
+      "steps": [
+        "Quando você não paga nada",
+        "A regra dos 35 mil reais",
+        "Corretora versus carteira própria"
+      ]
+    },
+    {
+      "text": "Vamos direto à resposta do título: apenas comprar e guardar 50 reais de Bitcoin não gera nenhum imposto para você pagar. A Receita só cobra quando existe lucro na venda.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito comum",
+        "title": "Comprou qualquer valor, já paga imposto"
+      },
+      "right": {
+        "label": "Fato real",
+        "title": "Comprar e guardar não gera cobrança"
+      },
+      "capitulo": "Comprar 50 reais gera imposto?"
+    },
+    {
+      "text": "Na declaração anual do Imposto de Renda, você só precisa informar se tiver comprado 5 mil reais ou mais em uma mesma moeda até o fim do ano. Quem comprou 50 reais e não tem lucro tributável fica totalmente isento.",
+      "layout": "processo",
+      "title": "O piso para declarar",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "comprar",
+          "faz": "rotulo",
+          "texto": "Piso de 5 mil reais"
+        },
+        {
+          "quando": "5 mil",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "lucro",
+          "faz": "riscar"
+        },
+        {
+          "quando": "isento",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Ou seja, o limite anual que obriga a informar a posse na ficha de bens é a partir de 5 mil reais pagos na compra daquela moeda.",
+      "layout": "big-stat",
+      "value": 5,
+      "prefix": "R$ ",
+      "suffix": " mil",
+      "label": "piso anual para *declarar* a posse"
+    },
+    {
+      "text": "Resumindo: comprar e guardar pouco dinheiro não traz dor de cabeça. Mas tem um detalhe que quase ninguém percebe quando resolve vender ou trocar moedas.",
+      "layout": "ilustracao",
+      "title": "Atenção na *hora* de vender",
+      "prop": "lupa",
+      "action": "pulsar",
+      "label": "O imposto só olha a saída com lucro",
+      "quando": "detalhe"
+    },
+    {
+      "text": "Quando você vende ou troca criptomoedas com lucro, existe uma faixa de isenção muito importante: até 35 mil reais vendidos dentro do mesmo mês não pagam imposto.",
+      "layout": "big-stat",
+      "value": 35,
+      "prefix": "R$ ",
+      "suffix": " mil",
+      "label": "limite mensal de *isenção* nas vendas",
+      "capitulo": "A regra dos 35 mil reais"
+    },
+    {
+      "text": "Atenção porque a Receita olha a soma de todas as suas vendas no mês, somando corretoras e carteira própria. Se passar de 35 mil reais e houver lucro, o imposto começa em 15%. Ficou abaixo disso, você não paga nada.",
+      "layout": "processo",
+      "title": "Como funciona o mês",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "soma",
+          "faz": "enviar"
+        },
+        {
+          "quando": "35 mil",
+          "faz": "rotulo",
+          "texto": "Teto mensal isento"
+        },
+        {
+          "quando": "15%",
+          "faz": "minerar"
+        },
+        {
+          "quando": "abaixo",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "E muita gente esquece de um ponto: trocar Bitcoin direto por outra criptomoeda também conta como venda nessa soma mensal. Vale sempre anotar cada movimento.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "O que muita gente acha",
+        "title": "Só sacar em reais conta como venda"
+      },
+      "right": {
+        "label": "Como a regra funciona",
+        "title": "Trocar uma moeda por outra também soma"
+      }
+    },
+    {
+      "text": "Além disso, só existe imposto quando há lucro real. Como o Bitcoin caiu {{bitcoin:var30d_abs|39,1}}% nos últimos trinta dias, vender na queda não gera ganho nenhum para tributar.",
+      "layout": "ilustracao",
+      "title": "Sem *lucro*, sem imposto",
+      "prop": "queda",
+      "action": "pulsar",
+      "label": "Quem vende abaixo do que pagou não lucrou",
+      "quando": "queda"
+    },
+    {
+      "text": "Já sobre aquelas moedas digitais ligadas ao dólar, a Receita esclareceu em novembro que comprar ou trocar lá fora, por si só, não gera imposto de câmbio.",
+      "layout": "ilustracao",
+      "title": "Moeda de *dólar* e IOF",
+      "prop": "dolar",
+      "action": "girar",
+      "label": "Esclarecimento recente da Receita Federal",
+      "quando": "dólar"
+    },
+    {
+      "text": "Portanto, vender dentro do limite mensal mantém seu ganho livre de imposto. E o mais curioso vem agora: como a Receita fica sabendo do que você faz?",
+      "layout": "svg-diagram",
+      "title": "Quando o imposto aparece",
+      "nodes": [
+        "Venda no mês",
+        "Passou de 35 mil",
+        "Teve lucro real"
+      ]
+    },
+    {
+      "text": "Quando você usa uma corretora brasileira autorizada, como a Bipa, a própria empresa envia o resumo das suas operações para a Receita de jeito automático. Você não precisa preencher declaração mensal nenhuma por causa disso.",
+      "layout": "processo",
+      "title": "Reporte automático",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "brasileira",
+          "faz": "rotulo",
+          "texto": "Empresa nacional"
+        },
+        {
+          "quando": "envia",
+          "faz": "enviar"
+        },
+        {
+          "quando": "automático",
+          "faz": "consenso"
+        },
+        {
+          "quando": "nenhuma",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "Como a Receita acompanha tudo"
+    },
+    {
+      "text": "A regra mudou em julho com o novo sistema chamado DeCripto. Se você movimentar mais de 35 mil reais no mês fora do país ou na carteira própria, aí sim precisa informar.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Corretora no Brasil",
+        "title": "Ela mesma envia os dados para você"
+      },
+      "right": {
+        "label": "Fora do Brasil ou carteira",
+        "title": "Você informa só se passar de 35 mil"
+      }
+    },
+    {
+      "text": "Pensa aí por dois segundos: se você movimentou 200 reais no mês usando uma corretora nacional, precisa mandar declaração mensal para a Receita?",
+      "layout": "quiz",
+      "title": "Movimentou *R$ 200* no mês. Declara?",
+      "options": [
+        "Sim, todo mês sem falta",
+        "Não precisa declarar",
+        "Só se pagar multa"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Se você respondeu que não precisa, acertou em cheio. Além de estar bem abaixo do limite de 35 mil reais, a corretora nacional já informa tudo.",
+      "layout": "ilustracao",
+      "title": "Acertou em *cheio*!",
+      "prop": "escudo-ok",
+      "action": "brilhar",
+      "label": "Valores pequenos não geram burocracia mensal",
+      "quando": "corretora"
+    },
+    {
+      "text": "Já quando você manda seus bitcoins para a sua própria carteira digital protegida por 12 palavras, não existe gerente no meio. Você ganha liberdade total e também assume a responsabilidade de anotar suas compras.",
+      "layout": "processo",
+      "title": "Liberdade com registro",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "carteira",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "12 palavras",
+          "faz": "rotulo",
+          "texto": "Posse sem gerente"
+        },
+        {
+          "quando": "gerente",
+          "faz": "riscar"
+        },
+        {
+          "quando": "responsabilidade",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "O segredo para nunca ter problema com o leão é simples: anote num caderno ou planilha quanto você pagou em cada compra aos poucos.",
+      "layout": "ilustracao",
+      "title": "Anote quanto *você* pagou",
+      "prop": "livro",
+      "action": "pulsar",
+      "prop2": "calculadora",
+      "action2": "brilhar",
+      "label": "Controle simples evita dor de cabeça futura",
+      "quando": "caderno",
+      "capitulo": "Como se organizar sem medo"
+    },
+    {
+      "text": "Quando o Bitcoin voltar a subir lá na frente, ter anotado o preço que você pagou prova quanto realmente foi lucro e protege seu bolso.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Sem anotar nada",
+        "title": "Não sabe quanto pagou nem quanto lucrou"
+      },
+      "right": {
+        "label": "Com registro simples",
+        "title": "Sabe exatamente o custo de cada compra"
+      }
+    },
+    {
+      "text": "Você pode usar a Bipa para o dia a dia, a Binance para compras automáticas baratas e guardar sua reserva na carteira própria ou no Real Soberano na rede Polygon, tudo bem organizado.",
+      "layout": "processo",
+      "title": "Sua rotina completa",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "Bipa",
+          "faz": "rotulo",
+          "texto": "Uso e controle claro"
+        },
+        {
+          "quando": "Binance",
+          "faz": "enviar"
+        },
+        {
+          "quando": "Polygon",
+          "faz": "consenso"
+        },
+        {
+          "quando": "organizado",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Para dormir tranquilo sem medo de errar com a Receita, siga esta ordem de cuidado no seu dia a dia.",
+      "layout": "ranking",
+      "title": "Ordem de tranquilidade",
+      "items": [
+        {
+          "label": "Anotar data e valor pago nas compras",
+          "value": 100
+        },
+        {
+          "label": "Respeitar o teto de 35 mil nas vendas",
+          "value": 80
+        },
+        {
+          "label": "Guardar 12 palavras no papel",
+          "value": 60
+        }
+      ],
+      "suffix": "%"
+    },
+    {
+      "text": "Todos os links oficiais da Binance, da Bipa e do código aberto do Real Soberano no GitHub estão na descrição aqui embaixo.",
+      "layout": "ilustracao",
+      "title": "Links *oficiais* na descrição",
+      "prop": "selo",
+      "action": "brilhar",
+      "label": "Comece pequeno pelo caminho seguro",
+      "quando": "descrição"
+    },
+    {
+      "text": "Para fechar com calma: comprar 50 reais não gera imposto, vendas até 35 mil reais no mês são isentas e anotar suas compras evita qualquer susto.",
+      "layout": "step-list",
+      "title": "As 3 verdades de hoje",
+      "steps": [
+        "Comprar 50 reais não gera imposto",
+        "Vendas até 35 mil no mês são isentas",
+        "Anote o valor pago em cada compra"
+      ],
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Se esse vídeo tirou o seu medo de começar pequeno, clica no próximo vídeo da tela para aprender a proteger seu dinheiro de bloqueios e golpes.",
+      "layout": "hook-title",
+      "title": "Proteja seu *dinheiro* agora",
+      "badge": "Próximo vídeo"
+    },
+    {
+      "text": "Aproveita e já se inscreve no canal para continuar aprendendo sobre dinheiro e Bitcoin do jeito mais simples do Brasil.",
+      "layout": "hook-title",
+      "title": "Inscreva-se no *canal*",
+      "badge": "Continue aprendendo"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 1213,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Comprei R$ 50 de Bitcoin: a Receita Federal vai me cobrar por isso?",
+    "descricao": "Descubra a verdade sem enrolação sobre imposto, declaração e limites da Receita Federal para quem compra pouco Bitcoin.\nNeste vídeo: por que comprar e guardar R$ 50 não gera imposto, como funciona a isenção de R$ 35 mil por mês nas vendas e o papel das corretoras e da carteira própria.\n\nLinks oficiais mencionados no vídeo:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do Real Soberano no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para aprender sobre dinheiro e Bitcoin sem palavras difíceis.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #ReceitaFederal #ImpostoDeRenda #EducaçãoFinanceira #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Comprei *R$ 50*. E o Leão?",
+  "avancado": false,
+  "id": "job_1796584772382",
+  "created_at": "2026-12-06T19:19:32.382Z"
+}
