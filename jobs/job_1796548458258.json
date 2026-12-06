@@ -1,0 +1,383 @@
+{
+  "title": "O que é soberania afinal? Pix, barra de ouro e Bitcoin",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Qual é a diferença real entre ter dinheiro no Pix, guardar uma barra de ouro em casa e ter Bitcoin no celular? Hoje você vai entender o que é soberania de verdade.",
+      "layout": "hook-title",
+      "title": "Pix, *ouro* ou Bitcoin?",
+      "badge": "Entenda tudo"
+    },
+    {
+      "text": "Muita gente olha o saldo no celular e acha que aquele dinheiro é totalmente seu, mas na prática ele depende de autorização para se mexer.",
+      "layout": "ilustracao",
+      "title": "O saldo no *aplicativo* é seu?",
+      "prop": "celular",
+      "action": "tremer",
+      "prop2": "cadeado",
+      "action2": "trancar",
+      "label": "Depende de quem controla o sistema",
+      "quando": "celular"
+    },
+    {
+      "text": "Até o fim deste vídeo você vai dominar três ideias simples: o que é soberania, o risco invisível do Pix e por que o Bitcoin criou a soberania na internet.",
+      "layout": "step-list",
+      "title": "O que você vai dominar",
+      "steps": [
+        "O que é soberania afinal",
+        "Pix versus barra de ouro",
+        "Soberania na internet"
+      ]
+    },
+    {
+      "text": "Soberania significa ter posse real de algo sem precisar pedir permissão para ninguém. Quando você guarda um bem no seu próprio cofre e só você tem a chave, ninguém consegue bloquear o seu acesso.",
+      "layout": "processo",
+      "title": "Posse sem permissão",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "posse",
+          "faz": "rotulo",
+          "texto": "Posse direta"
+        },
+        {
+          "quando": "permissão",
+          "faz": "riscar"
+        },
+        {
+          "quando": "chave",
+          "faz": "adicionar",
+          "texto": "Chave só sua",
+          "objeto": "chave"
+        },
+        {
+          "quando": "acesso",
+          "faz": "acao",
+          "nome": "trancar"
+        }
+      ],
+      "capitulo": "O que é soberania afinal"
+    },
+    {
+      "text": "A diferença está toda em quem manda. Ou você tem a posse direta nas suas mãos, ou você tem apenas uma promessa de que alguém vai te entregar o dinheiro quando você pedir.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Dinheiro com permissão",
+        "title": "Depende de banco ou empresa aprovar"
+      },
+      "right": {
+        "label": "Soberania real",
+        "title": "Você usa a hora que quiser"
+      }
+    },
+    {
+      "text": "No mundo físico, uma barra de ouro na sua mão é o exemplo clássico de soberania. Ela não depende de internet, de senha nem de gerente para existir e ter valor.",
+      "layout": "ilustracao",
+      "title": "Ouro é *soberania* física",
+      "prop": "ouro",
+      "action": "brilhar",
+      "label": "Ninguém apaga uma barra de ouro",
+      "quando": "ouro"
+    },
+    {
+      "text": "Quando a soberania é verdadeira, você tem 100% de controle sobre o fruto do seu trabalho, sem intermediários no meio do caminho.",
+      "layout": "big-stat",
+      "value": 100,
+      "suffix": "%",
+      "label": "de *controle* sem pedir autorização"
+    },
+    {
+      "text": "Mas se o dinheiro físico dá esse controle, por que o Pix parece tão prático no dia a dia e onde mora a diferença?",
+      "layout": "svg-diagram",
+      "title": "Como funciona a autorização",
+      "nodes": [
+        "Você pede",
+        "Sistema aprova",
+        "Dinheiro sai"
+      ]
+    },
+    {
+      "text": "Quando você abre o aplicativo do banco para fazer um Pix, o dinheiro não está dentro do seu telefone. Ele é apenas um registro no computador central do banco, que pode travar o sistema ou congelar sua conta por ordem superior.",
+      "layout": "processo",
+      "title": "O computador central",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "Pix",
+          "faz": "enviar"
+        },
+        {
+          "quando": "computador",
+          "faz": "rotulo",
+          "texto": "Controle central"
+        },
+        {
+          "quando": "congelar",
+          "faz": "desconectar"
+        },
+        {
+          "quando": "travar",
+          "faz": "riscar"
+        }
+      ],
+      "capitulo": "O Pix na conta é mesmo seu?"
+    },
+    {
+      "text": "O Pix é maravilhoso para pagar o pão ou receber um cliente na hora, mas ele funciona como um vale do banco, não como posse direta.",
+      "layout": "ilustracao",
+      "title": "Pix é *conveniência*, não posse",
+      "prop": "pix",
+      "action": "pulsar",
+      "prop2": "banco",
+      "action2": "tremer",
+      "label": "Excelente para o troco do dia",
+      "quando": "Pix"
+    },
+    {
+      "text": "Muita gente imagina que existe uma gaveta com o seu nome dentro do banco guardando suas notas. Na verdade, o banco usa esse dinheiro e anota quanto te deve.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito comum",
+        "title": "Meu dinheiro fica guardado num cofre meu"
+      },
+      "right": {
+        "label": "Fato real",
+        "title": "O banco apenas anota uma dívida com você"
+      }
+    },
+    {
+      "text": "Além disso, mesmo com a conta destravada, o governo pode imprimir mais dinheiro e fazer o seu saldo parado comprar menos no mercado.",
+      "layout": "ilustracao",
+      "title": "O dinheiro parado *perde* força",
+      "prop": "impressora",
+      "action": "imprimir",
+      "label": "Mais notas na rua diminuem o valor",
+      "quando": "imprimir"
+    },
+    {
+      "text": "Ou seja, o Pix ganha na velocidade, mas perde na autonomia. E o mais curioso vem agora: o que acontece quando colocamos a barra de ouro frente a frente com o Bitcoin?",
+      "layout": "svg-diagram",
+      "title": "O limite do dinheiro bancário",
+      "nodes": [
+        "Saldo no app",
+        "Depende de sistema",
+        "Sujeito a bloqueio"
+      ]
+    },
+    {
+      "text": "A barra de ouro dá soberania física, mas é pesada, difícil de dividir para comprar um café e chama atenção se você precisar viajar com ela.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Barra de ouro",
+        "title": "Soberania física, mas pesada e difícil de dividir"
+      },
+      "right": {
+        "label": "Bitcoin digital",
+        "title": "Soberania leve, divisível e sem fronteiras"
+      },
+      "capitulo": "Barra de ouro versus Bitcoin"
+    },
+    {
+      "text": "Uma barra de ouro protege seu patrimônio contra a impressão de dinheiro, mas pesa na mochila, exige cofre físico e não passa pela internet se você precisar pagar alguém longe.",
+      "layout": "processo",
+      "title": "O peso da distância",
+      "base": "balanca",
+      "etapas": [
+        {
+          "quando": "ouro",
+          "faz": "rotulo",
+          "texto": "Reserva pesada"
+        },
+        {
+          "quando": "pesa",
+          "faz": "descer",
+          "texto": "Difícil transportar"
+        },
+        {
+          "quando": "internet",
+          "faz": "riscar"
+        },
+        {
+          "quando": "longe",
+          "faz": "encolher"
+        }
+      ]
+    },
+    {
+      "text": "Pensa comigo por dois segundos: se você precisasse mudar de cidade ou país levando suas economias sem pedir favor a nenhum banco, o que caberia dentro de 12 palavras na memória?",
+      "layout": "quiz",
+      "title": "O que cabe em *12 palavras*?",
+      "options": [
+        "Uma barra de ouro",
+        "Sua carteira de Bitcoin",
+        "Um extrato bancário"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Com o Bitcoin, você carrega toda a sua reserva de valor dentro da cabeça ou anotada num papel, atravessando qualquer fronteira sem pedir autorização.",
+      "layout": "ilustracao",
+      "title": "Soberania que *cabe* na memória",
+      "prop": "cerebro",
+      "action": "brilhar",
+      "prop2": "chave",
+      "action2": "girar",
+      "label": "Sem peso, sem cofre pesado e sem fronteiras",
+      "quando": "cabeça"
+    },
+    {
+      "text": "Assim como o ouro é raro na natureza, o Bitcoin tem limite máximo de 21 milhões de unidades, garantindo escassez digital no mundo inteiro.",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " milhões",
+      "label": "*limite* fixo que garante escassez digital"
+    },
+    {
+      "text": "Mas aí vem a pergunta final: como a internet garante que ninguém copie ou roube esse ouro digital se não existe um banco vigiando tudo?",
+      "layout": "ilustracao",
+      "title": "Como a *rede* protege você?",
+      "prop": "globo",
+      "action": "girar",
+      "label": "Segurança feita por matemática",
+      "quando": "internet"
+    },
+    {
+      "text": "Na internet, a sua soberania mora na sua chave privada. Ela gera o seu endereço público para receber valores, mas ninguém faz o caminho de volta para descobrir sua senha secreta.",
+      "layout": "processo",
+      "title": "A chave matemática",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "chave privada",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "endereço",
+          "faz": "rotulo",
+          "texto": "Público para receber"
+        },
+        {
+          "quando": "volta",
+          "faz": "riscar"
+        },
+        {
+          "quando": "secreta",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "Soberania na internet na prática"
+    },
+    {
+      "text": "Quando você envia Bitcoin ou usa um real digital estável como o BRLS na rede Polygon, milhares de computadores conferem a operação juntos, sem nenhum botão central para desligar o sistema.",
+      "layout": "processo",
+      "title": "Sem botão de desligar",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "envia",
+          "faz": "enviar"
+        },
+        {
+          "quando": "Polygon",
+          "faz": "rotulo",
+          "texto": "Rede aberta"
+        },
+        {
+          "quando": "conferem",
+          "faz": "consenso"
+        },
+        {
+          "quando": "desligar",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "text": "E aqui a soberania física e a digital se encontram: você anota suas 12 palavras num papel e guarda num lugar físico seguro dentro de casa.",
+      "layout": "ilustracao",
+      "title": "O físico *protege* o digital",
+      "prop": "documento",
+      "action": "assinar",
+      "prop2": "escudo",
+      "action2": "proteger",
+      "label": "Papel guardado com segurança em casa",
+      "quando": "papel"
+    },
+    {
+      "text": "Olha como fica claro o nível de autonomia que você tem em cada ferramenta quando coloca todas lado a lado.",
+      "layout": "ranking",
+      "title": "Nível de soberania na prática",
+      "items": [
+        {
+          "label": "Bitcoin e BRLS na carteira própria",
+          "value": 100
+        },
+        {
+          "label": "Barra de ouro guardada em casa",
+          "value": 80
+        },
+        {
+          "label": "Saldo em Pix no banco",
+          "value": 30
+        }
+      ],
+      "suffix": "%"
+    },
+    {
+      "text": "Você não precisa abandonar o Pix para ter liberdade. Usa o Pix para girar o dia a dia e usa a carteira própria para construir patrimônio soberano.",
+      "layout": "svg-diagram",
+      "title": "O equilíbrio inteligente",
+      "nodes": [
+        "Pix no dia a dia",
+        "Carteira na reserva",
+        "Liberdade total"
+      ]
+    },
+    {
+      "text": "Para gravar para sempre: soberania é ter posse sem pedir permissão, o Pix é agilidade bancária e o Bitcoin é ouro digital que você carrega com 12 palavras.",
+      "layout": "step-list",
+      "title": "As 3 chaves da soberania",
+      "steps": [
+        "Soberania é posse sem permissão",
+        "Pix é prático, mas depende de banco",
+        "Bitcoin é ouro leve e digital"
+      ],
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Todos os links oficiais da Binance, da Bipa e do código aberto do Real Soberano no GitHub estão aqui na descrição para você explorar com calma.",
+      "layout": "hook-title",
+      "title": "Explore com *segurança*",
+      "badge": "Links na descrição"
+    },
+    {
+      "text": "Se esse vídeo abriu a sua mente sobre dinheiro e liberdade, clica no próximo vídeo da tela para continuar aprendendo e já se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "Continue sua *jornada*",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 1001,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "O que é soberania? A diferença entre Pix, barra de ouro e Bitcoin",
+    "descricao": "Entenda de uma vez por todas o que significa ter soberania financeira no mundo físico e na internet.\nNeste vídeo: a diferença real entre ter saldo no Pix, guardar uma barra de ouro em casa e possuir Bitcoin ou Real Soberano (BRLS) na sua própria carteira.\n\nLinks oficiais mencionados no vídeo:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do Real Soberano no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para aprender sobre dinheiro e liberdade financeira sem palavras difíceis.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #SoberaniaFinanceira #Pix #Ouro #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Pix, *ouro* ou Bitcoin?",
+  "avancado": false,
+  "id": "job_1796548458258",
+  "created_at": "2026-12-06T09:14:18.258Z"
+}
