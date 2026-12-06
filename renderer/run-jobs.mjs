@@ -81,6 +81,7 @@ export function sanitizeJob(raw, fallbackId) {
     seed: Number.isFinite(Number(raw.seed)) ? Number(raw.seed) | 0 : 0,
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40),
+    _raster: ["gpu", "cpu", "cpu-sw"].includes(raw._raster) ? raw._raster : undefined, // só para testes
     created_at: raw.created_at || new Date().toISOString(),
     scenes,
   };

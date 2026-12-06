@@ -77,6 +77,7 @@ function audioGraph(totalS, hasMusic, sfxIdx) {
 export async function capture(opt) {
   const job = JSON.parse(readFileSync(opt.job, "utf8"));
   const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
+  const raster = String(job._raster || process.env.RS_RASTER || "cpu");
   const fps = Number(opt.fps || (job.quality === "fast" ? 24 : timeline.fps || 30));
   const format = opt.format === "png" ? "png" : "jpeg";
   const totalMs = timeline.total_ms;
@@ -123,8 +124,16 @@ export async function capture(opt) {
   const ffDone = new Promise((res, rej) => ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg saiu com código ${c}`)))));
   ff.stdin.on("error", () => {}); // erro real aparece no ffDone
 
+  // Modo de rasterização. "gpu" era o antigo: com SwiftShader, o Chromium às vezes reaproveitava ladrilhos (tiles) de
+  // textura velhos entre um screenshot e outro → pedaços de um elemento (o Guru) apareciam em outro lugar.
+  // "cpu": rasteriza no processador, sem raster parcial/assíncrono e roda todo o pipeline antes de desenhar.
+  const BASE_FLAGS = ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"];
+  const CPU = ["--disable-gpu-rasterization", "--disable-partial-raster", "--disable-checker-imaging", "--run-all-compositor-stages-before-draw", "--disable-threaded-animation", "--disable-zero-copy"];
+  const FLAG_SETS = { gpu: [], cpu: CPU, "cpu-sw": [...CPU, "--disable-gpu-compositing"] };
+  const mode = FLAG_SETS[raster] ? raster : "cpu";
+  console.log(`[capture] rasterização: ${mode}`);
   const browser = await chromium.launch({
-    args: ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"],
+    args: [...BASE_FLAGS, ...(FLAG_SETS[mode] || [])],
   });
   try {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: Q.dsf });

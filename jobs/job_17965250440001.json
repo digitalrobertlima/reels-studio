@@ -1,0 +1,73 @@
+{
+ "title": "Teste raster cpu",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+0%",
+ "pause_ms": 250,
+ "music": "auto",
+ "subtitles": true,
+ "handle": "@guruinvestidorbrasil",
+ "scenes": [
+  {
+   "text": "Pra onde vai a foto do seu netinho que você manda no WhatsApp?",
+   "layout": "hook-title",
+   "title": "Pra onde vai a *foto*?",
+   "badge": "Ato 1 - Vídeo 2",
+   "subtitle": "O caminho invisível do celular"
+  },
+  {
+   "text": "Quando você aperta enviar, a foto sai do seu aparelho igual uma carta saindo de casa. Ela passa rápido por fios escondidos na rua e chega num galpão de máquinas que entrega direto pro seu filho",
+   "layout": "processo",
+   "title": "A viagem da foto",
+   "base": "celular",
+   "etapas": [
+    {
+     "quando": "carta",
+     "faz": "rotulo",
+     "texto": "Sai como carta"
+    },
+    {
+     "quando": "fios escondidos",
+     "faz": "adicionar",
+     "texto": "Viaja pelos cabos",
+     "objeto": "rede"
+    },
+    {
+     "quando": "galpão de máquinas",
+     "faz": "trocar",
+     "objeto": "servidor"
+    },
+    {
+     "quando": "seu filho",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "text": "Então a internet fica flutuando no vento ou passa por cabos e máquinas de verdade? Por cabos e máquinas",
+   "layout": "quiz",
+   "title": "Onde a internet *passa*?",
+   "options": [
+    "Solta no vento",
+    "Cabos e máquinas",
+    "Dentro da TV"
+   ],
+   "answer": 1
+  },
+  {
+   "text": "A internet é só uma estrada que liga você a quem você ama. Manda no grupo da família",
+   "layout": "hook-title",
+   "title": "A estrada da *família*",
+   "subtitle": "Salva e compartilha"
+  }
+ ],
+ "sfx": "soft",
+ "seed": 1303,
+ "avatar": "auto",
+ "quality": "fast",
+ "voice_style": "calm, wise storyteller, warm and clear",
+ "avancado": false,
+ "id": "job_17965250440001",
+ "created_at": "2026-12-06T01:35:09.527Z",
+ "_raster": "cpu"
+}
