@@ -1,0 +1,417 @@
+{
+  "title": "O teste dos 100 reais: por que a poupança está fazendo você perder",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Mais de 85 bilhões de reais saíram da poupança em um ano no Brasil. Quem deixa o dinheiro parado do jeito antigo trabalha mais para comprar menos.",
+      "layout": "hook-title",
+      "title": "O teste dos *100 reais*",
+      "badge": "Abra os olhos"
+    },
+    {
+      "text": "Seja você dona de casa, mecânico ou comerciante, você sente isso toda semana na fila do caixa do supermercado.",
+      "layout": "ilustracao",
+      "title": "O carrinho ficou *mais caro*",
+      "prop": "carrinho",
+      "action": "tremer",
+      "label": "O seu salário compra menos todo mês",
+      "quando": "supermercado"
+    },
+    {
+      "text": "Mesmo que você tenha caído aqui de paraquedas, hoje vai aprender três coisas: por que seu dinheiro encolhe, a armadilha da poupança e a regra dos três potes.",
+      "layout": "step-list",
+      "title": "O que você vai aprender",
+      "steps": [
+        "Por que o dinheiro encolhe",
+        "A armadilha da poupança",
+        "A regra dos 3 potes"
+      ]
+    },
+    {
+      "text": "Para responder por que guardar dinheiro do jeito antigo falhou, olhe para uma nota de 100 reais de 1994. Os preços subiram e aquela mesma nota hoje compra o equivalente a apenas 13 reais.",
+      "layout": "processo",
+      "title": "O teste dos 100 reais",
+      "base": "barras",
+      "etapas": [
+        {
+          "quando": "1994",
+          "faz": "rotulo",
+          "texto": "Poder de compra"
+        },
+        {
+          "quando": "subiram",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "apenas",
+          "faz": "descer",
+          "texto": "-87% de valor"
+        },
+        {
+          "quando": "13 reais",
+          "faz": "riscar"
+        }
+      ],
+      "valores": [
+        100,
+        13
+      ],
+      "rotulos": [
+        "1994",
+        "Hoje"
+      ],
+      "sufixo": "%",
+      "capitulo": "O ladrão invisível do seu salário"
+    },
+    {
+      "text": "Desde a criação do Real, a moeda brasileira já perdeu cerca de 87% do seu poder de compra. O número na nota continua igual, mas o que cabe na sacola diminuiu.",
+      "layout": "big-stat",
+      "value": 87,
+      "suffix": "%",
+      "label": "de perda no *poder* de compra"
+    },
+    {
+      "text": "Isso acontece porque o governo pode criar mais dinheiro sempre que precisa pagar contas. Quando entra muito dinheiro novo na economia, cada nota passa a valer menos na prateleira do mercado.",
+      "layout": "processo",
+      "title": "Por que o preço sobe",
+      "base": "impressora",
+      "etapas": [
+        {
+          "quando": "governo",
+          "faz": "rotulo",
+          "texto": "Sem limite fixo"
+        },
+        {
+          "quando": "criar",
+          "faz": "acao",
+          "nome": "imprimir"
+        },
+        {
+          "quando": "economia",
+          "faz": "moedas"
+        },
+        {
+          "quando": "menos",
+          "faz": "descer",
+          "texto": "Nota vale menos"
+        }
+      ]
+    },
+    {
+      "text": "Deixar dinheiro parado debaixo do colchão ou na conta corrente é como tentar encher um balde cheio de furinhos no fundo. E o mais curioso vem agora.",
+      "layout": "ilustracao",
+      "title": "O *tempo* corrói o saldo",
+      "prop": "ampulheta",
+      "action": "girar",
+      "label": "Dinheiro parado perde força todo ano",
+      "quando": "parado"
+    },
+    {
+      "text": "Mais dinheiro criado gera preços mais altos e faz o seu trabalho render menos. Agora, por que a poupança também não resolve esse problema?",
+      "layout": "svg-diagram",
+      "title": "O efeito no seu bolso",
+      "nodes": [
+        "Mais dinheiro criado",
+        "Preços sobem",
+        "Salário compra menos"
+      ]
+    },
+    {
+      "text": "O brasileiro já percebeu que algo está errado. Em 2025, as pessoas sacaram 85 bilhões de reais a mais do que depositaram na poupança tradicional.",
+      "layout": "big-stat",
+      "value": 85,
+      "prefix": "R$ ",
+      "suffix": " bi",
+      "label": "retirados da *poupança* em um ano",
+      "capitulo": "A ilusão da poupança comum"
+    },
+    {
+      "text": "Mesmo quando a poupança parece ganhar um pouquinho da inflação oficial, ela perde feio para outras opções simples e esconde um risco que quase ninguém vê.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "O que parece",
+        "title": "Meu dinheiro está seguro e crescendo"
+      },
+      "right": {
+        "label": "O que acontece",
+        "title": "Rende pouco e fica na mão do banco"
+      }
+    },
+    {
+      "text": "Quando você deixa economias na poupança, o dinheiro não fica numa gaveta com seu nome. Ele vira uma promessa do banco centralizado, sujeita a falhas e bloqueios.",
+      "layout": "processo",
+      "title": "Quem manda no saldo",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "poupança",
+          "faz": "rotulo",
+          "texto": "Sistema central"
+        },
+        {
+          "quando": "promessa",
+          "faz": "enviar"
+        },
+        {
+          "quando": "banco",
+          "faz": "desconectar"
+        },
+        {
+          "quando": "bloqueios",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "text": "Além disso, se você tira o dinheiro fora da data de aniversário da poupança, perde o rendimento daquele mês inteiro. Antes de ver a saída, faz um teste rápido comigo.",
+      "layout": "ilustracao",
+      "title": "A regra do *aniversário*",
+      "prop": "calendario",
+      "action": "tremer",
+      "label": "Sacou antes do dia, perdeu o ganho",
+      "quando": "aniversário"
+    },
+    {
+      "text": "Pensa aí por dois segundos: se você guardou 1.000 reais e hoje tem 1.500 na conta, mas a compra do mês dobrou de preço, você ficou mais rico ou mais pobre?",
+      "layout": "quiz",
+      "title": "Você ficou mais *rico* ou mais pobre?",
+      "options": [
+        "Fiquei mais rico",
+        "Fiquei mais pobre",
+        "Ficou na mesma"
+      ],
+      "answer": 1,
+      "capitulo": "O teste do supermercado"
+    },
+    {
+      "text": "Se respondeu que ficou mais pobre, acertou em cheio. O que importa não é o número escrito na tela do celular, mas quantas coisas aquele dinheiro consegue comprar.",
+      "layout": "ilustracao",
+      "title": "Poder de compra é *tudo*",
+      "prop": "balanca",
+      "action": "pulsar",
+      "label": "Não se engane só pelo número",
+      "quando": "importa"
+    },
+    {
+      "text": "Quando o mercado dobra de preço, os 1.500 reais até parecem mais dinheiro na tela, mas na prática o seu poder real esvazia pela metade.",
+      "layout": "processo",
+      "title": "O balde furado",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "1.500 reais",
+          "faz": "rotulo",
+          "texto": "Valor na tela"
+        },
+        {
+          "quando": "mais dinheiro",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "metade",
+          "faz": "descer",
+          "texto": "Vale metade"
+        }
+      ]
+    },
+    {
+      "text": "Para sair dessa armadilha sem precisar virar especialista em finanças, você só precisa organizar o seu dinheiro em três potes simples.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Jeito antigo",
+        "title": "Tudo parado num único banco"
+      },
+      "right": {
+        "label": "Jeito inteligente",
+        "title": "Dividido em 3 potes com função"
+      }
+    },
+    {
+      "text": "O primeiro pote é para as contas da semana. Aqui você usa uma conta simples com Pix e cartão que dá troco em Bitcoin, como a Bipa.",
+      "layout": "processo",
+      "title": "Pote 1: dia a dia",
+      "base": "cofrinho",
+      "etapas": [
+        {
+          "quando": "contas",
+          "faz": "rotulo",
+          "texto": "Pote 1: giro rápido"
+        },
+        {
+          "quando": "Pix",
+          "faz": "acao",
+          "nome": "encher"
+        },
+        {
+          "quando": "troco",
+          "faz": "moedas"
+        },
+        {
+          "quando": "Bipa",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "A regra dos 3 potes"
+    },
+    {
+      "text": "Assim você paga o pão, o combustível e os boletos normalmente, enquanto ganha pequenas frações de Bitcoin de volta nas compras do dia.",
+      "layout": "ilustracao",
+      "title": "Troco em *Bitcoin* no dia a dia",
+      "prop": "cartao",
+      "action": "brilhar",
+      "prop2": "bitcoin",
+      "action2": "girar",
+      "label": "Praticidade para o giro da semana",
+      "quando": "compras"
+    },
+    {
+      "text": "O segundo pote constrói patrimônio aos poucos. Numa corretora grande como a Binance, você programa compras automáticas de centavos ou reais toda semana ou todo mês.",
+      "layout": "processo",
+      "title": "Pote 2: construção",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "patrimônio",
+          "faz": "rotulo",
+          "texto": "Pote 2: longo prazo"
+        },
+        {
+          "quando": "automáticas",
+          "faz": "enviar"
+        },
+        {
+          "quando": "semana",
+          "faz": "minerar"
+        },
+        {
+          "quando": "mês",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "Diferente do Real, o Bitcoin tem limite travado de 21 milhões de unidades no mundo inteiro. Ninguém consegue imprimir mais moedas e diluir o seu esforço.",
+      "layout": "big-stat",
+      "value": 21,
+      "suffix": " milhões",
+      "label": "*limite* fixo que protege seu esforço"
+    },
+    {
+      "text": "O terceiro pote é a sua caixa-forte. Quando o saldo cresce, você manda para sua própria carteira, onde só suas 12 palavras no papel destravam tudo.",
+      "layout": "processo",
+      "title": "Pote 3: soberania",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "caixa-forte",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "12 palavras",
+          "faz": "rotulo",
+          "texto": "Pote 3: posse real"
+        },
+        {
+          "quando": "papel",
+          "faz": "riscar"
+        },
+        {
+          "quando": "tudo",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "E para guardar dinheiro estável em real sem depender de banco, eu mesmo programei o Real Soberano na rede Polygon, onde 1 unidade vale 1 real com código aberto.",
+      "layout": "ilustracao",
+      "title": "Real *digital* sem banco",
+      "prop": "cofre",
+      "action": "trancar",
+      "prop2": "moeda",
+      "action2": "girar",
+      "label": "1 BRLS vale sempre 1 real",
+      "quando": "programei"
+    },
+    {
+      "text": "Olha como os três potes trabalham juntos: um gira a semana, o outro compra barato aos poucos e o terceiro blinda o seu futuro.",
+      "layout": "svg-diagram",
+      "title": "Os 3 potes trabalhando",
+      "nodes": [
+        "Pote 1: giro",
+        "Pote 2: compra",
+        "Pote 3: cofre"
+      ]
+    },
+    {
+      "text": "Para colocar isso em prática hoje mesmo, siga esta ordem de prioridade começando sempre pela sua segurança.",
+      "layout": "ranking",
+      "title": "Ordem de prioridade",
+      "items": [
+        {
+          "label": "Guardar 12 palavras no papel",
+          "value": 100
+        },
+        {
+          "label": "Automatizar compras pequenas",
+          "value": 80
+        },
+        {
+          "label": "Deixar tudo parado no banco",
+          "value": 15
+        }
+      ],
+      "suffix": "%",
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Gravou tudo? Primeiro, dinheiro parado perde força todo ano. Segundo, fuja da falsa segurança da poupança. Terceiro, divida seu dinheiro nos três potes inteligentes.",
+      "layout": "step-list",
+      "title": "As 3 lições de hoje",
+      "steps": [
+        "Dinheiro parado perde força",
+        "Poupança não protege você",
+        "Use a regra dos 3 potes"
+      ]
+    },
+    {
+      "text": "Todos os links oficiais da Binance, da Bipa e do código aberto do Real Soberano no GitHub estão na descrição.",
+      "layout": "hook-title",
+      "title": "Links *oficiais* na descrição",
+      "badge": "Comece seguro"
+    },
+    {
+      "text": "Quer ver como expliquei essa proteção? Clica no próximo vídeo da tela e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "Assista à Bitcoin sem complicação",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 808,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "O teste dos 100 reais: por que guardar dinheiro do jeito antigo falhou",
+    "descricao": "Descubra por que deixar dinheiro parado na poupança ou na conta corrente faz o seu salário comprar menos todo ano.\nNeste vídeo: o que aconteceu com uma nota de 100 reais desde 1994, a fuga de 85 bilhões da poupança e a regra simples dos 3 potes para proteger o seu trabalho.\n\nLinks oficiais mencionados no vídeo:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do Real Soberano no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para aprender sobre dinheiro e liberdade financeira sem palavras difíceis.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Poupança #Bitcoin #Dinheiro #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "O teste dos *100 reais*",
+  "avancado": false,
+  "id": "job_1796580984835",
+  "created_at": "2026-12-06T18:16:24.835Z"
+}
