@@ -67,7 +67,7 @@
       ],
     };
   }
-  const persist = debounce(() => save(LS.draft, job), 300);
+  const persist = debounce(() => { save(LS.draft, job); try { autoPub(); } catch {} }, 300);
 
   /* ---------------- utilidades ---------------- */
   function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -190,7 +190,7 @@
       if (x.variant) sc.variant = str(x.variant, 20);
       if (x.transition) sc.transition = str(x.transition, 20);
       if (x.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(x.action_at) || 0));
-      if (x.value != null) sc.value = Number(String(x.value).replace(",", ".")) || 0;
+      if (x.value != null) sc.value = /\{\{[^}]+\}\}/.test(String(x.value)) ? String(x.value).slice(0, 80) : Number(String(x.value).replace(",", ".")) || 0;
       if (Array.isArray(x.steps)) sc.steps = x.steps.slice(0, 6).map((v) => str(v, 120));
       if (Array.isArray(x.nodes)) sc.nodes = x.nodes.slice(0, 5).map((v) => str(v, 90));
       for (const side of ["left", "right"]) if (x[side]) sc[side] = typeof x[side] === "string" ? { title: str(x[side], 160) } : { label: str(x[side].label, 40), title: str(x[side].title, 160), text: str(x[side].text, 220) };
@@ -207,6 +207,8 @@
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
     if (["auto", "nino", "nina", "guru", "guru3d", "none"].includes(o.avatar)) meta.avatar = o.avatar;
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
+    const yt = o.youtube || {}, yT = yt.titulo || o.titulo_youtube, yD = yt.descricao || o.descricao_youtube;
+    if (yT || yD) meta.youtube = { titulo: str(yT || "", 100), descricao: str(yD || "", 5000), manual: true };
     return { meta, scenes };
   }
 
@@ -343,6 +345,7 @@
 
   function bindJobFields() {
     $("#f-title").value = job.title || "";
+    renderPub();
     $("#f-voice").value = job.voice;
     $("#f-rate").value = rateNum(); $("#o-rate").textContent = job.rate;
     $("#f-handle").value = job.handle || "";
@@ -386,13 +389,120 @@
         "quiz": ["title", "options", "answer", "badge", "action_at"],
         "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"] }[s.layout] || [];
       for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
-      if (o.value !== undefined) o.value = Number(String(o.value).replace(",", ".")) || 0;
+      if (o.value !== undefined && !/\{\{[^}]+\}\}/.test(String(o.value))) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;
     });
     j.avancado = adv();
+    if (!(j.youtube && j.youtube.titulo)) { try { j.youtube = window.RSPub.gerar(j); } catch {} }
+    if (j.youtube) j.youtube = { titulo: String(j.youtube.titulo || "").slice(0, 100), descricao: String(j.youtube.descricao || "").slice(0, 5000) };
     if (!adv() && String(j.voice || "").startsWith("gemini:")) j.voice = "pt-BR-AntonioNeural";
     j.title = (j.title || "").trim() || String(j.scenes[0]?.title || j.scenes[0]?.text || "Vídeo").replace(/\*/g, "").slice(0, 80);
     return j;
+  }
+
+  /* ---------------- publicação (título + descrição + hashtags) ---------------- */
+  async function copyText(txt, ok) { try { await navigator.clipboard.writeText(txt); toast(ok); } catch { toast("Não consegui copiar. Segure o texto e copie manualmente.", true); } }
+  function renderPub() {
+    const y = job.youtube || { titulo: "", descricao: "" };
+    $("#y-title").value = y.titulo || ""; $("#y-desc").value = y.descricao || "";
+    checkPub();
+  }
+  function checkPub() {
+    const t = $("#y-title").value, d = $("#y-desc").value;
+    $("#o-ytt").textContent = `${t.length}/100`; $("#o-ytd").textContent = `${d.length}/5000`;
+    let list = [];
+    try { list = window.RSPub.validar(job, { titulo: t, descricao: d }); } catch {}
+    $("#y-warn").innerHTML = list.map((x) => `<div class="${x.n}">${x.n === "erro" ? "⛔ " : x.n === "ok" ? "✅ " : "⚠️ "}${esc(x.m)}</div>`).join("");
+  }
+  function genPub(silent) {
+    job.youtube = { ...window.RSPub.gerar(job), manual: false };
+    renderPub(); save(LS.draft, job);
+    if (!silent) toast("Sugestão gerada a partir do roteiro. Ajuste se quiser.");
+  }
+  const autoPub = debounce(() => { if (!job.youtube?.manual && job.scenes.some((x) => String(x.text || "").trim())) genPub(true); else checkPub(); }, 700);
+  function bindPub() {
+    const edit = () => { job.youtube = { titulo: $("#y-title").value, descricao: $("#y-desc").value, manual: true }; checkPub(); persist(); };
+    $("#y-title").oninput = edit; $("#y-desc").oninput = edit;
+    $("#y-gen").onclick = () => {
+      if (!job.scenes.some((x) => String(x.text || "").trim())) return toast("Escreva ou importe o roteiro primeiro.", true);
+      if (job.youtube?.manual && !confirm("Substituir o título e a descrição que você editou?")) return;
+      genPub();
+    };
+    $("#y-copy-t").onclick = () => copyText($("#y-title").value, "Título copiado.");
+    $("#y-copy-d").onclick = () => copyText($("#y-desc").value, "Descrição copiada.");
+    $("#pl-yt-ct").onclick = () => copyText($("#pl-yt-t").value, "Título copiado.");
+    $("#pl-yt-cd").onclick = () => copyText($("#pl-yt-d").value, "Descrição copiada.");
+  }
+
+  /* ---------------- pesquisa (GitHub Actions busca; o app lê o resultado) ---------------- */
+  const fromB64utf8 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)));
+  const brl = (n) => (n == null ? "—" : Number(n).toLocaleString("pt-BR", { maximumFractionDigits: Math.abs(n) >= 100 ? 0 : 2 }));
+  const pct = (n) => (n == null ? "—" : `<span class="${n >= 0 ? "r-up" : "r-down"}">${n >= 0 ? "+" : ""}${Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</span>`);
+  const dBR = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+  let research = load("rs.research", null);
+
+  function renderResearch() {
+    const r = research, box = $("#r-out");
+    if (!r) { box.innerHTML = ""; return; }
+    const m = r.mercado, parts = [];
+    if (m) parts.push(`<div class="card r-sec"><h3>Mercado ao vivo · ${esc(m.nome)} (${esc(m.simbolo)})</h3><div class="r-kv">
+      <span>Preço (R$)</span><b>${brl(m.preco_brl)}</b><span>Preço (US$)</span><b>${brl(m.preco_usd)}</b>
+      <span>24 horas</span><b>${pct(m.var24h)}</b><span>7 dias</span><b>${pct(m.var7d)}</b><span>30 dias</span><b>${pct(m.var30d)}</b><span>1 ano</span><b>${pct(m.var1a)}</b>
+      <span>Máxima histórica (US$)</span><b>${brl(m.maxima_historica_usd)}</b><span>Ranking</span><b>#${m.ranking ?? "—"}</b></div>
+      <p class="muted">Fonte: <a href="${esc(m.fonte)}" target="_blank" rel="noopener">CoinGecko</a> em ${new Date(r.gerado_em).toLocaleString("pt-BR")}. No roteiro use <code>{{${esc(m.id)}:preco_brl}}</code> para o número sair atualizado no momento do render.</p></div>`);
+    if (r.sentimento) parts.push(`<div class="card r-sec"><h3>Humor do mercado</h3><p>Índice de Medo e Ganância: <b>${r.sentimento.valor}</b> (${esc(r.sentimento.classe)}) · <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener">alternative.me</a></p></div>`);
+    if (r.noticias?.length) parts.push(`<div class="card r-sec"><h3>Notícias recentes (${r.noticias.length})</h3><ul class="r-news">${r.noticias.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.titulo)}</a><small>${esc(n.fonte)} · ${dBR(n.data)}</small></li>`).join("")}</ul></div>`);
+    if (r.wikipedia?.length) parts.push(`<div class="card r-sec"><h3>Contexto (Wikipédia)</h3>${r.wikipedia.map((w) => `<p><b>${esc(w.titulo)}.</b> ${esc(w.texto)} <a href="${esc(w.link)}" target="_blank" rel="noopener">fonte</a></p>`).join("")}</div>`);
+    if (!r.ok) parts.push(`<div class="empty">A pesquisa não encontrou nada utilizável.${r.avisos?.length ? " Motivos: " + esc(r.avisos.join("; ")) : ""}</div>`);
+    else if (r.avisos?.length) parts.push(`<p class="muted">Algumas fontes falharam e foram ignoradas: ${esc(r.avisos.join("; "))}</p>`);
+    if (r.ok) parts.push(`<div class="row wrap"><button class="btn primary" id="r-copy">Copiar briefing para a IA roteirista</button></div>`);
+    box.innerHTML = `<div class="card-h pad"><h2>Resultado: ${esc(r.tema)}</h2></div>` + parts.join("");
+  }
+  function briefing(r) {
+    const L = [`BRIEFING DE PESQUISA — tema: ${r.tema}`, `Gerado em ${new Date(r.gerado_em).toLocaleString("pt-BR")} (notícias dos últimos ${r.dias} dias).`, "",
+      "REGRAS: use SOMENTE os fatos abaixo para números, datas e afirmações sobre o presente. Não invente dados. Se faltar um dado, diga que ele não foi encontrado. Não prometa ganhos. Cite a fonte quando usar um número.", ""];
+    const m = r.mercado;
+    if (m) {
+      L.push(`## Mercado ao vivo — ${m.nome} (${m.simbolo}), fonte CoinGecko`,
+        `- Preço: R$ ${brl(m.preco_brl)} / US$ ${brl(m.preco_usd)}`, `- Variação: 24h ${m.var24h ?? "—"}% · 7d ${m.var7d ?? "—"}% · 30d ${m.var30d ?? "—"}% · 1 ano ${m.var1a ?? "—"}%`,
+        `- Máxima histórica: US$ ${brl(m.maxima_historica_usd)}${m.data_maxima ? " em " + dBR(m.data_maxima) : ""} · Ranking de valor de mercado: #${m.ranking ?? "—"}`,
+        `- Para o vídeo mostrar o número ATUAL no momento do render, escreva tokens no texto: {{${m.id}:preco_brl}}, {{${m.id}:preco_usd}}, {{${m.id}:var24h}}, {{${m.id}:var7d}}, {{${m.id}:var30d}} (opcional reserva: {{${m.id}:preco_brl|500.000}}). Em big-stat: "value": "{{${m.id}:preco_usd}}".`, "");
+    }
+    if (r.sentimento) L.push(`## Humor do mercado`, `- Índice de Medo e Ganância: ${r.sentimento.valor} (${r.sentimento.classe}), fonte alternative.me`, "");
+    if (r.noticias?.length) { L.push("## Notícias recentes (data · fonte · manchete)"); r.noticias.forEach((n) => L.push(`- ${dBR(n.data)} · ${n.fonte} · ${n.titulo}`)); L.push(""); }
+    if (r.wikipedia?.length) { L.push("## Contexto (Wikipédia)"); r.wikipedia.forEach((w) => L.push(`- ${w.titulo}: ${w.texto}`)); L.push(""); }
+    L.push("Com base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\" (titulo e descricao).");
+    return L.join("\n");
+  }
+  async function runResearch() {
+    const tema = $("#r-tema").value.trim();
+    if (tema.length < 2) return toast("Digite o tema da pesquisa.", true);
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    const st = $("#r-status"), btn = $("#r-go"); btn.disabled = true;
+    const say = (m, c = "") => { st.textContent = m; st.className = "status " + c; };
+    try {
+      const id = `p${Date.now()}`;
+      say("Enviando o pedido…");
+      await gh(`${repoPath()}/contents/pesquisas/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: `pesquisa: ${tema.slice(0, 50)}`, content: b64utf8(JSON.stringify({ id, tema, dias: +$("#r-dias").value })) }) });
+      const t0 = Date.now();
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 6000));
+        say(`Pesquisando… ${Math.round((Date.now() - t0) / 1000)} s (o GitHub leva cerca de 1 minuto)`);
+        try {
+          const f = await gh(`${repoPath()}/contents/pesquisas/res_${id}.json?ref=main&t=${Date.now()}`);
+          research = JSON.parse(fromB64utf8(f.content)); save("rs.research", research); renderResearch();
+          say(research.ok ? "Pronto!" : "Terminou, mas sem resultados.", research.ok ? "ok" : "err"); break;
+        } catch (e) { if (!/^404/.test(e.message)) throw e; }
+        if (Date.now() - t0 > 240000) throw new Error("Demorou mais de 4 minutos. Veja a aba Actions do repositório e tente de novo.");
+      }
+    } catch (e) { say("Falhou: " + e.message, "err"); }
+    finally { btn.disabled = false; }
+  }
+  function bindResearch() {
+    $("#r-go").onclick = runResearch;
+    $("#r-tema").onkeydown = (e) => { if (e.key === "Enter") runResearch(); };
+    $("#r-out").addEventListener("click", (e) => { if (e.target.id === "r-copy" && research) copyText(briefing(research), "Briefing copiado. Cole na sua IA roteirista."); });
+    if (research) { $("#r-tema").value = research.tema || ""; renderResearch(); }
   }
 
   /* ---------------- envio ---------------- */
@@ -498,6 +608,9 @@
     $("#pl-video").src = it.url;
     $("#pl-title").textContent = it.title;
     $("#pl-meta").textContent = `${it.duration_s}s · ${(it.size_bytes / 1048576).toFixed(1)} MB · voz ${it.engine === "edge" ? "neural" : it.engine}${it.music ? " · trilha" : ""} · ${ago(it.rendered_at)}`;
+    const yt = it.youtube && it.youtube.titulo ? it.youtube : null;
+    $("#pl-yt").hidden = !yt;
+    if (yt) { $("#pl-yt-t").value = yt.titulo; $("#pl-yt-d").value = yt.descricao || ""; }
     $("#dlg-player").showModal();
   }
   async function fileOf(it) {
@@ -590,7 +703,7 @@
   /* ---------------- init ---------------- */
   function init() {
     document.body.insertAdjacentHTML("beforeend", `<datalist id="dl-props">${propNames().map((n) => `<option value="${n}">`).join("")}</datalist><datalist id="dl-acts">${ACTIONS.map((n) => `<option value="${n}">`).join("")}</datalist>`);
-    renderThemes(); bindJobFields(); renderScenes(); updateConn();
+    renderThemes(); bindJobFields(); renderScenes(); updateConn(); bindPub(); bindResearch();
     $("#scenes").addEventListener("input", onSceneInput);
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
     $("#scenes").addEventListener("click", onSceneTool);
@@ -605,6 +718,7 @@
       if (imp) {
         Object.assign(job, imp.meta); job.scenes = imp.scenes;
         renderThemes(); bindJobFields(); renderScenes(); persist();
+        if (!job.youtube?.manual) genPub(true);
         return toast(`Roteiro importado: ${job.scenes.length} cenas prontas.`);
       }
       job.scenes = parseScript(txt); renderScenes(); persist();

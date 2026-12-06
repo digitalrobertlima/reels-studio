@@ -17,6 +17,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolveLive, hasToken } from "./live-data.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
@@ -69,6 +70,7 @@ export function sanitizeJob(raw, fallbackId) {
     theme: THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
     voice: VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
     avancado: raw.avancado === true,
+    youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,
     voice_style: clip(raw.voice_style, 300),
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
@@ -137,6 +139,7 @@ async function genImages(job, outDir) {
 
 export async function renderOne(job, outDir, engine) {
   mkdirSync(outDir, { recursive: true });
+  await resolveLive(job, { log });
   await genImages(job, outDir);
   const jobPath = join(outDir, "job.json");
   writeFileSync(jobPath, JSON.stringify(job, null, 2));
@@ -213,7 +216,7 @@ async function renderToArtifact(p, outDir, a) {
       id: job.id, status: "done", title: job.title, theme: job.theme,
       duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
       size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb),
-      created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
+      youtube: job.youtube, created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
     };
     await telegram(job, r.video);
   } catch (e) {

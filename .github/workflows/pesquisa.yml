@@ -1,0 +1,47 @@
+# Pesquisa de tema sem servidor: o app cria pesquisas/req_<id>.json → este workflow busca
+# (Google Notícias, Wikipédia, CoinGecko) e grava pesquisas/res_<id>.json, que o app lê.
+name: pesquisa
+
+on:
+  push:
+    branches: [main]
+    paths: ["pesquisas/req_*.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pesquisa
+  cancel-in-progress: false
+
+jobs:
+  pesquisar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Pesquisar pedidos sem resposta
+        run: |
+          set -e
+          for f in pesquisas/req_*.json; do
+            [ -e "$f" ] || continue
+            id="${f#pesquisas/req_}"; id="${id%.json}"
+            [ -e "pesquisas/res_${id}.json" ] && continue
+            node scripts/pesquisa.mjs "$f" || echo "{\"id\":\"$id\",\"ok\":false,\"erro\":\"falha ao pesquisar\",\"noticias\":[],\"wikipedia\":[],\"avisos\":[]}" > "pesquisas/res_${id}.json"
+          done
+      - name: Guardar resultados e limpar pedidos antigos
+        run: |
+          set -e
+          # mantém só os 30 resultados/pedidos mais recentes
+          ls -1t pesquisas/res_*.json 2>/dev/null | tail -n +31 | xargs -r rm -f
+          ls -1t pesquisas/req_*.json 2>/dev/null | tail -n +31 | xargs -r rm -f
+          git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add pesquisas
+          git diff --cached --quiet && exit 0
+          git commit -m "pesquisa: resultados"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*3)); done
+          exit 1

@@ -163,3 +163,11 @@ Créditos: ícones [Phosphor](https://phosphoricons.com) (MIT) · logos de moeda
 ## Recursos avançados (chaves de API) — desligados por padrão
 
 No app, em ⚙ há o botão **Recursos avançados**. Desligado: vozes Gemini e imagens em aquarela ficam escondidas e são ignoradas (o job vai com `avancado:false`). Para ligar no futuro: crie os segredos `GEMINI_API_KEY` (e `CF_ACCOUNT_ID` + `CF_API_TOKEN` para imagens) no GitHub e marque o botão.
+
+## Pesquisa e publicação (versão 4)
+
+| Recurso | Como funciona |
+|---|---|
+| **Aba Pesquisa** | O app grava `pesquisas/req_<id>.json`; o workflow `pesquisa` busca no Google Notícias (RSS), Wikipédia e CoinGecko (sem chave) e grava `pesquisas/res_<id>.json`. O app mostra o resultado com fontes/datas e copia um *briefing* para a IA roteirista. Cada fonte falha sozinha, sem derrubar as outras. |
+| **Dados ao vivo no render** | Tokens `{{bitcoin:preco_brl}}` no roteiro viram o valor real (CoinGecko) no momento do render, antes da narração. Reserva: `{{bitcoin:preco_brl\|500.000}}`. Em `big-stat`: `"value": "{{bitcoin:preco_usd}}"`. Sem dado e sem reserva, o job falha com mensagem clara (nunca sai `{{...}}` no vídeo). |
+| **Painel Publicação** | Título (≤ 100 caracteres, 3 hashtags) e descrição (5 hashtags no fim) com contadores e avisos: tamanho, quantidade de hashtags, hashtag sem relação com o roteiro, promessa de ganho. Vêm do campo `youtube` do JSON da roteirista ou são gerados do roteiro. Ficam salvos em cada vídeo e podem ser copiados na galeria. |

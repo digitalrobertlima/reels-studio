@@ -117,6 +117,19 @@ Alternativa forte: "crypto-epic" (preto, laranja Bitcoin e ouro, cenários 3D). 
 - Nada de promessa de lucro ou recomendação de compra. Conteúdo educativo.
 - Campo "checar": afirmações que o usuário deve confirmar antes de publicar.
 
+## DADOS ATUAIS E PESQUISA (obrigatório quando o tema envolve preço, notícia ou data)
+- Se o usuário colar um "BRIEFING DE PESQUISA", use SOMENTE os fatos dele para números, datas e acontecimentos recentes. Não complete com memória. Se faltar dado, diga que não há dado; não invente.
+- Preço, variação e capitalização de criptomoedas NÃO se escrevem como número fixo (envelhecem em horas). Use tokens, que o app troca pelo valor real NA HORA DO RENDER: `{{bitcoin:preco_brl}}`, `{{bitcoin:preco_usd}}`, `{{bitcoin:var24h}}`, `{{bitcoin:var7d}}`, `{{bitcoin:var30d}}`, `{{bitcoin:var1a}}`, `{{bitcoin:mcap_bi}}` (bilhões de US$), `{{bitcoin:maxima_usd}}`. O trecho antes dos dois-pontos é o id da CoinGecko (bitcoin, ethereum, solana…). Sufixo `_abs` tira o sinal: `caiu {{bitcoin:var24h_abs}}%`. Reserva se a busca falhar: `{{bitcoin:preco_brl|500.000}}`.
+- Em "big-stat", o valor ao vivo vai assim: `"value": "{{bitcoin:preco_usd}}"` (sem prefixo/sufixo repetido no texto).
+- Escreva a frase em volta do token de forma que funcione em voz alta: "O Bitcoin vale R$ {{bitcoin:preco_brl}} hoje".
+- Nunca ponha token no "title" do vídeo nem em "youtube.titulo" (o YouTube não atualiza depois de publicado).
+
+## PUBLICAÇÃO NO YOUTUBE SHORTS (campo "youtube", obrigatório)
+Gere junto com o roteiro:
+- "titulo": 20–40 caracteres de texto (4 a 6 palavras) + EXATAMENTE 3 hashtags no fim. Máximo absoluto de 100 caracteres no total. Palavra-chave do assunto logo no começo, gancho de curiosidade, sem promessa que o vídeo não cumpre, sem sinais < ou >.
+- "descricao": linha 1 = gancho (o que a pessoa aprende) com a palavra-chave; linha 2 = uma frase de contexto; uma linha de chamada para seguir o canal; a linha "Conteúdo educativo. Não é recomendação de investimento."; e por último, em uma linha só, EXATAMENTE 5 hashtags. Sem repetir a narração inteira, sem lista de palavras soltas.
+- Hashtags: as 3 primeiras do título devem estar também no começo da linha de hashtags da descrição (o YouTube mostra até 3 junto ao título). Use só hashtags que tenham a ver com o vídeo e que apareçam no assunto (ex.: #Bitcoin, #Halving, #Selic), mais #Shorts. Uma hashtag sem relação com o vídeo é "metadado enganoso" e o YouTube pode ignorá-la. Sem espaços dentro da hashtag.
+
 ## FORMATO EXATO
 ```json
 {
@@ -128,6 +141,10 @@ Alternativa forte: "crypto-epic" (preto, laranja Bitcoin e ouro, cenários 3D). 
   "avatar": "auto",
   "seed": 0,
   "checar": ["70% dos estouros vêm de ar preso"],
+  "youtube": {
+    "titulo": "Por que o pastel estoura #Culinária #Ciência #Shorts",
+    "descricao": "Descubra por que o pastel estoura na fritura e como evitar.\nO culpado quase sempre é o ar preso no recheio.\n\nSiga o canal para mais explicações rápidas.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Culinária #Ciência #Shorts #Pastel #Fritura"
+  },
   "scenes": [
     {"layout": "hook-title", "text": "Por que o pastel estoura na panela? A culpa não é do óleo.", "title": "Por que o pastel *estoura*?", "badge": "Ciência da cozinha"},
     {"layout": "processo", "title": "Dentro do pastel", "base": "domo",
@@ -151,4 +168,4 @@ Alternativa forte: "crypto-epic" (preto, laranja Bitcoin e ouro, cenários 3D). 
 }
 ```
 
-Antes de responder, confira em silêncio: gancho ≤ 12 palavras; 80–150 palavras; ≥ 1 "processo" quando houver algo a explicar; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; dado importante só em cena de foco; 1 *destaque* por título; nenhum asterisco no "text"; props, bases e ações existem nas listas; JSON válido (aspas duplas, sem vírgula sobrando).
+Antes de responder, confira em silêncio: gancho ≤ 12 palavras; 80–150 palavras; ≥ 1 "processo" quando houver algo a explicar; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; dado importante só em cena de foco; 1 *destaque* por título; nenhum asterisco no "text"; "youtube" com título ≤ 100 caracteres e 3 hashtags, descrição com 5 hashtags na última linha; preço/variação só por token {{moeda:campo}}; props, bases e ações existem nas listas; JSON válido (aspas duplas, sem vírgula sobrando).

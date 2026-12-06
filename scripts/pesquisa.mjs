@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+/* Pesquisa sem chave de API: Google Notícias (RSS), Wikipédia (pt), CoinGecko (sem chave) e Fear & Greed.
+ * Uso: node scripts/pesquisa.mjs pesquisas/req_<id>.json  → grava pesquisas/res_<id>.json
+ * Cada fonte é independente: se uma falhar, as outras seguem e o motivo vai em `avisos`. */
+import { readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+
+const UA = "ReelsStudio/1.0 (pesquisa educativa; github.com/digitalrobertlima/reels-studio)";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const avisos = [];
+
+async function getText(url, { tries = 3, timeout = 15000, json = false } = {}) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: json ? "application/json" : "*/*" }, signal: AbortSignal.timeout(timeout) });
+      if (r.status === 429 || r.status >= 500) { last = new Error("HTTP " + r.status); await sleep(2500 * (i + 1)); continue; }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return json ? await r.json() : await r.text();
+    } catch (e) { last = e; await sleep(1200 * (i + 1)); }
+  }
+  throw last;
+}
+
+const decode = (s) => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/<[^>]+>/g, "").trim();
+const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? decode(m[1]) : ""; };
+
+async function noticias(tema, dias) {
+  const q = encodeURIComponent(`${tema} when:${dias}d`);
+  const xml = await getText(`https://news.google.com/rss/search?q=${q}&hl=pt-BR&gl=BR&ceid=BR:pt-419`);
+  const itens = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+    const x = m[1], fonte = tag(x, "source"); let titulo = tag(x, "title");
+    if (fonte && titulo.endsWith(" - " + fonte)) titulo = titulo.slice(0, -(fonte.length + 3));
+    const d = new Date(tag(x, "pubDate"));
+    return { titulo, fonte, data: isNaN(d) ? null : d.toISOString().slice(0, 10), link: tag(x, "link") };
+  }).filter((n) => n.titulo);
+  const vistos = new Set();
+  return itens.filter((n) => { const k = n.titulo.toLowerCase().slice(0, 60); if (vistos.has(k)) return false; vistos.add(k); return true; })
+    .sort((a, b) => String(b.data).localeCompare(String(a.data))).slice(0, 10);
+}
+
+async function wikipedia(tema) {
+  const s = await getText(`https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(tema)}&srlimit=3&format=json&origin=*`, { json: true });
+  const out = [];
+  for (const hit of (s?.query?.search || []).slice(0, 2)) {
+    try {
+      const d = await getText(`https://pt.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title.replace(/ /g, "_"))}`, { json: true, tries: 2 });
+      if (d?.extract && d.type !== "disambiguation") out.push({ titulo: d.title, texto: d.extract.slice(0, 900), link: d.content_urls?.desktop?.page || "" });
+    } catch (e) { avisos.push(`wikipédia (${hit.title}): ${e.message}`); }
+  }
+  return out;
+}
+
+async function mercado(tema) {
+  const b = (n) => (n == null ? null : Math.round(n * 100) / 100);
+  const s = await getText(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(tema)}`, { json: true });
+  const coin = (s?.coins || [])[0];
+  const norm = (x) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  if (!coin || !(norm(tema).includes(norm(coin.name)) || norm(tema).includes(norm(coin.symbol)) || norm(coin.id) === norm(tema))) return null;
+  const c = await getText(`https://api.coingecko.com/api/v3/coins/${coin.id}?localization=false&tickers=false&community_data=false&developer_data=false`, { json: true });
+  const m = c.market_data || {};
+  return {
+    id: coin.id, nome: c.name, simbolo: String(c.symbol || "").toUpperCase(), ranking: c.market_cap_rank,
+    preco_brl: b(m.current_price?.brl), preco_usd: b(m.current_price?.usd),
+    var24h: b(m.price_change_percentage_24h), var7d: b(m.price_change_percentage_7d), var30d: b(m.price_change_percentage_30d), var1a: b(m.price_change_percentage_1y),
+    mcap_usd: m.market_cap?.usd ?? null, maxima_historica_usd: b(m.ath?.usd), data_maxima: m.ath_date?.usd?.slice(0, 10) || null,
+    fonte: `https://www.coingecko.com/pt/moedas/${coin.id}`,
+  };
+}
+
+async function medo() {
+  const d = await getText("https://api.alternative.me/fng/?limit=1", { json: true, tries: 2 });
+  const x = d?.data?.[0]; return x ? { valor: Number(x.value), classe: x.value_classification } : null;
+}
+
+const [reqFile] = process.argv.slice(2);
+if (!reqFile) { console.error("uso: node scripts/pesquisa.mjs pesquisas/req_<id>.json"); process.exit(2); }
+const req = JSON.parse(readFileSync(reqFile, "utf8"));
+const tema = String(req.tema || "").replace(/\s+/g, " ").trim().slice(0, 120);
+const dias = [1, 7, 30, 90, 365].includes(Number(req.dias)) ? Number(req.dias) : 30;
+if (tema.length < 2) throw new Error("tema vazio");
+const id = String(req.id || basename(reqFile).replace(/^req_|\.json$/g, "")).replace(/[^\w-]/g, "").slice(0, 40);
+
+const res = { id, tema, dias, gerado_em: new Date().toISOString(), noticias: [], wikipedia: [], mercado: null, sentimento: null, avisos };
+const tarefas = {
+  noticias: async () => (res.noticias = await noticias(tema, dias)),
+  wikipedia: async () => (res.wikipedia = await wikipedia(tema)),
+  mercado: async () => (res.mercado = await mercado(tema)),
+  sentimento: async () => (res.sentimento = res.mercado || /cripto|bitcoin|crypto|ethereum|btc|eth/i.test(tema) ? await medo() : null),
+};
+for (const [nome, fn] of Object.entries(tarefas)) {
+  try { await fn(); } catch (e) { avisos.push(`${nome}: ${e.message}`); console.error(nome, e.message); }
+  await sleep(600);
+}
+res.ok = res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado;
+writeFileSync(join(dirname(reqFile), `res_${id}.json`), JSON.stringify(res, null, 2));
+console.log(`pesquisa "${tema}": ${res.noticias.length} notícias, ${res.wikipedia.length} verbetes, mercado=${!!res.mercado}, avisos=${avisos.length}`);
