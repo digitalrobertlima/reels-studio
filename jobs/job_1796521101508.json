@@ -1,0 +1,71 @@
+{
+  "title": "Cadê o Dinheiro do Pix?",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+0%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Quando você faz um Pix, o dinheiro sai voando pelo celular?",
+      "layout": "hook-title",
+      "title": "Pra onde vai o *Pix*?",
+      "badge": "Ato 1 - Vídeo 4",
+      "subtitle": "O segredo do dinheiro na tela"
+    },
+    {
+      "text": "Não tem nota de papel viajando pelo ar. O banco usa um grande caderno de anotações. Quando você paga a feira no Pix, o banco só risca o número na sua folha e escreve na folha do feirante",
+      "layout": "processo",
+      "title": "O caderno do banco",
+      "base": "livro",
+      "etapas": [
+        {
+          "quando": "caderno",
+          "faz": "rotulo",
+          "texto": "Anotação digital"
+        },
+        {
+          "quando": "risca",
+          "faz": "descer",
+          "texto": "-Seu saldo"
+        },
+        {
+          "quando": "feirante",
+          "faz": "subir",
+          "texto": "+Saldo dele"
+        },
+        {
+          "quando": "folha",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Então o dinheiro que você vê na tela do banco é papel guardado num cofre ou só um número anotado? Só um número anotado",
+      "layout": "quiz",
+      "title": "O que tem na *tela*?",
+      "options": [
+        "Notas de papel",
+        "Um número anotado",
+        "Moedas de ouro"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Hoje seu salário é só uma anotação no caderno do banco. Salva pra entender o próximo passo",
+      "layout": "hook-title",
+      "title": "Tudo virou *anotação*",
+      "subtitle": "Continua no próximo vídeo"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 3415,
+  "avatar": "auto",
+  "quality": "fast",
+  "voice_style": "calm, wise storyteller, warm and clear",
+  "avancado": false,
+  "id": "job_1796521101508",
+  "created_at": "2026-12-06T01:38:21.508Z"
+}
