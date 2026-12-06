@@ -1,0 +1,91 @@
+{
+  "title": "O que realmente é o dinheiro",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você já parou pra pensar por que um papel colorido compra comida?",
+      "layout": "hook-title",
+      "title": "Por que papel compra *comida*?",
+      "badge": "Aula 01 • O Básico"
+    },
+    {
+      "text": "Se você rasgar uma nota de cem reais, ela não serve pra comer nem pra construir nada",
+      "layout": "ilustracao",
+      "title": "Só papel e *tinta*",
+      "prop": "dinheiro",
+      "action": "tremer",
+      "quando": "nota de cem reais"
+    },
+    {
+      "text": "O papel em si não vale quase nada fora do nosso combinado",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "O papel",
+        "title": "Não mata a fome nem constrói nada"
+      },
+      "right": {
+        "label": "O segredo",
+        "title": "O valor está no acordo entre nós"
+      }
+    },
+    {
+      "text": "Antigamente a gente trocava arroz por feijão, mas era difícil achar quem quisesse o que você tinha, então inventamos o dinheiro como uma ponte de confiança que todo mundo aceita",
+      "layout": "processo",
+      "title": "A evolução da troca",
+      "base": "corrente",
+      "etapas": [
+        {
+          "quando": "arroz por feijão",
+          "faz": "rotulo",
+          "texto": "Troca direta"
+        },
+        {
+          "quando": "difícil",
+          "faz": "riscar",
+          "ate": "ponte"
+        },
+        {
+          "quando": "ponte de confiança",
+          "faz": "titulo",
+          "texto": "Ponte de confiança"
+        },
+        {
+          "quando": "todo mundo aceita",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Acertou quem pensou na confiança das pessoas",
+      "layout": "quiz",
+      "title": "O que dá *valor* ao dinheiro hoje?",
+      "options": [
+        "O ouro guardado",
+        "A confiança das pessoas",
+        "A tinta especial"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Salva esse vídeo pra acompanhar o próximo passo dessa jornada",
+      "layout": "hook-title",
+      "title": "Dinheiro é *confiança*",
+      "subtitle": "Episódio 1 de 3 antes do Bitcoin"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 2309,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "avancado": false,
+  "id": "job_1796525499317",
+  "created_at": "2026-12-06T02:51:39.317Z"
+}
