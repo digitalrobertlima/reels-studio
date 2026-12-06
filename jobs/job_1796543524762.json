@@ -1,0 +1,388 @@
+{
+  "title": "Como proteger seu dinheiro de bloqueios e golpes (guia completo)",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O maior perigo para quem compra Bitcoin não é o preço cair. É clicar no lugar errado ou deixar todo o seu dinheiro preso onde você não manda.",
+      "layout": "hook-title",
+      "title": "Seu dinheiro *preso*?",
+      "badge": "Proteção total"
+    },
+    {
+      "text": "Seja você dona de casa, mecânico, professora ou dono de comércio, ninguém trabalha o mês inteiro para perder dinheiro suado por falta de aviso.",
+      "layout": "ilustracao",
+      "title": "Proteja seu *trabalho*",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Segurança simples para qualquer pessoa",
+      "quando": "trabalha"
+    },
+    {
+      "text": "Hoje você vai aprender três coisas: o perigo do saldo preso, as três armadilhas mais comuns e como montar sua própria caixa-forte digital.",
+      "layout": "step-list",
+      "title": "O plano de hoje",
+      "steps": [
+        "O perigo do saldo preso",
+        "As 3 armadilhas comuns",
+        "Sua caixa-forte digital"
+      ]
+    },
+    {
+      "text": "Na vida real, você não sai na rua carregando todo o dinheiro da sua vida no bolso da calça. No bolso vai só o trocado do dia.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Bolso da calça",
+        "title": "Só o trocado do dia a dia"
+      },
+      "right": {
+        "label": "Cofre de casa",
+        "title": "O dinheiro que você quer proteger"
+      },
+      "capitulo": "O bolso e o cofre"
+    },
+    {
+      "text": "No mundo digital é igual. Quando você deixa tudo dentro de um banco ou corretora, o saldo está na mão da empresa. Se houver bloqueio judicial, ataque de hackers ou uma corrida bancária, os saques podem travar na hora.",
+      "layout": "processo",
+      "title": "O risco do saldo preso",
+      "base": "banco",
+      "etapas": [
+        {
+          "quando": "corretora",
+          "faz": "rotulo",
+          "texto": "Empresa guarda"
+        },
+        {
+          "quando": "bloqueio",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "hackers",
+          "faz": "acao",
+          "nome": "rachar"
+        },
+        {
+          "quando": "travar",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "text": "Corrida bancária é quando todo mundo tenta sacar ao mesmo tempo e o caixa seca. Quem chegou por último fica de mãos abanando.",
+      "layout": "ilustracao",
+      "title": "O que é *corrida* bancária",
+      "prop": "pessoas",
+      "action": "tremer",
+      "label": "Todo mundo sacando ao mesmo tempo",
+      "quando": "sacar"
+    },
+    {
+      "text": "Para não depender da boa vontade de ninguém, existe uma regra simples: 100% do que é reserva de longo prazo precisa estar sob o seu controle.",
+      "layout": "big-stat",
+      "value": 100,
+      "suffix": "%",
+      "label": "da sua reserva sob *seu* controle"
+    },
+    {
+      "text": "Mas antes de guardar no seu cofre, você precisa escapar dos três golpes que mais pegam iniciantes todos os dias.",
+      "layout": "ilustracao",
+      "title": "Cuidado no *dia a dia*",
+      "prop": "alerta",
+      "action": "pulsar",
+      "label": "Golpistas miram quem está começando",
+      "quando": "golpes"
+    },
+    {
+      "text": "A primeira armadilha é a promessa de lucro fixo. Se alguém mandar mensagem dizendo que o Bitcoin paga um salário todo mês sem risco, é golpe na certa.",
+      "layout": "processo",
+      "title": "Armadilha 1: lucro fixo",
+      "base": "peixe",
+      "etapas": [
+        {
+          "quando": "promessa",
+          "faz": "rotulo",
+          "texto": "Ganho garantido"
+        },
+        {
+          "quando": "promessa",
+          "faz": "rotulo",
+          "texto": "rende X% por dia"
+        },
+        {
+          "quando": "promessa",
+          "faz": "rotulo",
+          "texto": "paga todo dia"
+        },
+        {
+          "quando": "mensagem",
+          "faz": "moedas"
+        },
+        {
+          "quando": "salário",
+          "faz": "riscar"
+        },
+        {
+          "quando": "golpe",
+          "faz": "explodir"
+        }
+      ],
+      "capitulo": "As 3 armadilhas mais comuns"
+    },
+    {
+      "text": "A segunda armadilha é o falso suporte no WhatsApp. Nenhuma corretora séria chama você no privado pedindo senha, código de celular ou transferência.",
+      "layout": "ilustracao",
+      "title": "Armadilha 2: *falso* suporte",
+      "prop": "conversa",
+      "action": "tremer",
+      "prop2": "cadeado",
+      "action2": "trancar",
+      "label": "Empresa séria não pede senha",
+      "quando": "privado"
+    },
+    {
+      "text": "A terceira armadilha mora nos anúncios falsos. Golpistas criam páginas idênticas às corretoras para roubar sua senha. Sempre use links oficiais salvos.",
+      "layout": "ilustracao",
+      "title": "Armadilha 3: *site* clonado",
+      "prop": "rede",
+      "action": "tremer",
+      "label": "Salve os links oficiais nos favoritos",
+      "quando": "falsos"
+    },
+    {
+      "text": "Agora testa o seu reflexo por 2 segundos: chegou um aviso no celular dizendo que sua conta foi bloqueada com um link para resolver. O que você faz?",
+      "layout": "quiz",
+      "title": "Chegou link de *bloqueio*. E agora?",
+      "options": [
+        "Clico rápido para desbloquear",
+        "Ignoro e abro o app oficial",
+        "Respondo pedindo ajuda"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Se você escolheu ignorar o link e abrir o aplicativo oficial por conta própria, acertou. Nunca clique em link de mensagem assustadora.",
+      "layout": "ilustracao",
+      "title": "Nunca clique no *susto*",
+      "prop": "escudo-ok",
+      "action": "brilhar",
+      "label": "Abra sempre o aplicativo oficial",
+      "quando": "oficial"
+    },
+    {
+      "text": "Com essas três defesas ativas, você já elimina quase todos os perigos da internet. Agora vem a parte mais poderosa: construir a sua própria caixa-forte.",
+      "layout": "svg-diagram",
+      "title": "Escudo contra golpes",
+      "nodes": [
+        "Zero lucro fixo",
+        "Link só oficial",
+        "Senha nunca sai"
+      ]
+    },
+    {
+      "text": "Quando você cria uma carteira própria no seu celular, ela gera 12 palavras secretas. Essas palavras são a chave mestra da sua caixa-forte. Sem servidor, sem gerente e sem botão para bloquear o seu saldo.",
+      "layout": "processo",
+      "title": "A chave de 12 palavras",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "carteira",
+          "faz": "rotulo",
+          "texto": "Carteira no aparelho"
+        },
+        {
+          "quando": "12 palavras",
+          "faz": "adicionar",
+          "texto": "Chave mestra única",
+          "objeto": "chave"
+        },
+        {
+          "quando": "bloquear",
+          "faz": "riscar"
+        },
+        {
+          "quando": "saldo",
+          "faz": "acao",
+          "nome": "trancar"
+        }
+      ],
+      "capitulo": "Sua própria caixa-forte digital"
+    },
+    {
+      "text": "Mesmo que todos os sites e aplicativos de empresas saiam do ar amanhã, com essas 12 palavras anotadas no papel você recupera seu dinheiro em qualquer carteira compatível.",
+      "layout": "ilustracao",
+      "title": "Anote no *papel* e guarde",
+      "prop": "documento",
+      "action": "assinar",
+      "label": "Sem foto no celular nem nuvem",
+      "quando": "papel"
+    },
+    {
+      "text": "Foi pensando nesse controle total que eu mesmo programei uma carteira aberta e criei um token de real digital na rede Polygon chamado BRLS.",
+      "layout": "ilustracao",
+      "title": "O projeto *Real* Soberano",
+      "prop": "notebook",
+      "action": "brilhar",
+      "prop2": "moeda",
+      "action2": "girar",
+      "label": "Feito para taxas de centavos",
+      "quando": "programei"
+    },
+    {
+      "text": "Por que usar a rede Polygon? Porque as taxas custam apenas alguns centavos. Taxa cara expulsa o trabalhador brasileiro do sistema financeiro.",
+      "layout": "big-stat",
+      "value": 1,
+      "prefix": "R$ ",
+      "label": "equivalente a *1 BRLS* com lastro público"
+    },
+    {
+      "text": "Cada BRLS vale 1 real porque fica travado em um contrato público com 3 moedas digitais de real já conhecidas. Ninguém consegue criar saldo do nada e não existe botão para congelar a conta de ninguém.",
+      "layout": "processo",
+      "title": "Como funciona o lastro",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "1 real",
+          "faz": "rotulo",
+          "texto": "Paridade 1 para 1"
+        },
+        {
+          "quando": "3 moedas",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "congelar",
+          "faz": "riscar"
+        },
+        {
+          "quando": "ninguém",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Além disso, o código tem uma trava diária de saque contra corrida bancária. Se uma das 3 moedas de lastro tiver problema lá fora, ninguém consegue drenar tudo de uma vez e deixar os outros no prejuízo.",
+      "layout": "processo",
+      "title": "Trava contra corrida bancária",
+      "base": "barras",
+      "etapas": [
+        {
+          "quando": "trava",
+          "faz": "rotulo",
+          "texto": "Limite diário ativo"
+        },
+        {
+          "quando": "problema",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "drenar",
+          "faz": "riscar"
+        },
+        {
+          "quando": "prejuízo",
+          "faz": "certo"
+        }
+      ],
+      "valores": [
+        100,
+        35,
+        35
+      ],
+      "rotulos": [
+        "Total",
+        "Limite",
+        "Protegido"
+      ],
+      "sufixo": "%"
+    },
+    {
+      "text": "O código-fonte inteiro está aberto no meu GitHub para qualquer programador conferir linha por linha. Transparência total, sem promessa mágica e sem depender de banco.",
+      "layout": "ilustracao",
+      "title": "Código *aberto* para auditoria",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Link do projeto na descrição",
+      "quando": "GitHub"
+    },
+    {
+      "text": "Juntando tudo o que vimos até aqui, sua rotina financeira fica simples, barata e blindada contra sustos no dia a dia.",
+      "layout": "svg-diagram",
+      "title": "Sua rotina blindada",
+      "nodes": [
+        "Compra no Pix",
+        "Acumula aos poucos",
+        "Guarda no cofre"
+      ],
+      "capitulo": "Como organizar na prática"
+    },
+    {
+      "text": "Você usa a conta simples para o trocado, a corretora grande para comprar barato aos poucos e manda o acumulado para a sua carteira própria.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Sem organização",
+        "title": "Tudo parado onde você não manda"
+      },
+      "right": {
+        "label": "Com método",
+        "title": "Cada centavo no lugar seguro"
+      }
+    },
+    {
+      "text": "Assim você protege o fruto do seu trabalho contra inflação, contra bloqueios e contra a pressa de quem age no susto.",
+      "layout": "ilustracao",
+      "title": "Proteja o fruto do *trabalho*",
+      "prop": "trofeu",
+      "action": "brilhar",
+      "label": "Constância e segurança em primeiro lugar",
+      "quando": "trabalho"
+    },
+    {
+      "text": "Todos os links oficiais da Binance, da Bipa e do repositório do BRLS no GitHub estão organizados aqui na descrição do vídeo.",
+      "layout": "ilustracao",
+      "title": "Links *oficiais* na descrição",
+      "prop": "documento",
+      "action": "carimbar",
+      "label": "Acesse sempre pelo caminho seguro",
+      "quando": "descrição"
+    },
+    {
+      "text": "Para fechar: separe o bolso do cofre, nunca clique em links assustadores e guarde suas 12 palavras no papel para ter controle total.",
+      "layout": "step-list",
+      "title": "As 3 regras de defesa",
+      "steps": [
+        "Separe o bolso do cofre",
+        "Abra apenas links oficiais",
+        "Guarde as 12 palavras no papel"
+      ]
+    },
+    {
+      "text": "Agora que seu dinheiro está protegido e você já conhece a nossa caixa-forte digital, falta saber o que fazer quando o Bitcoin dispara de preço. Clica no vídeo aqui da tela para aprender a agir na alta e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "E quando o *preço* dispara?",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 214,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "Como proteger seu Bitcoin de bloqueios e golpes (guia simples)",
+    "descricao": "Aprenda a separar o dinheiro do dia a dia da sua reserva de longo prazo e fuja das armadilhas que pegam iniciantes.\nNeste vídeo: a diferença entre o bolso da calça e o cofre de casa, os 3 golpes mais comuns no celular e como funciona a autocustódia com o projeto Real Soberano (BRLS) na rede Polygon.\n\nLinks oficiais mencionados no vídeo:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do BRLS no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para dominar seu dinheiro passo a passo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Autocustódia #SegurançaDigital #EducaçãoFinanceira #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Seu dinheiro *preso*?",
+  "avancado": false,
+  "id": "job_1796543524762",
+  "created_at": "2026-12-06T07:52:04.762Z"
+}
