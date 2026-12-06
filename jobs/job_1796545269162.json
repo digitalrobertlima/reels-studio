@@ -1,0 +1,367 @@
+{
+  "title": "O que fazer quando o Bitcoin dispara (feche o ciclo com maestria)",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O que você faz quando o Bitcoin dispara de preço e o seu dinheiro multiplica na tela? Hoje você vai fechar o ciclo completo para nunca devolver seu lucro.",
+      "layout": "hook-title",
+      "title": "O que fazer na *alta*?",
+      "badge": "Aula final"
+    },
+    {
+      "text": "Muita gente aprende a comprar na queda, mas na hora que o foguete sobe, trava de emoção e coloca tudo a perder por falta de plano.",
+      "layout": "ilustracao",
+      "title": "Subir sem *plano* é perigoso",
+      "prop": "foguete",
+      "action": "decolar",
+      "label": "A euforia atrapalha quem não se prepara",
+      "quando": "foguete"
+    },
+    {
+      "text": "Nesta última etapa da nossa série, você vai dominar três coisas: como colher lucro aos poucos, onde estacionar esse ganho sem banco e o ciclo completo.",
+      "layout": "step-list",
+      "title": "O que você vai dominar",
+      "steps": [
+        "Colher lucro aos poucos",
+        "Estacionar sem depender de banco",
+        "O ciclo completo da liberdade"
+      ]
+    },
+    {
+      "text": "Quando o Bitcoin dispara, todo mundo na rua e na televisão começa a falar disso. A ganância bate forte, você acha que vai subir para sempre e não vende nada. Depois o preço corrige e o lucro some.",
+      "layout": "processo",
+      "title": "A armadilha da alta",
+      "base": "linha",
+      "etapas": [
+        {
+          "quando": "dispara",
+          "faz": "subir",
+          "texto": "Preço dispara"
+        },
+        {
+          "quando": "ganância",
+          "faz": "rotulo",
+          "texto": "Euforia no topo"
+        },
+        {
+          "quando": "corrige",
+          "faz": "descer",
+          "texto": "Queda natural"
+        },
+        {
+          "quando": "some",
+          "faz": "riscar"
+        }
+      ],
+      "tendencia": "sobe",
+      "capitulo": "O perigo da euforia"
+    },
+    {
+      "text": "Lucro que fica só piscando na tela não paga conta nem realiza sonho. Você precisa de equilíbrio entre manter sua reserva e colher resultados.",
+      "layout": "ilustracao",
+      "title": "Lucro na tela *não* é seu",
+      "prop": "balanca",
+      "action": "pulsar",
+      "label": "Equilíbrio entre guardar e colher",
+      "quando": "equilíbrio"
+    },
+    {
+      "text": "Olha a diferença entre quem age no impulso e quem tem método. Quem tenta acertar o topo exato quase sempre perde a hora de sair.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Sem plano",
+        "title": "Espera demais e vê o lucro voltar"
+      },
+      "right": {
+        "label": "Com método",
+        "title": "Colhe pedaços enquanto o preço sobe"
+      }
+    },
+    {
+      "text": "Lembra que nós compramos em conta-gotas na queda? Na subida a lógica é a mesma, só que ao contrário. E é aí que entra o segredo.",
+      "layout": "ilustracao",
+      "title": "A *venda* em conta-gotas",
+      "prop": "ampulheta",
+      "action": "girar",
+      "label": "O mesmo método usado ao contrário",
+      "quando": "conta-gotas"
+    },
+    {
+      "text": "Você nunca precisa vender 100% dos seus bitcoins de uma vez. Quando o valor cresce bastante, você separa apenas uma pequena fatia do lucro e deixa o restante guardado trabalhando para o futuro.",
+      "layout": "processo",
+      "title": "Fatiando o lucro",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "cresce",
+          "faz": "encher",
+          "valor": 85
+        },
+        {
+          "quando": "pequena fatia",
+          "faz": "rotulo",
+          "texto": "Colhe uma fatia"
+        },
+        {
+          "quando": "restante",
+          "faz": "encher",
+          "valor": 60
+        },
+        {
+          "quando": "futuro",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "Colhendo lucro aos poucos"
+    },
+    {
+      "text": "Desse jeito, você coloca dinheiro bom no bolso, diminui o seu risco e continua firme na sua jornada rumo a 1 Bitcoin inteiro.",
+      "layout": "ilustracao",
+      "title": "Mantenha sua *base* intacta",
+      "prop": "diamante",
+      "action": "brilhar",
+      "prop2": "escudo",
+      "action2": "proteger",
+      "label": "Nunca venda toda a sua reserva",
+      "quando": "jornada"
+    },
+    {
+      "text": "Por exemplo, se o seu saldo dobra de valor, tirar apenas 20% já garante um excelente respiro financeiro sem desmontar a sua posição.",
+      "layout": "big-stat",
+      "value": 20,
+      "suffix": "%",
+      "label": "colhidos na *alta* protegem seu bolso"
+    },
+    {
+      "text": "O ciclo da colheita funciona em três passos simples: o preço dispara, você separa uma fatia do ganho e protege esse valor fora da montanha-russa.",
+      "layout": "svg-diagram",
+      "title": "O ciclo da colheita",
+      "nodes": [
+        "Preço dispara",
+        "Separa uma fatia",
+        "Protege o ganho"
+      ]
+    },
+    {
+      "text": "Mas agora vem a pergunta de ouro que trava muita gente: onde você estaciona esse lucro sem mandar tudo de volta para um banco comum?",
+      "layout": "ilustracao",
+      "title": "Onde *estacionar* esse lucro?",
+      "prop": "bussola",
+      "action": "girar",
+      "label": "Sem voltar para o banco tradicional",
+      "quando": "estaciona"
+    },
+    {
+      "text": "Se você mandar o lucro direto para o banco tradicional, paga taxas e fica sujeito a bloqueios. A saída inteligente é trocar essa fatia por uma moeda digital pareada no Real, como o token BRLS na rede Polygon.",
+      "layout": "processo",
+      "title": "O real digital estável",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "lucro",
+          "faz": "enviar"
+        },
+        {
+          "quando": "moeda digital",
+          "faz": "rotulo",
+          "texto": "1 BRLS = 1 Real"
+        },
+        {
+          "quando": "Polygon",
+          "faz": "minerar"
+        },
+        {
+          "quando": "BRLS",
+          "faz": "validar"
+        }
+      ],
+      "capitulo": "Estacionando o lucro sem banco"
+    },
+    {
+      "text": "Cada unidade de BRLS vale exatamente 1 real, com lastro conferível por qualquer pessoa e sem aquela oscilação forte do Bitcoin.",
+      "layout": "big-stat",
+      "value": 1,
+      "prefix": "R$ ",
+      "label": "paridade *fixa* para proteger seu lucro"
+    },
+    {
+      "text": "Como a rede Polygon cobra centavos de taxa e o contrato do BRLS não tem botão de congelar saldo, você guarda o seu lucro na sua própria carteira digital com total independência.",
+      "layout": "processo",
+      "title": "Seu cofre, suas regras",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "centavos",
+          "faz": "rotulo",
+          "texto": "Taxa de centavos"
+        },
+        {
+          "quando": "congelar",
+          "faz": "riscar"
+        },
+        {
+          "quando": "carteira",
+          "faz": "consenso"
+        },
+        {
+          "quando": "independência",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "E quando o Bitcoin cair de novo lá na frente? Você já tem dinheiro estável na mão, pronto para comprar barato outra vez sem depender de ninguém.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Lucro no banco",
+        "title": "Preso em taxas e burocracia"
+      },
+      "right": {
+        "label": "Lucro em BRLS",
+        "title": "Livre na sua carteira para recomprar"
+      }
+    },
+    {
+      "text": "E se quiser gastar no dia a dia com cartão e troco em Bitcoin, você usa a Bipa. Se quiser comprar mais barato no Pix, usa a Binance.",
+      "layout": "ilustracao",
+      "title": "Cada *ferramenta* na sua função",
+      "prop": "cartao",
+      "action": "brilhar",
+      "prop2": "pix",
+      "action2": "pulsar",
+      "label": "Você no comando de ponta a ponta",
+      "quando": "cartão"
+    },
+    {
+      "text": "Pensa comigo por dois segundos para provar que você dominou tudo: o Bitcoin dobrou de preço e você quer garantir parte do ganho sem depender de banco. Qual é a jogada certa?",
+      "layout": "quiz",
+      "title": "Bitcoin *dobrou*. Qual é a jogada?",
+      "options": [
+        "Vender tudo e gastar",
+        "Colher fatia em moeda estável",
+        "Deixar parado sem plano"
+      ],
+      "answer": 1,
+      "capitulo": "Teste sua maestria"
+    },
+    {
+      "text": "Se você escolheu colher uma fatia em moeda estável na sua carteira, parabéns. Você acabou de pensar como um investidor consciente e independente.",
+      "layout": "ilustracao",
+      "title": "Mentalidade de *dono*",
+      "prop": "cerebro",
+      "action": "brilhar",
+      "label": "Você não age mais por impulso",
+      "quando": "consciente"
+    },
+    {
+      "text": "Lembrando sempre da base de tudo: suas 12 palavras guardadas no papel garantem que tanto o seu Bitcoin quanto o seu saldo estável pertencem exclusivamente a você.",
+      "layout": "processo",
+      "title": "Chave na sua mão",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "12 palavras",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "papel",
+          "faz": "rotulo",
+          "texto": "Guarda fora da rede"
+        },
+        {
+          "quando": "exclusivamente",
+          "faz": "riscar"
+        },
+        {
+          "quando": "você",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Percebe o quanto você evoluiu em apenas cinco aulas? Saiu do zero absoluto para entender inflação, compra recorrente, autocustódia e realização de lucro.",
+      "layout": "ilustracao",
+      "title": "Evolução *completa* em 5 aulas",
+      "prop": "trofeu",
+      "action": "brilhar",
+      "label": "Conhecimento que ninguém tira de você",
+      "quando": "evoluiu"
+    },
+    {
+      "text": "Olha como todas as peças se encaixam numa engrenagem perfeita: você compra aos poucos na queda, guarda no seu cofre e colhe fatias na alta.",
+      "layout": "svg-diagram",
+      "title": "A engrenagem da liberdade",
+      "nodes": [
+        "Compra na queda",
+        "Guarda no cofre",
+        "Colhe na alta",
+        "Recomeça o ciclo"
+      ],
+      "capitulo": "O ciclo completo"
+    },
+    {
+      "text": "O que mais importa nessa jornada não é ter muito dinheiro hoje, mas seguir os pilares na ordem certa, começando pela segurança.",
+      "layout": "ranking",
+      "title": "Prioridades do investidor",
+      "items": [
+        {
+          "label": "Segurança e 12 palavras",
+          "value": 100
+        },
+        {
+          "label": "Constância nos aportes",
+          "value": 80
+        },
+        {
+          "label": "Colheita calma na alta",
+          "value": 60
+        }
+      ],
+      "suffix": "%"
+    },
+    {
+      "text": "Para fechar com chave de ouro e levar para a vida: nunca coloque dinheiro das contas, guarde sua reserva no seu próprio cofre e colha lucros sem ganância.",
+      "layout": "step-list",
+      "title": "O código da sua liberdade",
+      "steps": [
+        "Invista só o que sobra",
+        "Guarde no seu próprio cofre",
+        "Colha fatias na alta sem ganância"
+      ]
+    },
+    {
+      "text": "Todos os links oficiais da Binance, da Bipa e do código aberto do BRLS estão na descrição. Parabéns por chegar até o fim desta série.",
+      "layout": "hook-title",
+      "title": "Parabéns pela *jornada*!",
+      "badge": "Série concluída"
+    },
+    {
+      "text": "Agora que você já tem a base completa, clica no próximo vídeo da tela para acompanhar nossas análises práticas e se inscreve no canal.",
+      "layout": "hook-title",
+      "title": "Próximo *nível* no canal",
+      "badge": "Inscreva-se"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 505,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried, accessible",
+  "youtube": {
+    "titulo": "O que fazer quando o Bitcoin dispara de preço (o ciclo completo)",
+    "descricao": "Aprenda a agir na alta do Bitcoin sem cair na ganância e feche o ciclo completo da sua independência financeira.\nNeste vídeo: por que vender tudo no impulso é um erro, como colher fatias de lucro aos poucos e como estacionar seus ganhos em Real Soberano (BRLS) na rede Polygon sem depender de bancos.\n\nLinks oficiais mencionados nesta série:\n- Binance (compra recorrente): [COLE SEU LINK AQUI]\n- Bipa (conta e cartão Bitcoin): [COLE SEU LINK AQUI]\n- Carteira e código aberto do BRLS no GitHub: https://digitalrobertlima.github.io/xBRL/\n\nInscreva-se no canal para continuar evoluindo passo a passo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #EducaçãoFinanceira #RealSoberano #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Quando o Bitcoin *dispara*?",
+  "avancado": false,
+  "id": "job_1796545269162",
+  "created_at": "2026-12-06T08:21:09.164Z"
+}
