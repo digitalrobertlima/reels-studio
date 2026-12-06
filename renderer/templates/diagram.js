@@ -199,7 +199,7 @@
     const el = document.createElement("section");
     el.className = "scene l-proc";
     el.innerHTML = `<div class="dg-head"><div class="dg-title">${esc(sc.title || "")}</div>${etapas.filter((e) => e.faz === "titulo").map((e, k) => `<div class="dg-title alt" data-t="${k}">${esc(e.texto || e.quando)}</div>`).join("")}</div>
-      <svg class="dg-svg" viewBox="0 ${GEO.up ? 130 : 0} 1000 1000" overflow="visible">
+      <svg class="dg-svg" viewBox="${GEO.up ? "0 300 1000 690" : "0 100 1000 880"}" overflow="visible">
         <g class="dg-cam"><g class="dg-back"></g>
           <g class="dg-objw"><g class="dg-obj">${baseSvg}</g></g>
           <g class="dg-fxl">${fx.join("")}</g></g>
