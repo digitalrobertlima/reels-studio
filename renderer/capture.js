@@ -77,7 +77,9 @@ function audioGraph(totalS, hasMusic, sfxIdx) {
 export async function capture(opt) {
   const job = JSON.parse(readFileSync(opt.job, "utf8"));
   const timeline = JSON.parse(readFileSync(opt.timeline, "utf8"));
-  const raster = String(job._raster || process.env.RS_RASTER || "cpu");
+  // padrão: tudo no processador (sem ladrilhos de GPU para reaproveitar errado). Com Guru 3D (WebGL), mantém a composição na GPU.
+  const has3d = job.quality === "max" && (job.avatar === "guru3d" || (job.avatar === "auto" && job.theme === "guru"));
+  const raster = String(job._raster || process.env.RS_RASTER || (has3d ? "cpu" : "cpu-sw"));
   const fps = Number(opt.fps || (job.quality === "fast" ? 24 : timeline.fps || 30));
   const format = opt.format === "png" ? "png" : "jpeg";
   const totalMs = timeline.total_ms;
@@ -130,7 +132,7 @@ export async function capture(opt) {
   const BASE_FLAGS = ["--font-render-hinting=none", "--disable-lcd-text", "--force-color-profile=srgb", "--hide-scrollbars", "--disable-gpu-vsync", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"];
   const CPU = ["--disable-gpu-rasterization", "--disable-partial-raster", "--disable-checker-imaging", "--run-all-compositor-stages-before-draw", "--disable-threaded-animation", "--disable-zero-copy"];
   const FLAG_SETS = { gpu: [], cpu: CPU, "cpu-sw": [...CPU, "--disable-gpu-compositing"] };
-  const mode = FLAG_SETS[raster] ? raster : "cpu";
+  const mode = FLAG_SETS[raster] ? raster : "cpu-sw";
   console.log(`[capture] rasterização: ${mode}`);
   const browser = await chromium.launch({
     args: [...BASE_FLAGS, ...(FLAG_SETS[mode] || [])],
