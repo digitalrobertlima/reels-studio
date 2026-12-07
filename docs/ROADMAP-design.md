@@ -11,14 +11,14 @@ Princípios (cada um com base científica):
 
 | # | Entrega | Estado |
 |---|---------|--------|
-| A | Guru: braços em repouso; só aponta (na palavra) e faz ênfase rara; olha para o que aponta (2D e 3D) | |
-| B | Fim dos enfeites que distraem nas cenas de foco (luas, redemoinhos, partículas) | |
-| C | Gráficos com DADOS REAIS: layout "grafico" (preço, variação, Selic, IPCA, dólar, ações, ouro), marcos com data, fonte na tela, desenho sincronizado com a fala | |
-| D | Câmera por início de informação (empurrão curto na novidade; parada no resto) | |
-| E | Regra de foco: Guru recua nos momentos de explicação, volta nos momentos leves | |
-| F | Desenho dinâmico: pena dourada que desenha linhas, setas e gráficos | |
-| G | Temas alinhados à paleta do Guru; foco em Guru, Bitcoin e Caderno | |
-| H | Identidade: assinatura de abertura (1 s), tipografia fixa, primeiro quadro limpo | |
-| I | Vídeo longo: estúdio sem distrações, plano de câmera por capítulo, miniatura mais forte | |
-| J | Prompts das IAs com as novas regras e o layout "grafico" | |
-| K | Prova: Short e vídeo longo renderizados na nuvem, antes × depois | |
+| A | Guru: braços em repouso; só aponta (na palavra) e faz ênfase rara; olha para o que aponta (2D e 3D) | ✅ braços em repouso (2D e 3D); aponta na palavra; Guru 2D redesenhado (acolhedor) |
+| B | Fim dos enfeites que distraem nas cenas de foco (luas, redemoinhos, partículas) | ✅ enfeites a 60% e somem no foco; lua fora do caminho dos títulos; poeira do estúdio some no foco |
+| C | Gráficos com DADOS REAIS: layout "grafico" (preço, variação, Selic, IPCA, dólar, ações, ouro), marcos com data, fonte na tela, desenho sincronizado com a fala | ✅ layout "grafico" (renderer/series.mjs + templates/chart.js); testado na nuvem com Bitcoin e Selic reais |
+| D | Câmera por início de informação (empurrão curto na novidade; parada no resto) | ✅ zoom contínuo trocado por empurrão de ~2% em cada novidade |
+| E | Regra de foco: Guru recua nos momentos de explicação, volta nos momentos leves | ✅ apresentador recua 20% nos momentos de foco (Shorts) |
+| F | Desenho dinâmico: pena dourada que desenha linhas, setas e gráficos | ✅ pena dourada no gráfico; diagramas e caderno já desenham traço a traço |
+| G | Temas alinhados à paleta do Guru; foco em Guru, Bitcoin e Caderno | ✅ todos os temas e variações na família de cores do Guru |
+| H | Identidade: assinatura de abertura (1 s), tipografia fixa, primeiro quadro limpo | ⚖️ cores e tipografia unificadas; vinheta de abertura NÃO adicionada de propósito (os 2 primeiros segundos do Short são do gancho) |
+| I | Vídeo longo: estúdio sem distrações, plano de câmera por capítulo, miniatura mais forte | ✅ estúdio sem distrações no foco; gráfico real no telão (miniatura mantida) |
+| J | Prompts das IAs com as novas regras e o layout "grafico" | ✅ prompts com "grafico", 3 estilos do canal e regras de direção visual |
+| K | Prova: Short e vídeo longo renderizados na nuvem, antes × depois | ✅ Short (34 s) e vídeo longo (2:10) renderizados na nuvem e conferidos |
