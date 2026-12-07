@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { buscarIndicador } from "../renderer/series.mjs";
+import { buscarLivro, buscarLiquidez } from "../renderer/orderbook.mjs";
 
 const UA = "ReelsStudio/2.0 (pesquisa educativa; github.com/digitalrobertlima/reels-studio)";
 const UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -506,6 +507,12 @@ export async function pesquisar(tema0, dias0 = 30, id = "") {
     if (!alvos.length && IND_TEMA.test(tema) && !res.ativos.length) alvos.push(["bitcoin", "Bitcoin"]);
     if (alvos.length) res.indicadores = await tenta("indicadores", () => indicadores(alvos));
   }
+  // LIVRO DE ORDENS e LIQUIDEZ agora (Bitcoin): quem quer comprar × vender, paredões e onde mais se negociou
+  if ((res.mercado && res.mercado.id === "bitcoin") || /livro de ordens|order ?book|liquidez|pared[aã]o|suporte|resist[eê]ncia/i.test(tema)) {
+    const [lb, lu, lq, pv] = await Promise.all([tenta("livro BRL", () => buscarLivro({ par: "BTC-BRL", faixa: 2 })), tenta("livro USD", () => buscarLivro({ par: "BTC-USD", faixa: 2 })),
+      tenta("liquidez", () => buscarLiquidez({ par: "BTC-USD", faixa: 8 })), tenta("perfil de volume", () => buscarLiquidez({ par: "BTC-USD", modo: "volume", periodo: "1a" }))]);
+    if (lb || lu || lq || pv) res.livro = { brl: lb, usd: lu, liquidez: lq, volume: pv };
+  }
   if (CLIMA.test(tema)) res.clima = await tenta("clima", () => clima(tema));
   if (MUNDO.test(tema)) {
     res.bolsas = await tenta("bolsas do mundo", bolsasMundo);
@@ -518,7 +525,7 @@ export async function pesquisar(tema0, dias0 = 30, id = "") {
   if (res.noticias.length && !res.materias.length) aviso("Não deu para abrir nenhuma matéria (sites fechados ou fora do ar). O briefing tem só as manchetes.");
   if (res.noticias.length < 3) aviso(`Poucas notícias sobre "${tema}" nos últimos ${dias} dias. Tente um período maior ou palavras mais simples.`);
   res.avisos = [...avisos];
-  res.ok = !!res.clima || !!res.bolsas || res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
+  res.ok = !!res.clima || !!res.livro || !!res.bolsas || res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
   res.briefing = briefing(res);
   return res;
 }
@@ -588,6 +595,19 @@ export function briefing(r) {
       L.push(`  CENAS PRONTAS: {"layout": "grafico", "serie": "${x.serie}", "periodo": "1a", "indicador": "media200", "title": "${x.nome} x *média de 200 dias*"} · {"layout": "grafico", "serie": "${x.serie}", "periodo": "max", "indicador": "queda", "title": "Capitulação: *queda da máxima*"} · {"layout": "grafico", "serie": "${x.serie}", "periodo": "5a", "indicador": "mayer", "title": "Múltiplo de *Mayer*"}`);
     }
     L.push("  COMO USAR: explique em 1 frase o que o indicador mede, diga a data ({{hoje}}) e leia a linha. Indicador mostra o passado; nada de previsão ou recomendação de compra.", "");
+  }
+  if (r.livro) {
+    const hora = (ms) => new Date(ms).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    L.push(`## ${s++}. LIVRO DE ORDENS E REGIÕES DE LIQUIDEZ (ordens reais nas corretoras, foto do momento; o vídeo busca de novo na hora de gerar)`);
+    for (const b of [r.livro.brl, r.livro.usd].filter(Boolean)) {
+      const tot = b.compra.btc + b.venda.btc || 1;
+      L.push(`- ${b.par.replace("-", "/")} (${b.fonte}, ${hora(b.quando)}): preço ${b.prefixo}${nBR(b.preco, 0)}. Até ${nBR(b.faixa, 1)}% do preço: ${nBR(b.compra.btc, 2)} BTC querendo COMPRAR (${nBR(b.compra.btc / tot * 100, 0)}%) × ${nBR(b.venda.btc, 2)} BTC querendo VENDER (${nBR(b.venda.btc / tot * 100, 0)}%).` +
+        ` Paredão de compra: ${b.paredoes.compra.map((x) => `${nBR(x.btc, 2)} BTC perto de ${b.prefixo}${nBR(x.preco, 0)}`).join("; ")}. Paredão de venda: ${b.paredoes.venda.map((x) => `${nBR(x.btc, 2)} BTC perto de ${b.prefixo}${nBR(x.preco, 0)}`).join("; ")}.`);
+    }
+    if (r.livro.liquidez) L.push(`- Liquidez até ${nBR(r.livro.liquidez.faixa, 0)}% (${r.livro.liquidez.fonte}): maior paredão de venda ${r.livro.liquidez.paredoes.venda.map((x) => `${nBR(x.btc, 1)} BTC em US$ ${nBR(x.preco, 0)}`)[0] || "—"}; maior paredão de compra ${r.livro.liquidez.paredoes.compra.map((x) => `${nBR(x.btc, 1)} BTC em US$ ${nBR(x.preco, 0)}`)[0] || "—"}.`);
+    if (r.livro.volume) L.push(`- Perfil de volume (1 ano, Yahoo Finance): faixa onde MAIS se negociou US$ ${nBR(r.livro.volume.regioes[0].de, 0)} a ${nBR(r.livro.volume.regioes[0].ate, 0)}; preço agora US$ ${nBR(r.livro.volume.preco, 0)}.`);
+    L.push(`  CENAS PRONTAS: {"layout": "livro", "par": "BTC-BRL", "faixa": 2, "title": "Livro de *ordens*"} (bonequinhos: compradores segurando reais × vendedores segurando ₿, com aperto de mão no preço) · {"layout": "liquidez", "par": "BTC-USD", "faixa": 8, "title": "Paredões de *ordens*"} · {"layout": "liquidez", "modo": "volume", "periodo": "1a", "title": "Onde mais se *negociou*"}`);
+    L.push("  COMO EXPLICAR: paredão de VENDA = muita gente querendo vender naquele preço, o preço costuma travar ali (resistência); paredão de COMPRA = muita gente querendo comprar, o preço costuma segurar ali (suporte). Ordens podem ser canceladas a qualquer momento: é uma foto, não uma promessa. Diga a hora ({{hoje}}, {{hora}}).", "");
   }
   if (r.bolsas?.indices?.length) {
     const ix = r.bolsas.indices, comVar = ix.filter((x) => x.var_dia != null);

@@ -1,0 +1,43 @@
+{
+ "id": "job_livro_1796675342",
+ "title": "Livro de ordens do Bitcoin",
+ "theme": "guru",
+ "format": "9:16",
+ "avatar": "guru",
+ "music": "auto",
+ "sfx": "epic",
+ "voice": "pt-BR-AntonioNeural",
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "title": "Onde o Bitcoin *trava*?",
+   "text": "Onde o preço do Bitcoin trava? O livro de ordens mostra."
+  },
+  {
+   "layout": "livro",
+   "par": "BTC-BRL",
+   "faixa": 2,
+   "title": "Livro de *ordens*",
+   "text": "Quando comprador e vendedor concordam no preço, o negócio fecha. Acima do preço, quem quer vender. Abaixo, quem quer comprar. Repara nos paredões: é ali que o preço tem dificuldade de passar. Isso {{hoje}}, às {{hora}}."
+  },
+  {
+   "layout": "liquidez",
+   "par": "BTC-USD",
+   "faixa": 8,
+   "title": "Paredões de *ordens*",
+   "text": "Olhando mais longe, estas são as regiões com mais Bitcoin parado em ordens, para cima e para baixo do preço de agora."
+  },
+  {
+   "layout": "liquidez",
+   "modo": "volume",
+   "periodo": "1a",
+   "title": "Onde mais se *negociou*",
+   "text": "E aqui, as faixas de preço onde mais Bitcoin trocou de mãos no último ano. São regiões que o preço costuma respeitar."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Siga o *Guru*",
+   "text": "Siga o Guru Investidor para ver o livro de ordens todo dia."
+  }
+ ]
+}

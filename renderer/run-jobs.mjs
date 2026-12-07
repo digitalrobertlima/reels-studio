@@ -19,6 +19,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolveLive, hasToken } from "./live-data.mjs";
 import { resolveSeries } from "./series.mjs";
+import { resolveLivros } from "./orderbook.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
@@ -70,6 +71,12 @@ export function sanitizeJob(raw, fallbackId) {
       if (Array.isArray(s.marcos)) sc.marcos = s.marcos.slice(0, 4).filter((x) => x && x.data).map((x) => ({ data: clip(x.data, 10), texto: clip(x.texto, 30), ...(x.quando ? { quando: clip(x.quando, 60) } : {}) }));
       if (s.destaque) sc.destaque = clip(s.destaque, 12);
       if (s.indicador) sc.indicador = clip(s.indicador, 24);
+    }
+    if (sc.layout === "livro" || sc.layout === "liquidez") {
+      delete sc.dados;
+      sc.par = /usd|d[oó]lar/i.test(s.par || "") ? "BTC-USD" : sc.layout === "liquidez" && !s.par ? "BTC-USD" : /brl|real/i.test(s.par || "BTC-BRL") ? "BTC-BRL" : "BTC-USD";
+      if (s.faixa != null) sc.faixa = Math.max(0.3, Math.min(15, Number(String(s.faixa).replace(",", ".")) || 2));
+      if (sc.layout === "liquidez") { sc.modo = s.modo === "volume" ? "volume" : "livro"; sc.periodo = clip(s.periodo || "1a", 8); }
     }
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;
@@ -161,7 +168,7 @@ async function genImages(job, outDir) {
 export async function renderOne(job, outDir, engine) {
   mkdirSync(outDir, { recursive: true });
   await resolveLive(job, { log });
-  await resolveSeries(job, { log });
+  await resolveSeries(job, { log }); await resolveLivros(job, { log });
   await genImages(job, outDir);
   const jobPath = join(outDir, "job.json");
   writeFileSync(jobPath, JSON.stringify(job, null, 2));
@@ -328,7 +335,7 @@ async function prepMode(a) {
     const job = loadJob(a, id);
     log(`▶ preparando ${id} — "${job.title}" (${job.scenes.length} cenas, 16:9)`);
     await resolveLive(job, { log });
-    await resolveSeries(job, { log });
+    await resolveSeries(job, { log }); await resolveLivros(job, { log });
     await genImages(job, out);
     const jobPath = join(out, "job.json");
     writeFileSync(jobPath, JSON.stringify(job, null, 2));

@@ -144,7 +144,7 @@ export async function buscarIndicador(serie0, periodo0 = "1a", ind) {
     faixas = [{ v: 0, txt: "máxima histórica" }, ...(cripto ? [{ v: -50, txt: "−50%" }, { v: -75, txt: "capitulação (−75%)", lado: "direita" }] : [{ v: -20, txt: "mercado de baixa (−20%)" }])];
     zonas = cripto ? [{ de: -100, ate: -75, cls: "down" }] : [{ de: -100, ate: -20, cls: "down" }];
     // fundos de cada ciclo: menor valor entre uma máxima histórica e a próxima (só os fundos fundos)
-    let iniCiclo = i0, fundo = null; const lim = cripto ? -45 : -18;
+    let iniCiclo = i0, fundo = null; const lim = cripto ? -60 : -18;
     for (let i = i0; i <= ult; i++) {
       if (main[i] >= -0.01) { if (fundo && fundo.v <= lim && T[fundo.i] - T[0] > 365 * 864e5) marcos.push({ t: T[fundo.i], texto: `fundo ${fmtN(fundo.v, 0)}%`, tom: "down", v: fundo.v }); fundo = null; iniCiclo = i; continue; }
       if (!fundo || main[i] < fundo.v) fundo = { i, v: main[i] };

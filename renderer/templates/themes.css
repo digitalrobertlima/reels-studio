@@ -1128,3 +1128,30 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .rs-intro.wide .in-inv { font-size: 58px; }
 .rs-intro.wide .in-frase { margin-top: 30px; font-size: 40px; }
 .rs-intro.wide .in-data { margin-top: 22px; font-size: 32px; }
+/* livro de ordens (bonequinhos) e regiões de liquidez */
+.l-book .bk-svg, .l-book .lq-svg { --c: #1FA971; --v: #E5484D; color: var(--dg-ink); }
+.bk-title { font: 900 50px var(--font-body); fill: var(--dg-ink); } .bk-title .ch-hl { fill: var(--dg-accent); }
+.bk-leg { font: 700 28px var(--font-body); fill: var(--dg-ink); opacity: .7; }
+.bk-band { fill: var(--dg-ink); opacity: .05; } .bk-row.v .bk-band { fill: var(--v); opacity: .09; } .bk-row.c .bk-band { fill: var(--c); opacity: .09; }
+.bk-row.wall.v .bk-band { opacity: .2; } .bk-row.wall.c .bk-band { opacity: .2; }
+.bk-wallb { color: var(--dg-ink); }
+.bk-px { font: 800 27px var(--font-body); fill: var(--dg-ink); font-variant-numeric: tabular-nums; }
+.bk-side { font: 700 21px var(--font-body); fill: var(--dg-ink); opacity: .55; }
+.bk-row.v .bk-side { fill: var(--v); opacity: 1; } .bk-row.c .bk-side { fill: var(--c); opacity: 1; }
+.bk-amt { font: 900 30px var(--font-body); fill: var(--dg-ink); font-variant-numeric: tabular-nums; }
+.bk-val { font: 700 22px var(--font-body); fill: var(--dg-ink); opacity: .6; }
+.bk-pouco { font: italic 700 24px var(--font-body); fill: var(--dg-ink); opacity: .45; }
+.bk-btc { font: 900 17px var(--font-body); fill: #fff; } .bk-cash { font: 900 14px var(--font-body); fill: #fff; }
+.bk-tagb { fill: #2A1A0A; } .bk-tagb.ok { fill: #1FA971; } .bk-tagt { font: 900 22px var(--font-body); fill: #FFF3C4; } .bk-tagb.ok + .bk-tagt { font-size: 28px; fill: #fff; }
+.bk-pb { fill: #F2C40F; stroke: #2A1A0A; stroke-width: 4; }
+.bk-pl { font: 900 28px var(--font-body); fill: #2A1A0A; letter-spacing: .04em; } .bk-pv { font: 900 38px var(--font-body); fill: #2A1A0A; font-variant-numeric: tabular-nums; }
+.bk-balbg { fill: var(--v); } .bk-balc { fill: var(--c); }
+.bk-balt { font: 900 28px var(--font-body); } .bk-balt.c { fill: var(--c); } .bk-balt.v { fill: var(--v); }
+.bk-src { font: 600 22px var(--font-body); fill: var(--dg-ink); opacity: .5; }
+.tr-ray { stroke: #F2C40F; stroke-width: 6; stroke-linecap: round; }
+.lq-tk { font: 700 25px var(--font-body); fill: var(--dg-ink); opacity: .6; font-variant-numeric: tabular-nums; }
+.lq-bar rect { fill: var(--dg-ink); opacity: .35; } .lq-bar.c rect { fill: var(--c); opacity: .7; } .lq-bar.v rect { fill: var(--v); opacity: .7; } .lq-bar.vol rect { fill: #F08A1C; opacity: .55; }
+.lq-bar.top rect { opacity: 1; stroke: #2A1A0A; stroke-width: 3; }
+.lq-lt { font: 900 27px var(--font-body); fill: var(--dg-ink); paint-order: stroke; stroke: #FFFCF5; stroke-width: 7px; }
+.lq-nl { stroke: #2A1A0A; stroke-width: 4; stroke-dasharray: 10 8; } .lq-nt { font: 900 26px var(--font-body); fill: #2A1A0A; }
+.bk-unit { font: 900 28px var(--font-body); fill: var(--dg-ink); }
