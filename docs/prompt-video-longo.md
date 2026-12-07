@@ -70,7 +70,7 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
 - Proibido no "text": asteriscos, emojis, parênteses, siglas sem explicação, abreviações. Números em algarismos ("21 milhões", "70%").
 - Transições faladas entre capítulos ("Agora que você entendeu o tamanho da queda, a pergunta é: o que provocou isso?").
 
-## OS 11 TIPOS DE CENA (campo "layout") — com os limites do TELÃO
+## OS 12 TIPOS DE CENA (campo "layout") — com os limites do TELÃO
 0. "processo" — DIAGRAMA VIVO (o mais importante para explicar). Campos:
    - "title": até 4 palavras (nome do quadro). "text": 2 a 5 frases (25–70 palavras).
    - "base": o desenho base. Esquemas: "domo" (corte de algo com casca e recheio: pastel, pão, bolha, pneu) · "pote" (recipiente com nível: oferta e procura, poupança, reserva, inflação) · "barras" (comparar 2 a 4 valores; use "valores": [100, 12], "rotulos": ["1994", "Hoje"], "sufixo": "%") · "linha" (gráfico que se desenha; "tendencia": "sobe" | "desce" | "oscila") · "corrente" (blocos encadeados: blockchain). Ou QUALQUER objeto da lista de objetos (cofre, banco, carteira, bitcoin, impressora…).
@@ -114,6 +114,15 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
 9. "citacao" — "title": a frase (até 12 palavras, 1 *destaque*), "label": autor e ano. Só citações reais e verificáveis.
 10. "quiz" — "title": pergunta (1 *destaque*), "options": 2 a 4 opções curtas, "answer": índice da certa (0 = primeira). A narração faz a pergunta, dá 2 segundos ("pensa aí…") e depois revela.
 
+11. "grafico" — GRÁFICO COM DADOS REAIS (o app busca a série histórica verdadeira na hora de gerar o vídeo e desenha a linha enquanto a voz fala, com uma pena dourada, máxima, mínima, variação do período e fonte na tela). Campos:
+   - "serie": "bitcoin", "ethereum", "solana" (qualquer id da CoinGecko; "bitcoin:brl" para reais) · "selic", "ipca", "cdi", "desemprego" (Banco Central) · "dolar", "euro", "ibovespa", "ouro", "petroleo", "sp500", "nasdaq" · ações da B3 pelo código ("PETR4", "VALE3").
+   - "periodo": "7d", "30d", "90d", "6m", "1a", "2a", "5a", "10a" ou "max".
+   - "title": até 5 palavras com 1 *destaque* (ex.: "Bitcoin em *1 ano*").
+   - "marcos" (opcional, até 3): [{"data": "2024-04-20", "texto": "Halving"}] — só datas REAIS (do briefing ou de fatos históricos certos). O marco aparece quando a linha passa pela data.
+   - "destaque" (opcional): "queda" ou "alta" para pintar o trecho desde a máxima/mínima (padrão: automático).
+   - Narração: conte a HISTÓRIA da linha na ordem do tempo ("começou o ano em…, subiu até a máxima em outubro, depois caiu… e hoje está aqui"). Não diga números exatos de cabeça: os números certos aparecem na tela; para o preço de agora use o token ({{bitcoin:preco_usd}}).
+   - Use SEMPRE que o tema envolver preço, juros, inflação, dólar, bolsa ou "quanto subiu/caiu": dado real convence e informa mais que qualquer desenho.
+
 ## BIBLIOTECA DE ILUSTRAÇÕES (mais de 7.000 desenhos)
 Em "prop", "prop2", "base" (objeto) e "objeto" das etapas você pode pedir QUALQUER objeto pelo nome, em português ou inglês: o app acha o desenho mais parecido entre mais de 7.000 (Phosphor, Tabler e Flat Color). Seja ESPECÍFICO, varie os objetos de um vídeo para outro e evite repetir o mesmo objeto no mesmo vídeo.
 Exemplos por assunto (use estes e quaisquer outros):
@@ -144,6 +153,12 @@ Escolha o objeto que é a METÁFORA VISUAL da frase (inflação → impressora i
 - "rate": "+4%" padrão do vídeo longo (mais calmo que o Short); "+0%" para temas sérios.
 - "sfx": "epic" (padrão) | "soft" (tema delicado) | "none". "music": "auto".
 - "seed": número qualquer (0–9999). Mude para gerar outra combinação de transições e cores.
+
+## DIREÇÃO VISUAL BASEADA EM EVIDÊNCIA (o app já aplica; você escreve a favor)
+- Uma imagem que EXPLICA vale mais que dez que enfeitam: nada de objeto "decorativo" sem ligação com a frase (enfeites diminuem memória e compreensão).
+- Cada informação nova merece o seu instante: o app dá um empurrão de câmera quando ela surge. Por isso, uma ideia por cena e as etapas na ordem da fala.
+- O Guru aponta para o objeto citado no momento exato: escreva frases que nomeiem o que está na tela ("olha este pico aqui", "este bloco").
+- Desenho que nasce na frente da pessoa ensina mais que desenho pronto: prefira "processo" e "grafico" para explicar.
 
 ## VERDADE ACIMA DE TUDO
 - Nunca invente estatística, estudo, citação ou porcentagem. Na dúvida, use "comparison-cards" ou "ilustracao" em vez de "big-stat".
@@ -193,6 +208,7 @@ Escolha o objeto que é a METÁFORA VISUAL da frase (inflação → impressora i
     {"layout": "step-list", "text": "Neste vídeo você vai entender três coisas: o tamanho real da queda, o que provocou essa venda e, principalmente, o que fazer agora.", "title": "Hoje você vai entender", "steps": ["O tamanho da queda", "O que provocou a venda", "O que fazer agora"]},
     {"layout": "big-stat", "capitulo": "O tamanho da queda", "text": "Vamos começar pelo número. Hoje o Bitcoin vale cerca de {{bitcoin:preco_usd|43.000}} dólares.", "value": "{{bitcoin:preco_usd|43000}}", "prefix": "US$", "label": "preço *agora* do Bitcoin"},
     {"layout": "big-stat", "text": "Em trinta dias, ele caiu {{bitcoin:var30d_abs|43}}%. É uma das quedas mais fortes dos últimos anos.", "value": "{{bitcoin:var30d_abs|43}}", "suffix": "%", "label": "de queda em *30 dias*"},
+    {"layout": "grafico", "text": "Olha a linha do último ano. O Bitcoin subiu até a máxima, e depois devolveu boa parte da alta. Hoje ele está aqui embaixo.", "title": "Bitcoin em *1 ano*", "serie": "bitcoin", "periodo": "1a"},
     {"layout": "timeline", "text": "Mas calma: em 2018 e em 2022 ele também caiu mais de 70%. Quedas grandes aparecem de tempos em tempos. E o mais curioso vem agora: por que todo mundo vendeu ao mesmo tempo?", "title": "Quedas que já aconteceram", "items": ["2018 | Queda de 80%", "2022 | Queda de 70%", "Agora | Nova queda forte"]},
     {"layout": "processo", "capitulo": "O que provocou a venda", "title": "Oferta e procura", "base": "pote",
      "text": "O preço é como um pote. Quando entra mais dinheiro comprando, o pote enche e o preço sobe. Quando muita gente vende ao mesmo tempo, o pote esvazia e o preço cai.",
@@ -209,4 +225,4 @@ Escolha o objeto que é a METÁFORA VISUAL da frase (inflação → impressora i
 }
 ```
 
-Antes de responder, confira em silêncio: "format": "16:9" e "theme": "guru"; 450–750 palavras e 25–50 cenas; gancho de até 20 segundos que repete a promessa do título, sem saudação; 4–6 capítulos marcados com "capitulo" na primeira cena de cada um (a introdução sem); cada capítulo fecha com mini-conclusão + ponte; re-gancho a cada 30–45 s; 1 "quiz" no meio; "Resumo" com "step-list"; tela final de ~20 s sem informação importante; 3–6 cenas "processo"; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; textos dentro dos limites do telão; 1 *destaque* por título; nenhum asterisco no "text"; "thumb_text" com 2–4 palavras; "youtube.titulo" sem hashtags e ≤ 70 caracteres; descrição com 5 hashtags na última linha e sem minutos; preço/variação só por token {{moeda:campo}}; tema de cripto/internet/tecnologia usa as cenas de tecnologia ou objetos específicos da biblioteca (nada de repetir o mesmo objeto no vídeo); ações existem nas listas; JSON válido (aspas duplas, sem vírgula sobrando).
+Antes de responder, confira em silêncio: "format": "16:9" e "theme": "guru"; 450–750 palavras e 25–50 cenas; gancho de até 20 segundos que repete a promessa do título, sem saudação; 4–6 capítulos marcados com "capitulo" na primeira cena de cada um (a introdução sem); cada capítulo fecha com mini-conclusão + ponte; re-gancho a cada 30–45 s; 1 "quiz" no meio; "Resumo" com "step-list"; tela final de ~20 s sem informação importante; 3–6 cenas "processo"; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; textos dentro dos limites do telão; 1 *destaque* por título; nenhum asterisco no "text"; "thumb_text" com 2–4 palavras; "youtube.titulo" sem hashtags e ≤ 70 caracteres; descrição com 5 hashtags na última linha e sem minutos; preço/variação só por token {{moeda:campo}}; tema de cripto/internet/tecnologia usa as cenas de tecnologia ou objetos específicos da biblioteca (nada de repetir o mesmo objeto no vídeo); ações existem nas listas; tema com preço/juros/inflação/câmbio/bolsa tem 1 cena "grafico" com "serie" e "periodo"; JSON válido (aspas duplas, sem vírgula sobrando).
