@@ -1,0 +1,241 @@
+{
+  "title": "O que é o mercado financeiro (explicado sem enrolação)",
+  "theme": "caderno",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Toda noite no jornal você ouve que o mercado ficou nervoso ou que o mercado reagiu mal. Mas quem é esse tal de mercado e por que ele mexe no preço das coisas que você compra?",
+      "layout": "hook-title",
+      "title": "Quem é o tal do *mercado*?",
+      "badge": "Explicado"
+    },
+    {
+      "text": "Nos próximos minutos você vai entender três coisas de um jeito simples: o que o mercado realmente é, como o dinheiro circula lá dentro e por que o humor dele afeta o seu bolso.",
+      "layout": "step-list",
+      "title": "Hoje você vai entender",
+      "steps": [
+        "O que é o mercado",
+        "Como o dinheiro circula",
+        "Por que afeta seu bolso"
+      ]
+    },
+    {
+      "text": "Muita gente imagina o mercado financeiro como um prédio fechado em São Paulo ou Nova York. Na verdade, ele é uma grande rede que conecta quem tem dinheiro guardado com quem precisa de dinheiro agora.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Um prédio cheio de engravatados"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Uma ponte entre poupadores e projetos"
+      },
+      "capitulo": "O que realmente é o mercado"
+    },
+    {
+      "text": "Funciona como uma feira gigante. De um lado estão pessoas que poupam para o futuro. Do outro estão empresas querendo abrir lojas e o governo financiando obras. O mercado junta essas duas pontas em troca de juros ou participação nos lucros.",
+      "layout": "processo",
+      "title": "A ponte do dinheiro",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "poupam",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "junta",
+          "faz": "enviar"
+        },
+        {
+          "quando": "juros",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Sem essa ponte, o dinheiro ficaria parado debaixo do colchão e nenhuma empresa conseguiria crescer rápido. É o mercado que transforma economia parada em investimento produtivo.",
+      "layout": "ilustracao",
+      "title": "Poupança vira *produção*",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "fabrica",
+      "action2": "crescer",
+      "quando": "produtivo"
+    },
+    {
+      "text": "Mas se é só uma feira conectando pessoas, por que o mercado muda de humor o tempo todo e faz dólar, juros e ações dispararem ou caírem? É isso que a gente vê agora.",
+      "layout": "hook-title",
+      "title": "Por que tudo *oscila*?",
+      "badge": "Próximo passo"
+    },
+    {
+      "text": "Para organizar essa feira imensa, o mercado financeiro se divide em quatro grandes balcões: o de crédito, o de capitais, o de câmbio e o monetário.",
+      "layout": "svg-diagram",
+      "title": "Onde tudo acontece",
+      "nodes": [
+        "Mercado de Crédito",
+        "Mercado de Capitais",
+        "Mercado de Câmbio",
+        "Mercado Monetário"
+      ],
+      "capitulo": "Os quatro grandes balcões"
+    },
+    {
+      "text": "O primeiro é o mercado de crédito. É onde bancos pegam dinheiro de quem investe e emprestam para famílias e empresas financiarem carros, casas ou estoques através de empréstimos.",
+      "layout": "ilustracao",
+      "title": "Mercado de *Crédito*",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "cartao",
+      "action2": "pagar",
+      "quando": "empréstimos"
+    },
+    {
+      "text": "O segundo é o mercado de capitais, onde mora a bolsa de valores. Aqui, em vez de pegar empréstimo, as empresas vendem pedacinhos delas mesmas, as ações, para ganhar novos sócios.",
+      "layout": "ilustracao",
+      "title": "Mercado de *Capitais*",
+      "prop": "predios",
+      "action": "crescer",
+      "prop2": "grafico",
+      "action2": "subir",
+      "quando": "sócios"
+    },
+    {
+      "text": "Já o mercado de câmbio cuida da troca entre moedas de países diferentes, como o real e o dólar. E o mercado monetário regula a quantidade de dinheiro circulando e os juros básicos da economia.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Mercado de Câmbio",
+        "title": "Troca entre real, dólar e outras moedas"
+      },
+      "right": {
+        "label": "Mercado Monetário",
+        "title": "Onde o Banco Central controla os juros"
+      }
+    },
+    {
+      "text": "Agora que você conhece os quatro balcões, vem o detalhe mais importante: o que faz os preços mudarem segundo a segundo dentro deles?",
+      "layout": "hook-title",
+      "title": "O motor dos *preços*",
+      "badge": "Atenção aqui"
+    },
+    {
+      "text": "O preço de qualquer ativo funciona como um pote. Quando entra muita gente querendo comprar porque acredita no futuro, o pote enche e o preço sobe. Quando bate o medo e todo mundo corre para vender ao mesmo tempo, o pote esvazia e o preço despenca.",
+      "layout": "processo",
+      "title": "Oferta e procura",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "comprar",
+          "faz": "encher",
+          "valor": 85
+        },
+        {
+          "quando": "sobe",
+          "faz": "rotulo",
+          "texto": "Mais procura",
+          "ate": "vender"
+        },
+        {
+          "quando": "vender",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "despenca",
+          "faz": "descer",
+          "texto": "Preço cai"
+        }
+      ],
+      "capitulo": "O que faz os preços mudarem"
+    },
+    {
+      "text": "E tem um segredo que confunde muita gente: o mercado não espera o problema acontecer para reagir. Ele tenta antecipar o futuro. Se existe chance de os juros subirem mês que vem, os preços já mudam hoje.",
+      "layout": "ilustracao",
+      "title": "Preço olha para o *futuro*",
+      "prop": "ampulheta",
+      "action": "pulsar",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "antecipar"
+    },
+    {
+      "text": "Pergunta rápida para testar sua leitura: o que costuma derrubar um preço mais rápido na bolsa? Pensa aí. A resposta é a incerteza e o medo de perda, porque ninguém quer ser o último a vender.",
+      "layout": "quiz",
+      "title": "O que derruba mais rápido um *preço*?",
+      "options": [
+        "Notícia boa esperada",
+        "Incerteza e medo de perda"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Beleza, mas você pode pensar: eu não compro ações nem opero dólar. Então como esse sobe e desce chega até a minha casa? Olha essa cadeia.",
+      "layout": "hook-title",
+      "title": "Como chega em *você*?",
+      "badge": "Na vida real"
+    },
+    {
+      "text": "Quando o mercado perde confiança, o dólar e os juros sobem. Com juros mais altos, fica mais caro para as empresas pegarem crédito, e com dólar alto, importar peças e combustíveis custa mais.",
+      "layout": "svg-diagram",
+      "title": "O caminho até você",
+      "nodes": [
+        "Dólar e Juros sobem",
+        "Custo da empresa cresce",
+        "Preço sobe na loja"
+      ],
+      "capitulo": "Como isso chega no seu bolso"
+    },
+    {
+      "text": "No fim das contas, esse custo extra vai parar no frete do caminhão, na gasolina do posto e no preço do alimento na prateleira do supermercado. Por isso ninguém fica realmente fora do mercado.",
+      "layout": "ilustracao",
+      "title": "Impacto no *dia a dia*",
+      "prop": "carrinho",
+      "action": "pulsar",
+      "prop2": "gasolina",
+      "action2": "subir",
+      "quando": "prateleira"
+    },
+    {
+      "text": "Resumindo tudo o que vimos hoje: o mercado é uma rede que conecta quem poupa a quem produz, os preços se movem pela expectativa sobre o futuro e cada oscilação nos juros ou no câmbio acaba chegando no seu dia a dia.",
+      "layout": "step-list",
+      "title": "O que levar daqui",
+      "steps": [
+        "Rede entre poupadores e projetos",
+        "Preços antecipam o futuro",
+        "Juros e dólar afetam o bolso"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se essa explicação deixou tudo mais claro, assiste agora ao próximo vídeo aqui do canal, onde eu mostro como proteger o seu dinheiro da inflação no dia a dia. Se inscreve no canal para não perder as próximas aulas e manda esse vídeo para alguém que sempre quis entender economia de verdade. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 5024,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O que é o mercado financeiro (explicado sem enrolação)",
+    "descricao": "Entenda, de um jeito simples e visual, o que é o mercado financeiro e por que ele mexe com o seu bolso todo dia.\nNeste vídeo: o que realmente é o mercado, como o dinheiro sai de quem poupa para quem produz, o que faz os preços subirem ou caírem e como isso chega na sua vida.\n\nInscreva-se no canal para aprender finanças do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #EducaçãoFinanceira #Economia #Investimentos #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Quem é o *mercado*?",
+  "avancado": false,
+  "id": "job_1796687076663",
+  "created_at": "2026-12-07T23:44:36.663Z"
+}

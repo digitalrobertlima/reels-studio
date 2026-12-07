@@ -1,0 +1,52 @@
+{
+  "id": "job_1796687076663_c4",
+  "title": "O que faz os preços mudarem (parte 2) · corte 4/5",
+  "format": "9:16",
+  "theme": "caderno",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 5695,
+  "relacionado": "job_1796687076663",
+  "checar": [],
+  "youtube": {
+    "titulo": "O que faz os preços mudarem (parte 2) #MercadoFinanceiro #EducaçãoFinanceira #Shorts",
+    "descricao": "O que faz os preços mudarem (parte 2)\n\nVídeo completo: O que é o mercado financeiro (explicado sem enrolação) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #EducaçãoFinanceira #Shorts #Economia #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "O que é o mercado financeiro? Parte 4: o que faz os preços mudarem.",
+      "title": "O que faz os preços *mudarem*",
+      "badge": "Parte 4 de 5"
+    },
+    {
+      "text": "Pergunta rápida para testar sua leitura: o que costuma derrubar um preço mais rápido na bolsa? Pensa aí. A resposta é a incerteza e o medo de perda, porque ninguém quer ser o último a vender.",
+      "layout": "quiz",
+      "title": "O que derruba mais rápido um *preço*?",
+      "options": [
+        "Notícia boa esperada",
+        "Incerteza e medo de perda"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Beleza, mas você pode pensar: eu não compro ações nem opero dólar. Então como esse sobe e desce chega até a minha casa? Olha essa cadeia.",
+      "layout": "hook-title",
+      "title": "Como chega em *você*?",
+      "badge": "Na vida real"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-07T23:44:36.663Z"
+}

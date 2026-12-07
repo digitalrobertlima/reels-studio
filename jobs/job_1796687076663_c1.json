@@ -1,0 +1,80 @@
+{
+  "id": "job_1796687076663_c1",
+  "title": "O que realmente é o mercado · corte 1/5",
+  "format": "9:16",
+  "theme": "caderno",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 5302,
+  "relacionado": "job_1796687076663",
+  "checar": [],
+  "youtube": {
+    "titulo": "O que realmente é o mercado #MercadoFinanceiro #EducaçãoFinanceira #Shorts",
+    "descricao": "Muita gente imagina o mercado financeiro como um prédio fechado em São Paulo ou Nova York.\n\nVídeo completo: O que é o mercado financeiro (explicado sem enrolação) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #EducaçãoFinanceira #Shorts #Economia #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Muita gente imagina o mercado financeiro como um prédio fechado em São Paulo ou Nova York.",
+      "title": "O que realmente é o *mercado*",
+      "badge": "Parte 1 de 5"
+    },
+    {
+      "text": "Na verdade, ele é uma grande rede que conecta quem tem dinheiro guardado com quem precisa de dinheiro agora.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Um prédio cheio de engravatados"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Uma ponte entre poupadores e projetos"
+      }
+    },
+    {
+      "text": "Funciona como uma feira gigante. De um lado estão pessoas que poupam para o futuro. Do outro estão empresas querendo abrir lojas e o governo financiando obras. O mercado junta essas duas pontas em troca de juros ou participação nos lucros.",
+      "layout": "processo",
+      "title": "A ponte do dinheiro",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "poupam",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "junta",
+          "faz": "enviar"
+        },
+        {
+          "quando": "juros",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Sem essa ponte, o dinheiro ficaria parado debaixo do colchão e nenhuma empresa conseguiria crescer rápido. É o mercado que transforma economia parada em investimento produtivo.",
+      "layout": "ilustracao",
+      "title": "Poupança vira *produção*",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "fabrica",
+      "action2": "crescer",
+      "quando": "produtivo"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-07T23:44:36.663Z"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "job_1796687076663_c2",
+  "title": "Os quatro grandes balcões · corte 2/5",
+  "format": "9:16",
+  "theme": "caderno",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 5433,
+  "relacionado": "job_1796687076663",
+  "checar": [],
+  "youtube": {
+    "titulo": "Os quatro grandes balcões #MercadoFinanceiro #EducaçãoFinanceira #Shorts",
+    "descricao": "Os quatro grandes balcões\n\nVídeo completo: O que é o mercado financeiro (explicado sem enrolação) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #EducaçãoFinanceira #Shorts #Economia #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "O que é o mercado financeiro? Parte 2: os quatro grandes balcões.",
+      "title": "Os quatro grandes *balcões*",
+      "badge": "Parte 2 de 5"
+    },
+    {
+      "text": "Para organizar essa feira imensa, o mercado financeiro se divide em quatro grandes balcões: o de crédito, o de capitais, o de câmbio e o monetário.",
+      "layout": "svg-diagram",
+      "title": "Onde tudo acontece",
+      "nodes": [
+        "Mercado de Crédito",
+        "Mercado de Capitais",
+        "Mercado de Câmbio",
+        "Mercado Monetário"
+      ]
+    },
+    {
+      "text": "O primeiro é o mercado de crédito. É onde bancos pegam dinheiro de quem investe e emprestam para famílias e empresas financiarem carros, casas ou estoques através de empréstimos.",
+      "layout": "ilustracao",
+      "title": "Mercado de *Crédito*",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "cartao",
+      "action2": "pagar",
+      "quando": "empréstimos"
+    },
+    {
+      "text": "O segundo é o mercado de capitais, onde mora a bolsa de valores. Aqui, em vez de pegar empréstimo, as empresas vendem pedacinhos delas mesmas, as ações, para ganhar novos sócios.",
+      "layout": "ilustracao",
+      "title": "Mercado de *Capitais*",
+      "prop": "predios",
+      "action": "crescer",
+      "prop2": "grafico",
+      "action2": "subir",
+      "quando": "sócios"
+    },
+    {
+      "text": "Já o mercado de câmbio cuida da troca entre moedas de países diferentes, como o real e o dólar. E o mercado monetário regula a quantidade de dinheiro circulando e os juros básicos da economia.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Mercado de Câmbio",
+        "title": "Troca entre real, dólar e outras moedas"
+      },
+      "right": {
+        "label": "Mercado Monetário",
+        "title": "Onde o Banco Central controla os juros"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-07T23:44:36.663Z"
+}

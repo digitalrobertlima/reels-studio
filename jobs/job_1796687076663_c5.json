@@ -1,0 +1,56 @@
+{
+  "id": "job_1796687076663_c5",
+  "title": "Como isso chega no seu bolso · corte 5/5",
+  "format": "9:16",
+  "theme": "caderno",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 5826,
+  "relacionado": "job_1796687076663",
+  "checar": [],
+  "youtube": {
+    "titulo": "Como isso chega no seu bolso #MercadoFinanceiro #EducaçãoFinanceira #Shorts",
+    "descricao": "Como isso chega no seu bolso\n\nVídeo completo: O que é o mercado financeiro (explicado sem enrolação) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #EducaçãoFinanceira #Shorts #Economia #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "O que é o mercado financeiro? Parte 5: como isso chega no seu bolso.",
+      "title": "Como isso chega no seu *bolso*",
+      "badge": "Parte 5 de 5"
+    },
+    {
+      "text": "Quando o mercado perde confiança, o dólar e os juros sobem. Com juros mais altos, fica mais caro para as empresas pegarem crédito, e com dólar alto, importar peças e combustíveis custa mais.",
+      "layout": "svg-diagram",
+      "title": "O caminho até você",
+      "nodes": [
+        "Dólar e Juros sobem",
+        "Custo da empresa cresce",
+        "Preço sobe na loja"
+      ]
+    },
+    {
+      "text": "No fim das contas, esse custo extra vai parar no frete do caminhão, na gasolina do posto e no preço do alimento na prateleira do supermercado. Por isso ninguém fica realmente fora do mercado.",
+      "layout": "ilustracao",
+      "title": "Impacto no *dia a dia*",
+      "prop": "carrinho",
+      "action": "pulsar",
+      "prop2": "gasolina",
+      "action2": "subir",
+      "quando": "prateleira"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-07T23:44:36.663Z"
+}
