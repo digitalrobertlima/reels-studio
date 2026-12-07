@@ -371,7 +371,7 @@ function juntarFatos(materias) {
 export async function pesquisar(tema0, dias0 = 30, id = "") {
   avisos = [];
   const tema = String(tema0 || "").replace(/\s+/g, " ").trim().slice(0, 140);
-  const dias = [1, 7, 30, 90, 365].includes(Number(dias0)) ? Number(dias0) : 30;
+  const dias = [1, 7, 30, 90, 180, 365].includes(Number(dias0)) ? Number(dias0) : 30;
   if (tema.length < 2) throw new Error("tema vazio");
   const kws = palavras(tema), raizes = kws.map(raiz);
   const res = { id, tema, dias, palavras: kws, gerado_em: new Date().toISOString(), noticias: [], materias: [], fatos: [], wikipedia: [], mercado: null, sentimento: null, economia: null, cambio: null, ativos: [], avisos: [] };
@@ -432,11 +432,15 @@ export function briefing(r) {
       const big = w.length ? w.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a)) : null;
       L.push(`- ${m.nome} (${m.simbolo}), CoinGecko${m.conferencia?.ok ? " conferido com Coinbase e CoinPaprika" : m.conferencia?.ok === false ? " — ATENÇÃO: as fontes discordam, não use o preço" : ""}: R$ ${nBR(m.preco_brl)} / US$ ${nBR(m.preco_usd)}; variação 24h ${pBR(m.var24h)} · 7 dias ${pBR(m.var7d)} · 30 dias ${pBR(m.var30d)} · 1 ano ${pBR(m.var1a)}; máxima histórica US$ ${nBR(m.maxima_historica_usd)}${m.data_maxima ? " em " + dBR(m.data_maxima) : ""}; ranking #${m.ranking ?? "—"}.`);
       if (big) L.push(`  MOVIMENTO QUE CONTA A HISTÓRIA: ${pBR(big[1])} em ${big[0]}. Se for grande, é ele que o vídeo mostra (não só as 24 horas).`);
+      const perG = { 1: "7d", 7: "7d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d";
+      L.push(`  GRÁFICO REAL SUGERIDO (o app busca a série verdadeira e desenha): {"layout": "grafico", "serie": "${m.id}", "periodo": "${perG}", "title": "${m.nome} em *${{ "7d": "7 dias", "30d": "30 dias", "90d": "3 meses", "6m": "6 meses", "1a": "1 ano" }[perG]}*"}`);
       L.push(`  Tokens: {{${m.id}:preco_brl}} {{${m.id}:preco_usd}} {{${m.id}:var24h}} {{${m.id}:var7d}} {{${m.id}:var30d}} {{${m.id}:var1a}} {{${m.id}:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{${m.id}:preco_brl|${nBR(m.preco_brl)}}}).`);
     }
     if (r.sentimento) L.push(`- Índice de Medo e Ganância (cripto): ${r.sentimento.valor} de 100 (${r.sentimento.classe}), alternative.me.`);
     if (r.economia) Object.values(r.economia).forEach((e) => L.push(`- ${e.nome}: ${nBR(e.valor, 2)} em ${e.data}${e.var_30d != null ? ` (${pBR(e.var_30d)} em 30 dias)` : ""} — Banco Central.`));
-    if (r.cambio?.dolar) L.push(`- Câmbio agora: dólar R$ ${nBR(r.cambio.dolar.valor, 2)} (${pBR(r.cambio.dolar.var_dia)} no dia)${r.cambio.euro ? `, euro R$ ${nBR(r.cambio.euro.valor, 2)}` : ""} — AwesomeAPI, ${dBR(r.cambio.dolar.quando)}.`);
+    if (r.economia?.dolar_ptax || r.cambio?.dolar) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "dolar", "periodo": "${{ 1: "7d", 7: "7d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "Dólar em *${{ 1: "7 dias", 7: "7 dias", 30: "30 dias", 90: "3 meses", 180: "6 meses", 365: "1 ano" }[r.dias] || "30 dias"}*"}`);
+    if (r.economia?.selic) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "selic", "periodo": "2a", "title": "Selic em *2 anos*"}`);
+    if (r.cambio?.dolar) L.push(`- Câmbio agora: dólar R$ ${nBR(r.cambio.dolar.valor, 2)} (${pBR(r.cambio.dolar.var_dia)} no dia)${r.cambio.euro ? `, euro R$ ${nBR(r.cambio.euro.valor, 2)}` : ""} — ${/yahoo/.test(r.cambio.fonte || "") ? "Yahoo Finance" : "AwesomeAPI"}, ${dBR(r.cambio.dolar.quando)}.`);
     (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
     L.push("");
   }

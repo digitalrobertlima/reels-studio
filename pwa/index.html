@@ -125,9 +125,18 @@
     <section class="view" id="view-research" aria-label="Pesquisa">
       <div class="card">
         <div class="card-h"><h2>Pesquisar um tema</h2><span class="hint">notícias, contexto e preços reais</span></div>
+        <div class="field"><span>Atalhos (um toque já pesquisa)</span>
+          <div class="chips" id="r-presets">
+            <button type="button" class="chip" data-tema="Bitcoin" data-dias="1">₿ Bitcoin 24 h</button>
+            <button type="button" class="chip" data-tema="Bitcoin" data-dias="7">₿ 7 dias</button>
+            <button type="button" class="chip" data-tema="Bitcoin" data-dias="30">₿ 30 dias</button>
+            <button type="button" class="chip" data-tema="Bitcoin" data-dias="180">₿ 6 meses</button>
+            <button type="button" class="chip" data-tema="Bitcoin" data-dias="365">₿ 1 ano</button>
+            <button type="button" class="chip" data-tema="Dólar e real (câmbio)" data-dias="30">💵 Real e dólar</button>
+          </div></div>
         <label class="field"><span>Tema</span><input id="r-tema" maxlength="120" placeholder="Ex.: halving do Bitcoin" autocomplete="off"></label>
         <label class="field"><span>Notícias dos últimos</span>
-          <select id="r-dias"><option value="1">24 horas</option><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option></select></label>
+          <select id="r-dias"><option value="1">24 horas</option><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="180">6 meses</option><option value="365">1 ano</option></select></label>
         <div class="row end"><button class="btn primary" id="r-go">Pesquisar</button></div>
         <div id="r-status" class="status"></div>
         <p class="muted">Funciona com qualquer assunto. O GitHub busca as notícias (Google e Bing), abre e lê as matérias, separa os fatos com números, e junta contexto (Wikipédia) e dados reais quando o tema pede: cripto, Selic, inflação, dólar, ações, ouro, petróleo. Leva 1 a 2 minutos. Nada é inventado: cada dado vem com fonte e data.</p>

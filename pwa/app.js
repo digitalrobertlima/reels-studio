@@ -579,6 +579,7 @@
     $("#ia-go").onclick = runIA;
     $("#ia-format").onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; iaFormat = b.dataset.f; $$("#ia-format button").forEach((x) => x.classList.toggle("on", x === b)); };
     $("#r-go").onclick = runResearch;
+    $("#r-presets").onclick = (e) => { const b = e.target.closest("[data-tema]"); if (!b) return; $("#r-tema").value = b.dataset.tema; $("#r-dias").value = b.dataset.dias; runResearch(); };
     $("#r-tema").onkeydown = (e) => { if (e.key === "Enter") runResearch(); };
     $("#r-out").addEventListener("click", (e) => { if (e.target.id === "r-copy" && research) copyText(research.briefing || briefing(research), "Briefing copiado. Cole na sua IA roteirista."); });
     if (research) { $("#r-tema").value = research.tema || ""; renderResearch(); }
