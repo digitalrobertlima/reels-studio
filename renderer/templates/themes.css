@@ -1068,3 +1068,15 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 [data-theme="editorial-luxury"] .bg-glow.g1 { background: radial-gradient(circle, rgba(242,196,15,.16) 0, transparent 60%); }
 [data-theme="paper-collage"] .bg-glow.g1 { background: #F2C40F; }
 [data-theme="synthwave"] .bg-glow.g2 { background: radial-gradient(circle, rgba(242,196,15,.16) 0, transparent 60%); }
+
+/* Guru 2D v6 (acolhedor) */
+.illu-prop .k-g2skin { fill: #F4B78E; } .illu-prop .k-g2nose { fill: #E8946A; } .illu-prop .k-g2blush { fill: #F08A8A; opacity: .45; }
+.illu-prop .k-g2iris { fill: #3B2418; } .illu-prop .k-g2mouth { fill: #5A2414; }
+.illu-prop .k-g2beard { fill: #FFFDF8; } .illu-prop .s-g2beardsh { stroke: #D9D2C6; }
+.illu-prop .k-g2turban { fill: #F7A21B; } .illu-prop .s-g2turbanlt { stroke: #FFCB52; } .illu-prop .s-g2turbandk { stroke: #D9620E; }
+.illu-prop .k-g2gold { fill: #F2C40F; } .illu-prop .k-g2ruby { fill: #E5484D; }
+.illu-prop .k-g2robe { fill: #F2C40F; } .illu-prop .k-g2trim { fill: #E2620B; } .illu-prop .s-g2trim { stroke: #E2620B; }
+.illu-prop .s-g2line { stroke: #3B2418; }
+.illu-prop .stk .k-g2skin, .illu-prop .stk .k-g2nose, .illu-prop .stk .k-g2beard, .illu-prop .stk .k-g2turban, .illu-prop .stk .k-g2gold, .illu-prop .stk .k-g2robe, .illu-prop .stk .k-g2trim, .illu-prop .stk .k-g2ruby, .illu-prop .stk .k-g2iris, .illu-prop .stk .k-g2mouth { fill: var(--stk-c, #FFF8EC); }
+.illu-prop .stk .k-g2blush { fill: transparent; }
+.illu-prop .stk .s-g2trim, .illu-prop .stk .s-g2line, .illu-prop .stk .s-g2turbanlt, .illu-prop .stk .s-g2turbandk, .illu-prop .stk .s-g2beardsh { stroke: var(--stk-c, #FFF8EC); }
