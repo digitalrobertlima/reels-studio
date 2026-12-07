@@ -146,11 +146,11 @@ export async function buscarIndicador(serie0, periodo0 = "1a", ind) {
     // fundos de cada ciclo: menor valor entre uma máxima histórica e a próxima (só os fundos fundos)
     let iniCiclo = i0, fundo = null; const lim = cripto ? -45 : -18;
     for (let i = i0; i <= ult; i++) {
-      if (main[i] >= -0.01) { if (fundo && fundo.v <= lim) marcos.push({ t: T[fundo.i], texto: `fundo ${fmtN(fundo.v, 0)}%`, tom: "down", v: fundo.v }); fundo = null; iniCiclo = i; continue; }
+      if (main[i] >= -0.01) { if (fundo && fundo.v <= lim && T[fundo.i] - T[0] > 365 * 864e5) marcos.push({ t: T[fundo.i], texto: `fundo ${fmtN(fundo.v, 0)}%`, tom: "down", v: fundo.v }); fundo = null; iniCiclo = i; continue; }
       if (!fundo || main[i] < fundo.v) fundo = { i, v: main[i] };
     }
-    if (fundo && fundo.v <= lim && ult - fundo.i > 20) marcos.push({ t: T[fundo.i], texto: `fundo ${fmtN(fundo.v, 0)}%`, tom: "down", v: fundo.v });
-    marcos = marcos.slice(-4);
+    if (fundo && fundo.v <= lim && ult - fundo.i > 20 && T[fundo.i] - T[0] > 365 * 864e5) marcos.push({ t: T[fundo.i], texto: `fundo ${fmtN(fundo.v, 0)}%`, tom: "down", v: fundo.v });
+    marcos = marcos.slice(-4); // (fundos no 1º ano da série ficam de fora: a máxima de antes da série não é conhecida)
     const x = main[ult]; pill = { txt: x > -1 ? "na máxima histórica" : `hoje ${fmtN(Math.abs(x), 0)}% abaixo da máxima`, tone: x > -10 ? "up" : "down" };
   } else if (ind === "rsi") {
     main = rsi(C); fmt = { prefixo: "", sufixo: "" }; casas = 0;

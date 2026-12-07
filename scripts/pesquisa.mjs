@@ -581,7 +581,7 @@ export function briefing(r) {
       const partes = [];
       if (x.media200) partes.push(`média de 200 dias ${pf}${nBR(x.media200.media, 0)} (preço ${nBR(Math.abs(x.media200.dist_pct), 1)}% ${x.media200.dist_pct >= 0 ? "acima" : "abaixo"} dela)`);
       if (x.media200s) partes.push(`média de 200 semanas ${pf}${nBR(x.media200s.media, 0)} (preço ${nBR(Math.abs(x.media200s.dist_pct), 1)}% ${x.media200s.dist_pct >= 0 ? "acima" : "abaixo"} dela)`);
-      if (x.mayer != null) partes.push(`Múltiplo de Mayer ${nBR(x.mayer, 2)}x (1,0 = na média; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo)`);
+      if (x.mayer != null) partes.push(`Múltiplo de Mayer ${nBR(x.mayer, 2)}x (preço ÷ média de 200 dias; 1,0 = na média${/bitcoin|ethereum|solana/.test(x.serie) ? "; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo" : "; acima de 1,2 = esticado; abaixo de 0,85 = descontado"})`);
       if (x.queda) partes.push(`${x.queda.hoje_pct > -1 ? "na máxima histórica" : `${nBR(Math.abs(x.queda.hoje_pct), 1)}% abaixo da máxima histórica`}${x.queda.fundos.length ? `; fundos de ciclos anteriores: ${x.queda.fundos.map((f) => `${f.pct}% em ${dBR(f.data)}`).join(", ")}` : ""}`);
       if (x.rsi != null) partes.push(`RSI de 14 dias ${x.rsi} (${x.rsi >= 70 ? "sobrecomprado" : x.rsi <= 30 ? "sobrevendido" : "neutro"})`);
       L.push(`- ${x.nome}: ${partes.join(" · ")}.`);
