@@ -1,0 +1,82 @@
+{
+  "title": "Novos negócios em BH e Contagem nesta semana",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Investimento milionário em Belo Horizonte e novidades agitando Contagem nesta semana.",
+      "layout": "hook-title",
+      "title": "Giro de *negócios* na Grande BH",
+      "badge": "BH e Contagem"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o World Trade Center anunciou um investimento de 6 milhões de reais no Espaço 356, em Belo Horizonte. A unidade de 2 mil metros quadrados estreia até o fim de janeiro de 2027 para conectar empresas mineiras ao mercado global.",
+      "layout": "processo",
+      "title": "Conexão global em BH",
+      "base": "predios",
+      "etapas": [
+        {
+          "quando": "6 milhões",
+          "faz": "numero",
+          "texto": "R$ 6 mi"
+        },
+        {
+          "quando": "2 mil metros quadrados",
+          "faz": "rotulo",
+          "texto": "Espaço 356"
+        },
+        {
+          "quando": "mercado global",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Já em Contagem, a seguradora Loovi abriu sua primeira loja física no Shopping do Avião, e as matrículas da rede municipal começaram {{hoje}} e seguem até 18 de dezembro.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Em Contagem",
+        "title": "Loja física de seguro no Shopping do Avião"
+      },
+      "right": {
+        "label": "Rede Municipal",
+        "title": "Matrículas abertas até 18 de dezembro"
+      }
+    },
+    {
+      "text": "Na capital mineira, fique atento ao funcionamento dos serviços no feriado desta terça, 8 de dezembro, à estreia do balé O Quebra-Nozes no Minascentro na sexta, dia 11, e às pancadas de chuva previstas na região.",
+      "layout": "step-list",
+      "title": "Agenda em BH",
+      "steps": [
+        "Conferir feriado municipal nesta terça",
+        "Ver O Quebra-Nozes no Minascentro",
+        "Acompanhar previsão de pancadas de chuva"
+      ]
+    },
+    {
+      "text": "Salva pra não perder nenhum prazo. É assim que a semana começa com investimento milionário em Belo Horizonte e novidades agitando Contagem.",
+      "layout": "hook-title",
+      "title": "Fique *ligado* na região"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 6129,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, clear and engaging",
+  "youtube": {
+    "titulo": "Novos negócios e prazos em BH e Contagem #BeloHorizonte #Contagem #Shorts",
+    "descricao": "Confira os destaques de negócios e serviços em Belo Horizonte e Contagem nesta segunda, 7 de dezembro de 2026.\nVeja o investimento de R$ 6 milhões do WTC em BH, novidades no comércio de Contagem e prazos da semana.\n\nSiga o canal para acompanhar economia e negócios com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#BeloHorizonte #Contagem #Shorts #MinasGerais #Negócios"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796685441228_02",
+  "created_at": "2026-12-07T23:17:21.228Z"
+}

@@ -1,0 +1,76 @@
+{
+  "title": "Novo pacote fiscal e imposto sobre big techs no Brasil",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que o governo quer taxar big techs e bancos agora no Brasil?",
+      "layout": "hook-title",
+      "title": "Nova conta no *Brasil*",
+      "badge": "Economia hoje"
+    },
+    {
+      "text": "{{hoje}}, em meio a uma dívida pública que já passa de 80% do PIB, o governo apresentou uma proposta de ajuste de 100 bilhões de reais para o próximo ano, travando o avanço dos gastos públicos em 1,8% ao ano.",
+      "layout": "processo",
+      "title": "O tamanho do ajuste",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "80% do PIB",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "100 bilhões",
+          "faz": "rotulo",
+          "texto": "Ajuste fiscal"
+        },
+        {
+          "quando": "1,8% ao ano",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Para fechar essa conta, o plano combina três frentes: limitar o crescimento das despesas, elevar impostos sobre os bancos e criar um tributo sobre multinacionais de tecnologia.",
+      "layout": "step-list",
+      "title": "Pilares do pacote",
+      "steps": [
+        "Limitar gastos em 1,8% ao ano",
+        "Elevar impostos sobre os bancos",
+        "Propor tributação de big techs"
+      ]
+    },
+    {
+      "text": "Com o pacote e os bancos no centro do debate, o mercado acompanha de perto o impacto nos juros e nas ações brasileiras nesta segunda, 7 de dezembro.",
+      "layout": "grafico",
+      "title": "Ibovespa em *7 dias*",
+      "serie": "ibovespa",
+      "periodo": "7d"
+    },
+    {
+      "text": "Salva pra acompanhar os próximos passos no Congresso. É por isso que o governo quer taxar big techs e bancos agora no Brasil.",
+      "layout": "hook-title",
+      "title": "Olho nas *contas* públicas"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 7531,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, sharp and clear",
+  "youtube": {
+    "titulo": "Governo propõe taxar big techs e bancos #Brasil #Economia #Shorts",
+    "descricao": "Entenda os pontos do novo pacote fiscal apresentado nesta segunda, 7 de dezembro de 2026.\nProposta prevê ajuste de 100 bilhões de reais, trava nos gastos públicos e impostos sobre bancos e big techs.\n\nSiga o canal para acompanhar economia e finanças com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Brasil #Economia #Shorts #Impostos #Finanças"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796685441228_01",
+  "created_at": "2026-12-07T23:17:21.228Z"
+}
