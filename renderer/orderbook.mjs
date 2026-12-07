@@ -119,10 +119,12 @@ export async function buscarLiquidez({ par = "BTC-USD", faixa = 8, modo = "livro
   faixa = Math.max(1, Math.min(15, Number(faixa) || 8));
   const L = await livroDoPar(par), R = resumo(L, faixa);
   const bk = baldes(R.B, R.A, R.lo, R.hi, 26);
-  const mx = Math.max(...bk.map((b) => Math.max(b.bid, b.ask))) || 1;
-  const paredao = (k) => bk.filter((b) => b[k] > 0).sort((a, b) => b[k] - a[k]).slice(0, 2).map((b) => ({ preco: Math.round((b.p0 + b.p1) / 2), btc: r4(b[k]) }));
+  // o livro sempre fica mais grosso colado no preço; os PAREDÕES que interessam são os de mais longe (≥ 1,2% do preço)
+  const longe = (b) => Math.abs((b.p0 + b.p1) / 2 / R.mid - 1) >= 0.012;
+  const mx = Math.max(...bk.filter(longe).map((b) => Math.max(b.bid, b.ask)), 0) || Math.max(...bk.map((b) => Math.max(b.bid, b.ask))) || 1;
+  const paredao = (k) => bk.filter((b) => b[k] > 0 && longe(b)).sort((a, b) => b[k] - a[k]).slice(0, 2).map((b) => ({ preco: Math.round((b.p0 + b.p1) / 2), btc: r4(b[k]) }));
   return { tipo: "liquidez", modo: "livro", par: L.moeda === "BRL" ? "BTC-BRL" : "BTC-USD", moeda: L.moeda, prefixo: L.prefixo, fonte: L.fonte, faixa, quando: Date.now(), preco: Math.round(R.mid),
-    niveis: bk.map((b) => ({ p: Math.round((b.p0 + b.p1) / 2), compra: +(b.bid / mx).toFixed(4), venda: +(b.ask / mx).toFixed(4), btc_compra: r4(b.bid), btc_venda: r4(b.ask) })),
+    niveis: bk.map((b) => ({ p: Math.round((b.p0 + b.p1) / 2), compra: +Math.min(1, b.bid / mx).toFixed(4), venda: +Math.min(1, b.ask / mx).toFixed(4), btc_compra: r4(b.bid), btc_venda: r4(b.ask) })),
     paredoes: { compra: paredao("bid"), venda: paredao("ask") }, compra: { btc: r4(R.compra.btc) }, venda: { btc: r4(R.venda.btc) } };
 }
 

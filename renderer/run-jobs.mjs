@@ -28,7 +28,7 @@ const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos ar
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
-const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
+const LAYOUTS = ["livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
