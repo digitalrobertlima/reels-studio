@@ -1,0 +1,58 @@
+{
+  "title": "Livro de ordens e paredões do Bitcoin hoje",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Quer ver onde o preço do Bitcoin encontra barreira hoje? Olha o livro de ordens.",
+      "layout": "hook-title",
+      "title": "Onde o Bitcoin *trava* hoje?",
+      "badge": "Livro de ordens"
+    },
+    {
+      "text": "Quando comprador e vendedor concordam no preço, o negócio fecha. Acima do preço, fica quem quer vender; abaixo, quem quer comprar. {{hoje}}, às {{hora}}, no Brasil tem um paredão de venda travando perto de 270 mil e 953 reais e um suporte de compra perto de 267 mil e 163 reais.",
+      "layout": "livro",
+      "title": "Livro de *ordens* no Brasil",
+      "par": "BTC-BRL",
+      "faixa": "2"
+    },
+    {
+      "text": "No mercado global em dólar agora, o maior paredão de venda está em 48 mil e 359 dólares, onde o preço costuma travar, e o maior suporte de compra fica em 46 mil e 320 dólares. Lembre que ordens podem ser canceladas a qualquer momento: é uma foto, não uma promessa.",
+      "layout": "liquidez",
+      "title": "Paredões em *dólar*",
+      "par": "BTC-USD",
+      "faixa": "8"
+    },
+    {
+      "text": "Já no perfil de volume do último ano, a faixa entre 63 mil e 65 mil dólares foi onde mais Bitcoin trocou de mãos, bem acima dos {{bitcoin:preco_usd|47.515}} dólares de hoje.",
+      "layout": "liquidez",
+      "title": "Onde mais se *negociou*",
+      "modo": "volume",
+      "periodo": "1a"
+    },
+    {
+      "text": "Salva pra consultar antes de operar. Agora você já sabe onde o preço do Bitcoin encontra barreira.",
+      "layout": "hook-title",
+      "title": "Leia a *liquidez* real"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 5561,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, clear and visual",
+  "youtube": {
+    "titulo": "Onde estão os paredões do Bitcoin hoje #Bitcoin #Trading #Shorts",
+    "descricao": "Veja no livro de ordens ao vivo onde o Bitcoin trava ou segura hoje, 7 de dezembro de 2026.\nEntenda como funcionam os paredões de compra e venda e as regiões de liquidez.\n\nSiga o canal para aprender a ler o mercado na prática.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Trading #Shorts #LivroDeOrdens #Liquidez"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796679402253",
+  "created_at": "2026-12-07T21:36:42.253Z"
+}
