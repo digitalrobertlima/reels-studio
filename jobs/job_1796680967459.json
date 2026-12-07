@@ -1,0 +1,79 @@
+{
+  "title": "Por que o etanol sobe na bomba do posto",
+  "theme": "jornal",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que você passa no posto hoje e tem medo do etanol subir amanhã?",
+      "layout": "hook-title",
+      "title": "Por que o etanol *sobe* do nada?",
+      "badge": "No seu bolso"
+    },
+    {
+      "text": "O etanol é feito da cana aqui no Brasil, mas o preço dele anda colado no da gasolina. Quando o petróleo sobe lá fora por causa de conflitos ou o dólar dispara, a gasolina fica mais cara. Aí todo mundo corre pro etanol, e a procura faz o preço dele subir também.",
+      "layout": "processo",
+      "title": "A gangorra da bomba",
+      "base": "gasolina",
+      "etapas": [
+        {
+          "quando": "petróleo sobe",
+          "faz": "subir",
+          "texto": "Gasolina cara"
+        },
+        {
+          "quando": "todo mundo corre",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "preço dele subir",
+          "faz": "rotulo",
+          "texto": "Efeito gangorra"
+        }
+      ]
+    },
+    {
+      "text": "E tem outro detalhe: desde maio de 2023 os reajustes não têm calendário fixo. Como o posto compra combustível novo toda semana, qualquer susto lá fora muda a placa da rua.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Antes de 2023",
+        "title": "Preço seguia o mercado lá fora todo dia"
+      },
+      "right": {
+        "label": "Hoje no Brasil",
+        "title": "Reajustes sem data fixa na bomba"
+      }
+    },
+    {
+      "text": "Olha o petróleo Brent nos últimos trinta dias até {{hoje}}: ele sobe com medo de guerra e cai quando sobra estoque, e cada solavanco desses chega direto no tanque do seu carro.",
+      "layout": "grafico",
+      "title": "Petróleo Brent em *30 dias*",
+      "serie": "petroleo",
+      "periodo": "30d"
+    },
+    {
+      "text": "Manda pra quem abastece todo dia. Agora você já sabe por que passa no posto hoje com medo do etanol subir amanhã.",
+      "layout": "hook-title",
+      "title": "Entenda a *placa* do posto"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 2585,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "warm, clear, conversational, explaining to a friend",
+  "youtube": {
+    "titulo": "Por que o etanol sobe do nada no posto? #Combustível #Etanol #Shorts",
+    "descricao": "Entenda de um jeito simples por que o preço do etanol e da gasolina muda toda hora na placa do posto.\nVeja como o petróleo, o dólar e a escolha do motorista na bomba puxam o valor pra cima ou pra baixo.\n\nSiga o canal para entender como a economia afeta o seu bolso no dia a dia.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Combustível #Etanol #Shorts #Gasolina #Economia"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796680967459",
+  "created_at": "2026-12-07T22:02:47.459Z"
+}
