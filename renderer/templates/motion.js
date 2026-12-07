@@ -174,19 +174,22 @@
     "step-list": ["plain", "cards"],
     timeline: ["plain"], ranking: ["plain"], citacao: ["center", "left"], quiz: ["plain"], "svg-diagram": ["plain"],
   };
+  // Variações de destaque SEMPRE dentro da família de cores do Guru (amarelo, laranja, laranja queimado, ouro).
   const ACCENTS = {
-    "brutalist-tech": [["#00F0FF", "#FF0055"], ["#B6FF00", "#FF3D00"], ["#FF4DF0", "#00F0FF"]],
-    "editorial-luxury": [["#A8824A", "#B5532E"], ["#2F5D50", "#B5532E"], ["#7A2E3A", "#A8824A"]],
-    "cyber-data": [["#3DF5A7", "#FF4D6D"], ["#4CC9F0", "#F72585"], ["#FFD166", "#3DF5A7"]],
-    "kinetic-impact": [["#FFE600", "#FF3B30"], ["#00E5FF", "#FF2D95"], ["#7CFF00", "#FF6B00"]],
-    "paper-collage": [["#FF5A5F", "#2EC4B6"], ["#3A86FF", "#FFD23F"], ["#8338EC", "#FF9F1C"]],
-    "synthwave": [["#FF2BD6", "#00F0FF"], ["#FF6B00", "#FF2BD6"], ["#00F0FF", "#B026FF"]],
-    "jornal": [["#D7261E", "#111111"], ["#1D4ED8", "#111111"]],
-    "suico": [["#E8261C", "#0A0A0A"], ["#1F3BFF", "#0A0A0A"], ["#FF8A00", "#0A0A0A"]],
+    "brutalist-tech": [["#F2C40F", "#F08A1C"], ["#F08A1C", "#F2C40F"]],
+    "editorial-luxury": [["#B8860B", "#E2620B"], ["#E2620B", "#B8860B"]],
+    "cyber-data": [["#F2C40F", "#F08A1C"], ["#FFB000", "#E2620B"]],
+    "kinetic-impact": [["#F2C40F", "#E2620B"], ["#FFB000", "#F08A1C"]],
+    "paper-collage": [["#E2620B", "#F2C40F"], ["#F08A1C", "#E2620B"]],
+    "synthwave": [["#F08A1C", "#F2C40F"], ["#FFB000", "#E2620B"]],
+    "jornal": [["#E2620B", "#111111"]],
+    "suico": [["#E2620B", "#0A0A0A"], ["#F08A1C", "#0A0A0A"]],
     "guru": [["#F2C40F", "#F08A1C"]],
-    "caderno": [["#C2541B", "#7A9A5B"]],
-    "prism-dream": [["#7C5CFF", "#FF5FA2"], ["#14B8A6", "#FF5FA2"], ["#FF7A59", "#7C5CFF"]],
+    "caderno": [["#D9620E", "#7A9A5B"]],
+    "crypto-epic": [["#F7931A", "#F2C40F"]],
+    "prism-dream": [["#E2620B", "#F2C40F"], ["#F08A1C", "#E2620B"]],
   };
+
   function enterFx(type, pe, st) {
     const q = E.out3(pe), r = 1 - q;
     switch (type) {
@@ -860,9 +863,14 @@
       const lts = t - s.w.vs;
       s.anims.forEach((a) => applyIn(a.el, a.kind, seg(lts, a.at, a.at + a.dur)));
       if (s.update) s.update(lts, s.ctx);
-      // "câmera" (varia por cena: aproxima/afasta, desliza, inclina) + transição sorteada
-      const pr = E.inout(clamp(lts / Math.max(1, s.ctx.dur)));
-      const z = 1 + s.ctx.motion.zoom * (s.cam.dir > 0 ? pr : 1 - pr);
+      // CÂMERA POR INÍCIO DE INFORMAÇÃO: parada no resto do tempo; um empurrão curto (≈2%) no instante em que surge
+      // cada informação nova. O que captura a atenção é o INÍCIO do movimento, não o movimento contínuo (Abrams & Christ, 2003).
+      if (!s.onsets) {
+        const ts0 = [...(s.anims || []).map((a) => a.at), ...((s.fx || []).map((x) => x.at))].filter((x) => x > 250 && x < s.ctx.dur - 600).sort((a, b) => a - b);
+        s.onsets = []; for (const x of ts0) if (!s.onsets.length || x - s.onsets.at(-1) > 700) s.onsets.push(x);
+        s.onsets = s.onsets.slice(0, 5);
+      }
+      let z = 1; for (const o of s.onsets) z += 0.018 * E.out3(clamp((lts - o) / 420));
       const last = i === S.scenes.length - 1;
       const next = S.scenes[i + 1];
       const xo = last ? 1 : clamp((s.ctx.dur - lts) / EXIT_MS);
@@ -872,7 +880,7 @@
       const en = i > 0 ? enterFx(s.trans, clamp(lts / 420), st) : { tr: "", op: 1 };
       const ex = xq > 0 ? exitFx(next ? next.trans : "fade-up", xq, st) : { tr: "", op: 1 };
       st.opacity = Math.min(en.op, ex.op).toFixed(4);
-      st.transform = `${en.tr} ${ex.tr} translateX(${(s.cam.px * pr).toFixed(2)}px) rotate(${(s.cam.rot * pr).toFixed(3)}deg) scale(${z.toFixed(5)})`;
+      st.transform = `${en.tr} ${ex.tr} scale(${z.toFixed(5)})`;
     });
 
     // Apresentador: gesto por cena + aponta para o item citado no momento em que a voz fala dele

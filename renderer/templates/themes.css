@@ -875,7 +875,7 @@ mark.hl.static {
  * ===================================================================================== */
 .bg-veil { position: absolute; inset: 0; background: var(--veil-c, var(--bg)); opacity: calc(var(--focus, 0) * var(--veil-k, .74)); pointer-events: none; }
 [data-theme="guru"], [data-theme="caderno"] { --veil-k: 0; }
-[data-theme="guru"] .guru-bg [data-g="L-motif"] { opacity: calc(1 - .92 * var(--focus, 0)); }
+[data-theme="guru"] .guru-bg [data-g="L-motif"] { opacity: calc(.6 - .58 * var(--focus, 0)); } /* enfeites mais discretos sempre (detalhes sedutores atrapalham) */
 [data-theme="guru"] .guru-bg [data-g="L-frame"] { opacity: calc(1 - .75 * var(--focus, 0)); }
 [data-theme="paper-collage"] { --veil-c: #F1E6D2; }
 
@@ -1039,3 +1039,32 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .l-chart .dg-svg { width: 100%; }
 .ch-hl { fill: var(--dg-accent); }
 .ch-name { opacity: 1; }
+
+/* REGRA DE FOCO (v6): nos momentos de explicação o apresentador recua e o desenho domina; nos momentos leves ele volta.
+   (Quanto mais o instrutor chama atenção, mais o olhar sai do material — então ele cede espaço quando o conteúdo é denso.) */
+#stage:not(.wide) .avatar { transform-origin: 20% 100%; scale: calc(1 - .2 * var(--focus, 0)); filter: saturate(calc(1 - .25 * var(--focus, 0))); }
+#stage:not(.wide) canvas.guru3d { transform-origin: 20% 100%; scale: calc(1 - .2 * var(--focus, 0)); }
+
+/* ======================= ALINHAMENTO À MARCA (v6) =======================
+   Todos os temas usam a família de cores do Guru Investidor: amarelo #F2C40F, laranja #F08A1C, laranja queimado #E2620B,
+   tinta #141414 e creme #FFF8E6. Cada tema mantém o seu caráter (fundo, tipografia, textura), mas os destaques são da marca:
+   consistência = reconhecimento imediato (a 1ª impressão se forma em ~50 ms). */
+[data-theme="crypto-epic"] { --accent: #F7931A; --accent2: #F2C40F; --hl-static: rgba(242,196,15,.35); --dg-accent-panel: #E2620B; }
+[data-theme="caderno"] { --accent: #D9620E; --accent2: #7A9A5B; --active-bg: rgba(217,98,14,.08); --p-red: #D9620E; --p-reddark: #A8480A; --p-yellow: #E8B21E; --p-gold: #E2A91B; --p-orange: #F08A1C; }
+[data-theme="brutalist-tech"] { --accent: #F2C40F; --accent2: #F08A1C; }
+[data-theme="brutalist-tech"] .bg-glow.g1 { background: radial-gradient(circle, rgba(242,196,15,.10) 0, transparent 62%); }
+[data-theme="brutalist-tech"] .bg-glow.g2 { background: radial-gradient(circle, rgba(240,138,28,.09) 0, transparent 62%); }
+[data-theme="editorial-luxury"] { --accent: #B8860B; --accent2: #E2620B; --hl-bg: rgba(242,196,15,.30); --hl-static: rgba(226,98,11,.22); }
+[data-theme="cyber-data"] { --accent: #F2C40F; --accent2: #F08A1C; --hl-bg: rgba(242,196,15,.28); --hl-static: rgba(242,196,15,.32); --grid: rgba(242,196,15,.06); --line: rgba(242,196,15,.24); --track: rgba(242,196,15,.12); --dg-accent-panel: #E2620B; }
+[data-theme="kinetic-impact"] { --accent: #F2C40F; --accent2: #E2620B; }
+[data-theme="prism-dream"] { --accent: #E2620B; --accent2: #F2C40F; --dg-accent-panel: #E2620B; }
+[data-theme="paper-collage"] { --accent: #E2620B; --accent2: #F2C40F; --active-bg: rgba(242,196,15,.35); }
+[data-theme="synthwave"] { --accent: #F08A1C; --accent2: #F2C40F; --line: rgba(240,138,28,.45); --grid: rgba(240,138,28,.6); --active-bg: rgba(240,138,28,.14); --dg-accent-panel: #E2620B; }
+[data-theme="jornal"] { --accent: #E2620B; --hl-bg: #F2C40F; --hl-static: rgba(242,196,15,.35); }
+[data-theme="suico"] { --accent: #E2620B; --active-bg: rgba(226,98,11,.08); }
+[data-theme="cyber-data"] .bg-glow.g1 { background: radial-gradient(circle, rgba(242,196,15,.16) 0, transparent 60%); }
+[data-theme="cyber-data"] .bg-glow.g2 { background: radial-gradient(circle, rgba(240,138,28,.14) 0, transparent 60%); }
+[data-theme="kinetic-impact"] .bg-glow.g2 { background: radial-gradient(circle, rgba(226,98,11,.18) 0, transparent 60%); }
+[data-theme="editorial-luxury"] .bg-glow.g1 { background: radial-gradient(circle, rgba(242,196,15,.16) 0, transparent 60%); }
+[data-theme="paper-collage"] .bg-glow.g1 { background: #F2C40F; }
+[data-theme="synthwave"] .bg-glow.g2 { background: radial-gradient(circle, rgba(242,196,15,.16) 0, transparent 60%); }
