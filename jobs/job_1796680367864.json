@@ -1,0 +1,81 @@
+{
+  "title": "Previsão do tempo no Brasil hoje e amanhã",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Temporais num lado do país e ar seco com vento forte no outro.",
+      "layout": "hook-title",
+      "title": "Brasil dividido no *clima*",
+      "badge": "Previsão do tempo"
+    },
+    {
+      "text": "{{hoje}}, a semana começa com risco de chuva forte e temporais do Norte ao Sul, com atenção em São Paulo. Já no Rio Grande do Sul o calor passa dos 30 graus, enquanto o Nordeste enfrenta ar seco e rajadas de vento de até 70 quilômetros por hora.",
+      "layout": "processo",
+      "title": "Contrastes pelo mapa",
+      "base": "globo",
+      "etapas": [
+        {
+          "quando": "temporais",
+          "faz": "rotulo",
+          "texto": "Chuva forte"
+        },
+        {
+          "quando": "30 graus",
+          "faz": "calor"
+        },
+        {
+          "quando": "Nordeste",
+          "faz": "setas-fora"
+        }
+      ]
+    },
+    {
+      "text": "Para esta terça-feira, 8 de dezembro, o contraste continua: calor e temporais seguem no radar, enquanto o Nordeste mantém umidade baixa, entre 20% e 30%.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Centro-Sul e Norte",
+        "title": "Risco de temporais e abafamento"
+      },
+      "right": {
+        "label": "Nordeste brasileiro",
+        "title": "Umidade entre 20% e 30%"
+      }
+    },
+    {
+      "text": "Nas capitais, {{hoje}} tem previsão de pancadas de chuva e máxima de 28 graus em Brasília, segunda chuvosa com 26 graus em Belo Horizonte e trovoadas em São Paulo.",
+      "layout": "step-list",
+      "title": "Destaques nas capitais",
+      "steps": [
+        "Registrar pancadas de chuva em Brasília",
+        "Ter segunda chuvosa em Belo Horizonte",
+        "Marcar trovoadas em São Paulo"
+      ]
+    },
+    {
+      "text": "Salva pra se planejar antes de sair de casa. É assim que o clima divide o país com temporais num lado e ar seco com vento forte no outro.",
+      "layout": "hook-title",
+      "title": "Prepare o *guarda-chuva*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 6402,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, clear and engaging",
+  "youtube": {
+    "titulo": "Temporais, calor e vento forte no Brasil #Clima #PrevisãoDoTempo #Shorts",
+    "descricao": "Confira a previsão do tempo no Brasil para esta segunda, 7 de dezembro, e terça, 8 de dezembro de 2026.\nRisco de temporais do Norte ao Sul contrasta com baixa umidade e ventos fortes no Nordeste.\n\nSiga o canal para acompanhar as principais atualizações do dia.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Clima #PrevisãoDoTempo #Shorts #Brasil #Temporais"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796680367864",
+  "created_at": "2026-12-07T21:52:47.864Z"
+}
