@@ -619,6 +619,10 @@
       update(ts) { this.cues = cues; d.update(ts); },
     };
   };
+  BUILDERS.grafico = function (sc) {
+    if (!window.RS_CHART || !sc.dados || !sc.dados.pts || sc.dados.pts.length < 3) return BUILDERS["hook-title"]({ ...sc, layout: "hook-title" }, THEME_MOTION["brutalist-tech"]);
+    return window.RS_CHART.build(sc, { h, richHTML });
+  };
   BUILDERS["default"] = BUILDERS["hook-title"];
 
   /* ---------------- legendas ---------------- */
@@ -752,7 +756,7 @@
       const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m, words, wordAt: (q, after) => wordAt(words, q, after) };
       b.el.dataset.layout = sc.layout || "hook-title";
       // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
-      const FOCUS = { "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
+      const FOCUS = { grafico: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
       const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
       b.focus = fz ?? Math.max(FOCUS[lay] ?? 0.5, lay === "hook-title" && /\d/.test(sc0.title || "") ? 0.5 : 0);
       b.el.style.visibility = "hidden";
@@ -887,7 +891,7 @@
         else if (t > end - 2600) { gesture = "wave"; gw = E.out3(seg(t, end - 2600, end - 2150)) * (1 - E.out3(seg(t, end - 500, end))); }
       } else if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
       // aponta com parcimônia: 1 vez por cena, só em cenas visuais, e alternando as cenas (senão vira "mão levantada" o tempo todo)
-      const POINTY = S.wide ? { ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
+      const POINTY = S.wide ? { grafico: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
       if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (S.wide || k++ % 2 === 0) : false); }
       const cues = S.pointPlan[idx] ? (cur.cues || []).slice(0, 1) : [];
       for (const c of cues) {

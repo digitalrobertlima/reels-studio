@@ -149,10 +149,10 @@
       }
       // braços — mistura de poses
       const g = o.gesture, w = clamp(o.gw || 0);
-      const beat = Math.sin(s * 4.2) * amp * 8;
-      // pose de explicar (padrão enquanto fala)
-      let lu = 34 + beat * .5, ll = -38 - beat, ru = -34 - beat * .5, rl = 38 + beat;
-      if (sp < 0.2) { lu = 6 + Math.sin(s) * 2; ll = -8; ru = -6 - Math.sin(s) * 2; rl = 8; }
+      // braços em REPOUSO enquanto fala (gesticular sem parar distrai; só o gesto de apontar ajuda — Li, Wang, Mayer & Liu, 2019).
+      // Mãos juntas à frente, paradas; só a respiração mexe de leve.
+      const rest = Math.sin(s * 2.1) * 0.8;
+      let lu = 14 + rest, ll = -26, ru = -14 - rest, rl = 26;
       let finger = 0;
       if (g === "point") {
         // braço na diagonal (para o lado e para cima), nunca reto para o alto

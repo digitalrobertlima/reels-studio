@@ -30,6 +30,7 @@
   const LAYOUTS = {
     "hook-title": "Título",
     "processo": "Diagrama vivo",
+    "grafico": "Gráfico com dados reais",
     "big-stat": "Número",
     "comparison-cards": "Comparativo",
     "step-list": "Passos",
@@ -176,12 +177,13 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo"];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
     const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
-      for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo"]) if (x[k] != null) sc[k] = str(x[k], 60);
+      for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo", "serie", "periodo", "destaque"]) if (x[k] != null) sc[k] = str(x[k], 60);
+      if (Array.isArray(x.marcos)) sc.marcos = x.marcos.slice(0, 4).filter((m) => m && m.data).map((m) => ({ data: str(m.data, 10), texto: str(m.texto, 30), ...(m.quando ? { quando: str(m.quando, 60) } : {}) }));
       if (x.imagem && adv()) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
       if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
@@ -272,6 +274,10 @@
           ${inp("base", "Desenho base (blockchain, rede, rede-central, internet, mineracao, transacao, chaves, domo, pote, barras, linha ou qualquer objeto)", "blockchain", 'list="dl-props"')}
           <label class="field"><span>Etapas — uma por linha: palavra dita | ação | texto (ações: rotulo, setas-dentro, setas-fora, calor, numero, rachar, riscar, certo, destacar, trocar, adicionar, encher, esvaziar, subir, descer, moedas, titulo, limpar…)</span>
           <textarea data-k="etapas" rows="5">${esc((sc.etapas || []).map((e) => [e.quando || "", e.faz || "", e.texto ?? e.objeto ?? e.valor ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n"))}</textarea></label>`;
+      case "grafico":
+        return `${inp("title", "Título (use *destaque*)", "Bitcoin em *1 ano*")}
+          <div class="grid2">${inp("serie", "Série (bitcoin, ethereum, selic, ipca, dolar, ibovespa, ouro, petroleo, PETR4…)", "bitcoin")}${inp("periodo", "Período (7d, 30d, 90d, 6m, 1a, 2a, 5a, 10a, max)", "1a")}</div>
+          <p class="muted">Os dados reais são buscados na hora de gerar o vídeo. Na prévia aparece só o título.</p>`;
       case "svg-diagram":
         return `${inp("title", "Título", "O que acontece")}<label class="field"><span>Etapas do fluxo (uma por linha, até 5)</span><textarea data-k="nodes" rows="3">${esc((sc.nodes || []).join("\n"))}</textarea></label>`;
       default:
@@ -402,7 +408,7 @@
         "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"],
-        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"] }[s.layout] || [];
+        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "marcos", "destaque"] }[s.layout] || [];
       for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(j.format === "16:9" ? ["capitulo"] : []), ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined && !/\{\{[^}]+\}\}/.test(String(o.value))) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;

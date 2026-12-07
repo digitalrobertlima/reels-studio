@@ -1012,3 +1012,30 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .tk-oneway { fill: none; stroke: var(--dg-good); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
 .tk-backw { fill: none; stroke: var(--dg-bad); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; opacity: .8; }
 .tk-crackl { fill: none; stroke: var(--dg-bad); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+
+/* ---------------- gráfico com dados reais (chart.js) ---------------- */
+.l-chart .ch-svg { --up: #1FA971; --down: #E5484D; --flat: #6B7091; }
+.ch-name { font: 900 50px var(--font-body); fill: var(--dg-ink); opacity: .7; letter-spacing: .01em; }
+.ch-val { font: 900 104px var(--font-display, var(--font-body)); fill: var(--dg-ink); font-variant-numeric: tabular-nums; }
+.ch-when { font: 700 34px var(--font-body); fill: var(--dg-ink); opacity: .55; }
+.ch-pillb.up { fill: var(--up); } .ch-pillb.down { fill: var(--down); } .ch-pillb.flat { fill: var(--flat); }
+.ch-pillt { font: 800 33px var(--font-body); fill: #fff; }
+.ch-grid line { stroke: var(--dg-ink); stroke-width: 2; opacity: .12; }
+.ch-grid text { font: 700 30px var(--font-body); fill: var(--dg-ink); opacity: .55; font-variant-numeric: tabular-nums; }
+.ch-line { fill: none; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; stroke: var(--dg-ink); }
+.ch-g0 { stop-color: var(--dg-accent); stop-opacity: .55; } .ch-g1 { stop-color: var(--dg-accent); stop-opacity: 0; }
+[data-tone="down"] .ch-g0 { stop-color: var(--down); stop-opacity: .32; } [data-tone="down"] .ch-g1 { stop-color: var(--down); }
+[data-tone="up"] .ch-g0 { stop-color: var(--up); stop-opacity: .32; } [data-tone="up"] .ch-g1 { stop-color: var(--up); }
+.ch-hd { fill: var(--dg-ink); stroke: #fff; stroke-width: 5; } .ch-hd.up { fill: var(--up); } .ch-hd.down { fill: var(--down); }
+.ch-halo { fill: var(--dg-accent); opacity: .35; }
+.ch-nib { fill: #F7B32B; stroke: #7A4A00; stroke-width: 3; stroke-linejoin: round; } .ch-slit { stroke: #7A4A00; stroke-width: 3; } .ch-hole { fill: #7A4A00; }
+.ch-barrel { fill: #2A2233; stroke: #F7B32B; stroke-width: 3; }
+.ch-dot { fill: #fff; stroke: var(--dg-ink); stroke-width: 6; } .ch-dot.max { stroke: var(--up); } .ch-dot.min { stroke: var(--down); } .ch-dot.marco { fill: var(--dg-accent); }
+.ch-mline { stroke: var(--dg-ink); stroke-width: 3; stroke-dasharray: 8 10; opacity: .5; }
+.ch-nt { font: 800 36px var(--font-body); fill: var(--dg-ink); paint-order: stroke; stroke: #FFFCF5; stroke-width: 8px; stroke-linejoin: round; }
+.ch-ns { font: 700 28px var(--font-body); fill: var(--dg-ink); opacity: .6; paint-order: stroke; stroke: #FFFCF5; stroke-width: 7px; }
+.ch-reg.down { fill: var(--down); } .ch-reg.up { fill: var(--up); }
+.ch-src { font: 600 24px var(--font-body); fill: var(--dg-ink); opacity: .5; }
+.l-chart .dg-svg { width: 100%; }
+.ch-hl { fill: var(--dg-accent); }
+.ch-name { opacity: 1; }

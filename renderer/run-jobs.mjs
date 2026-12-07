@@ -18,6 +18,7 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readF
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolveLive, hasToken } from "./live-data.mjs";
+import { resolveSeries } from "./series.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
@@ -26,7 +27,7 @@ const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos ar
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
-const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo"];
+const LAYOUTS = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -64,6 +65,11 @@ export function sanitizeJob(raw, fallbackId) {
     if (wide && s.capitulo) sc.capitulo = clip(s.capitulo, 60); else delete sc.capitulo;
     if (Array.isArray(s.valores)) sc.valores = s.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
     if (Array.isArray(s.rotulos)) sc.rotulos = s.rotulos.slice(0, 4).map((x) => clip(x, 24));
+    if (sc.layout === "grafico") {
+      sc.serie = clip(s.serie, 40); sc.periodo = clip(s.periodo || "1a", 8); delete sc.dados;
+      if (Array.isArray(s.marcos)) sc.marcos = s.marcos.slice(0, 4).filter((x) => x && x.data).map((x) => ({ data: clip(x.data, 10), texto: clip(x.texto, 30), ...(x.quando ? { quando: clip(x.quando, 60) } : {}) }));
+      if (s.destaque) sc.destaque = clip(s.destaque, 12);
+    }
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;
   }).filter((s) => s.text.trim());
@@ -147,6 +153,7 @@ async function genImages(job, outDir) {
 export async function renderOne(job, outDir, engine) {
   mkdirSync(outDir, { recursive: true });
   await resolveLive(job, { log });
+  await resolveSeries(job, { log });
   await genImages(job, outDir);
   const jobPath = join(outDir, "job.json");
   writeFileSync(jobPath, JSON.stringify(job, null, 2));
@@ -313,6 +320,7 @@ async function prepMode(a) {
     const job = loadJob(a, id);
     log(`▶ preparando ${id} — "${job.title}" (${job.scenes.length} cenas, 16:9)`);
     await resolveLive(job, { log });
+    await resolveSeries(job, { log });
     await genImages(job, out);
     const jobPath = join(out, "job.json");
     writeFileSync(jobPath, JSON.stringify(job, null, 2));

@@ -119,9 +119,9 @@ function pose(o) {
   const yaw = (lookX * 14 + Math.sin(s * 0.8) * 2.2) * D2R;
   const roll = (-lookX * 4 + Math.sin(s * 1.1) * 1.2 + amp * Math.sin(s * 9) * 1.2) * D2R;
   // braços em 2 ossos: ombro (até ~58°) + cotovelo (o resto). Ângulos em graus acima da posição de repouso.
-  const beat = Math.sin(s * 4.2) * amp;
-  let r1 = sp > 0.2 ? 7 + beat * 6 : 2 + Math.sin(s) * 1.2, r2 = sp > 0.2 ? 16 + beat * 16 : 4 + Math.sin(s) * 2;
-  let l1 = sp > 0.2 ? 6 - beat * 5 : 2 - Math.sin(s) * 1.2, l2 = sp > 0.2 ? 12 - beat * 14 : 4 - Math.sin(s) * 2;
+  // braços em repouso enquanto fala (sem balançar); só apontam e acenam
+  const rb = Math.sin(s * 2.1) * 0.6;
+  let r1 = 4 + rb, r2 = 10 + rb, l1 = 4 - rb, l2 = 10 - rb;
   const split = (tot) => { const a = Math.min(tot * 0.5, 58); return [a, tot - a]; };
   if (g === "point" && aim) {
     const phi = clamp(Math.atan2(-(aim.y - shR.y), aim.x - shR.x) / D2R, -25, 70);
