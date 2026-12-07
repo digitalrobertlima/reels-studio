@@ -1,0 +1,51 @@
+{
+ "id": "job_indicadores_1796674576",
+ "title": "Bitcoin: média de 200 dias e capitulação",
+ "theme": "guru",
+ "format": "9:16",
+ "avatar": "guru",
+ "music": "auto",
+ "sfx": "epic",
+ "intro": true,
+ "voice": "pt-BR-AntonioNeural",
+ "youtube": {
+  "titulo": "O Bitcoin capitulou? Média de 200 dias e Mayer #Shorts #bitcoin",
+  "descricao": "Dados de 7 de dezembro de 2026."
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "title": "O Bitcoin *capitulou*?",
+   "text": "O Bitcoin capitulou? Três gráficos respondem."
+  },
+  {
+   "layout": "grafico",
+   "serie": "bitcoin",
+   "periodo": "1a",
+   "indicador": "media200",
+   "title": "Bitcoin x *média de 200 dias*",
+   "text": "A média de 200 dias é o preço médio dos últimos 200 dias. {{hoje}}, veja onde o preço está em relação a ela."
+  },
+  {
+   "layout": "grafico",
+   "serie": "bitcoin",
+   "periodo": "max",
+   "indicador": "queda",
+   "title": "Capitulação: *queda da máxima*",
+   "text": "Agora a queda desde a máxima histórica. Os fundos dos ciclos passados ficaram perto de oitenta por cento abaixo."
+  },
+  {
+   "layout": "grafico",
+   "serie": "bitcoin",
+   "periodo": "5a",
+   "indicador": "mayer",
+   "title": "Múltiplo de *Mayer*",
+   "text": "E o Múltiplo de Mayer: preço dividido pela média. Abaixo de um, o Bitcoin está mais barato que a própria média."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Siga o *Guru*",
+   "text": "Siga o Guru Investidor e acompanhe esses gráficos todo dia."
+  }
+ ]
+}
