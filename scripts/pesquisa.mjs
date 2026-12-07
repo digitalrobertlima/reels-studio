@@ -441,6 +441,8 @@ export function briefing(r) {
     if (r.economia?.dolar_ptax || r.cambio?.dolar) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "dolar", "periodo": "${{ 1: "7d", 7: "7d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "Dólar em *${{ 1: "7 dias", 7: "7 dias", 30: "30 dias", 90: "3 meses", 180: "6 meses", 365: "1 ano" }[r.dias] || "30 dias"}*"}`);
     if (r.economia?.selic) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "selic", "periodo": "2a", "title": "Selic em *2 anos*"}`);
     if (r.cambio?.dolar) L.push(`- Câmbio agora: dólar R$ ${nBR(r.cambio.dolar.valor, 2)} (${pBR(r.cambio.dolar.var_dia)} no dia)${r.cambio.euro ? `, euro R$ ${nBR(r.cambio.euro.valor, 2)}` : ""} — ${/yahoo/.test(r.cambio.fonte || "") ? "Yahoo Finance" : "AwesomeAPI"}, ${dBR(r.cambio.dolar.quando)}.`);
+    const SERIE = { "^BVSP": "ibovespa", "GC=F": "ouro", "BZ=F": "petroleo", "SI=F": "prata", "^GSPC": "sp500", "^IXIC": "nasdaq", "^DJI": "dowjones" };
+    (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${a.nome.split(" (")[0]}"}`); });
     (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
     L.push("");
   }

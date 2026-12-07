@@ -215,3 +215,4 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { background: var(--panel2); color: var(--fg); border: 1px solid rgba(242,196,15,.45); border-radius: 999px; padding: 9px 14px; font: 700 14px var(--font, inherit); cursor: pointer; }
 .chip:active { background: rgba(242,196,15,.2); }
+.chip-grp { margin: 6px 0 10px; } .chip-grp small { display: block; color: var(--muted); font-weight: 700; margin: 0 0 6px 2px; }
