@@ -19,6 +19,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 # Uma execução por vez. Se o GitHub cancelar uma pendente (ele mantém só 1 na fila), nada se perde:
 # cada execução pega TODOS os jobs que ainda não estão em renders/index.json.
@@ -138,6 +139,13 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node renderer/run-jobs.mjs --one "${{ matrix.id }}" --jobs jobs --out "art/${{ matrix.id }}" --work "$RUNNER_TEMP/work" --engine "$TTS_ENGINE"
+
+      - name: Entregar já (aparece na galeria sem esperar os outros)
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/entregar.sh art
 
       - uses: actions/upload-artifact@v4
         with:
@@ -290,6 +298,11 @@ jobs:
             gh release upload "$RELEASE_TAG" "$f" $extra --clobber
             rm -f "$f"   # o mp4 grande não vai para a branch renders (limite de 100 MB por arquivo)
           fi
+      - name: Entregar já (aparece na galeria sem esperar os outros)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/entregar.sh art
       - uses: actions/upload-artifact@v4
         with:
           name: r-${{ matrix.id }}

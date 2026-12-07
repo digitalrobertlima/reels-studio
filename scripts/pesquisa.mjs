@@ -368,6 +368,27 @@ function juntarFatos(materias) {
   return out.map(({ _s, ...f }) => f).sort((x, y) => y.tambem.length - x.tambem.length);
 }
 
+
+/* Clima — Open-Meteo (gratuito, sem chave): agora + 7 dias, para a cidade citada (ou 4 capitais). */
+const CLIMA = /clima|previs[aã]o do tempo|\btempo (hoje|amanh)|chuv|temperatura|calor|frio|onda de|tempestade|enchente|seca|neve|geada|ciclone|el ni[nñ]o|la ni[nñ]a/i;
+const WMO = { 0: "céu limpo", 1: "quase limpo", 2: "parcialmente nublado", 3: "nublado", 45: "neblina", 48: "neblina com geada", 51: "garoa fraca", 53: "garoa", 55: "garoa forte", 61: "chuva fraca", 63: "chuva", 65: "chuva forte", 66: "chuva congelante", 67: "chuva congelante forte", 71: "neve fraca", 73: "neve", 75: "neve forte", 80: "pancadas de chuva", 81: "pancadas fortes", 82: "temporal", 95: "trovoadas", 96: "trovoadas com granizo", 99: "trovoadas fortes com granizo" };
+async function clima(tema) {
+  const m = tema.match(/\b(?:em|no|na|de|do|da|para)\s+((?:[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÀ-ú'-]+)(?:\s+(?:de|do|da|dos|das)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÀ-ú'-]+)*)/);
+  const nomes = m ? [m[1]] : ["São Paulo", "Rio de Janeiro", "Belo Horizonte", "Brasília"];
+  const out = [];
+  for (const nome of nomes) {
+    try {
+      const g = (await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nome)}&count=1&language=pt&format=json`, { tries: 2 }))?.results?.[0];
+      if (!g) { aviso(`Clima: não achei a cidade "${nome}"`); continue; }
+      const f = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${g.latitude}&longitude=${g.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,weather_code&timezone=America%2FSao_Paulo&forecast_days=7`, { tries: 2 });
+      const c = f.current || {}, d = f.daily || {};
+      out.push({ cidade: `${g.name}${g.admin1 ? ", " + g.admin1 : ""}`, agora: { hora: c.time, temp: c.temperature_2m, sensacao: c.apparent_temperature, umidade: c.relative_humidity_2m, chuva_mm: c.precipitation, vento_kmh: c.wind_speed_10m, tempo: WMO[c.weather_code] || "" },
+        dias: (d.time || []).map((t, i) => ({ data: t, max: d.temperature_2m_max[i], min: d.temperature_2m_min[i], chuva_mm: d.precipitation_sum[i], prob: d.precipitation_probability_max?.[i], tempo: WMO[d.weather_code[i]] || "" })) });
+    } catch (e) { aviso(`Clima (${nome}): ${e.message}`); }
+  }
+  return out.length ? { cidades: out, fonte: "https://open-meteo.com (previsão gratuita)" } : null;
+}
+
 /* ---------------- pesquisa completa ---------------- */
 export async function pesquisar(tema0, dias0 = 30, id = "") {
   avisos = [];
@@ -387,13 +408,14 @@ export async function pesquisar(tema0, dias0 = 30, id = "") {
   if (res.mercado || CRIPTO.test(tema)) res.sentimento = await tenta("Medo e Ganância", medo);
   if (ECON.test(tema)) { res.economia = await tenta("Banco Central", economia); res.cambio = await tenta("câmbio", cambio); }
   res.ativos = (await tenta("ações e índices", () => ativos(tema, kws, !!res.mercado))) || [];
+  if (CLIMA.test(tema)) res.clima = await tenta("clima", () => clima(tema));
 
   const fontes = new Set([...res.noticias.map((n) => n.fonte), ...res.materias.map((m) => m.fonte)].filter(Boolean));
   res.cobertura = { manchetes: res.noticias.length, materias_lidas: res.materias.filter((m) => m.lido).length, fatos: res.fatos.length, veiculos: fontes.size };
   if (res.noticias.length && !res.materias.length) aviso("Não deu para abrir nenhuma matéria (sites fechados ou fora do ar). O briefing tem só as manchetes.");
   if (res.noticias.length < 3) aviso(`Poucas notícias sobre "${tema}" nos últimos ${dias} dias. Tente um período maior ou palavras mais simples.`);
   res.avisos = [...avisos];
-  res.ok = res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
+  res.ok = !!res.clima || res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
   res.briefing = briefing(res);
   return res;
 }
@@ -446,6 +468,15 @@ export function briefing(r) {
     (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${/\.SA$/.test(a.simbolo) ? se : a.nome.split(" (")[0]}"}`); });
     (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
     L.push("");
+  }
+  if (r.clima?.cidades?.length) {
+    L.push(`## ${s++}. CLIMA (Open-Meteo, dados de agora e previsão de 7 dias)`);
+    for (const c of r.clima.cidades) {
+      const a = c.agora;
+      L.push(`- ${c.cidade} agora (${String(a.hora || "").replace("T", " ")}): ${nBR(a.temp, 1)} °C, sensação ${nBR(a.sensacao, 1)} °C, ${a.tempo}, umidade ${a.umidade}%, vento ${nBR(a.vento_kmh, 0)} km/h${a.chuva_mm ? `, chuva ${nBR(a.chuva_mm, 1)} mm` : ""}.`);
+      L.push(`  Próximos dias: ${c.dias.map((d) => `${dBR(d.data).slice(0, 5)} ${nBR(d.min, 0)}–${nBR(d.max, 0)} °C ${d.tempo}${d.prob != null ? ` (${d.prob}% de chuva)` : ""}`).join(" · ")}.`);
+    }
+    L.push("  Clima muda rápido: diga \"segundo a previsão de hoje\" e a hora.", "");
   }
   if (r.wikipedia?.length) { L.push(`## ${s++}. CONTEXTO (Wikipédia)`); r.wikipedia.forEach((w) => L.push(`- ${w.titulo}: ${w.texto}`)); L.push(""); }
   const lim = [...(r.avisos || [])];
