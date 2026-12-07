@@ -97,6 +97,7 @@
   const rot = (e, a, cx, cy) => e && e.setAttribute("transform", `rotate(${f(a)} ${f(cx)} ${f(cy)})`);
 
   window.RS_AVATAR = {
+    guruSVG() { const a = SH_R, b = SH_L; SH_R = [314, 330]; SH_L = [126, 330]; try { return guruSVG(); } finally { SH_R = a; SH_L = b; } },
     mount(stage, k) {
       kind = k === "nina" ? "nina" : k === "guru" ? "guru" : "nino";
       if (kind === "guru") { SH_R = [314, 330]; SH_L = [126, 330]; } else { SH_R = [306, 300]; SH_L = [134, 300]; }

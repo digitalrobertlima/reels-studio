@@ -25,6 +25,7 @@ function plano(job, timeline, meta) {
   const FOCO = { grafico: 1, "big-stat": 1, ranking: 1, processo: 0.6, quiz: 0.6, "comparison-cards": 0.6 };
   sc.forEach((s, i) => {
     const t = s.start_ms / 1000, j = js[i] || {};
+    if (j.layout === "intro") { ev.push({ t, tipo: "intro", d: (s.end_ms - s.start_ms) / 1000 }); return; }
     if (i === 0) ev.push({ t, tipo: "abertura" });
     else if (j.capitulo) ev.push({ t, tipo: "capitulo" });
     else if (FOCO[j.layout] === 1) ev.push({ t, tipo: "revelacao" });
@@ -39,6 +40,7 @@ function plano(job, timeline, meta) {
     if (t < 6) v = 0.85 - (t / 6) * 0.45;
     for (const e of ev) {
       const d = t - e.t;
+      if (e.tipo === "intro") { if (t >= e.t - 0.8 && t < e.t + e.d) v = Math.max(v, t < e.t ? 0.6 : 1); continue; }
       const pico = e.tipo === "capitulo" ? 0.85 : e.tipo === "revelacao" ? 0.7 : e.tipo === "virada" ? 0.5 : e.tipo === "final" ? 1 : 0;
       if (d > -1.4 && d < 0) v = Math.max(v, pico * (1 + d / 1.4) + 0.3 * (-d / 1.4) * 0); // sobe antes
       if (d >= 0 && d < 3) v = Math.max(v, pico * (1 - d / 3) + 0.32 * (d / 3));
@@ -126,6 +128,13 @@ export function composeScore({ job, timeline, meta = null, out }) {
     else if (e.tipo === "capitulo") { riser(e.t, 1.6, 1); braam(e.t, 0.85, acordeEm(e.t)[0]); sino(e.t + 0.1, 1, acordeEm(e.t)[1]); }
     else if (e.tipo === "revelacao") { riser(e.t + 0.3, 1.1, 0.7); taiko(e.t + 0.3, 0.9); sino(e.t + 0.3, 0.8, acordeEm(e.t)[2]); }
     else if (e.tipo === "virada") { taiko(e.t, 0.5); }
+    else if (e.tipo === "intro") { // vinheta: riser até o medalhão, impacto, sino no brilho do ouro, tambores e impacto de saída
+      const k = Math.min(1, e.d / 4.2), at = (x) => e.t + x * k;
+      riser(at(0.65), Math.max(0.6, 0.9 * k + 0.3), 1.1); braam(at(0.65), 1.25, 0); sino(at(0.66), 1.3, 7);
+      sino(at(1.85), 1.1, 12); taiko(at(1.05), 0.8); taiko(at(1.35), 0.6);
+      if (k > 0.6) for (let q = 0; q < 4; q++) taiko(at(2.6) + q * beat / 2, 0.45 + q * 0.12);
+      riser(e.t + e.d, Math.max(0.5, 0.8 * k), 0.9); taiko(e.t + e.d, 1);
+    }
     else if (e.tipo === "final") { riser(e.t + 0.6, 1.8, 1); braam(e.t + 0.6, 1.2, 0); sino(e.t + 0.7, 1.2, 7); for (let k = 0; k < 3; k++) taiko(e.t + 0.6 + k * beat, 0.7 - k * 0.15); }
   }
   // 4) tambores de marcha nas partes intensas (a cada 2 tempos)

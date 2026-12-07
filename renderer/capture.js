@@ -68,7 +68,7 @@ export function audioGraph(totalS, hasMusic, sfxIdx, musVol = 0.32) {
     `[2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:${totalS.toFixed(3)},asetpts=N/SR/TB,` +
       `volume=${musVol},afade=t=in:st=0:d=0.3,afade=t=out:st=${fadeOut}:d=1.6[bgm]`,
     // auto-ducking real: a voz é a "chave" que comprime a música (desce ~10 dB na fala e volta "respirando" nas pausas)
-    `[bgm][key]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=650:makeup=1[ducked]`,
+    `[bgm][key]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=650:makeup=1[ducked]`,
     sfx
       ? `${sfx};[voice][ducked][sfx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[aout]`
       : `[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]`,

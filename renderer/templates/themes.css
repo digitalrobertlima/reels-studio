@@ -1097,3 +1097,34 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .ch-band text { font: 800 26px var(--font-body); fill: var(--dg-ink); opacity: .6; paint-order: stroke; stroke: #FFFCF5; stroke-width: 7px; }
 .ch-zone.down { fill: var(--down); opacity: .09; } .ch-zone.up { fill: var(--up); opacity: .09; }
 .ch-dot.auto { fill: var(--dg-accent); } .ch-dot.auto.down { stroke: var(--down); } .ch-dot.auto.up { stroke: var(--up); }
+/* ===== INTRO ÉPICA DO GURU INVESTIDOR ===== */
+.rs-intro { position: absolute; inset: 0; z-index: 200; overflow: hidden; display: none; pointer-events: none; }
+.rs-intro .in-bg { position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 46%, #3B2806 0%, #160F03 55%, #050302 100%); }
+.rs-intro .in-rays { position: absolute; left: 50%; top: 46%; width: 260vmax; height: 260vmax; border-radius: 50%; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgba(255,214,90,.20) 0deg 5deg, rgba(255,214,90,0) 5deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 18%, transparent 42%); mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 18%, transparent 42%); }
+.rs-intro .in-parts { position: absolute; left: 50%; top: 42%; }
+.rs-intro .in-parts i { position: absolute; width: calc(10px * var(--z)); height: calc(10px * var(--z)); margin: calc(-5px * var(--z)); border-radius: 50%;
+  background: radial-gradient(circle, #FFF8D6 0%, #F2C40F 45%, rgba(242,196,15,0) 72%); box-shadow: 0 0 18px 4px rgba(242,180,20,.55); }
+.rs-intro .in-wave { position: absolute; left: 50%; top: 36%; width: 420px; height: 420px; border-radius: 50%; border: 10px solid #F2C40F; box-shadow: 0 0 40px #F08A1C, inset 0 0 30px #F08A1C; opacity: 0; }
+.rs-intro .in-wave.w2 { border-width: 4px; border-color: #FFF1A8; }
+.rs-intro .in-stack { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.rs-intro .in-medw { width: 460px; height: 460px; filter: drop-shadow(0 0 50px rgba(242,170,20,.65)) drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
+.rs-intro .in-med { width: 100%; height: 100%; overflow: visible; }
+.rs-intro .in-guru { position: relative; margin-top: 18px; overflow: hidden; line-height: .92; }
+.rs-intro .in-guru span { display: block; font: 900 250px/1 var(--font-display, var(--font-body)); letter-spacing: .06em; padding: 0 .06em;
+  background: linear-gradient(180deg, #FFF6C2 0%, #F7D23A 38%, #F2A81C 62%, #B4600A 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 0 #5A3300) drop-shadow(0 0 28px rgba(242,180,20,.45)); }
+.rs-intro .in-shine { position: absolute; top: -10%; bottom: -10%; left: 0; width: 38%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); mix-blend-mode: overlay; opacity: 0; }
+.rs-intro .in-inv { margin-top: 10px; font: 800 74px/1 var(--font-body); letter-spacing: .42em; padding-left: .42em; color: #FFF3C4; text-shadow: 0 0 22px rgba(242,180,20,.6); }
+.rs-intro .in-inv span { display: inline-block; opacity: 0; }
+.rs-intro .in-frase { margin-top: 46px; font: 700 50px/1.2 var(--font-body); color: #F6E7B8; opacity: 0; }
+.rs-intro .in-data { margin-top: 30px; padding: 14px 34px; border-radius: 999px; font: 800 40px var(--font-body); color: #2A1A00; background: linear-gradient(180deg, #FFE27A, #F2B31C); box-shadow: 0 0 0 3px #7A4A00, 0 10px 30px rgba(0,0,0,.5); opacity: 0; }
+.rs-intro .in-flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #FFFDF0 0%, #FFE37A 40%, #F2A81C 100%); opacity: 0; }
+.rs-intro.wide .in-medw { width: 330px; height: 330px; }
+.rs-intro.wide .in-wave { top: 30%; width: 300px; height: 300px; }
+.rs-intro.wide .in-parts { top: 36%; }
+.rs-intro.wide .in-guru span { font-size: 200px; }
+.rs-intro.wide .in-inv { font-size: 58px; }
+.rs-intro.wide .in-frase { margin-top: 30px; font-size: 40px; }
+.rs-intro.wide .in-data { margin-top: 22px; font-size: 32px; }

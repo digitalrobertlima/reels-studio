@@ -384,6 +384,12 @@
     $("#f-sfx").value = job.sfx || "epic";
     $("#f-sfx").onchange = (e) => { job.sfx = e.target.value; persist(); };
     const fmt = () => { $$("#f-format button").forEach((b) => b.classList.toggle("on", (job.format || "9:16") === b.dataset.f)); $("#f-cortes-wrap").hidden = (job.format || "9:16") !== "16:9"; };
+    // intro: padrão ligado no vídeo longo e desligado no Short (o Short precisa prender nos 2 primeiros segundos)
+    const introPadrao = () => (job.format || "9:16") === "16:9";
+    const syncIntro = () => { const v = job.intro ?? introPadrao(); $("#f-intro").checked = !!v; };
+    syncIntro();
+    $("#f-intro").onchange = (e) => { job.intro = e.target.checked; persist(); toast(e.target.checked ? ((job.format || "9:16") === "16:9" ? "🎬 Intro épica ligada (4 s, depois do gancho)." : "🎬 Intro curta ligada (1,9 s, depois do gancho). Dica: no Short ela pode diminuir a retenção.") : "Sem intro."); };
+    $$("#f-format button").forEach((b) => b.addEventListener("click", () => { delete job.intro; syncIntro(); }));
     $("#f-cortes").checked = !!load("rs.cortes", false);
     $("#f-cortes").onchange = (e) => { save("rs.cortes", e.target.checked); toast(e.target.checked ? "✂️ Ao gerar este vídeo longo, saem também 5 Shorts (6 vídeos de uma vez)." : "Só o vídeo longo."); };
     fmt();

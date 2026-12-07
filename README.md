@@ -194,6 +194,10 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - **No app**, aba Renders, o medidor **Armazenamento** mostra quanto do 1 GB está em uso. Com 950 MB ou mais, novos envios ficam bloqueados até a limpeza liberar espaço.
 - Os limites ficam no começo de `.github/workflows/render-video.yml` (`KEEP_RENDERS`, `KEEP_LONG`, `MAX_RENDERS_MB`, `MAX_RELEASE_MB`).
 
+## v6.2 — Intro épica e indicadores de mercado
+- **Intro épica do Guru Investidor** (`renderer/templates/intro.js`): partículas douradas, raios de luz, medalhão do Guru com onda de choque, "GURU" em ouro com brilho, "INVESTIDOR" letra a letra, frase do canal e selo "Edição de <data>", saída com clarão. A trilha de cinema marca cada instante (riser, impacto, sinos, tambores). Vídeo longo: ligada por padrão, 4,2 s depois do gancho. Short: opcional, 1,9 s.
+- **Indicadores de mercado** no layout "grafico" (campo "indicador"): média de 200 e de 50 dias (com cruz dourada/da morte), média de 200 semanas, Múltiplo de Mayer, capitulação (queda da máxima histórica com os fundos de cada ciclo), RSI, volatilidade e escala log — calculados com preços diários reais (Yahoo Finance). A pesquisa já traz os números de hoje.
+
 ## v6.1 — Registro histórico e trilha de cinema
 - **Datas no vídeo:** tokens `{{hoje}}`, `{{data}}`, `{{data_curta}}`, `{{dia_semana}}`, `{{mes}}`, `{{ano}}`, `{{hora}}` viram o dia real (horário de Brasília) na hora do render. Toda cena com dado ao vivo e todo gráfico ganham o selo "dados de 07/12/2026 · 16h" na tela.
 - **Trilha de cinema adaptativa** (`renderer/score.mjs`): composta para cada vídeo, sem direitos autorais — cordas em tom menor com filtro que abre na emoção, coral nos picos, baixo pulsante, tambores graves, riser + impacto nos capítulos e revelações (gráfico, big-stat, ranking), final grandioso com cauda de reverberação.

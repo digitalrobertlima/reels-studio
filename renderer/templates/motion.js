@@ -626,6 +626,7 @@
     if (!window.RS_CHART || !sc.dados || !sc.dados.pts || sc.dados.pts.length < 3) return BUILDERS["hook-title"]({ ...sc, layout: "hook-title" }, THEME_MOTION["brutalist-tech"]);
     return window.RS_CHART.build(sc, { h, richHTML });
   };
+  BUILDERS.intro = function () { return { el: h(`<section class="scene l-intro"></section>`), anims: [] }; }; // a vinheta é desenhada pelo RS_INTRO por cima de tudo
   BUILDERS["default"] = BUILDERS["hook-title"];
 
   /* ---------------- legendas ---------------- */
@@ -662,7 +663,7 @@
     let t = lead;
     const scenes = (job.scenes || []).map((sc, i) => {
       const words = plain(sc.text).split(/\s+/).filter(Boolean).length;
-      const audio = Math.max(1200, Math.round((words / 2.6) * 1000 / (1 + rate / 100)) + 250);
+      const audio = sc.layout === "intro" ? (sc.hold_ms || 4200) : Math.max(1200, Math.round((words / 2.6) * 1000 / (1 + rate / 100)) + 250);
       const s = { index: i, start_ms: t, audio_ms: audio, end_ms: t + audio, duration_ms: audio };
       t += audio + pause;
       return s;
@@ -802,6 +803,8 @@
     S.subs = stage.querySelector(".sub-line");
     S.lastSub = null;
     S.ready = true;
+    S.hasIntro = (job.scenes || []).some((x) => x.layout === "intro");
+    if (window.RS_INTRO) { if (S.hasIntro) window.RS_INTRO.mount(stage, job); else stage.querySelector(".rs-intro")?.remove(); }
     seekTo(0);
     return { total_ms: S.tl.total_ms, scenes: S.scenes.length };
   }
@@ -837,6 +840,8 @@
     const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
     const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
+    // INTRO ÉPICA (vinheta do canal): cobre o palco inteiro durante a cena "intro"
+    if (window.RS_INTRO && S.hasIntro) { const vi = cur && cur.el.dataset.layout === "intro"; window.RS_INTRO.update(vi ? t - S.tl.scenes[idx].start_ms : 0, vi ? S.tl.scenes[idx].end_ms - S.tl.scenes[idx].start_ms : 1, vi); }
     // SELO DE DATA: toda cena com dado ao vivo mostra quando o dado foi colhido (o vídeo vira registro histórico)
     if (S.job && S.job.__agora) {
       let se = stage.querySelector(".live-stamp");

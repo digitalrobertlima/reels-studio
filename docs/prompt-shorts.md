@@ -174,6 +174,9 @@ Outros estilos existem ("paper-collage", "prism-dream", "synthwave", "jornal", "
 - Nada de promessa de lucro ou recomendação de compra. Conteúdo educativo.
 - Campo "checar": afirmações que o usuário deve confirmar antes de publicar.
 
+## INTRO ÉPICA DO CANAL (o app coloca sozinho)
+Quando a intro está ligada, o app insere a vinheta do Guru Investidor (logo, trilha e "Edição de <data>") logo DEPOIS da 1ª cena. Por isso: a 1ª cena é o GANCHO (a pergunta ou o dado que prende) e a 2ª cena já entra no assunto. Não escreva "olá, bem-vindo ao canal", não descreva a vinheta e não crie cena para ela.
+
 ## TRILHA DE CINEMA (o app compõe sozinho)
 Com "music": "auto", o app compõe uma trilha original para ESTE vídeo, seguindo o roteiro: abertura com impacto, cordas que crescem nas viradas, riser + impacto em cada capítulo e em cada cena "grafico", "big-stat" e "ranking", e um final grandioso. Nas explicações a música baixa e abre espaço para a voz (ela abaixa sozinha quando o narrador fala).
 Para a trilha "contar a história": ponha a revelação principal numa cena "big-stat" ou "grafico", marque as viradas com "capitulo" (vídeo longo), e deixe a última cena como fecho forte (conclusão/CTA). Não peça músicas nem efeitos com nome; não escreva "(música épica)" na narração.

@@ -330,6 +330,13 @@ def synth_all(job: dict, out: Path, engine: str) -> tuple:
             piper = PiperEngine(piper_model_path(PIPER_VOICE_FOR.get(edge_voice, PIPER_DEFAULT)), rate_pct) if eng == "piper" else None
             all_words = []
             for i, sc in enumerate(scenes):
+                if sc.get("layout") == "intro":  # vinheta do canal: silêncio (a trilha de cinema faz o som)
+                    n = round(SR * max(800, min(8000, int(sc.get("hold_ms", 4200)))) / 1000)
+                    with wave.open(str(out / f"scene_{i:03d}.wav"), "wb") as w:
+                        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(b"\x00\x00" * n)
+                    all_words.append([])
+                    log(f"  cena {i + 1}/{len(scenes)} = intro ({n * 1000 // SR} ms)")
+                    continue
                 text = strip_marks(sc.get("text", ""))
                 if not text:
                     raise ValueError(f"cena {i + 1} sem texto de narração")

@@ -73,8 +73,12 @@ export function sanitizeJob(raw, fallbackId) {
     }
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;
-  }).filter((s) => s.text.trim());
+  }).filter((s) => s.text.trim() && s.layout !== "intro");
   if (!scenes.length) throw new Error("job sem cenas com texto");
+  // INTRO ÉPICA do canal: vídeo longo liga por padrão e entra DEPOIS do gancho (cold open → marca → conteúdo);
+  // Short só com "intro": true (os 2 primeiros segundos decidem se a pessoa fica) e em versão curta, depois do gancho também
+  const querIntro = raw.intro === true || (raw.intro !== false && wide);
+  if (querIntro && scenes.length >= 2) scenes.splice(1, 0, { layout: "intro", text: "", hold_ms: wide ? 4200 : 1900 });
   return {
     id,
     title: clip(raw.title || scenes[0].title || scenes[0].text, 120),
@@ -82,6 +86,8 @@ export function sanitizeJob(raw, fallbackId) {
     voice: VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
     avancado: raw.avancado === true,
     format: wide ? "16:9" : "9:16",
+    intro: querIntro,
+    intro_frase: clip(raw.intro_frase, 60) || undefined,
     thumb_text: clip(raw.thumb_text || raw.miniatura, 60) || undefined,
     relacionado: /^job_[\w-]{1,60}$/.test(raw.relacionado || "") ? raw.relacionado : undefined,
     youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,
