@@ -1,0 +1,104 @@
+{
+  "title": "Por que o medo da IA derrubou o Bitcoin",
+  "theme": "caderno",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que o medo da inteligência artificial derrubou o Bitcoin?",
+      "layout": "hook-title",
+      "title": "Medo da I.A. derrubou o *Bitcoin*?",
+      "badge": "Alerta no mercado"
+    },
+    {
+      "text": "No sábado, o Bitcoin bateu 41 mil dólares, acumulando queda de {{bitcoin:var1a_abs}}% em 1 ano, com medo extremo.",
+      "layout": "big-stat",
+      "value": "{{bitcoin:var1a_abs}}",
+      "prefix": "-",
+      "suffix": "%",
+      "label": "Queda do *Bitcoin* em um ano"
+    },
+    {
+      "text": "O pânico começou com o receio de avanços matemáticos da inteligência artificial quebrarem a criptografia. Na rede do Bitcoin, sua chave privada gera a chave pública e o endereço em um caminho de mão única. Descobrir a chave secreta a partir do endereço público exige um cálculo matematicamente inviável hoje.",
+      "layout": "processo",
+      "title": "Trava da *criptografia*",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "chave privada",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "chave pública",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "mão única",
+          "faz": "rotulo",
+          "texto": "Caminho único"
+        },
+        {
+          "quando": "Descobrir",
+          "faz": "riscar"
+        },
+        {
+          "quando": "inviável",
+          "faz": "titulo",
+          "texto": "Criptografia intacta"
+        },
+        {
+          "quando": "hoje",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Nesta segunda-feira, a OpenAI e a Anthropic anunciaram reforços contra ataques criptográficos, e o Bitcoin recuperou cerca de 16%.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Sábado",
+        "title": "Pânico e *queda* até 41 mil dólares"
+      },
+      "right": {
+        "label": "Segunda",
+        "title": "Alívio e *alta* de cerca de 16%"
+      }
+    },
+    {
+      "text": "Elon Musk afirmou neste domingo que o Bitcoin está seguro, e a moeda voltou para {{bitcoin:preco_usd}} dólares, ou {{bitcoin:preco_brl}} reais.",
+      "layout": "ilustracao",
+      "title": "Rede *blindada* e em recuperação",
+      "prop": "bitcoin",
+      "action": "brilhar",
+      "prop2": "escudo",
+      "action2": "proteger",
+      "foco": "medio",
+      "quando": "seguro"
+    },
+    {
+      "text": "Salva pra acompanhar os próximos passos, porque agora você sabe por que o medo da inteligência artificial derrubou o Bitcoin...",
+      "layout": "hook-title",
+      "title": "Salva e *compartilhe*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 4453,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, clear and engaging",
+  "youtube": {
+    "titulo": "Medo da IA derrubou o Bitcoin? #Bitcoin #Criptografia #Shorts",
+    "descricao": "Entenda por que o medo da inteligência artificial derrubou o Bitcoin e como a rede se manteve segura.\nApós recuar até 41 mil dólares no sábado, a moeda voltou a subir nesta segunda-feira.\n\nSiga o canal para acompanhar o mercado cripto.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptografia #Shorts #InteligênciaArtificial #MercadoCripto"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796666041298",
+  "created_at": "2026-12-07T17:54:01.298Z"
+}
