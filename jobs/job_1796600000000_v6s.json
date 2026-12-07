@@ -1,0 +1,11 @@
+{
+  "title": "Teste v6: Bitcoin e juros com dados reais",
+  "format": "9:16", "theme": "guru", "voice": "pt-BR-AntonioNeural", "rate": "+6%", "sfx": "epic", "avatar": "guru", "seed": 21,
+  "scenes": [
+    {"layout": "hook-title", "text": "O Bitcoin caiu e os juros continuam altos. Olha os dados reais.", "title": "Os *dados* reais", "badge": "Teste v6"},
+    {"layout": "grafico", "title": "Bitcoin em *1 ano*", "serie": "bitcoin", "periodo": "1a", "text": "Olha a linha do Bitcoin no último ano. Ele subiu até a máxima, depois devolveu boa parte da alta. Hoje está aqui."},
+    {"layout": "grafico", "title": "Selic em *2 anos*", "serie": "selic", "periodo": "2a", "text": "Agora os juros no Brasil. A Selic subiu degrau por degrau e continua lá em cima."},
+    {"layout": "processo", "title": "Por que não dá pra fraudar", "base": "blockchain", "text": "E o Bitcoin segue seguro: cada bloco guarda o código do anterior. Se alguém adultera um bloco, a corrente quebra.", "etapas": [{"quando": "anterior", "faz": "destacar", "alvo": 2}, {"quando": "adultera", "faz": "adulterar", "alvo": 1}]},
+    {"layout": "hook-title", "text": "Salva pra lembrar: dado real vence opinião.", "title": "Dado real vence *opinião*"}
+  ]
+}

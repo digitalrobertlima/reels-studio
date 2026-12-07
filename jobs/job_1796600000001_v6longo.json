@@ -1,0 +1,187 @@
+{
+  "title": "Teste v6 longo: Bitcoin com dados reais",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "quality": "normal",
+  "avatar": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "music": "auto",
+  "sfx": "epic",
+  "seed": 11,
+  "thumb_text": "Bitcoin *despencou*?",
+  "youtube": {
+    "titulo": "Por que o Bitcoin despencou (e o que fazer agora)",
+    "descricao": "Entenda, sem enrolação, por que o Bitcoin caiu tanto e como se proteger da volatilidade.\nNeste vídeo: o tamanho real da queda, o que provocou a pressão de venda, o papel do medo e os cuidados que todo iniciante deveria ter.\n\nInscreva-se em @guruinvestidorbrasil para aprender cripto do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #EducaçãoFinanceira #Investimentos #GuruInvestidor"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "O Bitcoin perdeu quase metade do valor em poucas semanas. Quem comprou no topo está assustado. Mas o que realmente aconteceu? Fica comigo que eu te explico tudo, do jeito mais simples possível.",
+      "title": "Por que o Bitcoin *despencou*?",
+      "badge": "Explicado"
+    },
+    {
+      "layout": "step-list",
+      "text": "Neste vídeo você vai entender três coisas: o tamanho real da queda, o que provocou essa pressão de venda e, principalmente, o que fazer agora para não tomar decisões no desespero.",
+      "title": "Hoje você vai entender",
+      "steps": [
+        "O tamanho real da queda",
+        "O que provocou a venda",
+        "O que fazer agora"
+      ]
+    },
+    {
+      "layout": "big-stat",
+      "capitulo": "O tamanho da queda",
+      "text": "Vamos começar pelo número. Hoje o Bitcoin vale cerca de {{bitcoin:preco_usd|43.000}} dólares.",
+      "value": "{{bitcoin:preco_usd|43000}}",
+      "prefix": "US$",
+      "label": "preço *agora* do Bitcoin"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Nos últimos trinta dias, a variação foi de {{bitcoin:var30d|-43}} por cento. É uma das quedas mais fortes dos últimos anos.",
+      "value": "{{bitcoin:var30d_abs|43}}",
+      "suffix": "%",
+      "label": "de queda em *30 dias*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Para ter noção: a máxima histórica foi de {{bitcoin:maxima_usd|126.000}} dólares. Hoje ele está muito longe desse topo.",
+      "mode": "vs",
+      "left": {
+        "label": "Topo histórico",
+        "title": "US$ {{bitcoin:maxima_usd|126.000}}"
+      },
+      "right": {
+        "label": "Hoje",
+        "title": "US$ {{bitcoin:preco_usd|43.000}}"
+      }
+    },
+    {
+      "layout": "citacao",
+      "text": "Parece o fim do mundo, mas calma. O Bitcoin já caiu mais de cinquenta por cento várias vezes na história. Volatilidade faz parte do jogo.",
+      "title": "Volatilidade *faz parte* do jogo",
+      "label": "Guru Investidor"
+    },
+    {
+      "layout": "grafico",
+      "title": "Bitcoin em *1 ano*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "text": "Olha a linha do último ano. O Bitcoin subiu até a máxima e depois devolveu boa parte da alta. Hoje ele está aqui embaixo."
+    },
+    {
+      "layout": "timeline",
+      "text": "Em dois mil e dezoito, em dois mil e vinte e dois e agora de novo: grandes quedas aparecem de tempos em tempos, e quem entende isso sofre bem menos.",
+      "title": "Quedas que já aconteceram",
+      "items": [
+        {
+          "t": "2018",
+          "label": "Queda de mais de 80%"
+        },
+        {
+          "t": "2022",
+          "label": "Queda de mais de 70%"
+        },
+        {
+          "t": "Agora",
+          "label": "Nova correção forte"
+        }
+      ]
+    },
+    {
+      "layout": "processo",
+      "capitulo": "O que provocou a venda",
+      "title": "Oferta e procura",
+      "base": "pote",
+      "text": "O preço é como um pote. Quando entra mais dinheiro comprando, o pote enche e o preço sobe. Quando muita gente vende ao mesmo tempo, o pote esvazia e o preço cai.",
+      "etapas": [
+        {
+          "quando": "comprando",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "sobe",
+          "faz": "rotulo",
+          "texto": "Compra > venda"
+        },
+        {
+          "quando": "vende",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Nas últimas semanas, grandes fundos que compram Bitcoin pela bolsa passaram a vender bilhões de dólares. Isso pesa muito no preço.",
+      "title": "Os grandes fundos venderam",
+      "prop": "banco",
+      "action": "tremer",
+      "label": "fundos tirando *bilhões*"
+    },
+    {
+      "layout": "processo",
+      "title": "Efeito dominó",
+      "base": "corrente",
+      "text": "E tem um efeito dominó. Quando o preço cai, quem comprou com dinheiro emprestado é obrigado a vender. Essa venda forçada derruba o preço de novo, e a corrente continua.",
+      "etapas": [
+        {
+          "quando": "cai",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "emprestado",
+          "faz": "rotulo",
+          "texto": "Alavancagem"
+        },
+        {
+          "quando": "vender",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "derruba",
+          "faz": "destacar",
+          "alvo": 2
+        },
+        {
+          "quando": "continua",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Também surgiram notícias de carteiras antigas movimentando moedas paradas há anos. Quando isso acontece, o mercado fica com medo de uma venda gigante.",
+      "title": "Carteiras antigas acordaram",
+      "prop": "carteira",
+      "action": "abrir",
+      "label": "moedas paradas há *anos*"
+    },
+    {
+      "layout": "quiz",
+      "text": "Pergunta rápida: quando todo mundo está vendendo em pânico, quem costuma ganhar no longo prazo? Pensa um pouquinho.",
+      "title": "Quem ganha no pânico?",
+      "options": [
+        "Quem vende no desespero",
+        "Quem tem plano e paciência",
+        "Quem aposta tudo de uma vez"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "hook-title",
+      "text": "Normalmente, quem tem um plano e paciência. Não é sorte: é método. E é isso que a gente vai ver no final do vídeo.",
+      "title": "Plano e *paciência*"
+    }
+  ]
+}

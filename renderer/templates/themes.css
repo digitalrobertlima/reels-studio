@@ -1080,3 +1080,4 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .illu-prop .stk .k-g2skin, .illu-prop .stk .k-g2nose, .illu-prop .stk .k-g2beard, .illu-prop .stk .k-g2turban, .illu-prop .stk .k-g2gold, .illu-prop .stk .k-g2robe, .illu-prop .stk .k-g2trim, .illu-prop .stk .k-g2ruby, .illu-prop .stk .k-g2iris, .illu-prop .stk .k-g2mouth { fill: var(--stk-c, #FFF8EC); }
 .illu-prop .stk .k-g2blush { fill: transparent; }
 .illu-prop .stk .s-g2trim, .illu-prop .stk .s-g2line, .illu-prop .stk .s-g2turbanlt, .illu-prop .stk .s-g2turbandk, .illu-prop .stk .s-g2beardsh { stroke: var(--stk-c, #FFF8EC); }
+#stage .st-dust { opacity: calc(1 - .85 * var(--focus, 0)); }
