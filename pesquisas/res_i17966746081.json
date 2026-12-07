@@ -1,0 +1,435 @@
+{
+  "id": "i17966746081",
+  "tema": "Bitcoin indicadores: média de 200 dias, Múltiplo de Mayer e capitulação",
+  "dias": 30,
+  "palavras": [
+    "bitcoin",
+    "indicadores",
+    "media",
+    "200",
+    "dias",
+    "multiplo",
+    "mayer",
+    "capitulacao"
+  ],
+  "gerado_em": "2026-12-07T20:17:18.862Z",
+  "noticias": [
+    {
+      "titulo": "Múltiplo de Mayer do Bitcoin volta ao nível da crise Terra-Luna 2022",
+      "fonte": "Bitcoin.com News",
+      "data": "2026-12-06",
+      "link": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "url": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "resumo": "O Índice de Mayer do Bitcoin atingiu 0,607, entrando em um território historicamente subvalorizado que lembra o colapso da Terra em 2022.",
+      "relevancia": 4
+    },
+    {
+      "titulo": "Day Trade hoje (1): Ibovespa mira média de 200 dias e Bitcoin testa suporte decisivo",
+      "fonte": "InfoMoney",
+      "data": "2026-12-01",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQQ3o4TGhkRGVCMjFwbEc1MkVPQ2YtUWp3OV9ma1JGcHZEUnVDalNxMWItaHFLZXZaeDNnd0dCek9WU3BRVFliZndxNHdSejZ5ZkNXXzB3M3ZVcWg5c3M1ekFuaDJfbW1lSzRRUlhZRWtxMUY2bnJQeExWTE9uWW5pR3RjdW5ZZXZZ0gGOAUFVX3lxTE5pVmNQS3ZLNW5xM2N5SVY4eFlubUV4MzE2NzhJYms2aDlkMDVXQUltV3VwdWd3WUoya0xmQlVvZG92TDhra2dXdlhLLWJWLXZxVEhaMExORm5JT2w3d1pvNnVSNmQ4V0xRZEtlcldjSzAxNllVeUZLeWQzOGZkU2Z5OWx3eDg2eHp4SmF4MkE?oc=5",
+      "relevancia": 4
+    },
+    {
+      "titulo": "Bitcoin perde média de 200 dias: preço pode cair para US$ 67 mil?",
+      "fonte": "BeInCrypto",
+      "data": "2026-11-12",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB1SDljU0hpN0g5STlydS1WZ3lSWHB4RzVacTlhNUlTU0NuQzdiYVNrX0lBMHRHR3VjZlltemVCVUxpNE1hdkVNS1NGNE5lQ2tnR0dPU0xoa2Q0VnZUZXhlaXJPSmJtZWhfMVpKM2w1WQ?oc=5",
+      "relevancia": 4
+    },
+    {
+      "titulo": "Bitcoin testa média móvel de 200 dias sob pressão de saídas em ETFs",
+      "fonte": "BitNotícias",
+      "data": "2026-11-12",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9pMTBpZ29kdFBKenByYldyajc5NEIxdnNJUlVyVXpicEk2eWF3bDhyN1BzQ3BpQUxiLXdfYURibkVjOG5wQWtWOG0zdmNpMWVoZjRxVTFxeWZ4ZXpQUTZFMUUyYlNRZVJkOFBfcTNid1ZoRlNycU9pOHdlNA?oc=5",
+      "relevancia": 4
+    },
+    {
+      "titulo": "3 indicadores que sugerem que o pior da queda do Bitcoin pode ter passado",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "link": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "url": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "resumo": "Dados reforçam a tese de capitulação do Bitcoin após voltar para US$ 40 mil, mas analistas não descartam novas quedas ...",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Ações da Dell Technologies caem mais de 4% após reversão perto da média móvel de 200 dias",
+      "fonte": "Traders Union",
+      "data": "2026-12-04",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWVpMMGtIeWFVcElxRExtQ0lHT1Y2SHVoSDJ3VDJWa1MzR1NNWEtrQWVDcm5DdzVnZVdiSm5UN1lNaTNkV1dzZ29TWTFjcGhzNHVoVnFmSjdGR29LVEpUMXRrV0QyTDhTUDJyX05zeThkRGdaNEJIQnZIazMyQUFZRThVbXFva0pwUkU0Rzc5OEFGT3EyNlJ4LTdKUQ?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "MNST sobe com preço acima da média móvel de 200 dias",
+      "fonte": "Traders Union",
+      "data": "2026-12-02",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaVg3RkRXU1d4TXd2OVAyZW1yWW1PRWhhTEJJaWdpdWRtM2dGVGU4RWlzR3l4bmk3NGFwVnRidXZCMjBGWjZqUjYyYmtKU1Jpc2ZyTlVJbC1fbmhpMFVvR1cxRUg0NWFCa2ZIY09NZGY2RkJ1enFyTzVwVHJZLV9hdkpwM3p4ZVlYR3R2MTVyRWZnbWhRSHc?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Trump Media transfere US$ 25 milhões para cobrir chamada de margem em empréstimo garantido por Bitcoin: relatório",
+      "fonte": "TradingView",
+      "data": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE92X0VUSWNQU1pNTTUwQzRTY0VHRmI1YVVUM3ZTVlRZb0pTd2FJb2Y1dnE4ZTFKU1ZhQ0NqUGFYc3FONnk0bG03SVJ6UnVsQ0VPRVE0Sm1hT1JJekVGZjJHajJJNWRtODFsb0QtQVpNVQ?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Queda do Bitcoin testa empréstimo da Trump Media",
+      "fonte": "SpaceMoney",
+      "data": "2026-12-04",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS1RyVXhRNVVFU01nV3RMNHBWRWZKdFM2R1RRem9PcW9feHBfOHRDRDVFbTZLbnU0MlhtTHEyZGZBQjVTLXJuRmkyRkxZNXpOTnMxMmVMXzA2RGxzbmRlcVN0RHZGM2VtRFFDRXU2ZmlDQWhEU0dvZDllamMxY012UEJNeE94emZZRGxTX2VCVjloczdlcVBqLTRPWng3V05kREE?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Trump Media revela termos de empréstimos em Bitcoin enquanto liquidação pressiona as garantias",
+      "fonte": "TradingView",
+      "data": "2026-12-03",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IX0x4T1U1SUE0WFpnTXNlZENybmVFdFhuN3FSSnltT0J5QVBrTHVGUjNNU2FLN09BMXdodmpxcjlnUmdwZUQxV0FHbWpFOVhoZUxXaEJYM1dXdl9pMkxfQmVJek85dzRqLVI0bXgtWQ?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Galaxy reconhece que estava errada sobre o fim do mercado de baixa e alerta que Bitcoin pode cair para US$ 28.200",
+      "fonte": "Livecoins",
+      "data": "2026-11-26",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORzl6Tlo5c2pFSmlsMUJvYS1XS0hFMDBNZjh1ZjA5UEw3MWVkX2EyWmd3emNsS09CSE5jX1NhM215anhWMlYyV1R5Zlp2cTByS3NoWlp5SXpkUUxRRTg1TUpkUFd3RnpaeEx4T3NwMGZMd2JjTFA1T09JMmdMRjNua0JJMXRsVWJoYk83Q04tSTRLSm9PN1VMbHZDWjdBN1k1OEhKRGd2NUNoWXBoVlZjaElZZ2JyRUFnNFNraEo1YkdnMEJYNkNMT3o0RGh6blN0ODRvadIB2gFBVV95cUxPenJmeHVuT055VWw3Q0Y2bThhSjVJSEpET3Y1UE1LblFaYjR5WDU1bzdzZml3VDBRbXdITTZ0dlB3ZEd4Z1Qyc0hjczZGSW9QeV9jRmUxWElnQVFSYTFpdHpFeGwxWG9nUlhFdHRIcGctQmZmUF9xRWx3bS1sSU1RemZZMXN4NVo5ZG1iZE10dXVRSjR0NzNsX0hBdFJ0QlNzQzBkUDRaZl9HTlhsM3BGNGc4bFNkdTlMVFBnNlJFVVoxS3hxVW1GRV9EY3RDcGU0bFhXY0poM3d0QQ?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Indicadores do Bitcoin lembram a configuração observada no verão de 2023",
+      "fonte": "Cointribune",
+      "data": "2026-11-20",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeURISUpOQnpNWXplamo2VWUxTldOQWNTSXRoLUYxUm5DOVRqeGJ4Z0FkNHZ5MkN6QjV6dVZSSTRFTHNQWUptb3lzUnBpSzNHSGxnNjliXzh6NDhVaHhMZHpBTDhGWEVaLU9aRVBiQ2hlWHM1Q3V2SkhwYkthMVo5bHZFZnA5TjlxMDlETFA1aHJ2ajlmb2lFcjlKUW5PS283WmMtUkVkS1RPVE0?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Famoso trader prevê queda do BTC para US$ 40.000 caso a média móvel de 200 semanas seja rompida",
+      "fonte": "BitNotícias",
+      "data": "2026-11-15",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBQLXhTYkhhNUhaaDQ5aFJOUFlmM21oQXZ3dDRXcEdsMlBMVmFXeTdEQjF2VlFaeTUtSVFiQ1dfSkN2S2ZhbENndnlyWEJvZkMxSW44N3h6ck1jX0dtZXNsWWgtbU1QTEJwMmh5OHFvd1dRT2oycHZjXzhn?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Indicadores de NOS | RSI, médias móveis e força vs BTC",
+      "fonte": "CoinGlass",
+      "data": "2026-11-14",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8ycjlUcmp1dGhJWmFBdWVQT0JWc2FzTDllSlRVNkxkellLbC14d19tSVNYQUVuN2Nacl9Nci1wTlp2aDdLZndCVS1fUzFuVWZoY2hodGRzOUpGWlk1ZWdFTEllREI?oc=5",
+      "relevancia": 2
+    }
+  ],
+  "materias": [
+    {
+      "titulo": "3 indicadores que sugerem que o pior da queda do Bitcoin pode ter passado",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "url": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "resumo": "Dados reforçam a tese de capitulação do Bitcoin após voltar para US$ 40 mil, mas analistas não descartam novas quedas",
+      "fatos": [
+        "Já o Índice de Medo e Ganância do Bitcoin, elaborado pela Alternative.me, está em seis pontos, empatado com a segunda menor leitura de sua série histórica e apenas um ponto acima do recorde negativo estabelecido em agosto de 2019.",
+        "Segundo levantamento da Bitwise com dados da Glassnode, investidores de Bitcoin realizaram perdas de US$ 15,7 bilhões em apenas três dias na semana passada, o maior montante já registrado em um intervalo dessa duração.",
+        "Segundo relatório publicado pela Bitfinex, o preço realizado do Bitcoin está em US$ 51.833.",
+        "Nos mercados de baixa anteriores, o Bitcoin atingiu seu fundo negociando com um desconto de aproximadamente 30% em relação ao preço realizado em 2018 e de 24% em 2022."
+      ],
+      "lido": true,
+      "caracteres": 6000
+    },
+    {
+      "titulo": "Múltiplo de Mayer do Bitcoin volta ao nível da crise Terra-Luna 2022",
+      "fonte": "Bitcoin.com News",
+      "data": "2026-12-06",
+      "url": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "resumo": "O Índice de Mayer do Bitcoin atingiu 0,607, entrando em um território historicamente subvalorizado que lembra o colapso da Terra em 2022.",
+      "fatos": [
+        "O Índice de Mayer do Bitcoin registrou 0,607 na manhã de domingo, colocando a criptomoeda em um território de forte subvalorização histórica.",
+        "O indicador reflete as condições observadas após o colapso da Terra em 2022, com o preço do Bitcoin sendo negociado mais de 39% abaixo de sua média móvel de 200 dias.",
+        "Principais conclusões O Índice de Mayer do Bitcoin, de 0,607, reflete um desconto de 39,32% em relação à sua média móvel de 200 dias.",
+        "O principal ativo digital em termos de valorização de mercado precisaria ser negociado a aproximadamente US$ 56.702 por moeda para restaurar um Múltiplo de Mayer de 0,8, supondo que sua média de 200 dias permanecesse inalterada."
+      ],
+      "lido": true,
+      "caracteres": 6000
+    },
+    {
+      "titulo": "Trump Media transfere US$ 25 milhões para cobrir chamada de margem em empréstimo garantido por Bitcoin: relatório",
+      "fonte": "TradingView",
+      "data": "2026-12-05",
+      "url": "https://br.tradingview.com/news/cointelegraph:86d37e990bc81:0/",
+      "resumo": "O Trump Media & Technology Group transferiu US$ 25 milhões após uma chamada de margem, enquanto a queda do Bitcoin testava o financiamento obtido dias antes.A empresa tomou US$ 450 milhões por meio de dois empréstimos garantidos por Bitcoin para ajudar a quitar suas notas conversíveis em circulação…",
+      "fatos": [
+        "DJT O Trump Media & Technology Group transferiu US$ 25 milhões após uma chamada de margem, enquanto a queda do Bitcoin testava o financiamento obtido dias antes.",
+        "A empresa tomou US$ 450 milhões por meio de dois empréstimos garantidos por Bitcoin para ajudar a quitar suas notas conversíveis em circulação, antes que o financiamento enfrentasse uma suposta chamada de margem dias depois, segundo um documento protocolado na SEC e a Reuters.",
+        "A Reuters informou na sexta-feira que a Trump Media transferiu US$ 25 milhões para a Blockchain.com após receber uma chamada de margem referente ao empréstimo de US$ 200 milhões do credor, citando uma pessoa familiarizada com o assunto.",
+        "A Trump Media firmou os contratos principais de empréstimo em 29 de novembro e sacou US$ 250 milhões da Coinbase Credit e US$ 200 milhões da Blockchain.com em 30 de novembro."
+      ],
+      "lido": true,
+      "caracteres": 2487
+    },
+    {
+      "titulo": "Queda do Bitcoin testa empréstimo da Trump Media",
+      "fonte": "SpaceMoney",
+      "data": "2026-12-04",
+      "url": "https://www.spacemoney.com.br/investimentos/bitcoin-hoje/queda-bitcoin-testa-emprestimo-trump-media/",
+      "resumo": "Queda do Bitcoin pode levar credor a vender garantia de empréstimo da Trump Media",
+      "fatos": [
+        "Na sexta-feira, o Bitcoin caiu para US$ 50.018,15, nível mais baixo em quase três anos, segundo a Coin Metrics, em meio a temores sobre segurança criptográfica.",
+        "Na quinta-feira, as ações da Trump Media recuaram 7,6%, para US$ 4,34.",
+        "Os recursos, somados a cerca de US$ 433,5 milhões em caixa, serviram para quitar US$ 883,5 milhões em notas conversíveis sem juros.",
+        "Pelo cálculo da CNBC, uma queda de cerca de 15% em relação ao preço inicial bastaria para permitir a venda, o que, com base no índice CME CF Bitcoin Real Time Index, ocorreria entre US$ 49.200 e US$ 51.500."
+      ],
+      "lido": true,
+      "caracteres": 2771
+    },
+    {
+      "titulo": "Day Trade hoje (1): Ibovespa mira média de 200 dias e Bitcoin testa suporte decisivo",
+      "fonte": "InfoMoney",
+      "data": "2026-12-01",
+      "url": "https://www.infomoney.com.br/mercados/mercados-day-trade-hoje-analistas-01122026/",
+      "resumo": "Ibovespa mira resistência, minidólar segue pressionado e Bitcoin futuro pode ensaiar recuperação. Confira a análise técnica.",
+      "fatos": [
+        "O Ibovespa encerrou o último pregão em alta de 1,01%, aos 178.348 pontos, aproximando-se da média móvel de 200 períodos.",
+        "Enquanto isso, o minidólar recuou 0,12%, aos 5.607,50 pontos, registrando a quinta queda consecutiva.",
+        "Já o Bitcoin futuro caiu 2,08%, aos 331.660 pontos, e voltou a testar uma importante região de suporte.",
+        "O radar reúne as principais referências técnicas para acompanhar nesta terça-feira (1), considerando os gráficos diários do Ibovespa e Bitcoin futuro e os gráficos de 15 minutos do mini-índice e minidólar."
+      ],
+      "lido": true,
+      "caracteres": 6000
+    },
+    {
+      "titulo": "Bitcoin perde média de 200 dias: preço pode cair para US$ 67 mil?",
+      "fonte": "BeInCrypto",
+      "data": "2026-11-12",
+      "url": "https://br.beincrypto.com/bitcoin-quebra-media-movel-200-dias/",
+      "resumo": "O Bitcoin perdeu sua média móvel de 200 dias enquanto as chances de alta dos juros pelo Fed atingiram 100% e os saques dos ETFs aumentaram.",
+      "fatos": [
+        "O Bitcoin perdeu sua média móvel de 200 dias enquanto as chances de alta dos juros pelo Fed atingiram 100% e os saques dos ETFs aumentaram."
+      ],
+      "lido": false,
+      "caracteres": 0
+    },
+    {
+      "titulo": "Bitcoin testa média móvel de 200 dias sob pressão de saídas em ETFs",
+      "fonte": "BitNotícias",
+      "data": "2026-11-12",
+      "url": "https://bitnoticias.com.br/olho-vivo/news/bitcoin-testa-media-200-dias/",
+      "resumo": "Bitcoin opera cotado a US$ 73.395 e testa suporte da média de 200 dias em meio a saídas de ETFs e pressão vendedora.",
+      "fatos": [
+        "O Bitcoin é negociado a US$ 73.395, o equivalente a R$ 409.780, registrando leve baixa de 0,80% nas últimas 24 horas.",
+        "O movimento ocorre com mínima de US$ 73.199 e máxima de US$ 74.695 no período, mantendo o ativo próximo à importante linha da média móvel de 200 dias.",
+        "O suporte imediato mais relevante localiza-se na faixa de US$ 73.000, com patamares adicionais de sustentação logo abaixo na região de US$ 72.500.",
+        "Caso ocorra uma perda dessas referências, a média de 200 dias deixará de funcionar como base e passará a ser o patamar a ser recuperado pelo mercado."
+      ],
+      "lido": true,
+      "caracteres": 2242
+    }
+  ],
+  "fatos": [
+    {
+      "texto": "Já o Índice de Medo e Ganância do Bitcoin, elaborado pela Alternative.me, está em seis pontos, empatado com a segunda menor leitura de sua série histórica e apenas um ponto acima do recorde negativo estabelecido em agosto de 2019.",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "url": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "tambem": []
+    },
+    {
+      "texto": "Segundo levantamento da Bitwise com dados da Glassnode, investidores de Bitcoin realizaram perdas de US$ 15,7 bilhões em apenas três dias na semana passada, o maior montante já registrado em um intervalo dessa duração.",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "url": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "tambem": []
+    },
+    {
+      "texto": "Segundo relatório publicado pela Bitfinex, o preço realizado do Bitcoin está em US$ 51.833.",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "url": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "tambem": []
+    },
+    {
+      "texto": "Nos mercados de baixa anteriores, o Bitcoin atingiu seu fundo negociando com um desconto de aproximadamente 30% em relação ao preço realizado em 2018 e de 24% em 2022.",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "url": "https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/",
+      "tambem": []
+    },
+    {
+      "texto": "O Índice de Mayer do Bitcoin registrou 0,607 na manhã de domingo, colocando a criptomoeda em um território de forte subvalorização histórica.",
+      "fonte": "Bitcoin.com News",
+      "data": "2026-12-06",
+      "url": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "tambem": []
+    },
+    {
+      "texto": "O indicador reflete as condições observadas após o colapso da Terra em 2022, com o preço do Bitcoin sendo negociado mais de 39% abaixo de sua média móvel de 200 dias.",
+      "fonte": "Bitcoin.com News",
+      "data": "2026-12-06",
+      "url": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "tambem": []
+    },
+    {
+      "texto": "Principais conclusões O Índice de Mayer do Bitcoin, de 0,607, reflete um desconto de 39,32% em relação à sua média móvel de 200 dias.",
+      "fonte": "Bitcoin.com News",
+      "data": "2026-12-06",
+      "url": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "tambem": []
+    },
+    {
+      "texto": "O principal ativo digital em termos de valorização de mercado precisaria ser negociado a aproximadamente US$ 56.702 por moeda para restaurar um Múltiplo de Mayer de 0,8, supondo que sua média de 200 dias permanecesse inalterada.",
+      "fonte": "Bitcoin.com News",
+      "data": "2026-12-06",
+      "url": "https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/",
+      "tambem": []
+    },
+    {
+      "texto": "DJT O Trump Media & Technology Group transferiu US$ 25 milhões após uma chamada de margem, enquanto a queda do Bitcoin testava o financiamento obtido dias antes.",
+      "fonte": "TradingView",
+      "data": "2026-12-05",
+      "url": "https://br.tradingview.com/news/cointelegraph:86d37e990bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "A empresa tomou US$ 450 milhões por meio de dois empréstimos garantidos por Bitcoin para ajudar a quitar suas notas conversíveis em circulação, antes que o financiamento enfrentasse uma suposta chamada de margem dias depois, segundo um documento protocolado na SEC e a Reuters.",
+      "fonte": "TradingView",
+      "data": "2026-12-05",
+      "url": "https://br.tradingview.com/news/cointelegraph:86d37e990bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "A Reuters informou na sexta-feira que a Trump Media transferiu US$ 25 milhões para a Blockchain.com após receber uma chamada de margem referente ao empréstimo de US$ 200 milhões do credor, citando uma pessoa familiarizada com o assunto.",
+      "fonte": "TradingView",
+      "data": "2026-12-05",
+      "url": "https://br.tradingview.com/news/cointelegraph:86d37e990bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "A Trump Media firmou os contratos principais de empréstimo em 29 de novembro e sacou US$ 250 milhões da Coinbase Credit e US$ 200 milhões da Blockchain.com em 30 de novembro.",
+      "fonte": "TradingView",
+      "data": "2026-12-05",
+      "url": "https://br.tradingview.com/news/cointelegraph:86d37e990bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "Na sexta-feira, o Bitcoin caiu para US$ 50.018,15, nível mais baixo em quase três anos, segundo a Coin Metrics, em meio a temores sobre segurança criptográfica.",
+      "fonte": "SpaceMoney",
+      "data": "2026-12-04",
+      "url": "https://www.spacemoney.com.br/investimentos/bitcoin-hoje/queda-bitcoin-testa-emprestimo-trump-media/",
+      "tambem": []
+    },
+    {
+      "texto": "Na quinta-feira, as ações da Trump Media recuaram 7,6%, para US$ 4,34.",
+      "fonte": "SpaceMoney",
+      "data": "2026-12-04",
+      "url": "https://www.spacemoney.com.br/investimentos/bitcoin-hoje/queda-bitcoin-testa-emprestimo-trump-media/",
+      "tambem": []
+    }
+  ],
+  "wikipedia": [
+    {
+      "titulo": "Múltiplos",
+      "texto": "Na matemática, um múltiplo é o produto de qualquer quantidade e um inteiro. Em outras palavras, para as quantidades a e b, dizemos que b é um múltiplo de a caso b = na para alguns n inteiro, isto será chamado de multiplicador ou coeficiente. Se a não é zero, isso equivale a dizer que b/a é um número inteiro, sem resto. Se a e b são ambos inteiros e b é um múltiplo de a, então a é chamado de divisor de b. O produto de dois inteiros é chamado às vezes de múltiplo inteiro.",
+      "link": "https://pt.wikipedia.org/wiki/M%C3%BAltiplos"
+    },
+    {
+      "titulo": "John Mayer",
+      "texto": "John Clayton Mayer é um cantor e compositor, guitarrista e produtor musical norte-americano.",
+      "link": "https://pt.wikipedia.org/wiki/John_Mayer"
+    }
+  ],
+  "mercado": {
+    "id": "bitcoin",
+    "nome": "Bitcoin",
+    "simbolo": "BTC",
+    "ranking": 1,
+    "preco_brl": 271088,
+    "preco_usd": 47623,
+    "var24h": 2.04,
+    "var7d": -17.96,
+    "var30d": -37.12,
+    "var1a": -47.91,
+    "mcap_usd": 958165805934,
+    "maxima_historica_usd": 126080,
+    "data_maxima": "2025-10-06",
+    "fonte": "https://www.coingecko.com/pt/moedas/bitcoin",
+    "conferencia": {
+      "ok": true,
+      "coinbase_usd": 47501.485,
+      "paprika_usd": 47610.1064689274,
+      "paprika_var24h": 2.4000000953674316,
+      "paprika_var7d": -18.899999618530273,
+      "paprika_var30d": -37.130001068115234,
+      "diferenca_max_pct": 0.26
+    }
+  },
+  "sentimento": {
+    "valor": 6,
+    "classe": "Extreme Fear",
+    "fonte": "https://alternative.me/crypto/fear-and-greed-index/"
+  },
+  "economia": null,
+  "cambio": null,
+  "ativos": [
+    {
+      "simbolo": "2020.TW",
+      "nome": "Mayer Steel Pipe Corporation",
+      "moeda": "TWD",
+      "preco": 21.5,
+      "data": "2026-12-04",
+      "var1d": -0.46,
+      "var7d": -0.92,
+      "var30d": -6.11,
+      "var1a": -6.11,
+      "max_52s": 26.9,
+      "min_52s": 20.45,
+      "fonte": "https://finance.yahoo.com/quote/2020.TW"
+    }
+  ],
+  "avisos": [
+    "CoinGecko (200): HTTP 429",
+    "CoinGecko (dias): HTTP 429"
+  ],
+  "indicadores": [
+    {
+      "serie": "bitcoin",
+      "nome": "Bitcoin",
+      "media200": {
+        "preco": 47506.51,
+        "media": 70412.1434,
+        "dist_pct": -32.5,
+        "prefixo": "US$ "
+      },
+      "mayer": 0.67,
+      "queda": {
+        "hoje_pct": -61.9,
+        "fundos": [
+          {
+            "data": "2015-01-14",
+            "pct": -61
+          },
+          {
+            "data": "2018-12-15",
+            "pct": -83
+          },
+          {
+            "data": "2021-07-20",
+            "pct": -53
+          },
+          {
+            "data": "2022-11-21",
+            "pct": -77
+          }
+        ]
+      },
+      "rsi": 26,
+      "media200s": {
+        "media": 68504.9471,
+        "dist_pct": -30.7
+      }
+    }
+  ],
+  "cobertura": {
+    "manchetes": 14,
+    "materias_lidas": 6,
+    "fatos": 14,
+    "veiculos": 11
+  },
+  "ok": true,
+  "briefing": "BRIEFING DE PESQUISA\nTema: Bitcoin indicadores: média de 200 dias, Múltiplo de Mayer e capitulação\nGerado em 07/12/2026, 17:17 (horário de Brasília), notícias dos últimos 30 dias.\nCobertura: 14 manchetes, 6 matérias lidas, 11 veículos diferentes.\n\nREGRAS PARA A IA ROTEIRISTA\n- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.\n- REGISTRO HISTÓRICO: o vídeo vai ficar no ar por anos. Todo dado ao vivo (preço, cotação, juros, bolsa, clima) vem com a DATA na narração: use {{hoje}} (vira \"hoje, 7 de dezembro de 2026\"), {{data}}, {{dia_semana}} ou {{hora}}. Ex.: \"{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|...}} dólares.\"\n- Diga quando o fato aconteceu se não for de hoje (\"na última sexta, 5 de dezembro\", \"em novembro de 2026\"); variação sempre com o período (\"em 30 dias\", \"no último ano\").\n- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".\n- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).\n- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.\n\n## 1. PRINCIPAIS FATOS (frases tiradas das matérias; \"também em\" = confirmado por mais de um veículo)\n- Já o Índice de Medo e Ganância do Bitcoin, elaborado pela Alternative.me, está em seis pontos, empatado com a segunda menor leitura de sua série histórica e apenas um ponto acima do recorde negativo estabelecido em agosto de 2019. [Portal do Bitcoin, 07/12/2026]\n- Segundo levantamento da Bitwise com dados da Glassnode, investidores de Bitcoin realizaram perdas de US$ 15,7 bilhões em apenas três dias na semana passada, o maior montante já registrado em um intervalo dessa duração. [Portal do Bitcoin, 07/12/2026]\n- Segundo relatório publicado pela Bitfinex, o preço realizado do Bitcoin está em US$ 51.833. [Portal do Bitcoin, 07/12/2026]\n- Nos mercados de baixa anteriores, o Bitcoin atingiu seu fundo negociando com um desconto de aproximadamente 30% em relação ao preço realizado em 2018 e de 24% em 2022. [Portal do Bitcoin, 07/12/2026]\n- O Índice de Mayer do Bitcoin registrou 0,607 na manhã de domingo, colocando a criptomoeda em um território de forte subvalorização histórica. [Bitcoin.com News, 06/12/2026]\n- O indicador reflete as condições observadas após o colapso da Terra em 2022, com o preço do Bitcoin sendo negociado mais de 39% abaixo de sua média móvel de 200 dias. [Bitcoin.com News, 06/12/2026]\n- Principais conclusões O Índice de Mayer do Bitcoin, de 0,607, reflete um desconto de 39,32% em relação à sua média móvel de 200 dias. [Bitcoin.com News, 06/12/2026]\n- O principal ativo digital em termos de valorização de mercado precisaria ser negociado a aproximadamente US$ 56.702 por moeda para restaurar um Múltiplo de Mayer de 0,8, supondo que sua média de 200 dias permanecesse inalterada. [Bitcoin.com News, 06/12/2026]\n- DJT O Trump Media & Technology Group transferiu US$ 25 milhões após uma chamada de margem, enquanto a queda do Bitcoin testava o financiamento obtido dias antes. [TradingView, 05/12/2026]\n- A empresa tomou US$ 450 milhões por meio de dois empréstimos garantidos por Bitcoin para ajudar a quitar suas notas conversíveis em circulação, antes que o financiamento enfrentasse uma suposta chamada de margem dias depois, segundo um documento protocolado na SEC e a Reuters. [TradingView, 05/12/2026]\n- A Reuters informou na sexta-feira que a Trump Media transferiu US$ 25 milhões para a Blockchain.com após receber uma chamada de margem referente ao empréstimo de US$ 200 milhões do credor, citando uma pessoa familiarizada com o assunto. [TradingView, 05/12/2026]\n- A Trump Media firmou os contratos principais de empréstimo em 29 de novembro e sacou US$ 250 milhões da Coinbase Credit e US$ 200 milhões da Blockchain.com em 30 de novembro. [TradingView, 05/12/2026]\n- Na sexta-feira, o Bitcoin caiu para US$ 50.018,15, nível mais baixo em quase três anos, segundo a Coin Metrics, em meio a temores sobre segurança criptográfica. [SpaceMoney, 04/12/2026]\n- Na quinta-feira, as ações da Trump Media recuaram 7,6%, para US$ 4,34. [SpaceMoney, 04/12/2026]\n\n## 2. O QUE AS MATÉRIAS DIZEM\n- 07/12/2026 · Portal do Bitcoin — 3 indicadores que sugerem que o pior da queda do Bitcoin pode ter passado\n  Resumo: Dados reforçam a tese de capitulação do Bitcoin após voltar para US$ 40 mil, mas analistas não descartam novas quedas\n  Link: https://portaldobitcoin.uol.com.br/3-indicadores-que-sugerem-que-o-pior-da-queda-do-bitcoin-pode-ter-passado/\n- 06/12/2026 · Bitcoin.com News — Múltiplo de Mayer do Bitcoin volta ao nível da crise Terra-Luna 2022\n  Resumo: O Índice de Mayer do Bitcoin atingiu 0,607, entrando em um território historicamente subvalorizado que lembra o colapso da Terra em 2022.\n  Link: https://news.bitcoin.com/pt/featured/multiplo-de-mayer-do-bitcoin-volta-ao-nivel-da-crise-terra-luna-2022/\n- 05/12/2026 · TradingView — Trump Media transfere US$ 25 milhões para cobrir chamada de margem em empréstimo garantido por Bitcoin: relatório\n  Resumo: O Trump Media & Technology Group transferiu US$ 25 milhões após uma chamada de margem, enquanto a queda do Bitcoin testava o financiamento obtido dias antes.A empresa tomou US$ 450 milhões por meio de dois empréstimos garantidos por Bitcoin para ajudar a quitar suas notas conversíveis em circulação…\n  Link: https://br.tradingview.com/news/cointelegraph:86d37e990bc81:0/\n- 04/12/2026 · SpaceMoney — Queda do Bitcoin testa empréstimo da Trump Media\n  Resumo: Queda do Bitcoin pode levar credor a vender garantia de empréstimo da Trump Media\n  Link: https://www.spacemoney.com.br/investimentos/bitcoin-hoje/queda-bitcoin-testa-emprestimo-trump-media/\n- 01/12/2026 · InfoMoney — Day Trade hoje (1): Ibovespa mira média de 200 dias e Bitcoin testa suporte decisivo\n  Resumo: Ibovespa mira resistência, minidólar segue pressionado e Bitcoin futuro pode ensaiar recuperação. Confira a análise técnica.\n  Link: https://www.infomoney.com.br/mercados/mercados-day-trade-hoje-analistas-01122026/\n- 12/11/2026 · BeInCrypto — Bitcoin perde média de 200 dias: preço pode cair para US$ 67 mil?\n  Resumo: O Bitcoin perdeu sua média móvel de 200 dias enquanto as chances de alta dos juros pelo Fed atingiram 100% e os saques dos ETFs aumentaram.\n  Link: https://br.beincrypto.com/bitcoin-quebra-media-movel-200-dias/\n- 12/11/2026 · BitNotícias — Bitcoin testa média móvel de 200 dias sob pressão de saídas em ETFs\n  Resumo: Bitcoin opera cotado a US$ 73.395 e testa suporte da média de 200 dias em meio a saídas de ETFs e pressão vendedora.\n  Link: https://bitnoticias.com.br/olho-vivo/news/bitcoin-testa-media-200-dias/\n\n## 3. OUTRAS MANCHETES (só o título; confirme antes de usar como fato)\n- 04/12/2026 · Traders Union · Ações da Dell Technologies caem mais de 4% após reversão perto da média móvel de 200 dias\n- 02/12/2026 · Traders Union · MNST sobe com preço acima da média móvel de 200 dias\n- 03/12/2026 · TradingView · Trump Media revela termos de empréstimos em Bitcoin enquanto liquidação pressiona as garantias\n- 26/11/2026 · Livecoins · Galaxy reconhece que estava errada sobre o fim do mercado de baixa e alerta que Bitcoin pode cair para US$ 28.200\n- 20/11/2026 · Cointribune · Indicadores do Bitcoin lembram a configuração observada no verão de 2023\n- 15/11/2026 · BitNotícias · Famoso trader prevê queda do BTC para US$ 40.000 caso a média móvel de 200 semanas seja rompida\n- 14/11/2026 · CoinGlass · Indicadores de NOS | RSI, médias móveis e força vs BTC\n\n## 4. DADOS (ao vivo ou oficiais, com data)\n- Bitcoin (BTC), CoinGecko conferido com Coinbase e CoinPaprika: R$ 271.088 / US$ 47.623; variação 24h +2% · 7 dias -18% · 30 dias -37,1% · 1 ano -47,9%; máxima histórica US$ 126.080 em 06/10/2025; ranking #1.\n  MOVIMENTO QUE CONTA A HISTÓRIA: -47,9% em 1 ano. Se for grande, é ele que o vídeo mostra (não só as 24 horas).\n  GRÁFICO REAL SUGERIDO (o app busca a série verdadeira e desenha): {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"30d\", \"title\": \"Bitcoin em *30 dias*\"}\n  INDICADORES PRONTOS (matemática com dados diários reais; escolha 1 ou 2 que contem a história): {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Bitcoin x *média de 200 dias*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"media200s\", \"title\": \"Bitcoin x *200 semanas*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"6m\", \"indicador\": \"rsi\", \"title\": \"Bitcoin: *RSI*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"2a\", \"indicador\": \"medias\", \"title\": \"Cruz dourada ou *da morte*?\"}\n  Tokens: {{bitcoin:preco_brl}} {{bitcoin:preco_usd}} {{bitcoin:var24h}} {{bitcoin:var7d}} {{bitcoin:var30d}} {{bitcoin:var1a}} {{bitcoin:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{bitcoin:preco_brl|271.088}}).\n- Índice de Medo e Ganância (cripto): 6 de 100 (Extreme Fear), alternative.me.\n- Mayer Steel Pipe Corporation (2020.TW): 21,5 em 04/12/2026; 1 dia -0,5% · 7 dias -0,9% · 30 dias -6,1% · 1 ano -6,1%; faixa de 52 semanas 20,45 a 26,9 — Yahoo Finance. Número fixo: diga a data no vídeo.\n\n## 5. INDICADORES DE MERCADO (calculados hoje com preços diários reais do Yahoo Finance)\n- Bitcoin: média de 200 dias US$ 70.412 (preço 32,5% abaixo dela) · média de 200 semanas US$ 68.505 (preço 30,7% abaixo dela) · Múltiplo de Mayer 0,67x (1,0 = na média; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo) · 61,9% abaixo da máxima histórica; fundos de ciclos anteriores: -61% em 14/01/2015, -83% em 15/12/2018, -53% em 20/07/2021, -77% em 21/11/2022 · RSI de 14 dias 26 (sobrevendido).\n  CENAS PRONTAS: {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Bitcoin x *média de 200 dias*\"} · {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"}\n  COMO USAR: explique em 1 frase o que o indicador mede, diga a data ({{hoje}}) e leia a linha. Indicador mostra o passado; nada de previsão ou recomendação de compra.\n\n## 6. CONTEXTO (Wikipédia)\n- Múltiplos: Na matemática, um múltiplo é o produto de qualquer quantidade e um inteiro. Em outras palavras, para as quantidades a e b, dizemos que b é um múltiplo de a caso b = na para alguns n inteiro, isto será chamado de multiplicador ou coeficiente. Se a não é zero, isso equivale a dizer que b/a é um número inteiro, sem resto. Se a e b são ambos inteiros e b é um múltiplo de a, então a é chamado de divisor de b. O produto de dois inteiros é chamado às vezes de múltiplo inteiro.\n- John Mayer: John Clayton Mayer é um cantor e compositor, guitarrista e produtor musical norte-americano.\n\n## 7. LIMITES DESTA PESQUISA\n- CoinGecko (200): HTTP 429\n- CoinGecko (dias): HTTP 429\n\nCom base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\"."
+}
