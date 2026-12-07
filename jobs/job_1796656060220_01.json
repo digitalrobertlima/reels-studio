@@ -1,0 +1,98 @@
+{
+  "title": "Como acabar com o pago depois",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Já pensou dar banho em duas cachorras num domingo e até segunda ainda não ter recebido? Isso é mais comendo do que você imagina!",
+      "layout": "hook-title",
+      "title": "Trabalhou domingo, *sem* receber",
+      "badge": "História Real"
+    },
+    {
+      "text": "Não foi calote, mas depender da boa vontade e da memória de quem deve, isso atrasa quem trabalhou.",
+      "layout": "ilustracao",
+      "title": "O problema do *pago depois*",
+      "prop": "celular",
+      "action": "notificar",
+      "quando": "boa vontade"
+    },
+    {
+      "text": "Com o Real Soberano, um real digital onde cada moeda vale um real, a cliente trava o pagamento num contrato antes do serviço, ganha uma senha de cinco palavras e só libera o dinheiro quando digita esse código na entrega.",
+      "layout": "processo",
+      "title": "Trabalho garantido na rede",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "trava o pagamento",
+          "faz": "enviar"
+        },
+        {
+          "quando": "antes do serviço",
+          "faz": "rotulo",
+          "texto": "Valor travado antes"
+        },
+        {
+          "quando": "cinco palavras",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "na entrega",
+          "faz": "validar"
+        },
+        {
+          "quando": "entrega",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Assim ninguém manda e nem bloqueia o saldo, e o pagamento cai na hora mesmo domingo às onze da noite.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "No fiado comum",
+        "title": "Você entrega primeiro e torce pra lembrarem de pagar"
+      },
+      "right": {
+        "label": "No contrato",
+        "title": "O dinheiro já fica separado e cai na hora"
+      }
+    },
+    {
+      "text": "Vale lembrar que os dois precisam usar a moeda e o projeto é novo sem auditoria, então comece com pouco.",
+      "layout": "step-list",
+      "title": "Pontos *importantes*",
+      "steps": [
+        "Exige que os dois usem a moeda",
+        "Custa só 0,1% por pagamento",
+        "Projeto novo, comece com pouco"
+      ]
+    },
+    {
+      "text": "Acesse digitalrobertlima.github.io/xBRL e salva pra nunca mais trabalhar esperando o pago depois.",
+      "layout": "hook-title",
+      "title": "Acabe com o *pago depois*",
+      "subtitle": "digitalrobertlima.github.io/xBRL"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 9231,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, slight smile, clear didactic tone",
+  "youtube": {
+    "titulo": "Como acabar com o pago depois #Criptomoedas #Pix #Shorts",
+    "descricao": "Minha mãe trabalhou no domingo e ficou esperando o Pix até segunda.\nVeja como um contrato digital trava o valor antes e libera na hora da entrega.\n\nSiga o canal para aprender tecnologia financeira simples na prática.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Criptomoedas #Pix #Shorts #RealDigital #Finanças"
+  },
+  "format": "9:16",
+  "thumb_text": "Aposentadoria *em* risco?",
+  "avancado": false,
+  "id": "job_1796656060220_01",
+  "created_at": "2026-12-07T15:07:40.220Z"
+}
