@@ -374,7 +374,7 @@ const CLIMA = /clima|previs[aã]o do tempo|\btempo (hoje|amanh)|chuv|temperatura
 const WMO = { 0: "céu limpo", 1: "quase limpo", 2: "parcialmente nublado", 3: "nublado", 45: "neblina", 48: "neblina com geada", 51: "garoa fraca", 53: "garoa", 55: "garoa forte", 61: "chuva fraca", 63: "chuva", 65: "chuva forte", 66: "chuva congelante", 67: "chuva congelante forte", 71: "neve fraca", 73: "neve", 75: "neve forte", 80: "pancadas de chuva", 81: "pancadas fortes", 82: "temporal", 95: "trovoadas", 96: "trovoadas com granizo", 99: "trovoadas fortes com granizo" };
 async function clima(tema) {
   const m = tema.match(/\b(?:em|no|na|de|do|da|para)\s+((?:[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÀ-ú'-]+)(?:\s+(?:de|do|da|dos|das)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕ][\wÀ-ú'-]+)*)/);
-  const nomes = m ? [m[1]] : ["São Paulo", "Rio de Janeiro", "Belo Horizonte", "Brasília"];
+  const nomes = m && !/^(Brasil|País|Pais|Sul|Norte|Nordeste|Sudeste|Centro)/i.test(m[1]) ? [m[1]] : ["São Paulo", "Rio de Janeiro", "Belo Horizonte", "Brasília"];
   const out = [];
   for (const nome of nomes) {
     try {
