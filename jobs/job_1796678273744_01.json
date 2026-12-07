@@ -1,0 +1,85 @@
+{
+  "title": "Ibovespa, dólar e Bitcoin na Super Quarta",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Bolsa caindo, dólar recuando e Bitcoin em alerta na semana da Super Quarta.",
+      "layout": "hook-title",
+      "title": "Mercado em *alerta* hoje",
+      "badge": "Resumo do dia"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o mercado reagiu ao anúncio do novo pacote fiscal do governo e já se prepara para a última Super Quarta de juros no Brasil e nos Estados Unidos. Com o risco fiscal no radar, o dinheiro busca proteção.",
+      "layout": "processo",
+      "title": "O motivo da tensão",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "pacote fiscal",
+          "faz": "destacar"
+        },
+        {
+          "quando": "Super Quarta",
+          "faz": "enviar"
+        },
+        {
+          "quando": "proteção",
+          "faz": "desconectar"
+        }
+      ]
+    },
+    {
+      "text": "Na bolsa brasileira, o Ibovespa operou aos 168.830 pontos {{hoje}}, ampliando a sequência de quedas após perder mais de 3% na semana passada.",
+      "layout": "grafico",
+      "title": "Ibovespa em *7 dias*",
+      "serie": "ibovespa",
+      "periodo": "7d"
+    },
+    {
+      "text": "No câmbio, o dólar PTAX fechou {{hoje}} em R$ 5,67, enquanto o mercado acompanha a Selic em 13,75% ao ano antes da decisão do Banco Central.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Dólar PTAX",
+        "title": "R$ 5,67 no dia"
+      },
+      "right": {
+        "label": "Selic atual",
+        "title": "13,75% ao ano"
+      }
+    },
+    {
+      "text": "A média de 200 dias mostra o preço médio dos últimos duzentos dias. {{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|47.633}} dólares, acumulando queda de {{bitcoin:var1a_abs|47,9}}% em um ano e operando bem abaixo dessa linha.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "Salva pra acompanhar a Super Quarta. É por isso que o mercado abriu com bolsa caindo, dólar recuando e Bitcoin em alerta.",
+      "layout": "hook-title",
+      "title": "Semana *decisiva* no mercado"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 4218,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, sharp and clear",
+  "youtube": {
+    "titulo": "Ibovespa, dólar e Bitcoin hoje #Bitcoin #Ibovespa #Shorts",
+    "descricao": "Resumo do mercado financeiro nesta segunda, 7 de dezembro de 2026: Ibovespa, dólar e Bitcoin.\nNovo pacote fiscal e semana de Super Quarta de juros movimentam a bolsa e as criptos.\n\nSiga o canal para acompanhar o mercado todos os dias.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Ibovespa #Shorts #Dólar #MercadoFinanceiro"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796678273744_01",
+  "created_at": "2026-12-07T21:17:53.744Z"
+}
