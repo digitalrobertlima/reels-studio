@@ -423,6 +423,7 @@ async function bolsasMundo() {
         const closes = (d.chart.result[0].indicators?.quote?.[0]?.close || []).filter(Number.isFinite);
         const ant = closes.length >= 2 ? closes[closes.length - 2] : prev; // fechamento do pregão anterior
         const t = (m.regularMarketTime || 0) * 1000, per = m.currentTradingPeriod?.regular;
+        if (Date.now() - t > 5 * 864e5) continue; // cotação velha (fonte parada): melhor não citar
         const aberto = per ? Date.now() / 1000 >= per.start && Date.now() / 1000 <= per.end : null;
         out.push({ regiao: reg, simbolo: sym, pais, nome, pontos: r2(m.regularMarketPrice), var_dia: ant ? r2((m.regularMarketPrice / ant - 1) * 100) : null, moeda: m.currency,
           hora: new Date(t).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), aberto });

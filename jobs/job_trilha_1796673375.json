@@ -1,0 +1,45 @@
+{
+ "id": "job_trilha_1796673375",
+ "title": "Bitcoin hoje: registro histórico",
+ "theme": "crypto-epic",
+ "format": "9:16",
+ "avatar": "guru",
+ "music": "auto",
+ "sfx": "epic",
+ "voice": "pt-BR-AntonioNeural",
+ "youtube": {
+  "titulo": "Bitcoin hoje: quanto vale e o que mudou no ano #Shorts #bitcoin",
+  "descricao": "Dados de 7 de dezembro de 2026."
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "title": "Quanto vale o *Bitcoin* hoje?",
+   "text": "{{hoje}}. Quanto vale o Bitcoin, e o que mudou em um ano?"
+  },
+  {
+   "layout": "big-stat",
+   "value": "{{bitcoin:preco_usd|90000}}",
+   "prefix": "US$ ",
+   "label": "preço do Bitcoin",
+   "text": "{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|90.000}} dólares."
+  },
+  {
+   "layout": "grafico",
+   "serie": "bitcoin",
+   "periodo": "1a",
+   "title": "Bitcoin em *1 ano*",
+   "text": "No último ano, até {{data}}, ele subiu forte e depois devolveu parte da alta. Veja a linha."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Guarde esta *data*",
+   "text": "Este vídeo fica como registro: {{data}}, uma {{dia_semana}}. Volte aqui daqui a um ano e compare."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Siga o *Guru*",
+   "text": "Siga o Guru Investidor para acompanhar o Bitcoin todos os dias."
+  }
+ ]
+}
