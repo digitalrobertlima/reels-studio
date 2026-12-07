@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * ROTEIRO AUTOMÁTICO (recurso avançado: precisa do segredo GEMINI_API_KEY).
+ * ROTEIRO AUTOMÁTICO (recurso avançado: IA própria via LLM_BASE_URL/LLM_MODEL/LLM_API_KEY e/ou Gemini via GEMINI_API_KEY).
  *   node scripts/roteiro.mjs ideias/req_<id>.json
  * Tema → pesquisa (notícias, Wikipédia, preços conferidos) → roteiro em JSON escrito pela IA com as regras do
  * docs/prompt-shorts.md ou docs/prompt-video-longo.md → validação → jobs/job_<id>.json (o workflow manda renderizar em seguida).
@@ -45,6 +45,32 @@ async function gemini(system, user) {
   throw last || new Error("IA indisponível");
 }
 
+/* IA PRÓPRIA (qualquer servidor compatível com a API da OpenAI: Ollama, llama.cpp, vLLM, LM Studio, OpenRouter…).
+ * Segredos: LLM_BASE_URL (ex.: https://meu-servidor.sslip.io/v1), LLM_MODEL (ex.: qwen2.5:7b), LLM_API_KEY (opcional). */
+async function iaPropria(system, user) {
+  const base = String(process.env.LLM_BASE_URL || "").replace(/\/+$/, ""), model = process.env.LLM_MODEL || "qwen2.5:7b";
+  const r = await fetch(`${base}/chat/completions`, {
+    method: "POST", signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_S || 1200) * 1000),
+    headers: { "Content-Type": "application/json", ...(process.env.LLM_API_KEY ? { Authorization: `Bearer ${process.env.LLM_API_KEY}` } : {}) },
+    body: JSON.stringify({ model, temperature: 0.8, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`IA própria: HTTP ${r.status} ${j?.error?.message || ""}`);
+  const text = j.choices?.[0]?.message?.content || "";
+  if (!text.trim()) throw new Error("IA própria: resposta vazia");
+  console.log(`[roteiro] IA própria: ${model}`);
+  return text;
+}
+/** Usa a IA própria (se configurada) e, se falhar, o Gemini (se houver chave). */
+async function ia(system, user) {
+  if (process.env.LLM_BASE_URL) {
+    try { return await iaPropria(system, user); }
+    catch (e) { console.log(`[roteiro] ${e.message}`); if (!process.env.GEMINI_API_KEY) throw e; console.log("[roteiro] usando o Gemini como reserva"); }
+  }
+  if (!process.env.GEMINI_API_KEY) throw new Error("Nenhuma IA configurada. Use o segredo GEMINI_API_KEY (grátis) ou conecte a sua IA própria com LLM_BASE_URL e LLM_MODEL (veja docs/IA-PROPRIA.md).");
+  return gemini(system, user);
+}
+
 function parseJSON(text) {
   const a = text.indexOf("{"), b = text.lastIndexOf("}");
   if (a < 0 || b < a) throw new Error("a IA não devolveu JSON");
@@ -62,13 +88,13 @@ export async function escrever(req) {
     req.instrucoes ? `Instruções extras do criador: ${String(req.instrucoes).slice(0, 600)}` : "",
     "Responda APENAS com o objeto JSON do roteiro (sem texto fora dele).",
   ].filter(Boolean).join("\n");
-  let raw = parseJSON(await gemini(system, pedido));
+  let raw = parseJSON(await ia(system, pedido));
   let job = sanitizeJob({ ...raw, format: longo ? "16:9" : "9:16" }, "job_rascunho");
   // vídeo longo curto demais → pede para expandir uma vez
   if (longo && words(job) < 380) {
     console.log(`[roteiro] ficou curto (${words(job)} palavras) — pedindo para expandir`);
     const mais = `${pedido}\n\nATENÇÃO: a versão anterior ficou com só ${words(job)} palavras. Reescreva COMPLETO com 450 a 750 palavras, 30 a 55 cenas e 4 a 6 capítulos.`;
-    raw = parseJSON(await gemini(system, mais));
+    raw = parseJSON(await ia(system, mais));
     job = sanitizeJob({ ...raw, format: "16:9" }, "job_rascunho");
   }
   const capitulos = job.scenes.filter((s) => s.capitulo).map((s) => s.capitulo);

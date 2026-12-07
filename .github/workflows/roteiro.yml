@@ -19,7 +19,7 @@ concurrency:
 jobs:
   escrever:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -28,6 +28,9 @@ jobs:
       - name: Escrever os roteiros pedidos
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
         run: |
           for f in ideias/req_*.json; do
             [ -e "$f" ] || continue
