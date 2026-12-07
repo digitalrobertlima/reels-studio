@@ -1,0 +1,353 @@
+{
+  "title": "Trabalhou e não recebeu? O contrato que trava o pagamento",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Já pensou trabalhar num domingo, dar banho em duas cachorras e na segunda de manhã ainda não ter recebido? O problema nem sempre é calote, é depender do pago depois.",
+      "layout": "hook-title",
+      "title": "Trabalhou e *não* recebeu?",
+      "badge": "Caso real"
+    },
+    {
+      "text": "Quando você trabalha por conta própria, cada atraso bagunça suas contas. A tecnologia já resolve isso, mas existe um elefante na sala.",
+      "layout": "ilustracao",
+      "title": "O peso do *pago* depois",
+      "prop": "carteira",
+      "action": "esvaziar",
+      "quando": "atraso"
+    },
+    {
+      "text": "Neste vídeo você vai ver como travar o pagamento antes do serviço, como liberar na entrega e por que quase ninguém usa isso ainda.",
+      "layout": "step-list",
+      "title": "Hoje você vai entender",
+      "steps": [
+        "Trava antes do serviço",
+        "Libera na entrega",
+        "O elefante na sala"
+      ]
+    },
+    {
+      "text": "Imagina a cena: domingo à noite, uma tosadora termina o banho de duas cachorras. A cliente atrasa e pede entrega em casa às 23 horas.",
+      "layout": "ilustracao",
+      "title": "Domingo às *23 horas*",
+      "prop": "relogio",
+      "action": "passar",
+      "quando": "23 horas",
+      "capitulo": "O problema do pago depois"
+    },
+    {
+      "text": "A profissional entrega os animais, manda o Pix e vai dormir sem receber. Na segunda-feira, o dinheiro depende só da memória da cliente.",
+      "layout": "svg-diagram",
+      "title": "Onde o combinado trava",
+      "nodes": [
+        "Serviço feito",
+        "Chave enviada",
+        "Espera sem garantia"
+      ]
+    },
+    {
+      "text": "O Pix é rápido para transferir, mas não garante que o dinheiro estava separado antes. Ele resolve o envio, mas não a confiança.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Pix comum",
+        "title": "Depende de lembrar e pagar"
+      },
+      "right": {
+        "label": "Contrato digital",
+        "title": "Valor travado antes"
+      }
+    },
+    {
+      "text": "E tem um detalhe importante: o problema aqui não é má fé, é falta de trava. Como travar um pagamento sem banco no meio?",
+      "layout": "ilustracao",
+      "title": "Falta uma *trava* real",
+      "prop": "cadeado-aberto",
+      "action": "tremer",
+      "quando": "trava"
+    },
+    {
+      "text": "É aqui que entra o BRLS, o Real Soberano. Um real digital na rede Polygon onde 1 BRLS vale exatamente 1 real.",
+      "layout": "ilustracao",
+      "title": "1 BRLS vale *1 real*",
+      "prop": "moeda",
+      "action": "brilhar",
+      "quando": "1 real",
+      "capitulo": "Como funciona o Real Soberano"
+    },
+    {
+      "text": "Antes do banho começar, a cliente guarda o valor num contrato de escrow, um cofre digital com regras públicas. Nem a cliente, nem a tosadora e nem o criador conseguem mexer nesse dinheiro fora das regras.",
+      "layout": "processo",
+      "title": "Cofre de garantia",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "Antes",
+          "faz": "rotulo",
+          "texto": "Valor separado",
+          "ate": "cofre"
+        },
+        {
+          "quando": "cofre",
+          "faz": "acao",
+          "nome": "trancar"
+        },
+        {
+          "quando": "regras públicas",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "fora das regras",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Cada BRLS da reserva tem 1 real digital regulado como garantia. O código também não tem botão para congelar saldo, nem lista negra, nem pausa de transferência.",
+      "layout": "processo",
+      "title": "Lastro e código aberto",
+      "base": "blockchain",
+      "etapas": [
+        {
+          "quando": "reserva",
+          "faz": "adicionar"
+        },
+        {
+          "quando": "garantia",
+          "faz": "validar"
+        },
+        {
+          "quando": "congelar",
+          "faz": "riscar"
+        },
+        {
+          "quando": "transferência",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "E quanto custa essa trava? A taxa fixa no código é de 0,1% por pagamento. Num banho de R$ 60, são 6 centavos.",
+      "layout": "big-stat",
+      "value": 0.1,
+      "suffix": "%",
+      "label": "taxa por *pagamento* garantido"
+    },
+    {
+      "text": "Agora vem o mais curioso: e se a cliente sair para uma festa e deixar outra pessoa em casa para receber as cachorras?",
+      "layout": "ilustracao",
+      "title": "E se outra *pessoa* receber?",
+      "prop": "casa",
+      "action": "pulsar",
+      "quando": "cachorras"
+    },
+    {
+      "text": "Para isso existe o modo sem código, sem entrega. Quando a cliente trava o pagamento no aplicativo, o contrato gera um QR code e 5 palavras.",
+      "layout": "processo",
+      "title": "Modo entrega segura",
+      "base": "internet",
+      "etapas": [
+        {
+          "quando": "trava",
+          "faz": "enviar"
+        },
+        {
+          "quando": "aplicativo",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "5 palavras",
+          "faz": "rotulo",
+          "texto": "Chave de 5 palavras"
+        }
+      ],
+      "capitulo": "Sem código, sem entrega"
+    },
+    {
+      "text": "Se a dona foi para uma festa, basta deixar esse QR code ou as 5 palavras com quem ficou em casa.",
+      "layout": "ilustracao",
+      "title": "Código com *quem* recebe",
+      "prop": "qr-code",
+      "action": "brilhar",
+      "quando": "QR code"
+    },
+    {
+      "text": "A tosadora chega na porta, entrega as cachorras e lê o QR code ou digita as 5 palavras. Na mesma hora, o contrato destrava o pagamento e o dinheiro cai na carteira dela, mesmo domingo às 23 horas.",
+      "layout": "processo",
+      "title": "Pagamento destravado na hora",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "entrega",
+          "faz": "enviar"
+        },
+        {
+          "quando": "5 palavras",
+          "faz": "minerar"
+        },
+        {
+          "quando": "destrava",
+          "faz": "validar"
+        },
+        {
+          "quando": "carteira",
+          "faz": "moedas"
+        }
+      ]
+    },
+    {
+      "text": "Nesse modo não existe disputa: entregou e pegou o código, recebeu. No modo presencial, o cliente tem 3 dias para aprovar ou a profissional saca sozinha.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Modo entrega",
+        "title": "Código libera na hora"
+      },
+      "right": {
+        "label": "Modo presencial",
+        "title": "Saca em 3 dias sozinha"
+      }
+    },
+    {
+      "text": "Se isso resolve uma dor tão real, por que a tosadora do seu bairro ainda não usa BRLS? Aqui está o elefante na sala.",
+      "layout": "ilustracao",
+      "title": "Por que *ainda* não usam?",
+      "prop": "alvo",
+      "action": "tremer",
+      "quando": "elefante"
+    },
+    {
+      "text": "Pergunta rápida: qual o maior obstáculo para uma tosadora e uma cliente usarem isso hoje? Pensa aí. É a barreira técnica frente ao Pix.",
+      "layout": "quiz",
+      "title": "Qual a maior *barreira* hoje?",
+      "options": [
+        "Taxa alta demais",
+        "Dificuldade frente ao Pix",
+        "Falta de internet"
+      ],
+      "answer": 1,
+      "capitulo": "O elefante na sala"
+    },
+    {
+      "text": "Existem três barreiras reais hoje: o Pix é muito mais fácil, as duas pessoas precisam ter BRLS e o projeto ainda está no começo.",
+      "layout": "step-list",
+      "title": "As barreiras reais hoje",
+      "steps": [
+        "Pix é muito mais fácil",
+        "As duas precisam ter BRLS",
+        "Projeto novo e pequeno"
+      ]
+    },
+    {
+      "text": "Para ser transparente, a liquidez atual é menor que R$ 200. Não há grande empresa por trás e os contratos novos não têm auditoria.",
+      "layout": "big-stat",
+      "value": 200,
+      "prefix": "R$",
+      "label": "de *liquidez* atual no sistema"
+    },
+    {
+      "text": "Para quem mal usa o Pix, abrir carteira cripto e entender blockchain ainda assusta. Por isso, se quiser testar, comece sempre com pouco.",
+      "layout": "ilustracao",
+      "title": "Comece *sempre* com pouco",
+      "prop": "escudo-alerta",
+      "action": "pulsar",
+      "quando": "pouco"
+    },
+    {
+      "text": "Mas e se o cliente pudesse pagar com Pix comum e o contrato rodasse invisível por trás? É exatamente aí que mora o futuro.",
+      "layout": "ilustracao",
+      "title": "O próximo *passo* invisível",
+      "prop": "lampada",
+      "action": "acender",
+      "quando": "futuro"
+    },
+    {
+      "text": "Hoje a profissional pode apresentar essa garantia aos poucos para clientes fixos. Num futuro próximo, o cliente faz um Pix normal no site, e o sistema converte para BRLS e trava no contrato por trás dos panos, sem ninguém ver blockchain.",
+      "layout": "processo",
+      "title": "Pix fora, contrato dentro",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "Pix normal",
+          "faz": "enviar"
+        },
+        {
+          "quando": "converte",
+          "faz": "consenso"
+        },
+        {
+          "quando": "trava",
+          "faz": "validar"
+        },
+        {
+          "quando": "por trás",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "O futuro invisível"
+    },
+    {
+      "text": "Além disso, cada pessoa constrói uma reputação pública na rede, com nota e nível que ajudam a identificar quem honra o combinado.",
+      "layout": "ilustracao",
+      "title": "*Reputação* pública na rede",
+      "prop": "medalha",
+      "action": "brilhar",
+      "quando": "reputação"
+    },
+    {
+      "text": "E fica o convite para desenvolvedores na internet: os contratos do Real Soberano são públicos na Polygon. Quem quiser criar pontes com Pix pode construir junto.",
+      "layout": "ilustracao",
+      "title": "Convite para *desenvolvedores*",
+      "prop": "codigo",
+      "action": "pulsar",
+      "quando": "desenvolvedores"
+    },
+    {
+      "text": "Quando a tela fica simples como o Pix e a garantia roda no código, o prestador trabalha tranquilo e recebe no mesmo dia.",
+      "layout": "svg-diagram",
+      "title": "O caminho da adoção",
+      "nodes": [
+        "Pix simples na frente",
+        "Contrato trava atrás",
+        "Pagamento no dia"
+      ]
+    },
+    {
+      "text": "Resumindo: o BRLS trava o valor antes com taxa de 0,1%, o QR code libera na entrega na hora, e falta simplificar o acesso.",
+      "layout": "step-list",
+      "title": "O que levar daqui",
+      "steps": [
+        "Trava antes com 0,1%",
+        "QR code libera na entrega",
+        "Simplificar frente ao Pix"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se você trabalha por conta própria ou é desenvolvedor e quer conhecer os contratos do Real Soberano, o link está na descrição. Se inscreve no canal para acompanhar esses projetos na prática e assiste ao próximo vídeo sobre como funciona um contrato inteligente. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 42,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, slight smile, honest conversational tone",
+  "youtube": {
+    "titulo": "Trabalhou e não recebeu? O contrato que trava o pagamento",
+    "descricao": "Entenda como um contrato inteligente trava o pagamento antes do serviço e por que esse projeto ainda enfrenta barreiras frente ao Pix.\nNeste vídeo: o problema do pago depois, como funciona o Real Soberano, a liberação imediata por QR code na entrega e os desafios atuais de liquidez e adoção.\n\nInscreva-se no canal para acompanhar projetos de finanças descentralizadas na prática.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Criptomoedas #ContratoInteligente #Pix #Finanças #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796656559388",
+  "created_at": "2026-12-07T15:15:59.388Z"
+}
