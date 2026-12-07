@@ -48,7 +48,7 @@ const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", helli
   aacute: "á", eacute: "é", iacute: "í", oacute: "ó", uacute: "ú", agrave: "à", acirc: "â", ecirc: "ê", ocirc: "ô", atilde: "ã", otilde: "õ", ccedil: "ç", uuml: "ü",
   Aacute: "Á", Eacute: "É", Iacute: "Í", Oacute: "Ó", Uacute: "Ú", Agrave: "À", Acirc: "Â", Ecirc: "Ê", Ocirc: "Ô", Atilde: "Ã", Otilde: "Õ", Ccedil: "Ç" };
 export const ent = (s) => String(s || "").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&([a-z]+);/gi, (m, n) => ENT[n] ?? m);
-export const limpa = (s) => ent(String(s || "").replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+export const limpa = (s) => ent(ent(String(s || "")).replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const tag = (x, t) => { const m = x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? limpa(m[1]) : ""; };
 export const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const STOP = new Set("a o as os e de da do das dos em no na nos nas um uma uns umas para pra por com sem que se sobre como mais menos ao aos à às é ser foi sao são está esta este essa esse isso isto qual quais quando onde porque por que pelo pela pelos pelas entre ate até hoje agora ja já nao não sim seu sua seus suas ele ela eles elas voce você vai vao vão tem ter the of and to in on for is new noticias notícia notícias ultimas últimas".split(" ").map(norm));
@@ -150,7 +150,8 @@ export function extrair(html) {
   return { titulo, data, desc, texto: corpo.slice(0, 6000) };
 }
 /** Linha de menu/rodapé/crédito de foto (muitas palavras com maiúscula seguidas, outro alfabeto, "Foto:"). */
-const MENU = (s) => /\b(foto|cr[eé]dito|imagem|reprodu[cç][aã]o|getty|shutterstock)\s*:/i.test(s) || /[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]/i.test(s)
+const repete = (s) => { const w = norm(s).split(/\s+/); const seen = new Set(); for (let i = 0; i + 3 <= w.length; i++) { const k = w.slice(i, i + 3).join(" "); if (seen.has(k)) return true; seen.add(k); } return false; };
+const MENU = (s) => repete(s) || /<\/?[a-z][^>]*>|href=/i.test(s) || /\b(foto|cr[eé]dito|imagem|reprodu[cç][aã]o|getty|shutterstock)\s*:/i.test(s) || /[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹđ]/i.test(s)
   || /(?:\b[A-ZÀ-Ú][\wÀ-ú]*\s+){6,}/.test(s.slice(0, 120));
 /** Frases que carregam fato: têm número/valor e (de preferência) falam do tema. */
 export function fatosDe(texto, raizes, max = 4) {
@@ -442,7 +443,7 @@ export function briefing(r) {
     if (r.economia?.selic) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "selic", "periodo": "2a", "title": "Selic em *2 anos*"}`);
     if (r.cambio?.dolar) L.push(`- Câmbio agora: dólar R$ ${nBR(r.cambio.dolar.valor, 2)} (${pBR(r.cambio.dolar.var_dia)} no dia)${r.cambio.euro ? `, euro R$ ${nBR(r.cambio.euro.valor, 2)}` : ""} — ${/yahoo/.test(r.cambio.fonte || "") ? "Yahoo Finance" : "AwesomeAPI"}, ${dBR(r.cambio.dolar.quando)}.`);
     const SERIE = { "^BVSP": "ibovespa", "GC=F": "ouro", "BZ=F": "petroleo", "SI=F": "prata", "^GSPC": "sp500", "^IXIC": "nasdaq", "^DJI": "dowjones" };
-    (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${a.nome.split(" (")[0]}"}`); });
+    (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${/\.SA$/.test(a.simbolo) ? se : a.nome.split(" (")[0]}"}`); });
     (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
     L.push("");
   }
