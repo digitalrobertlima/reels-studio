@@ -507,7 +507,8 @@ export function briefing(r) {
     `Cobertura: ${c.manchetes ?? r.noticias?.length ?? 0} manchetes, ${c.materias_lidas ?? 0} matérias lidas, ${c.veiculos ?? 0} veículos diferentes.`, "",
     "REGRAS PARA A IA ROTEIRISTA",
     "- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.",
-    "- Diga quando o fato aconteceu se não for de hoje (\"na última sexta\", \"em novembro\").",
+    "- REGISTRO HISTÓRICO: o vídeo vai ficar no ar por anos. Todo dado ao vivo (preço, cotação, juros, bolsa, clima) vem com a DATA na narração: use {{hoje}} (vira \"hoje, 7 de dezembro de 2026\"), {{data}}, {{dia_semana}} ou {{hora}}. Ex.: \"{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|...}} dólares.\"",
+    "- Diga quando o fato aconteceu se não for de hoje (\"na última sexta, 5 de dezembro\", \"em novembro de 2026\"); variação sempre com o período (\"em 30 dias\", \"no último ano\").",
     "- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".",
     "- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).",
     "- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.", ""];

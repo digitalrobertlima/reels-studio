@@ -21,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { buildLibrary, mixSfx, planSfx, sfxLevel } from "./sfx.mjs";
 import { synthMusic } from "./music-synth.mjs";
+import { composeScore } from "./score.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -56,17 +57,18 @@ export function pickMusic(choice, theme, seed = "") {
   return join(dir, list[h % list.length]);
 }
 
-function audioGraph(totalS, hasMusic, sfxIdx) {
-  const voice = "[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=9,aresample=48000";
+export function audioGraph(totalS, hasMusic, sfxIdx, musVol = 0.32) {
+  // voz de estúdio: corta ronco (<80 Hz), limpa "lama" (300 Hz), dá presença (3 kHz) e brilho, compressão leve, loudness do YouTube (-14 LUFS)
+  const voice = "[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,equalizer=f=9000:t=q:w=1.5:g=1.5,acompressor=threshold=0.1:ratio=3:attack=6:release=140:makeup=1.4,loudnorm=I=-14:TP=-1.5:LRA=8,aresample=48000";
   const sfx = sfxIdx != null ? `[${sfxIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[sfx]` : null;
   if (!hasMusic) return sfx ? `${voice}[v];${sfx};[v][sfx]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]` : `${voice}[aout]`;
   const fadeOut = Math.max(0, totalS - 1.6).toFixed(3);
   return [
     `${voice},asplit=2[voice][key]`,
     `[2:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=0:${totalS.toFixed(3)},asetpts=N/SR/TB,` +
-      `volume=0.32,afade=t=in:st=0:d=0.8,afade=t=out:st=${fadeOut}:d=1.6[bgm]`,
-    // auto-ducking real: a voz é a "chave" que comprime a música
-    `[bgm][key]sidechaincompress=threshold=0.02:ratio=12:attack=12:release=480:makeup=1[ducked]`,
+      `volume=${musVol},afade=t=in:st=0:d=0.3,afade=t=out:st=${fadeOut}:d=1.6[bgm]`,
+    // auto-ducking real: a voz é a "chave" que comprime a música (desce ~10 dB na fala e volta "respirando" nas pausas)
+    `[bgm][key]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=650:makeup=1[ducked]`,
     sfx
       ? `${sfx};[voice][ducked][sfx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[aout]`
       : `[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]`,
@@ -148,21 +150,28 @@ function spawnFF(args) {
 /** Prepara trilha + efeitos sonoros; devolve as entradas extras do FFmpeg e o grafo de áudio. */
 function audioInputs(job, timeline, opt, totalS, outDir0, base) {
   const outDir = opt.work || outDir0; // arquivos temporários de áudio fora da pasta do artefato
-  const music = pickMusic(opt.music ?? job.music ?? "auto", job.theme, job.id);
+  // "auto"/"cinema": trilha de cinema composta para ESTE vídeo, seguindo a história (gancho, capítulos, revelações, final)
+  const escolha = opt.music ?? job.music ?? "auto";
+  let music = null;
+  if (escolha === "auto" || escolha === "cinema") {
+    try { const t0 = Date.now(); const r = composeScore({ job, timeline, meta: opt.meta || null, out: join(outDir, "trilha_cinema.wav") }); music = r.out; console.log(`[trilha] composta em ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.bpm} bpm · ${r.eventos} momentos da história`); }
+    catch (e) { console.warn("[trilha] composição falhou, usando a biblioteca:", e.message); }
+  }
+  if (!music) music = pickMusic(escolha === "cinema" ? "auto" : escolha, job.theme, job.id);
   const extra = [];
   if (music) extra.push("-stream_loop", "-1", "-i", music);
   let sfxPath = null, sfxCount = 0;
   const level = sfxLevel(opt.sfx ?? job.sfx ?? "epic");
   if (level !== "none") {
     const lib = buildLibrary(join(outDir, "sfx"));
-    const events = planSfx(job, timeline, level, opt.meta || null);
+    const events = planSfx(job, timeline, level, opt.meta || null, { trilha: /trilha_cinema/.test(music || "") });
     sfxCount = events.length;
     sfxPath = mixSfx(events, lib, totalS, join(outDir, "sfx_bus.wav"));
     if (sfxPath) extra.push("-i", sfxPath);
   }
   const sfxIdx = sfxPath ? base + (music ? 1 : 0) : null;
   console.log(`[capture] música: ${music ? basename(music) : "nenhuma"} · efeitos sonoros: ${level}${sfxPath ? ` (${sfxCount} eventos)` : ""}`);
-  return { extra, graph: audioGraph(totalS, !!music, sfxIdx), music };
+  return { extra, graph: audioGraph(totalS, !!music, sfxIdx, /trilha_cinema/.test(music || "") ? 0.85 : 0.32), music };
 }
 
 /** Shorts (e qualquer vídeo de uma máquina só): quadros + narração + trilha + efeitos num passe. */

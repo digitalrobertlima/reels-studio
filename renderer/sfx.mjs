@@ -111,12 +111,15 @@ export function buildLibrary(dir) {
  * Decide ONDE cada efeito entra, a partir do layout de cada cena e da timeline.
  * Retorna [{ name, at_ms, vol }] (at_ms = instante em que o som COMEÇA).
  */
-export function planSfx(job, timeline, level = "epic", meta = null) {
+export function planSfx(job, timeline, level = "epic", meta = null, { trilha = false } = {}) {
   if (level === "none") return [];
   const L = LEVELS[level];
   const ev = [];
+  // com a trilha de cinema, ela mesma faz os risers, impactos e sinos de capítulo: os efeitos não dobram
+  const COM_TRILHA = { riser: 0, chime: 0, boom: 0.5 };
   const add = (name, at, mult = 1) => {
-    if (!L[name] || at < 0) return;
+    if (trilha && name in COM_TRILHA) mult *= COM_TRILHA[name];
+    if (!L[name] || at < 0 || mult <= 0) return;
     ev.push({ name, at_ms: Math.round(at), vol: +(L[name] * mult).toFixed(3) });
   };
   job.scenes.forEach((s, i) => {

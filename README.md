@@ -194,6 +194,11 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - **No app**, aba Renders, o medidor **Armazenamento** mostra quanto do 1 GB está em uso. Com 950 MB ou mais, novos envios ficam bloqueados até a limpeza liberar espaço.
 - Os limites ficam no começo de `.github/workflows/render-video.yml` (`KEEP_RENDERS`, `KEEP_LONG`, `MAX_RENDERS_MB`, `MAX_RELEASE_MB`).
 
+## v6.1 — Registro histórico e trilha de cinema
+- **Datas no vídeo:** tokens `{{hoje}}`, `{{data}}`, `{{data_curta}}`, `{{dia_semana}}`, `{{mes}}`, `{{ano}}`, `{{hora}}` viram o dia real (horário de Brasília) na hora do render. Toda cena com dado ao vivo e todo gráfico ganham o selo "dados de 07/12/2026 · 16h" na tela.
+- **Trilha de cinema adaptativa** (`renderer/score.mjs`): composta para cada vídeo, sem direitos autorais — cordas em tom menor com filtro que abre na emoção, coral nos picos, baixo pulsante, tambores graves, riser + impacto nos capítulos e revelações (gráfico, big-stat, ranking), final grandioso com cauda de reverberação.
+- **Mixagem:** voz com tratamento de estúdio (EQ, compressão), loudness do YouTube (−14 LUFS), música abaixa ~10 dB quando o narrador fala e "respira" nas pausas; os efeitos não duplicam os impactos da trilha.
+
 ## v6 — "Guru Cinema", dados reais, cortes e conexões de IA
 
 - **Gráfico com dados reais** (`"layout": "grafico"`, `"serie"`, `"periodo"`): Bitcoin e cripto (CoinGecko/Yahoo), Selic, IPCA, CDI (Banco Central), dólar, euro, Ibovespa, S&P 500, Nasdaq, ouro, petróleo e ações da B3. A linha é desenhada com a voz, com máxima, mínima, marcos, variação e fonte.

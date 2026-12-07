@@ -758,6 +758,7 @@
       const words = sceneWords(sc0.text, S.tl.scenes[i], w.as, w.ae);
       const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m, words, wordAt: (q, after) => wordAt(words, q, after) };
       b.el.dataset.layout = sc.layout || "hook-title";
+      b.live = !!sc0.__live; // cena com dado ao vivo → selo com a data na tela (registro histórico)
       // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
       const FOCUS = { grafico: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
       const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
@@ -836,6 +837,13 @@
     const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
     const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
+    // SELO DE DATA: toda cena com dado ao vivo mostra quando o dado foi colhido (o vídeo vira registro histórico)
+    if (S.job && S.job.__agora) {
+      let se = stage.querySelector(".live-stamp");
+      if (!se) { stage.insertAdjacentHTML("beforeend", `<div class="live-stamp"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>dados de ${S.job.__agora.data_curta} · ${S.job.__agora.hora}</span></div>`); se = stage.querySelector(".live-stamp"); }
+      const lts0 = cur ? t - cur.w.vs : 0;
+      se.style.opacity = cur && cur.live ? (clamp(lts0 / 400) * clamp((cur.ctx.dur - lts0) / 300)).toFixed(3) : "0";
+    }
     // MODO FOCO: em momento de dado/explicação o fundo se acalma (enfeites somem); nos momentos leves, volta tudo
     if (cur) {
       const F = cur.focus ?? 0;

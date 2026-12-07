@@ -67,7 +67,24 @@ export function fmt(campo, n) {
 }
 
 /** Troca os tokens do job (título, narração e todos os textos). Lança erro claro se faltar dado e não houver reserva. */
+/* DATAS (registro histórico): {{hoje}} → "hoje, 7 de dezembro de 2026" · {{data}} → "7 de dezembro de 2026" · {{data_curta}} → "07/12/2026"
+ * {{dia_semana}} → "segunda-feira" · {{hora}} → "16h" · {{mes}} → "dezembro" · {{ano}} → "2026" (horário de Brasília, na hora do render). */
+const DATA_TOKEN = /\{\{\s*(hoje|data|data_curta|dia_semana|hora|mes|ano)\s*\}\}/gi;
+export function datas(now = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", hourCycle: "h23" }).formatToParts(now).map((x) => [x.type, x.value]));
+  const dd = String(p.day).padStart(2, "0"), mm = String(new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", month: "2-digit" }).format(now));
+  const data = `${p.day} de ${p.month} de ${p.year}`;
+  return { hoje: `hoje, ${data}`, data, data_curta: `${dd}/${mm}/${p.year}`, dia_semana: p.weekday, hora: `${Number(p.hour)}h`, mes: p.month, ano: p.year };
+}
+const temData = (s) => typeof s === "string" && /\{\{\s*(hoje|data|data_curta|dia_semana|hora|mes|ano)\s*\}\}/i.test(s);
+
 export async function resolveLive(job, { fetcher = fetchCoins, log = console.log } = {}) {
+  // registro histórico: marca as cenas que usam dado ao vivo (ganham um selo com a data na tela) e troca as datas
+  const D = datas();
+  job.__agora = { data_curta: D.data_curta, hora: D.hora, data: D.data };
+  for (const sc of job.scenes || []) if (sc.layout === "grafico" || [sc.text, sc.title, sc.label, String(sc.value ?? "")].some((x) => hasToken(x))) sc.__live = true;
+  const walkD = (o) => { for (const k of Object.keys(o || {})) { if (k === "__agora") continue; if (typeof o[k] === "string" && temData(o[k])) o[k] = o[k].replace(DATA_TOKEN, (_, n, at, str) => { const v = D[n.toLowerCase()]; return at === 0 || /[.!?]\s*$/.test(str.slice(0, at)) ? v.charAt(0).toUpperCase() + v.slice(1) : v; }); else if (o[k] && typeof o[k] === "object") walkD(o[k]); } };
+  walkD(job);
   const found = [];
   const walk = (o, fn) => { for (const k of Object.keys(o || {})) { if (typeof o[k] === "string") fn(o, k); else if (o[k] && typeof o[k] === "object") walk(o[k], fn); } };
   walk(job, (o, k) => { if (hasToken(o[k])) for (const m of o[k].matchAll(TOKEN)) found.push(m[1].toLowerCase()); });

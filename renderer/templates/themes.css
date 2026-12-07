@@ -1081,3 +1081,9 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .illu-prop .stk .k-g2blush { fill: transparent; }
 .illu-prop .stk .s-g2trim, .illu-prop .stk .s-g2line, .illu-prop .stk .s-g2turbanlt, .illu-prop .stk .s-g2turbandk, .illu-prop .stk .s-g2beardsh { stroke: var(--stk-c, #FFF8EC); }
 #stage .st-dust { opacity: calc(1 - .85 * var(--focus, 0)); }
+
+/* selo de data das cenas com dado ao vivo */
+.live-stamp { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px;
+  background: rgba(20,20,20,.82); color: #FFF3C4; font: 700 30px var(--font-body); letter-spacing: .01em; opacity: 0; pointer-events: none; box-shadow: 0 0 0 2px rgba(242,196,15,.55); }
+.live-stamp svg { color: #F2C40F; }
+#stage.wide .live-stamp { top: auto; bottom: 30px; left: auto; right: 56px; transform: none; font-size: 26px; }
