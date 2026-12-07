@@ -1,0 +1,93 @@
+{
+  "title": "Bolsas do mundo caem com IA e pacote fiscal",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Quinze das dezoito principais bolsas do mundo fecharam no vermelho hoje.",
+      "layout": "hook-title",
+      "title": "Dia *vermelho* nas bolsas",
+      "badge": "Giro global"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, a cautela com empresas de inteligência artificial derrubou a Ásia e pressionou Nova York logo na estreia do pregão de vinte e três horas. Aqui no Brasil, o anúncio de detalhes do pacote fiscal virou o humor do dia.",
+      "layout": "processo",
+      "title": "O efeito dominó",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "inteligência artificial",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "Nova York",
+          "faz": "enviar"
+        },
+        {
+          "quando": "pacote fiscal",
+          "faz": "desconectar"
+        }
+      ]
+    },
+    {
+      "text": "No fechamento de {{hoje}}, às {{hora}}, apenas três índices escaparam da queda: a Índia liderou com alta de 1%, enquanto a Coreia do Sul teve o pior tombo, caindo mais de 5%.",
+      "layout": "ranking",
+      "title": "Bolsas *hoje*",
+      "items": [
+        {
+          "label": "Sensex",
+          "value": 1
+        },
+        {
+          "label": "IBEX 35",
+          "value": 0.16
+        },
+        {
+          "label": "FTSE 100",
+          "value": 0.01
+        },
+        {
+          "label": "CAC 40",
+          "value": -0.01
+        },
+        {
+          "label": "Euro Stoxx 50",
+          "value": -0.21
+        }
+      ],
+      "suffix": "%"
+    },
+    {
+      "text": "No Brasil, o Ibovespa chegou a subir pela manhã, mas fechou {{hoje}} em queda de 0,83%, aos 168.866 pontos, enquanto o dólar recuou para R$ 5,69.",
+      "layout": "grafico",
+      "title": "Ibovespa em *7 dias*",
+      "serie": "ibovespa",
+      "periodo": "7d"
+    },
+    {
+      "text": "Salva pra acompanhar a semana dos juros. É por isso que quinze das dezoito principais bolsas do mundo fecharam no vermelho hoje.",
+      "layout": "hook-title",
+      "title": "Semana de *juros* no radar"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 4912,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, sharp and clear",
+  "youtube": {
+    "titulo": "Por que quase todas as bolsas caíram hoje #Bolsas #Ibovespa #Shorts",
+    "descricao": "Resumo das bolsas pelo mundo nesta segunda, 7 de dezembro de 2026.\nEntenda como a pressão nas empresas de inteligência artificial e o pacote fiscal no Brasil derrubaram os mercados.\n\nSiga o canal para acompanhar o fechamento global com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bolsas #Ibovespa #Shorts #MercadoFinanceiro #WallStreet"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796681314799",
+  "created_at": "2026-12-07T22:08:34.799Z"
+}
