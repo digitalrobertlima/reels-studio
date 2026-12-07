@@ -193,3 +193,12 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - **Vídeos longos 16:9** ficam nas Releases (fora do repositório): os 8 mais recentes, no máximo 3 GB. O que sai da galeria é apagado da Release automaticamente.
 - **No app**, aba Renders, o medidor **Armazenamento** mostra quanto do 1 GB está em uso. Com 950 MB ou mais, novos envios ficam bloqueados até a limpeza liberar espaço.
 - Os limites ficam no começo de `.github/workflows/render-video.yml` (`KEEP_RENDERS`, `KEEP_LONG`, `MAX_RENDERS_MB`, `MAX_RELEASE_MB`).
+
+## v6 — "Guru Cinema", dados reais, cortes e conexões de IA
+
+- **Gráfico com dados reais** (`"layout": "grafico"`, `"serie"`, `"periodo"`): Bitcoin e cripto (CoinGecko/Yahoo), Selic, IPCA, CDI (Banco Central), dólar, euro, Ibovespa, S&P 500, Nasdaq, ouro, petróleo e ações da B3. A linha é desenhada com a voz, com máxima, mínima, marcos, variação e fonte.
+- **Direção visual baseada em evidência** (docs/ROADMAP-design.md): Guru só aponta (sem balançar os braços), câmera que se move só quando surge informação nova, enfeites discretos, apresentador recua nos momentos de foco, todos os temas nas cores do Guru, Guru 2D redesenhado.
+- **✂️ Vídeo longo + 5 Shorts**: no Roteiro, com o formato Vídeo longo, ligue "Gerar também 5 Shorts". O app recorta um Short por capítulo (gancho → conteúdo → chamada para o vídeo completo) e manda os 6 vídeos juntos. No YouTube Studio, em cada Short, escolha o vídeo longo em **Vídeo relacionado**.
+- **Conexões de IA** (docs/IA-PROPRIA.md): seu servidor (VPS), Ollama Cloud, Claude, ChatGPT e Gemini, com reserva automática.
+- **Atalhos de pesquisa** do dia a dia (Bitcoin 24 h/7 d/30 d/6 m/1 a, cripto, dólar, euro, Selic, IPCA, Ibovespa, bolsa americana, Petrobras, Vale, ouro, petróleo e resumo do mercado), cada um com o gráfico real sugerido no briefing.
+- **Vídeo longo toca no app**: além do arquivo completo (Releases, para baixar e postar), sai uma versão leve servida pelo próprio site.
