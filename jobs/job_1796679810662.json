@@ -1,0 +1,77 @@
+{
+  "title": "Dólar a R$ 5,67 e a montanha-russa do real",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que o dólar saiu de menos de 5 reais e encostou nos 6?",
+      "layout": "hook-title",
+      "title": "A montanha-russa do *dólar*",
+      "badge": "Câmbio hoje"
+    },
+    {
+      "text": "Desde o fim de outubro de 2026, incertezas sobre as contas públicas pressionaram o real, levando o dólar perto de 6 reais em novembro. Para segurar o câmbio, o Banco Central entrou vendendo bilhões de dólares em leilões de linha no início de dezembro.",
+      "layout": "processo",
+      "title": "O que mexeu no câmbio",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "outubro de 2026",
+          "faz": "destacar"
+        },
+        {
+          "quando": "6 reais",
+          "faz": "enviar"
+        },
+        {
+          "quando": "Banco Central",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "{{hoje}}, o dólar PTAX do Banco Central está em R$ 5,67, acumulando alta de 3,2% nos últimos trinta dias.",
+      "layout": "grafico",
+      "title": "Dólar em *30 dias*",
+      "serie": "dolar",
+      "periodo": "30d"
+    },
+    {
+      "text": "E para quem dolariza o patrimônio, há diferença na operação: o câmbio tradicional cobra 1,1% de IOF para investir, enquanto stablecoins pareadas ao dólar, como o USDC, permitem converter sem IOF a qualquer hora.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Dólar tradicional",
+        "title": "IOF de 1,1% para investir"
+      },
+      "right": {
+        "label": "USDC na prática",
+        "title": "Conversão sem IOF 24h"
+      }
+    },
+    {
+      "text": "Salva pra acompanhar o câmbio. Agora você entende por que o dólar saiu de menos de 5 reais e encostou nos 6.",
+      "layout": "hook-title",
+      "title": "Entenda o *câmbio* real"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 3185,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, clear and engaging",
+  "youtube": {
+    "titulo": "Dólar a R$ 5,67 hoje: o que segura o real? #Dólar #Câmbio #Shorts",
+    "descricao": "Entenda a cotação do dólar hoje, 7 de dezembro de 2026, e o que pressionou o real nas últimas semanas.\nVeja como o Banco Central e os juros na Selic influenciam o câmbio.\n\nSiga o canal para acompanhar economia e finanças com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Dólar #Câmbio #Shorts #Real #Selic"
+  },
+  "format": "9:16",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796679810662",
+  "created_at": "2026-12-07T21:43:30.662Z"
+}
