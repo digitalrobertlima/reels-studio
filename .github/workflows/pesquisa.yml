@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pesquisa
+  group: pesquisa-v2   # a fila "pesquisa" ficou presa por uma execução fantasma do GitHub (07/12/2026)
   cancel-in-progress: false
 
 jobs:
