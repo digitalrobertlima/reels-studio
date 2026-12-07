@@ -23,6 +23,10 @@ const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-
 
 const YAHOO = { ibovespa: ["^BVSP", "Ibovespa", "", " pts"], ouro: ["GC=F", "Ouro (onça)", "US$ ", ""], petroleo: ["BZ=F", "Petróleo Brent", "US$ ", ""], prata: ["SI=F", "Prata (onça)", "US$ ", ""],
   sp500: ["^GSPC", "S&P 500", "", " pts"], "s&p500": ["^GSPC", "S&P 500", "", " pts"], nasdaq: ["^IXIC", "Nasdaq", "", " pts"], dowjones: ["^DJI", "Dow Jones", "", " pts"],
+  ftse: ["^FTSE", "FTSE 100 (Reino Unido)", "", " pts"], dax: ["^GDAXI", "DAX (Alemanha)", "", " pts"], cac: ["^FCHI", "CAC 40 (França)", "", " pts"], eurostoxx: ["^STOXX50E", "Euro Stoxx 50", "", " pts"],
+  nikkei: ["^N225", "Nikkei (Japão)", "", " pts"], hangseng: ["^HSI", "Hang Seng (Hong Kong)", "", " pts"], xangai: ["000001.SS", "Xangai (China)", "", " pts"], kospi: ["^KS11", "Kospi (Coreia)", "", " pts"],
+  sensex: ["^BSESN", "Sensex (Índia)", "", " pts"], asx: ["^AXJO", "ASX 200 (Austrália)", "", " pts"], merval: ["^MERV", "Merval (Argentina)", "", " pts"], "ipc-mexico": ["^MXX", "IPC (México)", "", " pts"], tsx: ["^GSPTSE", "TSX (Canadá)", "", " pts"],
+  ibex: ["^IBEX", "IBEX 35 (Espanha)", "", " pts"], ftsemib: ["FTSEMIB.MI", "FTSE MIB (Itália)", "", " pts"],
   dolar: ["BRL=X", "Dólar", "R$ ", ""], euro: ["EURBRL=X", "Euro", "R$ ", ""] };
 const BCB = { selic: [432, "Selic (meta)", "", "% a.a."], ipca: [13522, "IPCA em 12 meses", "", "%"], cdi: [4389, "CDI", "", "% a.a."], desemprego: [24369, "Desemprego", "", "%"] };
 

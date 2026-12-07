@@ -59,8 +59,19 @@ export const raiz = (w) => (w.length >= 6 && !/\d/.test(w) ? w.slice(0, 4) : w);
 export function relevancia(texto, raizes) { const t = " " + norm(texto).replace(/[^a-z0-9$%]+/g, " ") + " "; return raizes.filter((r) => t.includes(" " + r)).length; }
 
 /* ---------------- 1. notícias ---------------- */
-async function googleNews(q, dias) {
-  const xml = await getText(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:${dias}d`)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`);
+const GN_LOC = { pt: "hl=pt-BR&gl=BR&ceid=BR:pt-419", en: "hl=en-US&gl=US&ceid=US:en" };
+function itensRSS(xml) {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+    const x = m[1], fonte = tag(x, "source"); let titulo = tag(x, "title");
+    if (fonte && titulo.endsWith(" - " + fonte)) titulo = titulo.slice(0, -(fonte.length + 3));
+    const d = new Date(tag(x, "pubDate"));
+    return { titulo, fonte, data: isNaN(d) ? null : d.toISOString().slice(0, 10), link: tag(x, "link"), via: "google" };
+  });
+}
+/** Manchetes de uma editoria do Google Notícias (WORLD, BUSINESS…). */
+async function googleTopico(topico, lang = "pt") { return itensRSS(await getText(`https://news.google.com/rss/headlines/section/topic/${topico}?${GN_LOC[lang]}`)); }
+async function googleNews(q, dias, lang = "pt") {
+  const xml = await getText(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:${dias}d`)}&${GN_LOC[lang]}`);
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
     const x = m[1], fonte = tag(x, "source"); let titulo = tag(x, "title");
     if (fonte && titulo.endsWith(" - " + fonte)) titulo = titulo.slice(0, -(fonte.length + 3));
@@ -389,6 +400,66 @@ async function clima(tema) {
   return out.length ? { cidades: out, fonte: "https://open-meteo.com (previsão gratuita)" } : null;
 }
 
+
+/* Bolsas do mundo — índice principal de cada região (Yahoo Finance; cotações podem ter atraso de até ~15 min). */
+const MUNDO = /bolsas? (do mundo|mundiai?s|globais|internacionai?s)|mercados? (globais|mundiais|internacionais)|bolsas mundo/i;
+const INDICES = [
+  ["Américas", "^BVSP", "Brasil", "Ibovespa"], ["Américas", "^GSPC", "EUA", "S&P 500"], ["Américas", "^IXIC", "EUA", "Nasdaq"], ["Américas", "^DJI", "EUA", "Dow Jones"],
+  ["Américas", "^GSPTSE", "Canadá", "TSX"], ["Américas", "^MXX", "México", "IPC"], ["Américas", "^MERV", "Argentina", "Merval"],
+  ["Europa", "^STOXX50E", "Zona do euro", "Euro Stoxx 50"], ["Europa", "^FTSE", "Reino Unido", "FTSE 100"], ["Europa", "^GDAXI", "Alemanha", "DAX"], ["Europa", "^FCHI", "França", "CAC 40"],
+  ["Europa", "FTSEMIB.MI", "Itália", "FTSE MIB"], ["Europa", "^IBEX", "Espanha", "IBEX 35"],
+  ["Ásia e Oceania", "^N225", "Japão", "Nikkei 225"], ["Ásia e Oceania", "^HSI", "Hong Kong", "Hang Seng"], ["Ásia e Oceania", "000001.SS", "China", "Xangai"],
+  ["Ásia e Oceania", "^KS11", "Coreia do Sul", "Kospi"], ["Ásia e Oceania", "^BSESN", "Índia", "Sensex"], ["Ásia e Oceania", "^AXJO", "Austrália", "ASX 200"],
+];
+async function bolsasMundo() {
+  const out = []; let i = 0;
+  async function worker() {
+    while (i < INDICES.length) {
+      const [reg, sym, pais, nome] = INDICES[i++];
+      try {
+        const d = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=5d&interval=1d`, { web: true, tries: 2 });
+        const m = d?.chart?.result?.[0]?.meta; if (!m || !Number.isFinite(m.regularMarketPrice)) continue;
+        const prev = m.chartPreviousClose ?? m.previousClose;
+        const closes = (d.chart.result[0].indicators?.quote?.[0]?.close || []).filter(Number.isFinite);
+        const ant = closes.length >= 2 ? closes[closes.length - 2] : prev; // fechamento do pregão anterior
+        const t = (m.regularMarketTime || 0) * 1000, per = m.currentTradingPeriod?.regular;
+        const aberto = per ? Date.now() / 1000 >= per.start && Date.now() / 1000 <= per.end : null;
+        out.push({ regiao: reg, simbolo: sym, pais, nome, pontos: r2(m.regularMarketPrice), var_dia: ant ? r2((m.regularMarketPrice / ant - 1) * 100) : null, moeda: m.currency,
+          hora: new Date(t).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), aberto });
+      } catch (e) { aviso(`Bolsa ${nome}: ${e.message}`); }
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  const ordem = INDICES.map((x) => x[1]);
+  out.sort((a, b) => ordem.indexOf(a.simbolo) - ordem.indexOf(b.simbolo));
+  return out.length ? { indices: out, fonte: "https://finance.yahoo.com (pode ter atraso de até ~15 min)", em: new Date().toISOString() } : null;
+}
+
+
+/* Por que cada bolsa está como está: manchetes + fatos lidos nas matérias, por região; e o que acontece no mundo. */
+const REGIOES = [
+  ["Brasil", "Ibovespa hoje", "Ibovespa stocks Brazil"], ["EUA", "Wall Street hoje bolsas de Nova York", "Wall Street stocks today"],
+  ["Europa", "bolsas europeias hoje", "European stocks today"], ["Ásia", "bolsas asiáticas hoje Nikkei Hang Seng", "Asian stocks today Nikkei Hang Seng"],
+];
+async function motivosBolsas(dias) {
+  const d = Math.max(1, Math.min(dias, 7)), out = [];
+  for (const [regiao, qpt, qen] of REGIOES) {
+    try {
+      const rz = palavras(qpt).map(raiz);
+      let lista = (await googleNews(qpt, d)).map((n) => ({ ...n, score: Math.max(1, relevancia(n.titulo, rz)) }));
+      if (lista.length < 3) lista.push(...(await googleNews(qen, d, "en").catch(() => [])).map((n) => ({ ...n, score: 1 })));
+      const vistos = new Set(); lista = lista.filter((n) => { const k = norm(n.titulo).slice(0, 40); if (vistos.has(k)) return false; vistos.add(k); return !SEO.test(n.titulo); }).slice(0, 8);
+      const lidas = await materias(lista.slice(0, 5), rz).catch(() => []);
+      out.push({ regiao, manchetes: lista.slice(0, 5).map(({ titulo, fonte, data }) => ({ titulo, fonte, data })), fatos: lidas.flatMap((m) => m.fatos.slice(0, 2).map((t) => ({ texto: t, fonte: m.fonte, data: m.data, url: m.url }))).slice(0, 4) });
+    } catch (e) { aviso(`Motivos (${regiao}): ${e.message}`); }
+  }
+  let mundo = [];
+  for (const [top, rot] of [["WORLD", "mundo"], ["BUSINESS", "economia"]]) {
+    try { mundo.push(...(await googleTopico(top)).slice(0, 6).map((n) => ({ ...n, editoria: rot }))); } catch (e) { aviso(`Manchetes do ${rot}: ${e.message}`); }
+  }
+  return { regioes: out, mundo };
+}
+
 /* ---------------- pesquisa completa ---------------- */
 export async function pesquisar(tema0, dias0 = 30, id = "") {
   avisos = [];
@@ -409,13 +480,18 @@ export async function pesquisar(tema0, dias0 = 30, id = "") {
   if (ECON.test(tema)) { res.economia = await tenta("Banco Central", economia); res.cambio = await tenta("câmbio", cambio); }
   res.ativos = (await tenta("ações e índices", () => ativos(tema, kws, !!res.mercado))) || [];
   if (CLIMA.test(tema)) res.clima = await tenta("clima", () => clima(tema));
+  if (MUNDO.test(tema)) {
+    res.bolsas = await tenta("bolsas do mundo", bolsasMundo);
+    const mv = await tenta("motivos das bolsas", () => motivosBolsas(dias));
+    if (res.bolsas && mv) Object.assign(res.bolsas, mv);
+  }
 
   const fontes = new Set([...res.noticias.map((n) => n.fonte), ...res.materias.map((m) => m.fonte)].filter(Boolean));
   res.cobertura = { manchetes: res.noticias.length, materias_lidas: res.materias.filter((m) => m.lido).length, fatos: res.fatos.length, veiculos: fontes.size };
   if (res.noticias.length && !res.materias.length) aviso("Não deu para abrir nenhuma matéria (sites fechados ou fora do ar). O briefing tem só as manchetes.");
   if (res.noticias.length < 3) aviso(`Poucas notícias sobre "${tema}" nos últimos ${dias} dias. Tente um período maior ou palavras mais simples.`);
   res.avisos = [...avisos];
-  res.ok = !!res.clima || res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
+  res.ok = !!res.clima || !!res.bolsas || res.noticias.length > 0 || res.wikipedia.length > 0 || !!res.mercado || !!res.economia || res.ativos.length > 0;
   res.briefing = briefing(res);
   return res;
 }
@@ -467,6 +543,27 @@ export function briefing(r) {
     const SERIE = { "^BVSP": "ibovespa", "GC=F": "ouro", "BZ=F": "petroleo", "SI=F": "prata", "^GSPC": "sp500", "^IXIC": "nasdaq", "^DJI": "dowjones" };
     (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${/\.SA$/.test(a.simbolo) ? se : a.nome.split(" (")[0]}"}`); });
     (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
+    L.push("");
+  }
+  if (r.bolsas?.indices?.length) {
+    const ix = r.bolsas.indices, comVar = ix.filter((x) => x.var_dia != null);
+    L.push(`## ${s++}. BOLSAS DO MUNDO (Yahoo Finance; pode ter atraso de até ~15 min; horário de Brasília)`);
+    for (const reg of [...new Set(ix.map((x) => x.regiao))]) {
+      L.push(`- ${reg}: ` + ix.filter((x) => x.regiao === reg).map((x) => `${x.nome} (${x.pais}) ${nBR(x.pontos, 0)} pts ${pBR(x.var_dia)}${x.aberto === true ? " [aberta]" : x.aberto === false ? " [fechada]" : ""} às ${x.hora}`).join(" · "));
+    }
+    if (comVar.length) {
+      const top = [...comVar].sort((a, b) => b.var_dia - a.var_dia), sobe = comVar.filter((x) => x.var_dia > 0).length;
+      L.push(`  RESUMO: ${sobe} de ${comVar.length} bolsas em alta. Maior alta: ${top[0].nome} (${top[0].pais}) ${pBR(top[0].var_dia)}. Maior queda: ${top.at(-1).nome} (${top.at(-1).pais}) ${pBR(top.at(-1).var_dia)}.`);
+      L.push(`  CENA SUGERIDA (ranking com números reais, diga o horário no vídeo): {"layout": "ranking", "title": "Bolsas *hoje*", "suffix": "%", "items": [${top.slice(0, 5).map((x) => `{"label": "${x.nome}", "value": ${x.var_dia}}`).join(", ")}]}`);
+      L.push(`  GRÁFICOS REAIS DISPONÍVEIS: "serie": ibovespa, sp500, nasdaq, dowjones, ftse, dax, cac, eurostoxx, nikkei, hangseng, xangai, kospi, sensex, asx, merval, ipc-mexico, tsx.`);
+    }
+    for (const rg of r.bolsas.regioes || []) {
+      L.push(`  POR QUE — ${rg.regiao}:`);
+      rg.fatos.forEach((f) => L.push(`    • ${f.texto} [${f.fonte}, ${dBR(f.data)}]`));
+      rg.manchetes.slice(0, rg.fatos.length ? 3 : 5).forEach((m) => L.push(`    – manchete: ${m.titulo} (${m.fonte}, ${dBR(m.data)})`));
+    }
+    if (r.bolsas.mundo?.length) { L.push("  O QUE ESTÁ ACONTECENDO NO MUNDO (manchetes de agora):"); r.bolsas.mundo.forEach((m) => L.push(`    – [${m.editoria}] ${m.titulo} (${m.fonte})`)); }
+    L.push("  COMO EXPLICAR: ligue cada movimento ao motivo que as matérias dão (juros, inflação, petróleo, dólar, resultado de empresas, política). Se nenhuma matéria explica uma bolsa, não invente motivo: diga só o número.");
     L.push("");
   }
   if (r.clima?.cidades?.length) {
