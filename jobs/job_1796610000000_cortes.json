@@ -1,0 +1,316 @@
+{
+  "title": "Teste: vídeo longo + 5 Shorts",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "quality": "normal",
+  "avatar": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "music": "auto",
+  "sfx": "epic",
+  "seed": 11,
+  "thumb_text": "Bitcoin *despencou*?",
+  "youtube": {
+    "titulo": "Por que o Bitcoin despencou (e o que fazer agora)",
+    "descricao": "Entenda, sem enrolação, por que o Bitcoin caiu tanto e como se proteger da volatilidade.\nNeste vídeo: o tamanho real da queda, o que provocou a pressão de venda, o papel do medo e os cuidados que todo iniciante deveria ter.\n\nInscreva-se em @guruinvestidorbrasil para aprender cripto do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #EducaçãoFinanceira #Investimentos #GuruInvestidor"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "O Bitcoin perdeu quase metade do valor em poucas semanas. Quem comprou no topo está assustado. Mas o que realmente aconteceu? Fica comigo que eu te explico tudo, do jeito mais simples possível.",
+      "title": "Por que o Bitcoin *despencou*?",
+      "badge": "Explicado"
+    },
+    {
+      "layout": "step-list",
+      "text": "Neste vídeo você vai entender três coisas: o tamanho real da queda, o que provocou essa pressão de venda e, principalmente, o que fazer agora para não tomar decisões no desespero.",
+      "title": "Hoje você vai entender",
+      "steps": [
+        "O tamanho real da queda",
+        "O que provocou a venda",
+        "O que fazer agora"
+      ]
+    },
+    {
+      "layout": "big-stat",
+      "capitulo": "O tamanho da queda",
+      "text": "Vamos começar pelo número. Hoje o Bitcoin vale cerca de {{bitcoin:preco_usd|43.000}} dólares.",
+      "value": "{{bitcoin:preco_usd|43000}}",
+      "prefix": "US$",
+      "label": "preço *agora* do Bitcoin"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Nos últimos trinta dias, a variação foi de {{bitcoin:var30d|-43}} por cento. É uma das quedas mais fortes dos últimos anos.",
+      "value": "{{bitcoin:var30d_abs|43}}",
+      "suffix": "%",
+      "label": "de queda em *30 dias*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Para ter noção: a máxima histórica foi de {{bitcoin:maxima_usd|126.000}} dólares. Hoje ele está muito longe desse topo.",
+      "mode": "vs",
+      "left": {
+        "label": "Topo histórico",
+        "title": "US$ {{bitcoin:maxima_usd|126.000}}"
+      },
+      "right": {
+        "label": "Hoje",
+        "title": "US$ {{bitcoin:preco_usd|43.000}}"
+      }
+    },
+    {
+      "layout": "citacao",
+      "text": "Parece o fim do mundo, mas calma. O Bitcoin já caiu mais de cinquenta por cento várias vezes na história. Volatilidade faz parte do jogo.",
+      "title": "Volatilidade *faz parte* do jogo",
+      "label": "Guru Investidor"
+    },
+    {
+      "layout": "timeline",
+      "text": "Em dois mil e dezoito, em dois mil e vinte e dois e agora de novo: grandes quedas aparecem de tempos em tempos, e quem entende isso sofre bem menos.",
+      "title": "Quedas que já aconteceram",
+      "items": [
+        {
+          "t": "2018",
+          "label": "Queda de mais de 80%"
+        },
+        {
+          "t": "2022",
+          "label": "Queda de mais de 70%"
+        },
+        {
+          "t": "Agora",
+          "label": "Nova correção forte"
+        }
+      ]
+    },
+    {
+      "layout": "processo",
+      "capitulo": "O que provocou a venda",
+      "title": "Oferta e procura",
+      "base": "pote",
+      "text": "O preço é como um pote. Quando entra mais dinheiro comprando, o pote enche e o preço sobe. Quando muita gente vende ao mesmo tempo, o pote esvazia e o preço cai.",
+      "etapas": [
+        {
+          "quando": "comprando",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "sobe",
+          "faz": "rotulo",
+          "texto": "Compra > venda"
+        },
+        {
+          "quando": "vende",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Nas últimas semanas, grandes fundos que compram Bitcoin pela bolsa passaram a vender bilhões de dólares. Isso pesa muito no preço.",
+      "title": "Os grandes fundos venderam",
+      "prop": "banco",
+      "action": "tremer",
+      "label": "fundos tirando *bilhões*"
+    },
+    {
+      "layout": "processo",
+      "title": "Efeito dominó",
+      "base": "corrente",
+      "text": "E tem um efeito dominó. Quando o preço cai, quem comprou com dinheiro emprestado é obrigado a vender. Essa venda forçada derruba o preço de novo, e a corrente continua.",
+      "etapas": [
+        {
+          "quando": "cai",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "emprestado",
+          "faz": "rotulo",
+          "texto": "Alavancagem"
+        },
+        {
+          "quando": "vender",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "derruba",
+          "faz": "destacar",
+          "alvo": 2
+        },
+        {
+          "quando": "continua",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Também surgiram notícias de carteiras antigas movimentando moedas paradas há anos. Quando isso acontece, o mercado fica com medo de uma venda gigante.",
+      "title": "Carteiras antigas acordaram",
+      "prop": "carteira",
+      "action": "abrir",
+      "label": "moedas paradas há *anos*"
+    },
+    {
+      "layout": "quiz",
+      "text": "Pergunta rápida: quando todo mundo está vendendo em pânico, quem costuma ganhar no longo prazo? Pensa um pouquinho.",
+      "title": "Quem ganha no pânico?",
+      "options": [
+        "Quem vende no desespero",
+        "Quem tem plano e paciência",
+        "Quem aposta tudo de uma vez"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "hook-title",
+      "text": "Normalmente, quem tem um plano e paciência. Não é sorte: é método. E é isso que a gente vai ver no final do vídeo.",
+      "title": "Plano e *paciência*"
+    },
+    {
+      "layout": "big-stat",
+      "capitulo": "O papel do medo",
+      "text": "Agora repara nisso: o índice de medo e ganância do mercado chegou na faixa de medo extremo. Ele vai de zero a cem, e abaixo de vinte e cinco já é pânico.",
+      "value": 8,
+      "suffix": "/100",
+      "label": "índice de *medo extremo*"
+    },
+    {
+      "layout": "processo",
+      "title": "O ciclo do pânico",
+      "base": "linha",
+      "tendencia": "cair",
+      "valores": [
+        70,
+        62,
+        48,
+        30
+      ],
+      "rotulos": [
+        "Euforia",
+        "Dúvida",
+        "Medo",
+        "Pânico"
+      ],
+      "text": "O ciclo é quase sempre igual. Começa na euforia, vem a dúvida, depois o medo e por último o pânico. É no pânico que muita gente vende no pior momento.",
+      "etapas": [
+        {
+          "quando": "euforia",
+          "faz": "mostrar"
+        },
+        {
+          "quando": "pânico",
+          "faz": "destacar",
+          "alvo": 3
+        },
+        {
+          "quando": "pior momento",
+          "faz": "rotulo",
+          "texto": "Venda no fundo"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "A diferença entre perder dinheiro e atravessar a tempestade quase sempre está na emoção. Quem age pela emoção compra caro e vende barato.",
+      "mode": "vs",
+      "left": {
+        "label": "Emoção",
+        "title": "Compra caro, vende barato"
+      },
+      "right": {
+        "label": "Método",
+        "title": "Segue o plano"
+      }
+    },
+    {
+      "layout": "step-list",
+      "capitulo": "Como se proteger",
+      "title": "Cinco cuidados",
+      "text": "Agora o mais importante: como se proteger. São cinco cuidados simples. Primeiro, nunca invista o dinheiro que você vai precisar. Segundo, não use dinheiro emprestado. Terceiro, nada de colocar tudo de uma vez.",
+      "steps": [
+        "Só dinheiro que sobra",
+        "Nada de empréstimo",
+        "Nada de tudo de uma vez"
+      ]
+    },
+    {
+      "layout": "step-list",
+      "title": "Mais dois",
+      "text": "Quarto, guarde suas moedas em autocustódia, com a sua própria chave. Quinto, desconfie de qualquer promessa de lucro garantido. Isso não existe.",
+      "steps": [
+        "Autocustódia: a chave é sua",
+        "Fuja de lucro garantido"
+      ]
+    },
+    {
+      "layout": "processo",
+      "title": "Comprar aos poucos",
+      "base": "barras",
+      "valores": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "rotulos": [
+        "Mês 1",
+        "Mês 2",
+        "Mês 3",
+        "Mês 4"
+      ],
+      "text": "Muita gente prefere comprar aos poucos, todo mês, um valor pequeno. Assim você não depende de acertar o momento certo, e as quedas pesam menos no preço médio.",
+      "etapas": [
+        {
+          "quando": "todo mês",
+          "faz": "mostrar"
+        },
+        {
+          "quando": "momento certo",
+          "faz": "titulo",
+          "texto": "Sem tentar adivinhar"
+        },
+        {
+          "quando": "preço médio",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E lembre: corretora não é cofre. Se a corretora quebrar, suas moedas podem ir junto. Na autocustódia, só você tem a chave.",
+      "title": "Corretora não é cofre",
+      "prop": "cofre",
+      "action": "trancar",
+      "label": "só *você* tem a chave"
+    },
+    {
+      "layout": "step-list",
+      "capitulo": "Resumo",
+      "title": "O que levar daqui",
+      "text": "Resumindo: a queda foi forte, mas não é a primeira. Ela veio de muita venda ao mesmo tempo, do efeito dominó e do medo. E quem tem plano sofre muito menos.",
+      "steps": [
+        "Quedas fortes já aconteceram",
+        "Venda, alavancagem e medo",
+        "Plano vence pânico"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Se esse vídeo te ajudou, se inscreva no canal e manda para aquele amigo que está desesperado com a queda. Até a próxima!",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "id": "job_1796610000000_cortes",
+  "created_at": "2026-12-07T18:53:59.270Z"
+}

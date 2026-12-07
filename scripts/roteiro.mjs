@@ -45,30 +45,75 @@ async function gemini(system, user) {
   throw last || new Error("IA indisponível");
 }
 
-/* IA PRÓPRIA (qualquer servidor compatível com a API da OpenAI: Ollama, llama.cpp, vLLM, LM Studio, OpenRouter…).
- * Segredos: LLM_BASE_URL (ex.: https://meu-servidor.sslip.io/v1), LLM_MODEL (ex.: qwen2.5:7b), LLM_API_KEY (opcional). */
-async function iaPropria(system, user) {
-  const base = String(process.env.LLM_BASE_URL || "").replace(/\/+$/, ""), model = process.env.LLM_MODEL || "qwen2.5:7b";
-  const r = await fetch(`${base}/chat/completions`, {
-    method: "POST", signal: AbortSignal.timeout(Number(process.env.LLM_TIMEOUT_S || 1200) * 1000),
-    headers: { "Content-Type": "application/json", ...(process.env.LLM_API_KEY ? { Authorization: `Bearer ${process.env.LLM_API_KEY}` } : {}) },
-    body: JSON.stringify({ model, temperature: 0.8, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
-  });
+/* ============ CONEXÕES DE IA (todas opcionais; a 1ª que responder escreve o roteiro) ============
+ * Ordem padrão: propria → ollama → claude → openai → gemini (mude com o segredo AI_ORDER, ex.: "claude,gemini").
+ *  propria: qualquer servidor compatível com a API da OpenAI (seu VPS com Ollama, LM Studio, vLLM, OpenRouter, Groq, DeepSeek…)
+ *           LLM_BASE_URL (ex.: https://seu-ip.sslip.io/v1) · LLM_MODEL · LLM_API_KEY (opcional)
+ *  ollama:  Ollama Cloud (servidores do Ollama, com limite de uso) · OLLAMA_API_KEY · OLLAMA_MODEL (padrão gpt-oss:120b)
+ *  claude:  Anthropic · ANTHROPIC_API_KEY · ANTHROPIC_MODEL (padrão claude-sonnet-5-5)
+ *  openai:  OpenAI (ChatGPT) · OPENAI_API_KEY · OPENAI_MODEL (padrão gpt-5.5)
+ *  gemini:  Google · GEMINI_API_KEY (grátis) */
+const env = (k) => String(process.env[k] || "").trim();
+async function postJSON(url, headers, body, nome) {
+  const r = await fetch(url, { method: "POST", signal: AbortSignal.timeout(Number(env("LLM_TIMEOUT_S") || 1200) * 1000), headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`IA própria: HTTP ${r.status} ${j?.error?.message || ""}`);
-  const text = j.choices?.[0]?.message?.content || "";
-  if (!text.trim()) throw new Error("IA própria: resposta vazia");
-  console.log(`[roteiro] IA própria: ${model}`);
-  return text;
+  if (!r.ok) throw new Error(`${nome}: HTTP ${r.status} ${j?.error?.message || j?.error || ""}`.trim());
+  return j;
 }
-/** Usa a IA própria (se configurada) e, se falhar, o Gemini (se houver chave). */
+const PROVEDORES = {
+  propria: {
+    ativo: () => !!env("LLM_BASE_URL"),
+    async gerar(system, user) {
+      const base = env("LLM_BASE_URL").replace(/\/+$/, ""), model = env("LLM_MODEL") || "qwen2.5:7b";
+      const j = await postJSON(`${base}/chat/completions`, env("LLM_API_KEY") ? { Authorization: `Bearer ${env("LLM_API_KEY")}` } : {},
+        { model, temperature: 0.8, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, "IA própria");
+      return [j.choices?.[0]?.message?.content, `IA própria (${model})`];
+    },
+  },
+  ollama: {
+    ativo: () => !!env("OLLAMA_API_KEY"),
+    async gerar(system, user) {
+      const model = env("OLLAMA_MODEL") || "gpt-oss:120b";
+      const j = await postJSON("https://ollama.com/api/chat", { Authorization: `Bearer ${env("OLLAMA_API_KEY")}` },
+        { model, stream: false, format: "json", options: { temperature: 0.8 }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, "Ollama Cloud");
+      return [j.message?.content, `Ollama Cloud (${model})`];
+    },
+  },
+  claude: {
+    ativo: () => !!env("ANTHROPIC_API_KEY"),
+    async gerar(system, user) {
+      const model = env("ANTHROPIC_MODEL") || "claude-sonnet-5-5";
+      const j = await postJSON("https://api.anthropic.com/v1/messages", { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01" },
+        { model, max_tokens: 16000, system, messages: [{ role: "user", content: user }] }, "Claude");
+      return [(j.content || []).map((c) => c.text || "").join(""), `Claude (${model})`];
+    },
+  },
+  openai: {
+    ativo: () => !!env("OPENAI_API_KEY"),
+    async gerar(system, user) {
+      const model = env("OPENAI_MODEL") || "gpt-5.5";
+      const j = await postJSON("https://api.openai.com/v1/chat/completions", { Authorization: `Bearer ${env("OPENAI_API_KEY")}` },
+        { model, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, "OpenAI");
+      return [j.choices?.[0]?.message?.content, `OpenAI (${model})`];
+    },
+  },
+  gemini: { ativo: () => !!env("GEMINI_API_KEY"), async gerar(system, user) { return [await gemini(system, user), "Gemini"]; } },
+};
+export const iasAtivas = () => (env("AI_ORDER") || "propria,ollama,claude,openai,gemini").split(",").map((x) => x.trim().toLowerCase()).filter((x) => PROVEDORES[x] && PROVEDORES[x].ativo());
+/** Tenta cada IA conectada, na ordem; se uma falhar (limite, fora do ar), passa para a próxima. */
 async function ia(system, user) {
-  if (process.env.LLM_BASE_URL) {
-    try { return await iaPropria(system, user); }
-    catch (e) { console.log(`[roteiro] ${e.message}`); if (!process.env.GEMINI_API_KEY) throw e; console.log("[roteiro] usando o Gemini como reserva"); }
+  const fila = iasAtivas();
+  if (!fila.length) throw new Error("Nenhuma IA conectada. Cadastre no GitHub (Settings → Secrets → Actions) pelo menos uma: GEMINI_API_KEY (grátis), OLLAMA_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY ou LLM_BASE_URL + LLM_MODEL (seu servidor). Passo a passo: docs/IA-PROPRIA.md");
+  let last;
+  for (const nome of fila) {
+    try {
+      const [text, rotulo] = await PROVEDORES[nome].gerar(system, user);
+      if (!String(text || "").trim()) throw new Error(`${nome}: resposta vazia`);
+      console.log(`[roteiro] escrito por ${rotulo}`);
+      return text;
+    } catch (e) { last = e; console.log(`[roteiro] ${e.message} — tentando a próxima IA`); }
   }
-  if (!process.env.GEMINI_API_KEY) throw new Error("Nenhuma IA configurada. Use o segredo GEMINI_API_KEY (grátis) ou conecte a sua IA própria com LLM_BASE_URL e LLM_MODEL (veja docs/IA-PROPRIA.md).");
-  return gemini(system, user);
+  throw last;
 }
 
 function parseJSON(text) {
@@ -117,7 +162,17 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     };
     mkdirSync(join(ROOT, "jobs"), { recursive: true });
     writeFileSync(join(ROOT, "jobs", `${jobId}.json`), JSON.stringify(final, null, 2));
-    const res = { id, ok: true, job_id: jobId, titulo: final.title, formato: final.format, cenas: final.scenes.length, palavras: words(job), capitulos, youtube: final.youtube || null, gerado_em: new Date().toISOString() };
+    // vídeo longo com "5 Shorts" ligado: recorta os capítulos em Shorts (sem gastar IA) e manda tudo junto
+    let cortes = [];
+    if (req.cortes && final.format === "16:9") {
+      try {
+        await import(join(ROOT, "pwa", "cortes.js"));
+        cortes = globalThis.RS_CORTES.derivar(final, 5);
+        for (const c of cortes) writeFileSync(join(ROOT, "jobs", `${c.id}.json`), JSON.stringify({ ...c, created_at: final.created_at }, null, 2));
+        console.log(`[roteiro] ✂️ ${cortes.length} Shorts recortados do vídeo longo`);
+      } catch (e) { console.log(`[roteiro] cortes: ${e.message}`); }
+    }
+    const res = { id, ok: true, job_id: jobId, cortes: cortes.map((c) => c.id), titulo: final.title, formato: final.format, cenas: final.scenes.length, palavras: words(job), capitulos, youtube: final.youtube || null, gerado_em: new Date().toISOString() };
     writeFileSync(resFile, JSON.stringify(res, null, 2));
     console.log(`[roteiro] ✓ ${jobId}: "${final.title}" · ${res.cenas} cenas · ${res.palavras} palavras · ${capitulos.length} capítulos`);
   } catch (e) {

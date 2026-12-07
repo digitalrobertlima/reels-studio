@@ -1,0 +1,100 @@
+{
+  "id": "job_1796610000000_cortes_c2",
+  "title": "O que provocou a venda (parte 1) · corte 2/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 339,
+  "relacionado": "job_1796610000000_cortes",
+  "checar": [],
+  "youtube": {
+    "titulo": "O que provocou a venda (parte 1) #Bitcoin #Criptomoedas #Shorts",
+    "descricao": "O que provocou a venda (parte 1)\n\nVídeo completo: Por que o Bitcoin despencou (e o que fazer agora) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #Shorts #EducaçãoFinanceira #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Por que o Bitcoin despencou? Parte 2: o que provocou a venda.",
+      "title": "O que provocou a *venda*",
+      "badge": "Parte 2 de 5"
+    },
+    {
+      "layout": "processo",
+      "title": "Oferta e procura",
+      "base": "pote",
+      "text": "O preço é como um pote. Quando entra mais dinheiro comprando, o pote enche e o preço sobe. Quando muita gente vende ao mesmo tempo, o pote esvazia e o preço cai.",
+      "etapas": [
+        {
+          "quando": "comprando",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "sobe",
+          "faz": "rotulo",
+          "texto": "Compra > venda"
+        },
+        {
+          "quando": "vende",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Nas últimas semanas, grandes fundos que compram Bitcoin pela bolsa passaram a vender bilhões de dólares. Isso pesa muito no preço.",
+      "title": "Os grandes fundos venderam",
+      "prop": "banco",
+      "action": "tremer",
+      "label": "fundos tirando *bilhões*"
+    },
+    {
+      "layout": "processo",
+      "title": "Efeito dominó",
+      "base": "corrente",
+      "text": "E tem um efeito dominó. Quando o preço cai, quem comprou com dinheiro emprestado é obrigado a vender. Essa venda forçada derruba o preço de novo, e a corrente continua.",
+      "etapas": [
+        {
+          "quando": "cai",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "emprestado",
+          "faz": "rotulo",
+          "texto": "Alavancagem"
+        },
+        {
+          "quando": "vender",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "derruba",
+          "faz": "destacar",
+          "alvo": 2
+        },
+        {
+          "quando": "continua",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ]
+}

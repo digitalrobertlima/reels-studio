@@ -1,0 +1,89 @@
+{
+  "id": "job_1796610000000_cortes_c4",
+  "title": "O papel do medo · corte 4/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 601,
+  "relacionado": "job_1796610000000_cortes",
+  "checar": [],
+  "youtube": {
+    "titulo": "O papel do medo #Bitcoin #Criptomoedas #Shorts",
+    "descricao": "O papel do medo\n\nVídeo completo: Por que o Bitcoin despencou (e o que fazer agora) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #Shorts #EducaçãoFinanceira #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Por que o Bitcoin despencou? Parte 4: o papel do medo.",
+      "title": "O papel do *medo*",
+      "badge": "Parte 4 de 5"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Agora repara nisso: o índice de medo e ganância do mercado chegou na faixa de medo extremo. Ele vai de zero a cem, e abaixo de vinte e cinco já é pânico.",
+      "value": 8,
+      "suffix": "/100",
+      "label": "índice de *medo extremo*"
+    },
+    {
+      "layout": "processo",
+      "title": "O ciclo do pânico",
+      "base": "linha",
+      "tendencia": "cair",
+      "valores": [
+        70,
+        62,
+        48,
+        30
+      ],
+      "rotulos": [
+        "Euforia",
+        "Dúvida",
+        "Medo",
+        "Pânico"
+      ],
+      "text": "O ciclo é quase sempre igual. Começa na euforia, vem a dúvida, depois o medo e por último o pânico. É no pânico que muita gente vende no pior momento.",
+      "etapas": [
+        {
+          "quando": "euforia",
+          "faz": "mostrar"
+        },
+        {
+          "quando": "pânico",
+          "faz": "destacar",
+          "alvo": 3
+        },
+        {
+          "quando": "pior momento",
+          "faz": "rotulo",
+          "texto": "Venda no fundo"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "A diferença entre perder dinheiro e atravessar a tempestade quase sempre está na emoção. Quem age pela emoção compra caro e vende barato.",
+      "mode": "vs",
+      "left": {
+        "label": "Emoção",
+        "title": "Compra caro, vende barato"
+      },
+      "right": {
+        "label": "Método",
+        "title": "Segue o plano"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ]
+}

@@ -1,4 +1,29 @@
-# Conectar a sua própria IA ao Reels Studio
+# Conexões de IA do Reels Studio
+
+O roteiro automático (botão **✨ Vídeo completo com IA**) funciona com **qualquer uma destas IAs**. Conecte uma ou várias:
+se a primeira falhar (limite de uso, fora do ar), o app tenta a próxima sozinho.
+
+| IA | Segredos no GitHub | Observação |
+|---|---|---|
+| **Seu servidor** (VPS com Ollama, LM Studio, vLLM…) ou serviços compatíveis (OpenRouter, Groq, DeepSeek…) | `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | passo a passo do Oracle abaixo |
+| **Ollama Cloud** (servidores do Ollama, com limite de uso) | `OLLAMA_API_KEY` e, se quiser, `OLLAMA_MODEL` (padrão `gpt-oss:120b`) | chave em ollama.com → Settings → Keys |
+| **Claude** (Anthropic) | `ANTHROPIC_API_KEY` e, se quiser, `ANTHROPIC_MODEL` (padrão `claude-sonnet-5-5`) | chave em console.anthropic.com |
+| **ChatGPT** (OpenAI) | `OPENAI_API_KEY` e, se quiser, `OPENAI_MODEL` (padrão `gpt-5.5`) | chave em platform.openai.com |
+| **Gemini** (Google, grátis) | `GEMINI_API_KEY` | chave em aistudio.google.com/apikey |
+
+**Ordem de uso** (padrão): seu servidor → Ollama Cloud → Claude → ChatGPT → Gemini. Para mudar, crie o segredo `AI_ORDER`, por exemplo `claude,ollama,gemini`.
+
+**Como cadastrar um segredo (passo a passo):**
+1. Abra github.com/digitalrobertlima/reels-studio.
+2. Toque em **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+3. Em *Name* escreva o nome exato (ex.: `OLLAMA_API_KEY`); em *Secret* cole a chave; toque em **Add secret**.
+4. No app: ⚙ → **Recursos avançados** ligado → aba **Pesquisa** → **✨ Vídeo completo com IA**.
+
+As chaves ficam só no GitHub (nunca no celular nem no código).
+
+---
+
+# Seu próprio servidor (VPS)
 
 O app fala com **qualquer IA compatível com a API da OpenAI** (Ollama, llama.cpp, vLLM, LM Studio, OpenRouter, Groq…).
 Funciona com o seu servidor (ex.: Oracle Cloud Always Free) ou com qualquer serviço.

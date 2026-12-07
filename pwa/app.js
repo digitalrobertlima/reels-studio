@@ -381,7 +381,9 @@
     $("#f-music").onchange = (e) => { job.music = e.target.value; persist(); };
     $("#f-sfx").value = job.sfx || "epic";
     $("#f-sfx").onchange = (e) => { job.sfx = e.target.value; persist(); };
-    const fmt = () => $$("#f-format button").forEach((b) => b.classList.toggle("on", (job.format || "9:16") === b.dataset.f));
+    const fmt = () => { $$("#f-format button").forEach((b) => b.classList.toggle("on", (job.format || "9:16") === b.dataset.f)); $("#f-cortes-wrap").hidden = (job.format || "9:16") !== "16:9"; };
+    $("#f-cortes").checked = !!load("rs.cortes", false);
+    $("#f-cortes").onchange = (e) => { save("rs.cortes", e.target.checked); toast(e.target.checked ? "✂️ Ao gerar este vídeo longo, saem também 5 Shorts (6 vídeos de uma vez)." : "Só o vídeo longo."); };
     fmt();
     $("#f-format").onclick = (e) => {
       const b = e.target.closest("button[data-f]"); if (!b || b.dataset.f === (job.format || "9:16")) return;
@@ -552,7 +554,7 @@
     const say = (m, c = "") => { st.textContent = m; st.className = "status " + c; };
     try {
       const id = `i${Date.now()}`;
-      const req = { id, tema, formato: iaFormat, instrucoes: $("#ia-extra").value.trim(), handle: job.handle || "", tema_visual: job.theme, voz: job.voice, qualidade: job.quality };
+      const req = { id, tema, formato: iaFormat, cortes: iaFormat === "16:9" && !!load("rs.cortes", false), instrucoes: $("#ia-extra").value.trim(), handle: job.handle || "", tema_visual: job.theme, voz: job.voice, qualidade: job.quality };
       say("Enviando o pedido…");
       await gh(`${repoPath()}/contents/ideias/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: `ideia: ${tema.slice(0, 50)}`, content: b64utf8(JSON.stringify(req)) }) });
       const t0 = Date.now();
@@ -583,19 +585,31 @@
   }
 
   /* ---------------- fila de produção ---------------- */
+  /* vídeo longo com "5 Shorts" ligado → [longo, corte1..corte5] (os cortes apontam para o id do longo) */
+  const comCortes = () => (job.format === "16:9" || false) && $("#f-cortes") && $("#f-cortes").checked;
+  function expandir(long) {
+    if (long.format !== "16:9" || !long.cortes || !window.RS_CORTES) return [long];
+    const { cortes, ...l } = long;
+    try { return [l, ...window.RS_CORTES.derivar(l, 5).map((c) => ({ ...c, created_at: l.created_at }))]; }
+    catch (e) { toast("Não deu para recortar os Shorts: " + e.message, true); return [l]; }
+  }
+  const pesoFila = (q) => q.reduce((n, j) => n + (j.format === "16:9" && j.cortes ? 6 : 1), 0);
+
   const QMAX = 20; // o workflow renderiza até 20 em paralelo
   function renderQueue() {
     const n = queue.length;
     $("#queue-strip").hidden = !n; document.body.classList.toggle("has-queue", !!n);
-    $("#q-count").textContent = `${n} vídeo${n === 1 ? "" : "s"}`;
-    $("#btn-queue-send").textContent = `Gerar todos (${n})`;
-    $("#q-send").textContent = `Gerar todos (${n})`;
-    $("#q-list").innerHTML = n ? queue.map((q, i) => `<div class="q-item"><div><b>${i + 1}. ${esc(q.title || "Sem título")}</b><span class="muted">${q.scenes.length} cenas · ${esc(q.theme)} · ${q.quality === "max" ? "💎 máxima" : q.quality === "fast" ? "⚡ rápida" : "padrão"}</span></div><button type="button" class="btn ghost sm" data-qdel="${i}" aria-label="Remover">✕</button></div>`).join("") : `<div class="empty">A fila está vazia. Monte um vídeo e toque em "+ Fila".</div>`;
+    const tot = pesoFila(queue);
+    $("#q-count").textContent = `${tot} vídeo${tot === 1 ? "" : "s"}`;
+    $("#btn-queue-send").textContent = `Gerar todos (${tot})`;
+    $("#q-send").textContent = `Gerar todos (${tot})`;
+    $("#q-list").innerHTML = n ? queue.map((q, i) => `<div class="q-item"><div><b>${i + 1}. ${esc(q.title || "Sem título")}${q.cortes ? " + ✂️ 5 Shorts" : ""}</b><span class="muted">${q.scenes.length} cenas · ${esc(q.theme)} · ${q.quality === "max" ? "💎 máxima" : q.quality === "fast" ? "⚡ rápida" : "padrão"}</span></div><button type="button" class="btn ghost sm" data-qdel="${i}" aria-label="Remover">✕</button></div>`).join("") : `<div class="empty">A fila está vazia. Monte um vídeo e toque em "+ Fila".</div>`;
   }
   function addToQueue() {
     const j = cleanJob();
     if (!j.scenes.length) return toast("Adicione ao menos uma cena com narração.", true);
-    if (queue.length >= QMAX) return toast(`A fila já tem ${QMAX} vídeos (o máximo por envio). Toque em "Gerar todos".`, true);
+    if (comCortes()) j.cortes = true;
+    if (pesoFila([...queue, j]) > QMAX) return toast(`A fila passaria de ${QMAX} vídeos (o máximo por envio). Toque em "Gerar todos" antes.`, true);
     queue.push(j); save(LS.queue, queue);
     // limpa o editor para o próximo roteiro, mantendo estilo, voz e qualidade
     job.scenes = []; job.title = ""; job.youtube = null;
@@ -629,7 +643,7 @@
     const btns = [$("#btn-queue-send"), $("#q-send")]; btns.forEach((b) => (b.disabled = true, b.textContent = "Enviando…"));
     try {
       const t0 = Date.now(), at = new Date().toISOString();
-      const items = queue.map((j, i) => ({ ...j, id: `job_${t0}_${String(i + 1).padStart(2, "0")}`, created_at: at }));
+      const items = queue.flatMap((j, i) => expandir({ ...j, id: `job_${t0}_${String(i + 1).padStart(2, "0")}`, created_at: at }));
       await commitJobs(items.map((j) => ({ path: `jobs/${j.id}.json`, content: JSON.stringify(j, null, 2) })), `render: fila com ${items.length} vídeo(s)`);
       for (const j of items) submitted.unshift({ id: j.id, at, title: j.title });
       submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
@@ -662,12 +676,15 @@
     try {
       const id = `job_${Date.now()}`;
       j.id = id; j.created_at = new Date().toISOString();
-      await gh(`${repoPath()}/contents/jobs/${id}.json`, {
+      if (comCortes()) j.cortes = true;
+      const todos = expandir(j);
+      if (todos.length > 1) await commitJobs(todos.map((x) => ({ path: `jobs/${x.id}.json`, content: JSON.stringify(x, null, 2) })), `render: vídeo longo + ${todos.length - 1} Shorts`);
+      else await gh(`${repoPath()}/contents/jobs/${id}.json`, {
         method: "PUT",
         body: JSON.stringify({ message: `render: ${id}`, content: b64utf8(JSON.stringify(j, null, 2)) }),
       });
-      submitted.unshift({ id, at: j.created_at, title: j.title }); submitted = submitted.slice(0, 30); save(LS.submitted, submitted);
-      toast("Enviado! A renderização começa em alguns segundos.");
+      for (const x of todos) submitted.unshift({ id: x.id, at: j.created_at, title: x.title }); submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
+      toast(todos.length > 1 ? `Enviados ${todos.length} vídeos: o longo e ${todos.length - 1} Shorts. Renderizando em paralelo.` : "Enviado! A renderização começa em alguns segundos.");
       switchView("view-runs"); startPolling(true);
     } catch (e) { toast("Falha ao enviar: " + e.message, true); }
     finally { btn.disabled = false; btn.textContent = "Renderizar"; }
@@ -778,7 +795,7 @@
       const r = await fetch(base + "index.json?ts=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status === 404 ? "Ainda não há vídeos publicados." : "HTTP " + r.status);
       const idx = await r.json();
-      galleryItems = (idx.items || []).map((it) => ({ ...it, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null }));
+      galleryItems = (idx.items || []).map((it) => ({ ...it, full: it.url || null, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null }));
       const dur = (x) => (x >= 90 ? `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, "0")}` : `${Math.round(x)}s`);
       box.innerHTML = galleryItems.map((it, i) => it.status === "done"
         ? `<button class="thumb${it.format === "16:9" ? " wide" : ""}" data-i="${i}"><img loading="lazy" src="${esc(it.thumbUrl)}" alt=""><span class="dur">${it.format === "16:9" ? "16:9 · " : ""}${dur(it.duration_s)}</span><span class="cap">${esc(it.title)}</span></button>`
@@ -793,6 +810,7 @@
   function openPlayer(it) {
     current = it;
     $("#pl-video").src = it.url;
+    $("#pl-video").onerror = () => { if (it.format === "16:9") toast("Este vídeo longo é antigo e não tem a versão para assistir aqui. Toque em Baixar para ver no celular.", true); };
     $("#pl-title").textContent = it.title;
     $("#pl-video").classList.toggle("wide", it.format === "16:9");
     $("#pl-thumb").hidden = !it.thumbYtUrl;
@@ -811,7 +829,7 @@
     const it = current; if (!it) return;
     const btn = $("#pl-share"); btn.disabled = true; btn.textContent = "Preparando…";
     try {
-      if (it.format === "16:9") { if (navigator.share) await navigator.share({ url: it.url, title: it.title }); else { await navigator.clipboard.writeText(it.url); toast("Link copiado."); } return; }
+      if (it.format === "16:9") { const u = it.full || it.url; if (navigator.share) await navigator.share({ url: u, title: it.title }); else { await navigator.clipboard.writeText(u); toast("Link copiado."); } return; }
       const f = await fileOf(it);
       if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: it.title });
       else if (navigator.share) await navigator.share({ url: it.url, title: it.title });
@@ -821,7 +839,7 @@
   }
   async function download() {
     const it = current; if (!it) return;
-    if (it.format === "16:9") { window.open(it.url, "_blank"); return toast("Baixando o vídeo longo (o navegador salva em Downloads)."); }
+    if (it.format === "16:9") { window.open(it.full || it.url, "_blank"); return toast("Baixando o vídeo longo em qualidade máxima (o navegador salva em Downloads)."); }
     try {
       const f = await fileOf(it);
       const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;

@@ -210,3 +210,4 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .lib-it:active { border-color: var(--accent); }
 #dlg-lib { --p-red: #FF5A5F; --p-yellow: #FFD23F; --p-orange: #FF9F1C; --p-gold: #F7B32B; --p-green: #2BC48A; --p-teal: #2EC4B6; --p-blue: #3A86FF; --p-purple: #8338EC; --p-pink: #FF8FB8; --p-ink: #1E1B2E; --p-paper: #FFF8EC; }
 #dlg-lib .k-red { fill: var(--p-red); } #dlg-lib .k-yellow { fill: var(--p-yellow); } #dlg-lib .k-orange { fill: var(--p-orange); } #dlg-lib .k-gold { fill: var(--p-gold); } #dlg-lib .k-green { fill: var(--p-green); } #dlg-lib .k-teal { fill: var(--p-teal); } #dlg-lib .k-blue { fill: var(--p-blue); } #dlg-lib .k-purple { fill: var(--p-purple); } #dlg-lib .k-pink { fill: var(--p-pink); } #dlg-lib .k-ink { fill: var(--p-ink); } #dlg-lib .k-paper { fill: var(--p-paper); } #dlg-lib .s-ink { stroke: var(--p-ink); }
+#f-cortes-wrap[hidden] { display: none !important; }

@@ -3,9 +3,9 @@
  * - renders/index.json: sempre da rede (galeria fresca), cache só como reserva offline
  * - vídeos .mp4 e API do GitHub: nunca passam pelo cache (range requests / dados ao vivo)
  */
-const VERSION = "rs-v30";
+const VERSION = "rs-v31";
 const SHELL = [
-  "./", "index.html", "styles.css", "app.js", "publicacao.js", "preview-engine.js", "manifest.json",
+  "./", "index.html", "styles.css", "app.js", "publicacao.js", "cortes.js", "preview-engine.js", "manifest.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "templates/master.html", "templates/themes.css", "templates/motion.js", "templates/diagram.js", "fonts/fonts.css",
 ];

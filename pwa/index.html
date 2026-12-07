@@ -44,6 +44,7 @@
             <button type="button" data-f="9:16">📱 Short <small>9:16 · até 60 s</small></button>
             <button type="button" data-f="16:9">🖥️ Vídeo longo <small>16:9 · 3 a 5 min · Guru 3D</small></button>
           </div>
+          <label class="toggle" id="f-cortes-wrap" hidden><input type="checkbox" id="f-cortes"><span>✂️ Gerar também <b>5 Shorts</b> deste vídeo (um por capítulo, na mesma fila, já ligados ao vídeo longo)</span></label>
         </div>
         <label class="field"><span>Título (aparece na galeria)</span><input id="f-title" maxlength="120" placeholder="Ex.: Por que o pastel estoura"></label>
         <div class="field"><span>Tema</span><div class="themes" id="themes"></div></div>
@@ -133,11 +134,11 @@
       </div>
       <div class="card" id="card-ia">
         <div class="card-h"><h2>✨ Vídeo completo com IA</h2><span class="hint">tema → roteiro → vídeo</span></div>
-        <p class="muted" id="ia-off">Escreve o roteiro sozinho a partir do tema acima (com a pesquisa e as regras do canal) e já manda renderizar. É um <b>recurso avançado</b>: ligue ⚙ → Recursos avançados e conecte uma IA no GitHub (Settings → Secrets → Actions): a chave grátis do Gemini (<code>GEMINI_API_KEY</code>) <b>ou a sua própria IA</b> num servidor (<code>LLM_BASE_URL</code>, <code>LLM_MODEL</code> e <code>LLM_API_KEY</code>; passo a passo em docs/IA-PROPRIA.md). Com as duas, a sua IA é usada primeiro e o Gemini fica de reserva.</p>
+        <p class="muted" id="ia-off">Escreve o roteiro sozinho a partir do tema acima (com a pesquisa e as regras do canal) e já manda renderizar. É um <b>recurso avançado</b>: ligue ⚙ → Recursos avançados e conecte pelo menos uma IA no GitHub (Settings → Secrets → Actions): <b>Gemini</b> (grátis, <code>GEMINI_API_KEY</code>), <b>Ollama Cloud</b> (<code>OLLAMA_API_KEY</code>), <b>Claude</b> (<code>ANTHROPIC_API_KEY</code>), <b>ChatGPT</b> (<code>OPENAI_API_KEY</code>) ou <b>o seu servidor</b> (<code>LLM_BASE_URL</code> + <code>LLM_MODEL</code>). Se uma falhar, a próxima assume. Passo a passo: docs/IA-PROPRIA.md.</p>
         <div id="ia-on" hidden>
           <div class="seg" id="ia-format">
             <button type="button" data-f="9:16" class="on">📱 Short <small>30 a 60 s</small></button>
-            <button type="button" data-f="16:9">🖥️ Vídeo longo <small>3 a 5 min · capítulos</small></button>
+            <button type="button" data-f="16:9">🖥️ Vídeo longo <small>3 a 5 min · capítulos · ✂️ + 5 Shorts se ligado no Roteiro</small></button>
           </div>
           <label class="field"><span>Instruções extras (opcional)</span><textarea id="ia-extra" rows="2" maxlength="600" placeholder="Ex.: explique para iniciantes, use exemplo do dia a dia, termine com pergunta"></textarea></label>
           <div class="row end"><button class="btn primary" id="ia-go">Criar e renderizar</button></div>
@@ -272,6 +273,7 @@
   <script src="templates/biblioteca.js"></script>
   <script src="preview-engine.js"></script>
   <script src="publicacao.js"></script>
+  <script src="cortes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -82,6 +82,7 @@ export function sanitizeJob(raw, fallbackId) {
     avancado: raw.avancado === true,
     format: wide ? "16:9" : "9:16",
     thumb_text: clip(raw.thumb_text || raw.miniatura, 60) || undefined,
+    relacionado: /^job_[\w-]{1,60}$/.test(raw.relacionado || "") ? raw.relacionado : undefined,
     youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,
     voice_style: clip(raw.voice_style, 300),
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
@@ -247,7 +248,7 @@ async function renderToArtifact(p, outDir, a) {
       id: job.id, status: "done", title: job.title, theme: job.theme,
       duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
       size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb),
-      youtube: job.youtube, created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
+      youtube: job.youtube, relacionado: job.relacionado, created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
     };
     await telegram(job, r.video);
   } catch (e) {
@@ -371,6 +372,11 @@ async function assembleMode(a) {
     const meta = join(segs, "meta.json");
     const r = await finalize({ job: join(prep, "job.json"), timeline: join(prep, "timeline.json"), audio: join(prep, "narration.wav"), segments: files.map((f) => join(segs, f)), out: video, meta, music: job.music, sfx: job.sfx, work: join(segs, "_audio") });
     const tl = JSON.parse(readFileSync(join(prep, "timeline.json"), "utf8"));
+    // versão LEVE para assistir no app (960x540, servida pelo próprio site): o arquivo das Releases do GitHub vem como
+    // "download" e o player do celular não toca. O arquivo completo (1080p) continua nas Releases para baixar e postar.
+    const web = join(outDir, `${id}_web.mp4`);
+    try { sh("ffmpeg", ["-y", "-v", "error", "-i", video, "-vf", "scale=960:-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", web], "versão leve"); }
+    catch (e) { log(`versão leve: ${e.message}`); }
     // miniaturas: a do YouTube (1280x720) e a da galeria (pequena)
     const thumb = join(outDir, `${id}.jpg`), thumbYt = join(outDir, `${id}_yt.jpg`);
     if (existsSync(join(segs, "thumb_yt.jpg"))) {
@@ -392,7 +398,7 @@ async function assembleMode(a) {
     entry = {
       id, status: "done", title: job.title, theme: job.theme, format: "16:9",
       duration_s: Math.round(r.seconds * 10) / 10, engine: tl.engine, music: r.music,
-      size_bytes: statSync(video).size, video_file: basename(video), thumb: basename(thumb), thumb_yt: existsSync(thumbYt) ? basename(thumbYt) : undefined,
+      size_bytes: statSync(video).size, video_file: basename(video), video: existsSync(web) ? basename(web) : undefined, thumb: basename(thumb), thumb_yt: existsSync(thumbYt) ? basename(thumbYt) : undefined,
       url: repo ? `https://github.com/${repo}/releases/download/${RELEASE_TAG}/${basename(video)}` : undefined,
       youtube: yt, chapters: caps || undefined,
       created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),

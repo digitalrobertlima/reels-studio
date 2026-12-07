@@ -1,0 +1,86 @@
+{
+  "id": "job_1796610000000_cortes_c1",
+  "title": "O tamanho da queda · corte 1/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 208,
+  "relacionado": "job_1796610000000_cortes",
+  "checar": [],
+  "youtube": {
+    "titulo": "O tamanho da queda #Bitcoin #Criptomoedas #Shorts",
+    "descricao": "O tamanho da queda\n\nVídeo completo: Por que o Bitcoin despencou (e o que fazer agora) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #Shorts #EducaçãoFinanceira #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Por que o Bitcoin despencou? Parte 1: o tamanho da queda.",
+      "title": "O tamanho da *queda*",
+      "badge": "Parte 1 de 5"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Vamos começar pelo número. Hoje o Bitcoin vale cerca de {{bitcoin:preco_usd|43.000}} dólares.",
+      "value": "{{bitcoin:preco_usd|43000}}",
+      "prefix": "US$",
+      "label": "preço *agora* do Bitcoin"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Nos últimos trinta dias, a variação foi de {{bitcoin:var30d|-43}} por cento. É uma das quedas mais fortes dos últimos anos.",
+      "value": "{{bitcoin:var30d_abs|43}}",
+      "suffix": "%",
+      "label": "de queda em *30 dias*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Para ter noção: a máxima histórica foi de {{bitcoin:maxima_usd|126.000}} dólares. Hoje ele está muito longe desse topo.",
+      "mode": "vs",
+      "left": {
+        "label": "Topo histórico",
+        "title": "US$ {{bitcoin:maxima_usd|126.000}}"
+      },
+      "right": {
+        "label": "Hoje",
+        "title": "US$ {{bitcoin:preco_usd|43.000}}"
+      }
+    },
+    {
+      "layout": "citacao",
+      "text": "Parece o fim do mundo, mas calma. O Bitcoin já caiu mais de cinquenta por cento várias vezes na história. Volatilidade faz parte do jogo.",
+      "title": "Volatilidade *faz parte* do jogo",
+      "label": "Guru Investidor"
+    },
+    {
+      "layout": "timeline",
+      "text": "Em dois mil e dezoito, em dois mil e vinte e dois e agora de novo: grandes quedas aparecem de tempos em tempos, e quem entende isso sofre bem menos.",
+      "title": "Quedas que já aconteceram",
+      "items": [
+        {
+          "t": "2018",
+          "label": "Queda de mais de 80%"
+        },
+        {
+          "t": "2022",
+          "label": "Queda de mais de 70%"
+        },
+        {
+          "t": "Agora",
+          "label": "Nova correção forte"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ]
+}

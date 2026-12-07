@@ -1,0 +1,58 @@
+{
+  "id": "job_1796610000000_cortes_c3",
+  "title": "O que provocou a venda (parte 2) · corte 3/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 470,
+  "relacionado": "job_1796610000000_cortes",
+  "checar": [],
+  "youtube": {
+    "titulo": "O que provocou a venda (parte 2) #Bitcoin #Criptomoedas #Shorts",
+    "descricao": "Também surgiram notícias de carteiras antigas movimentando moedas paradas há anos.\n\nVídeo completo: Por que o Bitcoin despencou (e o que fazer agora) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #Shorts #EducaçãoFinanceira #Investimentos"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Também surgiram notícias de carteiras antigas movimentando moedas paradas há anos.",
+      "title": "O que provocou a *venda*",
+      "badge": "Parte 3 de 5"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Quando isso acontece, o mercado fica com medo de uma venda gigante.",
+      "title": "Carteiras antigas acordaram",
+      "prop": "carteira",
+      "action": "abrir",
+      "label": "moedas paradas há *anos*"
+    },
+    {
+      "layout": "quiz",
+      "text": "Pergunta rápida: quando todo mundo está vendendo em pânico, quem costuma ganhar no longo prazo? Pensa um pouquinho.",
+      "title": "Quem ganha no pânico?",
+      "options": [
+        "Quem vende no desespero",
+        "Quem tem plano e paciência",
+        "Quem aposta tudo de uma vez"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "hook-title",
+      "text": "Normalmente, quem tem um plano e paciência. Não é sorte: é método. E é isso que a gente vai ver no final do vídeo.",
+      "title": "Plano e *paciência*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ]
+}
