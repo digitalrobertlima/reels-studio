@@ -1,0 +1,339 @@
+{
+  "title": "Trabalhou e não recebeu? O cofre que trava o pagamento",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Já pensou trabalhar num domingo, dar banho em duas cachorras e na segunda de manhã ainda não ter recebido? O problema nem sempre é calote, é depender do pago depois.",
+      "layout": "hook-title",
+      "title": "Trabalhou e *não* recebeu?",
+      "badge": "Caso real"
+    },
+    {
+      "text": "Quando você trabalha por conta própria, qualquer atraso bagunça as contas da semana. A tecnologia já resolve isso, mas tem um motivo para ninguém usar ainda.",
+      "layout": "ilustracao",
+      "title": "O peso do *pago* depois",
+      "prop": "carteira",
+      "action": "esvaziar",
+      "quando": "atraso"
+    },
+    {
+      "text": "Neste vídeo você vai ver como travar o dinheiro antes do serviço, como liberar na entrega e por que quase ninguém usa isso hoje.",
+      "layout": "step-list",
+      "title": "Hoje você vai entender",
+      "steps": [
+        "Trava antes do serviço",
+        "Libera na entrega",
+        "Por que ninguém usa"
+      ]
+    },
+    {
+      "text": "Imagina a cena: domingo à noite, uma tosadora termina o banho de duas cachorras. A cliente atrasa e pede para entregar em casa às 23 horas.",
+      "layout": "ilustracao",
+      "title": "Domingo às *23 horas*",
+      "prop": "relogio",
+      "action": "passar",
+      "quando": "23 horas",
+      "capitulo": "O problema do pago depois"
+    },
+    {
+      "text": "A profissional leva os animais até a porta, manda a chave Pix e vai dormir sem receber. Na segunda, o pagamento depende só da memória de quem deve.",
+      "layout": "svg-diagram",
+      "title": "Onde o combinado trava",
+      "nodes": [
+        "Serviço feito",
+        "Chave enviada",
+        "Espera sem garantia"
+      ]
+    },
+    {
+      "text": "O Pix é rápido para mandar dinheiro, mas não garante que o valor estava separado antes. Ele resolve o envio, mas não a confiança.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Pix comum",
+        "title": "Depende de lembrar e pagar"
+      },
+      "right": {
+        "label": "Cofre digital",
+        "title": "Dinheiro separado antes"
+      }
+    },
+    {
+      "text": "Aqui o problema não é má fé, é falta de trava. Como separar esse dinheiro antes sem precisar de um banco no meio?",
+      "layout": "ilustracao",
+      "title": "Falta uma *trava* antes",
+      "prop": "cadeado-aberto",
+      "action": "tremer",
+      "quando": "trava"
+    },
+    {
+      "text": "É aí que entra o BRLS, o Real Soberano. Um real digital onde cada moeda vale 1 real, feito para pagar serviços sem depender de promessa.",
+      "layout": "ilustracao",
+      "title": "1 moeda vale *1 real*",
+      "prop": "moeda",
+      "action": "brilhar",
+      "quando": "1 real",
+      "capitulo": "O cofre que trava o valor"
+    },
+    {
+      "text": "Antes do banho começar, a cliente guarda o dinheiro num cofre digital com regras públicas. Depois que o dinheiro entra, nem a cliente, nem a tosadora e nem o criador conseguem mexer nele fora do combinado.",
+      "layout": "processo",
+      "title": "Cofre de garantia",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "Antes",
+          "faz": "rotulo",
+          "texto": "Dinheiro separado",
+          "ate": "entra"
+        },
+        {
+          "quando": "cofre digital",
+          "faz": "acao",
+          "nome": "trancar"
+        },
+        {
+          "quando": "regras públicas",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "combinado",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Para cada Real Soberano criado, existe 1 real digital autorizado guardado na reserva. O programa também não tem botão para bloquear saldo nem travar conta de ninguém.",
+      "layout": "processo",
+      "title": "Reserva e regras fixas",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "reserva",
+          "faz": "encher",
+          "valor": 100
+        },
+        {
+          "quando": "guardado",
+          "faz": "rotulo",
+          "texto": "1 real guardado",
+          "ate": "bloquear"
+        },
+        {
+          "quando": "bloquear",
+          "faz": "riscar"
+        },
+        {
+          "quando": "ninguém",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "E quanto custa essa trava? A taxa é de 0,1% por pagamento. Num banho de R$ 60, são apenas 6 centavos.",
+      "layout": "big-stat",
+      "value": 0.1,
+      "suffix": "%",
+      "label": "taxa por *pagamento* garantido"
+    },
+    {
+      "text": "Isso resolve o básico, mas e se a cliente sair para uma festa e deixar outra pessoa em casa para receber as cachorras?",
+      "layout": "ilustracao",
+      "title": "E se outra *pessoa* receber?",
+      "prop": "casa",
+      "action": "pulsar",
+      "quando": "pessoa"
+    },
+    {
+      "text": "Para esse caso existe o modo sem senha, sem entrega. Quando a cliente guarda o dinheiro no aplicativo, o sistema gera um código de câmera e uma senha de 5 palavras.",
+      "layout": "processo",
+      "title": "Chave de entrega",
+      "base": "internet",
+      "etapas": [
+        {
+          "quando": "guarda",
+          "faz": "enviar"
+        },
+        {
+          "quando": "aplicativo",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "5 palavras",
+          "faz": "rotulo",
+          "texto": "Senha de entrega"
+        }
+      ],
+      "capitulo": "Sem senha, sem entrega"
+    },
+    {
+      "text": "Se a dona saiu, ela deixa esse código de leitura ou as 5 palavras com o parente ou porteiro que vai receber os animais.",
+      "layout": "ilustracao",
+      "title": "Senha com *quem* recebe",
+      "prop": "celular",
+      "action": "pagar",
+      "quando": "código"
+    },
+    {
+      "text": "A tosadora chega na porta, entrega as cachorras e lê o código com a câmera ou digita as 5 palavras. Na mesma hora, o cofre abre e o dinheiro cai na conta dela, mesmo domingo às 23 horas.",
+      "layout": "processo",
+      "title": "Pagamento liberado na porta",
+      "base": "transacao",
+      "etapas": [
+        {
+          "quando": "entrega",
+          "faz": "enviar"
+        },
+        {
+          "quando": "5 palavras",
+          "faz": "minerar"
+        },
+        {
+          "quando": "cofre abre",
+          "faz": "validar"
+        },
+        {
+          "quando": "conta dela",
+          "faz": "moedas"
+        }
+      ]
+    },
+    {
+      "text": "Nesse modo não há briga: entregou e pegou a senha, recebeu na hora. No modo presencial sem entrega, o cliente tem 3 dias para aprovar ou a profissional saca sozinha.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Com entrega",
+        "title": "Senha libera na hora"
+      },
+      "right": {
+        "label": "No local",
+        "title": "Saca em 3 dias sozinha"
+      }
+    },
+    {
+      "text": "Se isso resolve um problema tão real, por que a tosadora do seu bairro ainda não usa? Agora vem a parte mais importante.",
+      "layout": "ilustracao",
+      "title": "Por que *ninguém* usa ainda?",
+      "prop": "alvo",
+      "action": "tremer",
+      "quando": "bairro"
+    },
+    {
+      "text": "Pergunta rápida: o que mais impede uma tosadora e uma cliente de usarem isso hoje? Pensa aí. É a dificuldade perto do Pix.",
+      "layout": "quiz",
+      "title": "O que mais *atrapalha* hoje?",
+      "options": [
+        "Taxa cara demais",
+        "Dificuldade perto do Pix",
+        "Falta de celular"
+      ],
+      "answer": 1,
+      "capitulo": "Por que ainda é difícil usar"
+    },
+    {
+      "text": "Falando a real: o Pix é muito mais fácil, hoje as duas pessoas precisam ter a moeda digital e o projeto ainda está bem no começo.",
+      "layout": "step-list",
+      "title": "As três barreiras de hoje",
+      "steps": [
+        "Pix é muito mais fácil",
+        "As duas precisam ter BRLS",
+        "Projeto novo e pequeno"
+      ]
+    },
+    {
+      "text": "Para ter ideia, o dinheiro guardado hoje no sistema para fazer as trocas é menor que R$ 200. Não tem banco grande por trás.",
+      "layout": "big-stat",
+      "value": 200,
+      "prefix": "R$",
+      "label": "guardados no *sistema* hoje"
+    },
+    {
+      "text": "Para quem mal usa o Pix, abrir carteira digital assusta. Como o projeto é novo e ainda não passou por revisão de especialistas, comece sempre com pouco.",
+      "layout": "ilustracao",
+      "title": "Comece *sempre* com pouco",
+      "prop": "escudo-alerta",
+      "action": "pulsar",
+      "quando": "pouco"
+    },
+    {
+      "text": "Por isso o próximo passo é esconder a parte difícil. Num futuro próximo, a cliente faz um Pix comum no site, e o sistema troca por Real Soberano e trava no cofre por trás, sem ninguém ver moeda digital.",
+      "layout": "processo",
+      "title": "Pix fora, cofre dentro",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "Pix comum",
+          "faz": "enviar"
+        },
+        {
+          "quando": "troca",
+          "faz": "consenso"
+        },
+        {
+          "quando": "trava no cofre",
+          "faz": "validar"
+        },
+        {
+          "quando": "por trás",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Cada pessoa também ganha uma nota pública por cumprir o combinado, com regras contra contas falsas.",
+      "layout": "ilustracao",
+      "title": "*Nota* pública por cumprir",
+      "prop": "medalha",
+      "action": "brilhar",
+      "quando": "nota pública"
+    },
+    {
+      "text": "E fica o convite para programadores na internet: o código é aberto para quem quiser ligar o Pix comum a esse cofre.",
+      "layout": "svg-diagram",
+      "title": "O caminho para pegar",
+      "nodes": [
+        "Pix fácil na tela",
+        "Cofre trava atrás",
+        "Recebe na entrega"
+      ]
+    },
+    {
+      "text": "Resumindo: o Real Soberano trava o pagamento antes com taxa de 0,1%, a senha de 5 palavras libera na entrega na hora, e o desafio é deixar simples como o Pix.",
+      "layout": "step-list",
+      "title": "O que levar daqui",
+      "steps": [
+        "Trava antes com 0,1%",
+        "Senha libera na entrega",
+        "Deixar simples como o Pix"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se você trabalha por conta própria ou é programador e quer conhecer o projeto, o link do site está na descrição. Se inscreve no canal para acompanhar novidades assim e assiste ao próximo vídeo sobre como funciona um contrato digital. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 77,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, slight smile, honest conversational tone",
+  "youtube": {
+    "titulo": "Trabalhou e não recebeu? O cofre que trava o pagamento",
+    "descricao": "Entenda como um cofre digital trava o pagamento antes do serviço e por que esse sistema ainda enfrenta barreiras frente ao Pix.\nNeste vídeo: o problema do pago depois, como funciona o Real Soberano, a senha que libera o dinheiro na entrega e o que falta para ficar simples como o Pix.\n\nInscreva-se no canal para acompanhar ferramentas financeiras explicadas de um jeito simples.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Finanças #Pix #Criptomoedas #TrabalhoAutônomo #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Trabalhou e *não* recebeu?",
+  "avancado": false,
+  "id": "job_1796665149699",
+  "created_at": "2026-12-07T17:39:09.699Z"
+}
