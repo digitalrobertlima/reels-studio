@@ -69,6 +69,7 @@ export function sanitizeJob(raw, fallbackId) {
       sc.serie = clip(s.serie, 40); sc.periodo = clip(s.periodo || "1a", 8); delete sc.dados;
       if (Array.isArray(s.marcos)) sc.marcos = s.marcos.slice(0, 4).filter((x) => x && x.data).map((x) => ({ data: clip(x.data, 10), texto: clip(x.texto, 30), ...(x.quando ? { quando: clip(x.quando, 60) } : {}) }));
       if (s.destaque) sc.destaque = clip(s.destaque, 12);
+      if (s.indicador) sc.indicador = clip(s.indicador, 24);
     }
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;

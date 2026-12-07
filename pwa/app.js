@@ -182,7 +182,7 @@
     const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
     const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
-      for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo", "serie", "periodo", "destaque"]) if (x[k] != null) sc[k] = str(x[k], 60);
+      for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo", "serie", "periodo", "destaque", "indicador"]) if (x[k] != null) sc[k] = str(x[k], 60);
       if (Array.isArray(x.marcos)) sc.marcos = x.marcos.slice(0, 4).filter((m) => m && m.data).map((m) => ({ data: str(m.data, 10), texto: str(m.texto, 30), ...(m.quando ? { quando: str(m.quando, 60) } : {}) }));
       if (x.imagem && adv()) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
@@ -277,6 +277,8 @@
       case "grafico":
         return `${inp("title", "Título (use *destaque*)", "Bitcoin em *1 ano*")}
           <div class="grid2">${inp("serie", "Série (bitcoin, ethereum, selic, ipca, dolar, ibovespa, ouro, petroleo, PETR4…)", "bitcoin")}${inp("periodo", "Período (7d, 30d, 90d, 6m, 1a, 2a, 5a, 10a, max)", "1a")}</div>
+          ${inp("indicador", "Indicador (opcional): media200, media50, medias, media200s, mayer, queda (capitulação), rsi, volatilidade, log", "", 'list="dl-ind"')}
+          <datalist id="dl-ind"><option value="media200"><option value="media50"><option value="medias"><option value="media200s"><option value="mayer"><option value="queda"><option value="rsi"><option value="volatilidade"><option value="log"></datalist>
           <p class="muted">Os dados reais são buscados na hora de gerar o vídeo. Na prévia aparece só o título.</p>`;
       case "svg-diagram":
         return `${inp("title", "Título", "O que acontece")}<label class="field"><span>Etapas do fluxo (uma por linha, até 5)</span><textarea data-k="nodes" rows="3">${esc((sc.nodes || []).join("\n"))}</textarea></label>`;
@@ -410,7 +412,7 @@
         "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"],
-        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "marcos", "destaque"] }[s.layout] || [];
+        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "indicador", "marcos", "destaque"] }[s.layout] || [];
       for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(j.format === "16:9" ? ["capitulo"] : []), ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined && !/\{\{[^}]+\}\}/.test(String(o.value))) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;

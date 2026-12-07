@@ -1087,3 +1087,13 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
   background: rgba(20,20,20,.82); color: #FFF3C4; font: 700 30px var(--font-body); letter-spacing: .01em; opacity: 0; pointer-events: none; box-shadow: 0 0 0 2px rgba(242,196,15,.55); }
 .live-stamp svg { color: #F2C40F; }
 #stage.wide .live-stamp { top: auto; bottom: 30px; left: auto; right: 56px; transform: none; font-size: 26px; }
+/* indicadores de mercado: médias, faixas de referência, zonas */
+.l-chart .ch-svg { --ma200: #D9620E; --ma50: #4F6BD8; }
+.ch-ov { fill: none; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.ch-ov.ma200 { stroke: var(--ma200); } .ch-ov.ma50 { stroke: var(--ma50); stroke-dasharray: 14 9; }
+.ch-lg { stroke-width: 7; stroke-linecap: round; } .ch-lg.main { stroke: var(--dg-ink); } .ch-lg.ma200 { stroke: var(--ma200); } .ch-lg.ma50 { stroke: var(--ma50); stroke-dasharray: 10 7; }
+.ch-lgt { font: 800 28px var(--font-body); fill: var(--dg-ink); opacity: .75; }
+.ch-band line { stroke: var(--dg-ink); stroke-width: 3; stroke-dasharray: 4 10; stroke-linecap: round; opacity: .45; }
+.ch-band text { font: 800 26px var(--font-body); fill: var(--dg-ink); opacity: .6; paint-order: stroke; stroke: #FFFCF5; stroke-width: 7px; }
+.ch-zone.down { fill: var(--down); opacity: .09; } .ch-zone.up { fill: var(--up); opacity: .09; }
+.ch-dot.auto { fill: var(--dg-accent); } .ch-dot.auto.down { stroke: var(--down); } .ch-dot.auto.up { stroke: var(--up); }

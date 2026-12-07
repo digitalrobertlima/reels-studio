@@ -120,6 +120,16 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
    - "title": até 5 palavras com 1 *destaque* (ex.: "Bitcoin em *1 ano*").
    - "marcos" (opcional, até 3): [{"data": "2024-04-20", "texto": "Halving"}] — só datas REAIS (do briefing ou de fatos históricos certos). O marco aparece quando a linha passa pela data.
    - "destaque" (opcional): "queda" ou "alta" para pintar o trecho desde a máxima/mínima (padrão: automático).
+   - "indicador" (opcional) — INDICADORES DE MERCADO com matemática de verdade, calculados com dados DIÁRIOS reais (cripto, ações, índices, câmbio; não vale para selic/ipca/cdi):
+     · "media200" — preço + média de 200 dias (linha laranja); a pílula diz quanto o preço está acima/abaixo dela. Período bom: "1a" ou "2a".
+     · "media50" — preço + média de 50 dias. · "medias" — 50 e 200 dias juntas, com os cruzamentos marcados ("cruz dourada" / "cruz da morte"). Período: "2a".
+     · "media200s" — média de 200 SEMANAS (o "piso histórico" do Bitcoin). Período: "max" ou "10a" (escala log automática).
+     · "mayer" — Múltiplo de Mayer (preço ÷ média de 200 dias), com faixas 1,0x (na média), 2,4x (euforia) e 0,8x (pessimismo). Período: "5a" ou "max".
+     · "queda" — CAPITULAÇÃO: quanto o ativo está abaixo da máxima histórica, com os fundos de cada ciclo marcados ("fundo −77%") e a zona de capitulação (−75%). Período: "max".
+     · "rsi" — Índice de Força Relativa de 14 dias (70 = sobrecomprado, 30 = sobrevendido). Período: "6m" ou "1a".
+     · "volatilidade" — volatilidade de 30 dias anualizada. · "log" — preço em escala logarítmica (história longa: "max").
+     Narração com indicador: explique em 1 frase o que ele mede ("a média de 200 dias é o preço médio dos últimos 200 dias") e depois leia o que a linha mostra, com a data. Os números exatos aparecem na tela; não os invente.
+     Ex.: {"layout": "grafico", "serie": "bitcoin", "periodo": "max", "indicador": "queda", "title": "Capitulação: *queda da máxima*", "text": "Este gráfico mostra quanto o Bitcoin caiu desde cada máxima. Nos fundos de 2018 e 2022 ele chegou perto de oitenta por cento abaixo. E {{hoje}}? Olha onde a linha termina."}
    - Narração: conte a HISTÓRIA da linha na ordem do tempo ("começou o ano em…, subiu até a máxima em outubro, depois caiu… e hoje está aqui"). Não diga números exatos de cabeça: os números certos aparecem na tela; para o preço de agora use o token ({{bitcoin:preco_usd}}).
    - Use SEMPRE que o tema envolver preço, juros, inflação, dólar, bolsa ou "quanto subiu/caiu": dado real convence e informa mais que qualquer desenho.
 

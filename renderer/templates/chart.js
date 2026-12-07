@@ -33,24 +33,51 @@
   function build(sc, H) {
     H.richSVG = (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>');
     const D = sc.dados;
-    const X0 = 200, X1 = 945, Y0 = 330, Y1 = 740;
+    const X0 = 200, X1 = 945, Y0 = (sc.dados.sobre || []).length ? 352 : 330, Y1 = 740;
     const pts = D.pts, t0 = pts[0][0], t1 = pts.at(-1)[0], spanD = (t1 - t0) / 864e5;
-    const vals = pts.map((p) => p[1]);
-    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.05 || 1; lo -= pad; hi += pad;
-    const tk = ticks(lo, hi); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk.at(-1));
-    const X = (t) => X0 + (t - t0) / Math.max(1, t1 - t0) * (X1 - X0), Y = (v) => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0);
+    const SOB = D.sobre || [], IND = D.indicador || "";
+    const vals = pts.map((p) => p[1]).concat(...SOB.map((o) => o.pts.map((p) => p[1])));
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    // faixas de referência (ex.: Mayer 1,0x / 2,4x; RSI 30/70; −75% capitulação) só entram se estiverem perto dos dados
+    const ampV = hi - lo || 1;
+    const FX = (D.faixas || []).filter((b) => b.v >= lo - ampV * 0.45 && b.v <= hi + ampV * 0.45);
+    for (const b of FX) { lo = Math.min(lo, b.v); hi = Math.max(hi, b.v); }
+    const LOG = !!D.log && lo > 0;
+    let Y, tk;
+    if (IND === "rsi") { lo = 0; hi = 100; tk = [0, 30, 50, 70, 100]; }
+    if (LOG) {
+      const l0 = Math.log10(lo) - 0.06, l1 = Math.log10(hi) + 0.06;
+      tk = []; for (let e = Math.floor(l0); e <= Math.ceil(l1); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (Math.log10(v) >= l0 && Math.log10(v) <= l1) tk.push(v); }
+      if (tk.length > 7) tk = tk.filter((v) => /^1/.test(String(v)) || /^1e/.test(v.toExponential()));
+      Y = (v) => Y1 - (Math.log10(Math.max(v, 1e-9)) - l0) / (l1 - l0) * (Y1 - Y0);
+    } else {
+      if (IND !== "rsi") { const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.05 || 1; lo -= pad; hi += IND === "queda" ? Math.max(pad * 0.3, 2) : pad; tk = ticks(lo, hi); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk.at(-1)); }
+      Y = (v) => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0);
+    }
+    const X = (t) => X0 + (t - t0) / Math.max(1, t1 - t0) * (X1 - X0);
     const P = pts.map(([t, v]) => [X(t), Y(v)]);
     const d = "M" + P.map(([x, y]) => `${f(x)} ${f(y)}`).join(" L");
-    const area = `${d} L${f(P.at(-1)[0])} ${Y1} L${f(P[0][0])} ${Y1} Z`;
-    const taxa = D.var_pct == null, vv = taxa ? D.var_pp : D.var_pct, sobe = vv >= 0;
-    const tone = Math.abs(vv) < (taxa ? 0.05 : 0.5) ? "flat" : sobe ? "up" : "down";
+    const yBase = IND === "queda" ? Y(0) : Y1;
+    const area = `${d} L${f(P.at(-1)[0])} ${f(yBase)} L${f(P[0][0])} ${f(yBase)} Z`;
+    const taxa = D.var_pct == null, vv = (taxa ? D.var_pp : D.var_pct) ?? 0, sobe = vv >= 0;
+    const tone = D.pill ? D.pill.tone : Math.abs(vv) < (taxa ? 0.05 : 0.5) ? "flat" : sobe ? "up" : "down";
     const per = PER[D.periodo] || D.periodo;
-    const varTxt = taxa ? `${vv > 0 ? "+" : ""}${vv.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} p.p. em ${per}` : `${sobe ? "▲" : "▼"} ${Math.abs(vv).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% em ${per}`;
+    const varTxt = D.pill ? D.pill.txt : D.indicador ? "" : taxa ? `${vv > 0 ? "+" : ""}${vv.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} p.p. em ${per}` : `${sobe ? "▲" : "▼"} ${Math.abs(vv).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% em ${per}`;
+    const pathOf = (arr) => "M" + arr.map(([t, v]) => `${f(X(t))} ${f(Y(v))}`).join(" L");
+    // camadas de indicador: zonas (faixa colorida), linhas de referência, médias sobrepostas, legenda
+    const zonasSVG = (D.zonas || []).map((z) => { const ya = Y(Math.min(Math.max(z.ate, lo), hi)), yb = Y(Math.min(Math.max(z.de, lo), hi)); return Math.abs(yb - ya) < 2 ? "" : `<rect class="ch-zone ${z.cls}" x="${X0}" y="${f(Math.min(ya, yb))}" width="${X1 - X0}" height="${f(Math.abs(yb - ya))}"/>`; }).join("");
+    // rótulos das faixas: à esquerda (a ponta da linha fica à direita); se dois ficarem colados, o seguinte vai para a direita
+    const usados = [];
+    const faixasSVG = FX.slice().sort((a, b) => b.v - a.v).map((b) => { const y = Y(b.v); const perto = b.lado === "direita" || usados.some((u) => Math.abs(u - y) < 40); usados.push(y);
+      return `<g class="ch-band"><line x1="${X0}" x2="${X1}" y1="${f(y)}" y2="${f(y)}"/><text x="${perto ? X1 - 70 : X0 + 8}" y="${f(y - 10)}" text-anchor="${perto ? "end" : "start"}">${esc(b.txt)}</text></g>`; }).join("");
+    const sobreSVG = SOB.map((o) => `<path d="${pathOf(o.pts)}" class="ch-ov ${o.cls}"/>`).join("");
+    const leg = SOB.length ? [{ nome: D.ativo || "preço", cls: "main " + tone }, ...SOB].map((o, i) => `<g transform="translate(${40 + i * 300} 292)"><line x1="0" x2="40" y1="-9" y2="-9" class="ch-lg ${o.cls}"/><text x="52" y="0" class="ch-lgt">${esc(o.nome)}</text></g>`).join("") : "";
     const uid = "ch" + Math.random().toString(36).slice(2, 8);
     // máxima e mínima (só se não forem as pontas), marcos do roteiro
     const notas = [];
     const ext = (p, tipo) => { const i = pts.findIndex((q) => q[0] === p[0]); if (i > pts.length * 0.04 && i < pts.length * 0.96) notas.push({ tipo, t: p[0], v: p[1], txt: `${tipo === "max" ? "máxima" : "mínima"} ${num(p[1], D, true)}`, sub: dt(p[0], spanD < 95 ? 0 : 400) }); };
-    ext(D.max, "max"); ext(D.min, "min");
+    if (!D.sem_extremos) { ext(D.max, "max"); ext(D.min, "min"); }
+    for (const m of D.marcosAuto || []) notas.push({ tipo: "auto", t: m.t, txt: m.texto, tom: m.tom });
     for (const m of sc.marcos || []) { const tm = Date.parse(m.data); if (Number.isFinite(tm) && tm >= t0 && tm <= t1) notas.push({ tipo: "marco", t: tm, txt: m.texto || "", quando: m.quando }); }
     notas.sort((a, b) => a.t - b.t);
     const valAt = (t) => { for (let i = 1; i < pts.length; i++) if (pts[i][0] >= t) { const a = pts[i - 1], b = pts[i], k = (t - a[0]) / Math.max(1, b[0] - a[0]); return a[1] + (b[1] - a[1]) * k; } return pts.at(-1)[1]; };
@@ -67,24 +94,27 @@
       <text x="40" y="78" class="ch-name">${sc.title ? H.richSVG(sc.title) : esc(D.nome)}</text>
       <text x="40" y="178" class="ch-val">${esc(num(pts.at(-1)[1], D))}</text>
       <text x="40" y="226" class="ch-when"></text>
-      <g class="ch-pill" opacity="0"><rect x="${960 - (varTxt.length * 19 + 50)}" y="196" width="${varTxt.length * 19 + 50}" height="62" rx="31" class="ch-pillb ${tone}"/><text x="${960 - (varTxt.length * 19 + 50) / 2}" y="238" text-anchor="middle" class="ch-pillt">${esc(varTxt)}</text></g>
+      ${varTxt ? "" : "<!--"}<g class="ch-pill" opacity="0"><rect x="${960 - (varTxt.length * 19 + 50)}" y="196" width="${varTxt.length * 19 + 50}" height="62" rx="31" class="ch-pillb ${tone}"/><text x="${960 - (varTxt.length * 19 + 50) / 2}" y="238" text-anchor="middle" class="ch-pillt">${esc(varTxt)}</text></g>${varTxt ? "" : "-->"}
       <g class="ch-grid">${tk.map((v) => `<line x1="${X0}" x2="${X1}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${X0 - 14}" y="${f(Y(v) + 8)}" text-anchor="end">${esc(num(v, D, true))}</text>`).join("")}
         ${xt.map((t, i) => `<text x="${f(X(t))}" y="${Y1 + 52}" text-anchor="${i === 0 ? "start" : i === 3 ? "end" : "middle"}">${esc(dt(t, spanD))}</text>`).join("")}</g>
+      ${zonasSVG}${faixasSVG}${leg}
       ${reg}
-      <g clip-path="url(#${uid}c)"><path d="${area}" fill="url(#${uid}g)" class="ch-area"/><path d="${d}" class="ch-line ${tone}"/></g>
+      <g clip-path="url(#${uid}c)"><path d="${area}" fill="url(#${uid}g)" class="ch-area"/>${sobreSVG}<path d="${d}" class="ch-line ${tone}"/></g>
       <g class="ch-notes">${notas.map((n, i) => {
-        const x = X(n.t), y = n.tipo === "marco" ? Y(valAt(n.t)) : Y(n.v), up = n.tipo !== "min";
-        const ly = n.tipo === "marco" ? Y1 - 18 : up ? y - 70 : y + 82, anchor = n.tipo === "marco" ? (x > 700 ? "end" : "start") : x > 760 ? "end" : x < 260 ? "start" : "middle";
-        return `<g class="ch-note ${n.tipo}" data-i="${i}" opacity="0">${n.tipo === "marco" ? `<line x1="${f(x)}" x2="${f(x)}" y1="${Y0 - 20}" y2="${Y1}" class="ch-mline"/>` : ""}<circle cx="${f(x)}" cy="${f(y)}" r="11" class="ch-dot ${n.tipo}"/>
-          <text x="${f(n.tipo === "marco" ? x + (anchor === "end" ? -12 : 12) : x)}" y="${f(ly)}" text-anchor="${anchor}" class="ch-nt">${esc(n.txt)}</text>${n.sub ? `<text x="${f(x)}" y="${f(ly + 30)}" text-anchor="${anchor}" class="ch-ns">${esc(n.sub)}</text>` : ""}</g>`;
+        const x = X(n.t), y = n.tipo === "marco" || n.tipo === "auto" ? Y(valAt(n.t)) : Y(n.v), up = n.tipo === "auto" ? (n.tom !== "down" || y > Y1 - 70) : n.tipo !== "min";
+        let ly = n.tipo === "marco" ? Y1 - 18 : up ? y - (n.tipo === "auto" ? 34 : 70) : y + (n.tipo === "auto" ? 52 : 82), anchor = n.tipo === "marco" ? (x > 700 ? "end" : "start") : x > 760 ? "end" : x < 260 ? "start" : "middle";
+        let lx = n.tipo === "marco" ? x + (anchor === "end" ? -12 : 12) : x;
+        if (up && n.tipo !== "marco" && ly - 34 < Y0 - (SOB.length ? 6 : 60)) { ly = y + 12; anchor = x > 500 ? "end" : "start"; lx = x + (anchor === "end" ? -26 : 26); } // sem espaço em cima: rótulo ao lado
+        return `<g class="ch-note ${n.tipo}" data-i="${i}" opacity="0">${n.tipo === "marco" ? `<line x1="${f(x)}" x2="${f(x)}" y1="${Y0 - 20}" y2="${Y1}" class="ch-mline"/>` : ""}<circle cx="${f(x)}" cy="${f(y)}" r="11" class="ch-dot ${n.tipo} ${n.tom || ""}"/>
+          <text x="${f(lx)}" y="${f(ly)}" text-anchor="${anchor}" class="ch-nt">${esc(n.txt)}</text>${n.sub ? `<text x="${f(lx)}" y="${f(ly + 30)}" text-anchor="${anchor}" class="ch-ns">${esc(n.sub)}</text>` : ""}</g>`;
       }).join("")}</g>
       <g class="ch-head" opacity="0"><circle r="26" class="ch-halo"/><circle r="12" class="ch-hd ${tone}"/></g>
       ${pen}
-      <text x="40" y="${Y1 + 120}" class="ch-src">${esc(D.nome)} · ${esc(per)} · Fonte: ${esc(D.fonte)} · ${dtLong(t0)} a ${dtLong(t1)}</text>
+      <text x="40" y="${Y1 + 120}" class="ch-src">${esc(D.nome)} · ${esc(per)}${LOG ? " · escala log" : ""} · Fonte: ${esc(D.fonte)} · ${dtLong(t0)} a ${dtLong(t1)}</text>
     </svg>`;
     const el = H.h(`<section class="scene l-proc l-chart">${svg}</section>`);
     const q = (s) => el.querySelector(s);
-    const clip = q(".ch-clip"), head = q(".ch-head"), penEl = q(".ch-pen"), val = q(".ch-val"), when = q(".ch-when"), pill = q(".ch-pill"), regEl = q(".ch-reg");
+    const clip = q(".ch-clip"), head = q(".ch-head"), penEl = q(".ch-pen"), val = q(".ch-val"), when = q(".ch-when"), pill = q(".ch-pill") || document.createElementNS("http://www.w3.org/2000/svg", "g"), regEl = q(".ch-reg");
     const noteEls = [...el.querySelectorAll(".ch-note")];
     let tA = 300, tB = 4000, noteT = [];
     return {

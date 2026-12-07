@@ -11,6 +11,7 @@
  * Cada fonte é independente: se uma falhar, as outras seguem e o motivo vai em `avisos`. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { buscarIndicador } from "../renderer/series.mjs";
 
 const UA = "ReelsStudio/2.0 (pesquisa educativa; github.com/digitalrobertlima/reels-studio)";
 const UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -462,6 +463,24 @@ async function motivosBolsas(dias) {
 }
 
 /* ---------------- pesquisa completa ---------------- */
+
+/* ---------------- indicadores de mercado (números de hoje, calculados com dados diários reais) ---------------- */
+const IND_TEMA = /indicador|m[eé]dia m[oó]vel|m[eé]dia de 200|200 dias|200 semanas|mayer|capitula|rsi|ifr|sobrecompr|sobrevend|volatil|cruz dourada|cruz da morte|golden cross|death cross|an[aá]lise t[eé]cnica|fundo|topo/i;
+async function indicadores(alvos) {
+  const out = [];
+  for (const [serie, nome] of alvos.slice(0, 3)) {
+    const L = {}; const pega = async (ind, per) => { try { return await buscarIndicador(serie, per, ind); } catch (e) { return null; } };
+    const [m200, may, qd, rs, m200s] = await Promise.all([pega("media200", "1a"), pega("mayer", "1a"), pega("queda", "max"), pega("rsi", "6m"), /bitcoin|ethereum/.test(serie) ? pega("media200s", "max") : null]);
+    if (m200) { const ov = m200.sobre[0]?.pts.at(-1)?.[1], pr = m200.pts.at(-1)[1]; if (ov) L.media200 = { preco: pr, media: ov, dist_pct: +((pr / ov - 1) * 100).toFixed(1), prefixo: m200.prefixo }; }
+    if (may) L.mayer = +may.pts.at(-1)[1].toFixed(2);
+    if (qd) L.queda = { hoje_pct: +qd.pts.at(-1)[1].toFixed(1), fundos: qd.marcosAuto.map((m) => ({ data: new Date(m.t).toISOString().slice(0, 10), pct: +(m.v ?? 0).toFixed(0) })) };
+    if (rs) L.rsi = Math.round(rs.pts.at(-1)[1]);
+    if (m200s) { const ov = m200s.sobre[0]?.pts.at(-1)?.[1]; if (ov) L.media200s = { media: ov, dist_pct: +((m200s.pts.at(-1)[1] / ov - 1) * 100).toFixed(1) }; }
+    if (Object.keys(L).length) out.push({ serie, nome, ...L });
+  }
+  return out;
+}
+
 export async function pesquisar(tema0, dias0 = 30, id = "") {
   avisos = [];
   const tema = String(tema0 || "").replace(/\s+/g, " ").trim().slice(0, 140);
@@ -480,6 +499,13 @@ export async function pesquisar(tema0, dias0 = 30, id = "") {
   if (res.mercado || CRIPTO.test(tema)) res.sentimento = await tenta("Medo e Ganância", medo);
   if (ECON.test(tema)) { res.economia = await tenta("Banco Central", economia); res.cambio = await tenta("câmbio", cambio); }
   res.ativos = (await tenta("ações e índices", () => ativos(tema, kws, !!res.mercado))) || [];
+  { // indicadores: sempre para Bitcoin/Ethereum citados, e para ações/índices quando o tema pede análise técnica
+    const alvos = [];
+    if (res.mercado && ["bitcoin", "ethereum", "solana"].includes(res.mercado.id)) alvos.push([res.mercado.id, res.mercado.nome]);
+    if (IND_TEMA.test(tema)) { const SER = { "^BVSP": "ibovespa", "^GSPC": "sp500", "^IXIC": "nasdaq", "GC=F": "ouro" }; for (const a of res.ativos) { const se = SER[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) alvos.push([se, a.nome]); } }
+    if (!alvos.length && IND_TEMA.test(tema) && !res.ativos.length) alvos.push(["bitcoin", "Bitcoin"]);
+    if (alvos.length) res.indicadores = await tenta("indicadores", () => indicadores(alvos));
+  }
   if (CLIMA.test(tema)) res.clima = await tenta("clima", () => clima(tema));
   if (MUNDO.test(tema)) {
     res.bolsas = await tenta("bolsas do mundo", bolsasMundo);
@@ -535,6 +561,7 @@ export function briefing(r) {
       if (big) L.push(`  MOVIMENTO QUE CONTA A HISTÓRIA: ${pBR(big[1])} em ${big[0]}. Se for grande, é ele que o vídeo mostra (não só as 24 horas).`);
       const perG = { 1: "7d", 7: "7d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d";
       L.push(`  GRÁFICO REAL SUGERIDO (o app busca a série verdadeira e desenha): {"layout": "grafico", "serie": "${m.id}", "periodo": "${perG}", "title": "${m.nome} em *${{ "7d": "7 dias", "30d": "30 dias", "90d": "3 meses", "6m": "6 meses", "1a": "1 ano" }[perG]}*"}`);
+      if (["bitcoin", "ethereum", "solana"].includes(m.id)) L.push(`  INDICADORES PRONTOS (matemática com dados diários reais; escolha 1 ou 2 que contem a história): {"layout": "grafico", "serie": "${m.id}", "periodo": "1a", "indicador": "media200", "title": "${m.nome} x *média de 200 dias*"} · {"serie": "${m.id}", "periodo": "max", "indicador": "queda", "title": "Capitulação: *queda da máxima*"} · {"serie": "${m.id}", "periodo": "5a", "indicador": "mayer", "title": "Múltiplo de *Mayer*"} · {"serie": "${m.id}", "periodo": "max", "indicador": "media200s", "title": "${m.nome} x *200 semanas*"} · {"serie": "${m.id}", "periodo": "6m", "indicador": "rsi", "title": "${m.nome}: *RSI*"} · {"serie": "${m.id}", "periodo": "2a", "indicador": "medias", "title": "Cruz dourada ou *da morte*?"}`);
       L.push(`  Tokens: {{${m.id}:preco_brl}} {{${m.id}:preco_usd}} {{${m.id}:var24h}} {{${m.id}:var7d}} {{${m.id}:var30d}} {{${m.id}:var1a}} {{${m.id}:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{${m.id}:preco_brl|${nBR(m.preco_brl)}}}).`);
     }
     if (r.sentimento) L.push(`- Índice de Medo e Ganância (cripto): ${r.sentimento.valor} de 100 (${r.sentimento.classe}), alternative.me.`);
@@ -543,9 +570,24 @@ export function briefing(r) {
     if (r.economia?.selic) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "selic", "periodo": "2a", "title": "Selic em *2 anos*"}`);
     if (r.cambio?.dolar) L.push(`- Câmbio agora: dólar R$ ${nBR(r.cambio.dolar.valor, 2)} (${pBR(r.cambio.dolar.var_dia)} no dia)${r.cambio.euro ? `, euro R$ ${nBR(r.cambio.euro.valor, 2)}` : ""} — ${/yahoo/.test(r.cambio.fonte || "") ? "Yahoo Finance" : "AwesomeAPI"}, ${dBR(r.cambio.dolar.quando)}.`);
     const SERIE = { "^BVSP": "ibovespa", "GC=F": "ouro", "BZ=F": "petroleo", "SI=F": "prata", "^GSPC": "sp500", "^IXIC": "nasdaq", "^DJI": "dowjones" };
-    (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${/\.SA$/.test(a.simbolo) ? se : a.nome.split(" (")[0]}"}`); });
+    (r.ativos || []).forEach((a) => { const se = SERIE[a.simbolo] || (/\.SA$/.test(a.simbolo) ? a.simbolo.replace(/\.SA$/, "") : null); if (se) L.push(`  GRÁFICO REAL SUGERIDO: {"layout": "grafico", "serie": "${se}", "periodo": "${{ 1: "7d", 7: "30d", 30: "30d", 90: "90d", 180: "6m", 365: "1a" }[r.dias] || "30d"}", "title": "${/\.SA$/.test(a.simbolo) ? se : a.nome.split(" (")[0]}"} · com indicador: "indicador": "media200" (1a), "queda" (max), "rsi" (6m)`); });
     (r.ativos || []).forEach((a) => L.push(`- ${a.nome} (${a.simbolo}): ${a.moeda === "BRL" ? "R$ " : a.moeda === "USD" ? "US$ " : ""}${nBR(a.preco, 2)} em ${dBR(a.data)}; 1 dia ${pBR(a.var1d)} · 7 dias ${pBR(a.var7d)} · 30 dias ${pBR(a.var30d)} · 1 ano ${pBR(a.var1a)}; faixa de 52 semanas ${nBR(a.min_52s, 2)} a ${nBR(a.max_52s, 2)} — Yahoo Finance. Número fixo: diga a data no vídeo.`));
     L.push("");
+  }
+  if (r.indicadores?.length) {
+    L.push(`## ${s++}. INDICADORES DE MERCADO (calculados hoje com preços diários reais do Yahoo Finance)`);
+    for (const x of r.indicadores) {
+      const pf = x.media200?.prefixo || "";
+      const partes = [];
+      if (x.media200) partes.push(`média de 200 dias ${pf}${nBR(x.media200.media, 0)} (preço ${nBR(Math.abs(x.media200.dist_pct), 1)}% ${x.media200.dist_pct >= 0 ? "acima" : "abaixo"} dela)`);
+      if (x.media200s) partes.push(`média de 200 semanas ${pf}${nBR(x.media200s.media, 0)} (preço ${nBR(Math.abs(x.media200s.dist_pct), 1)}% ${x.media200s.dist_pct >= 0 ? "acima" : "abaixo"} dela)`);
+      if (x.mayer != null) partes.push(`Múltiplo de Mayer ${nBR(x.mayer, 2)}x (1,0 = na média; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo)`);
+      if (x.queda) partes.push(`${x.queda.hoje_pct > -1 ? "na máxima histórica" : `${nBR(Math.abs(x.queda.hoje_pct), 1)}% abaixo da máxima histórica`}${x.queda.fundos.length ? `; fundos de ciclos anteriores: ${x.queda.fundos.map((f) => `${f.pct}% em ${dBR(f.data)}`).join(", ")}` : ""}`);
+      if (x.rsi != null) partes.push(`RSI de 14 dias ${x.rsi} (${x.rsi >= 70 ? "sobrecomprado" : x.rsi <= 30 ? "sobrevendido" : "neutro"})`);
+      L.push(`- ${x.nome}: ${partes.join(" · ")}.`);
+      L.push(`  CENAS PRONTAS: {"layout": "grafico", "serie": "${x.serie}", "periodo": "1a", "indicador": "media200", "title": "${x.nome} x *média de 200 dias*"} · {"layout": "grafico", "serie": "${x.serie}", "periodo": "max", "indicador": "queda", "title": "Capitulação: *queda da máxima*"} · {"layout": "grafico", "serie": "${x.serie}", "periodo": "5a", "indicador": "mayer", "title": "Múltiplo de *Mayer*"}`);
+    }
+    L.push("  COMO USAR: explique em 1 frase o que o indicador mede, diga a data ({{hoje}}) e leia a linha. Indicador mostra o passado; nada de previsão ou recomendação de compra.", "");
   }
   if (r.bolsas?.indices?.length) {
     const ix = r.bolsas.indices, comVar = ix.filter((x) => x.var_dia != null);
