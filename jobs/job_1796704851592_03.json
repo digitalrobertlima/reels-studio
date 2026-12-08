@@ -1,0 +1,71 @@
+{
+  "title": "Short 3: O saldo na tela do banco é seu mesmo? (Nota vs. Banco)",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+7%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O número que aparece no aplicativo do seu banco não está no seu bolso: é só uma promessa que pode ser bloqueada num domingo à noite.",
+      "layout": "hook-title",
+      "title": "O saldo na tela é *seu* mesmo?",
+      "badge": "Pergunta sincera"
+    },
+    {
+      "text": "Quando você entrega uma nota de papel na padaria, ninguém precisa autorizar. O nosso projeto leva essa mesma liberdade para o Real digital no celular.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Saldo no Banco",
+        "title": "Depende de horário e autorização"
+      },
+      "right": {
+        "label": "Nota de Papel",
+        "title": "Está na sua mão e ninguém trava"
+      }
+    },
+    {
+      "text": "Aqui não existe gerente nem botão de bloqueio: você guarda a chave do seu cofre em doze palavras simples em português e transfere com taxa zero.",
+      "layout": "ilustracao",
+      "title": "Chave em *português* no bolso",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "palavras"
+    },
+    {
+      "text": "Sem fila, sem limite de horário e sem pedágio escondido comendo cada transferência que você faz no dia a dia.",
+      "layout": "step-list",
+      "title": "Três liberdades imediatas",
+      "steps": [
+        "Zero botão de congelamento",
+        "Taxa zero para transferir",
+        "Controle total no seu celular"
+      ]
+    },
+    {
+      "text": "Preparamos uma série de cinco vídeos sem termos difíceis explicando tudo passo a passo. Entra no canal e dá o play no Episódio Zero!",
+      "layout": "hook-title",
+      "title": "Vem para o *Episódio 0*",
+      "badge": "Comece por aqui"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8303,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O saldo na tela do banco é seu mesmo? Entenda a diferença #Shorts",
+    "descricao": "Qual é a diferença real entre uma nota de papel no seu bolso e o número que aparece na tela do aplicativo bancário? Conheça o Real digital sem botão de bloqueio e com chave em português.\n\nAssista agora ao Episódio 0 da série Real Soberano aqui no canal!\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #EducaçãoFinanceira #Autocustódia #DinheiroDigital #Shorts"
+  },
+  "format": "9:16",
+  "thumb_text": "O saldo na tela é *seu* mesmo?",
+  "avancado": false,
+  "id": "job_1796704851592_03",
+  "created_at": "2026-12-08T04:40:51.592Z"
+}
