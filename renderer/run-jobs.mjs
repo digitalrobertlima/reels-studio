@@ -178,11 +178,12 @@ export async function renderOne(job, outDir, engine) {
   sh(py, ttsArgs, "narração (TTS)");
   const video = join(outDir, `${job.id}.mp4`);
   const { capture } = await import("./capture.js"); // sob demanda: --plan/--merge não precisam do Playwright
-  const cap = await capture({ job: jobPath, timeline: join(outDir, "timeline.json"), audio: join(outDir, "narration.wav"), out: video, music: job.music, sfx: job.sfx });
+  const cap = await capture({ job: jobPath, timeline: join(outDir, "timeline.json"), audio: join(outDir, "narration.wav"), out: video, music: job.music, sfx: job.sfx, thumbV: join(outDir, `${job.id}_yt.jpg`) });
   const thumb = join(outDir, `${job.id}.jpg`);
   sh("ffmpeg", ["-y", "-v", "error", "-ss", "1.6", "-i", video, "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", thumb], "miniatura");
   const tl = JSON.parse(readFileSync(join(outDir, "timeline.json"), "utf8"));
-  return { video, thumb, seconds: cap.seconds, engine: tl.engine, music: cap.music };
+  const thumbYt = join(outDir, `${job.id}_yt.jpg`);
+  return { video, thumb, thumbYt: existsSync(thumbYt) ? thumbYt : null, seconds: cap.seconds, engine: tl.engine, music: cap.music };
 }
 
 async function telegram(job, file) {
@@ -258,10 +259,11 @@ async function renderToArtifact(p, outDir, a) {
     const r = await renderOne(job, join(resolve(a.work || "/tmp/reels-work"), job.id), a.engine);
     copyFileSync(r.video, join(outDir, basename(r.video)));
     copyFileSync(r.thumb, join(outDir, basename(r.thumb)));
+    if (r.thumbYt) copyFileSync(r.thumbYt, join(outDir, basename(r.thumbYt)));
     entry = {
       id: job.id, status: "done", title: job.title, theme: job.theme,
       duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
-      size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb),
+      size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb), thumb_yt: r.thumbYt ? basename(r.thumbYt) : undefined,
       youtube: job.youtube, relacionado: job.relacionado, created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
     };
     await telegram(job, r.video);

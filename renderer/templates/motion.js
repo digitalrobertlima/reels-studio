@@ -981,9 +981,30 @@
     return true;
   }
 
+  /* capa do Short (vertical 9:16): título gigante em cima, Guru grande embaixo apontando */
+  async function thumbV(o) {
+    if (S.wide || !S.ready) return false;
+    const stage = S.stage;
+    let words = String(o.title || S.job.title || "").replace(/#\S+/g, "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean).slice(0, 5);
+    while (words.length > 2 && words[words.length - 1].replace(/[^\p{L}\p{N}]/gu, "").length < 4 && !/\*/.test(words[words.length - 1])) words.pop();   // não termina em "na", "de", "o"…
+    if (!/\*/.test(words.join(" "))) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; const m = words[k].match(/[?!.,]+$/); words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${m ? m[0] : ""}`; }
+    const html = words.join(" ").replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
+    stage.querySelector(".thumb-layer")?.remove();
+    const rays = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2, b = a + Math.PI / 20, r = 3000, cx = 540, cy = 1250; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
+    stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer thumb-v"><svg class="th-rays" viewBox="0 0 1080 1920" width="1080" height="1920">${rays}</svg><div class="th-text"><span>${html}</span></div></div>`);
+    stage.classList.add("thumb-mode", "thumb-v");
+    const box = stage.querySelector(".th-text"), el = box.querySelector("span");
+    let fs = 230; box.style.fontSize = fs + "px";
+    while ((el.offsetHeight > box.clientHeight || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > 70) { fs -= 6; box.style.fontSize = fs + "px"; }
+    if (window.RS_AVATAR) window.RS_AVATAR.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+    await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    return true;
+  }
+
   window.__load = load;
   window.__meta = meta;
   window.__thumb = thumb;
+  window.__thumbV = thumbV;
   window.__seekTo = seekTo;
   window.__estimateTimeline = estimateTimeline;
   window.__ready = () => S.ready;

@@ -193,8 +193,10 @@ export async function capture(opt) {
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", totalS.toFixed(3), "-movflags", "+faststart", out,
   ]);
   const { browser, page, cdp } = await openPage(job, timeline, Q.dsf);
-  try { await pumpFrames({ page, cdp, ff, fps, f0: 0, f1: totalFrames, format, jpeg: Q.jpeg }); }
-  finally { ff.stdin.end(); await browser.close(); }
+  try {
+    await pumpFrames({ page, cdp, ff, fps, f0: 0, f1: totalFrames, format, jpeg: Q.jpeg });
+    if (opt.thumbV) { try { await thumbnailV({ page, job, out: opt.thumbV }); } catch (e) { console.log("[capa] não foi possível: " + e.message); } }
+  } finally { ff.stdin.end(); await browser.close(); }
   await done;
   console.log(`[capture] ok → ${out}`);
   return { frames: totalFrames, seconds: totalS, music: A.music ? basename(A.music) : null };
@@ -254,6 +256,17 @@ export async function thumbnail({ page, job, out }) {
   const tmp = out + ".full.jpg";
   writeFileSync(tmp, shot);
   const p = spawn("ffmpeg", ["-y", "-v", "error", "-i", tmp, "-vf", "scale=1280:720:flags=lanczos", "-q:v", "2", out], { stdio: "inherit" });
+  await new Promise((r) => p.on("close", r));
+  return existsSync(out);
+}
+
+/** Capa do Short (1080x1920): título gigante e Guru apontando. */
+export async function thumbnailV({ page, job, out }) {
+  const ok = await page.evaluate(async (j) => (window.__thumbV ? await window.__thumbV(j) : false), { title: job.thumb_text || job.title });
+  if (!ok) return false;
+  const tmp = out + ".full.jpg";
+  writeFileSync(tmp, await page.screenshot({ type: "jpeg", quality: 95 }));
+  const p = spawn("ffmpeg", ["-y", "-v", "error", "-i", tmp, "-vf", "scale=1080:1920:flags=lanczos", "-q:v", "2", out], { stdio: "inherit" });
   await new Promise((r) => p.on("close", r));
   return existsSync(out);
 }

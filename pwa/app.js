@@ -908,7 +908,7 @@
     $("#pl-title").textContent = it.title;
     $("#pl-video").classList.toggle("wide", it.format === "16:9");
     $("#pl-thumb").hidden = !it.thumbYtUrl;
-    if (it.thumbYtUrl) $("#pl-thumb").href = it.thumbYtUrl;
+    if (it.thumbYtUrl) { $("#pl-thumb").href = it.thumbYtUrl; $("#pl-thumb").download = `${it.id}_miniatura.jpg`; $("#pl-thumb").textContent = it.format === "16:9" ? "Miniatura do YouTube" : "Capa do Short (baixar)"; }
     $("#pl-meta").textContent = `${it.duration_s >= 90 ? `${Math.floor(it.duration_s / 60)} min ${Math.round(it.duration_s % 60)} s` : `${it.duration_s}s`} · ${(it.size_bytes / 1048576).toFixed(1)} MB · voz ${it.engine === "edge" ? "neural" : it.engine}${it.music ? " · trilha" : ""} · ${ago(it.rendered_at)}`;
     const yt = it.youtube && it.youtube.titulo ? it.youtube : null;
     $("#pl-yt").hidden = !yt;
