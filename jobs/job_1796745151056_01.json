@@ -1,0 +1,377 @@
+{
+  "title": "Por que o dólar disparou e a bolsa caiu hoje?",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que o dólar disparou hoje enquanto a bolsa brasileira cai pelo sexto dia seguido, mesmo com a Ásia fechando em alta?",
+      "layout": "hook-title",
+      "title": "Dólar sobe e bolsa *cai* hoje",
+      "badge": "Mercado hoje"
+    },
+    {
+      "text": "Quando o dólar dispara assim, o efeito chega rápido no seu bolso, encarecendo produtos importados e pressionando os juros aqui no Brasil.",
+      "layout": "ilustracao",
+      "title": "Impacto direto no seu *bolso*",
+      "prop": "dolar",
+      "action": "subir",
+      "label": "Câmbio pressiona preços",
+      "quando": "dispara"
+    },
+    {
+      "text": "Neste vídeo você vai entender três pontos: o impacto do pacote fiscal, a tensão da Super Quarta e o cenário lá fora.",
+      "layout": "step-list",
+      "title": "O que você vai *entender*",
+      "steps": [
+        "A reação ao pacote fiscal",
+        "A tensão da Super Quarta",
+        "As bolsas pelo mundo"
+      ]
+    },
+    {
+      "text": "Vamos aos números. {{hoje}}, perto do meio-dia, o dólar comercial subia mais de um por cento, negociado perto de R$ 5,77.",
+      "layout": "big-stat",
+      "value": 5.77,
+      "prefix": "R$",
+      "label": "cotação do *dólar* hoje",
+      "capitulo": "O pacote fiscal e o dólar"
+    },
+    {
+      "text": "Olha o gráfico de sete dias. Na segunda, 7 de dezembro, o dólar fechou em R$ 5,69, mas hoje virou para cima.",
+      "layout": "grafico",
+      "title": "Dólar em *7 dias*",
+      "serie": "dolar",
+      "periodo": "7d"
+    },
+    {
+      "text": "Pensa na confiança do mercado como um pote. Mesmo com o governo limitando o crescimento real das despesas em 1,8%, analistas acharam o pacote fiscal anunciado na segunda insuficiente. Com medo da dívida pública crescer, investidores tiram dinheiro do país e o dólar dispara.",
+      "layout": "processo",
+      "title": "Desconfiança com a *dívida*",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "pote",
+          "faz": "encher",
+          "valor": 70
+        },
+        {
+          "quando": "insuficiente",
+          "faz": "rachar"
+        },
+        {
+          "quando": "tiram dinheiro",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "dispara",
+          "faz": "subir",
+          "texto": "Dólar sobe"
+        }
+      ]
+    },
+    {
+      "text": "Essa mesma desconfiança derrubou a bolsa brasileira. {{hoje}}, perto das doze e meia, o Ibovespa caía um por cento, aos 167.237 pontos.",
+      "layout": "big-stat",
+      "value": 167237,
+      "suffix": " pts",
+      "label": "Ibovespa *hoje* em queda"
+    },
+    {
+      "text": "No gráfico de trinta dias vemos a pressão recente. Enquanto o dólar acumulou alta de 3,2% até 7 de dezembro, a bolsa recuou.",
+      "layout": "grafico",
+      "title": "Ibovespa em *30 dias*",
+      "serie": "ibovespa",
+      "periodo": "30d"
+    },
+    {
+      "text": "Na segunda, 7 de dezembro, o câmbio até caiu 0,24% após o anúncio fiscal, mas hoje o humor virou antes dos juros.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Segunda, 7 dez",
+        "title": "Dólar fecha em R$ 5,69"
+      },
+      "right": {
+        "label": "Hoje, 8 dez",
+        "title": "Dólar passa de R$ 5,76"
+      }
+    },
+    {
+      "text": "Amanhã, quarta-feira, 9 de dezembro, acontece a Super Quarta, dia em que os bancos centrais do Brasil e dos Estados Unidos decidem os juros.",
+      "layout": "ilustracao",
+      "title": "A tensão da *Super Quarta*",
+      "prop": "balanca",
+      "action": "tremer",
+      "label": "Decisão dupla de juros",
+      "quando": "Super Quarta",
+      "capitulo": "O efeito da Super Quarta"
+    },
+    {
+      "text": "De um lado, o Banco Central brasileiro mantém a Selic em 13,75% ao ano. Do outro, analistas projetam juros americanos subindo até 4,25%.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Brasil hoje",
+        "title": "Selic em 13,75% ao ano"
+      },
+      "right": {
+        "label": "Projeção EUA",
+        "title": "Juros entre 4% e 4,25%"
+      }
+    },
+    {
+      "text": "Aqui no Brasil, a Selic segue em 13,75% ao ano nesta {{dia_semana}}, {{data}}, com inflação oficial de 4,63% em doze meses.",
+      "layout": "grafico",
+      "title": "Selic em *2 anos*",
+      "serie": "selic",
+      "periodo": "2a"
+    },
+    {
+      "text": "A reunião do banco central americano começa hoje, e analistas esperam alta de um quarto de ponto, levando os juros lá fora para até 4,25%. Quando os Estados Unidos pagam mais, parte do capital global sai de países emergentes e busca segurança no dólar.",
+      "layout": "processo",
+      "title": "Disputa pelos *juros*",
+      "base": "barras",
+      "etapas": [
+        {
+          "quando": "começa hoje",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "4,25%",
+          "faz": "subir",
+          "texto": "+0,25 p.p.",
+          "ate": "emergentes"
+        },
+        {
+          "quando": "emergentes",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "dólar",
+          "faz": "rotulo",
+          "texto": "Fuga para dólar",
+          "lado": "direita"
+        }
+      ],
+      "valores": [
+        4.25,
+        13.75
+      ],
+      "rotulos": [
+        "Juros EUA",
+        "Selic Brasil"
+      ],
+      "sufixo": "%"
+    },
+    {
+      "text": "Pergunta rápida: quando os juros sobem nos Estados Unidos, o que tende a acontecer com o dólar aqui? Pensa aí. Ele tende a subir, pois o capital busca rendimento lá fora.",
+      "layout": "quiz",
+      "title": "Juros nos EUA e *dólar*?",
+      "options": [
+        "Tende a subir",
+        "Cai na hora",
+        "Fica parado"
+      ],
+      "answer": 0
+    },
+    {
+      "text": "Enquanto o Brasil sofre com dúvidas fiscais, veja as bolsas que mais subiram {{hoje}} até meio-dia e meia no horário de Brasília.",
+      "layout": "ranking",
+      "title": "Bolsas *hoje*",
+      "items": [
+        {
+          "label": "Kospi",
+          "value": 1.66
+        },
+        {
+          "label": "Xangai",
+          "value": 1.08
+        },
+        {
+          "label": "Hang Seng",
+          "value": 0.9
+        },
+        {
+          "label": "IPC",
+          "value": 0.69
+        }
+      ],
+      "suffix": "%",
+      "capitulo": "O que acontece lá fora"
+    },
+    {
+      "text": "Na Ásia, os mercados fecharam em alta nesta {{dia_semana}}, {{data}}, ignorando a queda das ações de tecnologia em Nova York na véspera. A Coreia do Sul liderou com alta de 1,7%, e Xangai subiu 1,1%. No Japão, ações de chips puxaram a bolsa para cima.",
+      "layout": "processo",
+      "title": "Ásia fecha no *positivo*",
+      "base": "globo",
+      "etapas": [
+        {
+          "quando": "em alta",
+          "faz": "girar"
+        },
+        {
+          "quando": "Coreia do Sul",
+          "faz": "subir",
+          "texto": "Kospi +1,7%",
+          "ate": "Japão"
+        },
+        {
+          "quando": "Japão",
+          "faz": "rotulo",
+          "texto": "Chips em alta",
+          "lado": "direita"
+        },
+        {
+          "quando": "para cima",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "O Japão avançou mesmo após dados revisados divulgados {{hoje}} mostrarem que a economia japonesa encolheu 0,8% em taxa anualizada no terceiro trimestre.",
+      "layout": "big-stat",
+      "value": -0.8,
+      "suffix": "%",
+      "label": "PIB anualizado do *Japão*"
+    },
+    {
+      "text": "Nos Estados Unidos, o dia é de cautela. Após o Nasdaq cair 1,49% na segunda, 7 de dezembro, {{hoje}} as bolsas oscilam perto da estabilidade.",
+      "layout": "svg-diagram",
+      "title": "Wall Street *hoje*",
+      "nodes": [
+        "Queda na véspera",
+        "Abertura positiva",
+        "Espera pelo Fed"
+      ]
+    },
+    {
+      "text": "Na Europa, o dia também é misto nesta {{dia_semana}}, {{data}}: perto de meio-dia e meia, o Euro Stoxx 50 subia 0,1%, enquanto Londres caía 0,1%.",
+      "layout": "ilustracao",
+      "title": "Europa sem *direção* única",
+      "prop": "banco",
+      "action": "pulsar",
+      "label": "Mercados aguardam juros",
+      "quando": "Euro Stoxx 50"
+    },
+    {
+      "text": "Percebe o contraste? Enquanto Ásia e parte da Europa seguram ganhos nesta {{dia_semana}}, o Brasil destoa pelo risco fiscal. E ainda tem o petróleo.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Exterior hoje",
+        "title": "Ásia sobe e EUA oscilam"
+      },
+      "right": {
+        "label": "Brasil hoje",
+        "title": "Ibovespa cai 1% no dia"
+      }
+    },
+    {
+      "text": "O petróleo também mexe com os mercados nesta {{dia_semana}}, {{data}}. De um lado, os Estados Unidos aplicaram novas sanções contra uma rede que transportava petróleo iraniano. De outro, o maior importador mundial comprou 50,31 milhões de toneladas em novembro, alta de 24% sobre outubro.",
+      "layout": "processo",
+      "title": "Fatores no *petróleo*",
+      "base": "petroleo",
+      "etapas": [
+        {
+          "quando": "novas sanções",
+          "faz": "riscar",
+          "ate": "novembro"
+        },
+        {
+          "quando": "novembro",
+          "faz": "crescer"
+        },
+        {
+          "quando": "24%",
+          "faz": "numero",
+          "texto": "+24%"
+        },
+        {
+          "quando": "outubro",
+          "faz": "subir",
+          "texto": "Demanda maior"
+        }
+      ],
+      "capitulo": "Petróleo e o seu bolso"
+    },
+    {
+      "text": "Esse movimento do petróleo ajudou a sustentar ações europeias mais cedo, mas o receio com juros e inteligência artificial segurou os ganhos.",
+      "layout": "ilustracao",
+      "title": "Equilíbrio de *forças* lá fora",
+      "prop": "engrenagem",
+      "action": "girar",
+      "label": "Energia apoia Europa",
+      "quando": "sustentar"
+    },
+    {
+      "text": "Quando petróleo e dólar sobem juntos, aumenta a pressão sobre transporte e alimentos no Brasil, dificultando a queda dos juros no futuro.",
+      "layout": "ilustracao",
+      "title": "Câmbio e *inflação* ligados",
+      "prop": "carrinho",
+      "action": "tremer",
+      "label": "Pressão nos preços",
+      "quando": "alimentos"
+    },
+    {
+      "text": "Por isso, em dias agitados como {{hoje}}, o mais importante não é adivinhar a cotação de amanhã, mas entender o que move os mercados.",
+      "layout": "ilustracao",
+      "title": "Entenda antes de *agir*",
+      "prop": "escudo",
+      "action": "proteger",
+      "label": "Conhecimento protege",
+      "quando": "entender"
+    },
+    {
+      "text": "Resumindo o dia: o dólar subiu e o Ibovespa caiu com dúvidas sobre o pacote fiscal, cautela antes da Super Quarta e exterior misto.",
+      "layout": "step-list",
+      "title": "O que levar *daqui*",
+      "steps": [
+        "Fiscal pressiona o câmbio",
+        "Super Quarta trava apostas",
+        "Exterior tem dia misto"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Acompanhar os fundamentos evita decisões por impulso nos dias em que o noticiário agita o câmbio e a bolsa brasileira.",
+      "layout": "ilustracao",
+      "title": "Foco nos *fundamentos*",
+      "prop": "bussola",
+      "action": "pulsar",
+      "label": "Clareza vence o ruído",
+      "quando": "fundamentos"
+    },
+    {
+      "text": "Quer entender como a taxa Selic mexe com seus investimentos? Assiste o próximo vídeo aqui na tela para continuar aprendendo.",
+      "layout": "hook-title",
+      "title": "Próximo *vídeo*",
+      "badge": "Continue assistindo"
+    },
+    {
+      "text": "Se esse resumo te ajudou, se inscreve no canal e compartilha com quem acompanha economia. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 48,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Por que o dólar disparou e o Ibovespa caiu hoje?",
+    "descricao": "Entenda por que o dólar passou de R$ 5,76 e o Ibovespa recuou enquanto bolsas da Ásia fecharam em alta em 8 de dezembro de 2026.\nNeste vídeo: a reação do mercado ao pacote fiscal, a cautela antes das decisões de juros da Super Quarta, o desempenho das bolsas globais e os movimentos do petróleo.\n\nInscreva-se no canal para acompanhar economia e investimentos com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Dólar #Ibovespa #BolsasMundiais #Economia #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Dólar a *R$ 5,77*!",
+  "avancado": false,
+  "id": "job_1796745151056_01",
+  "created_at": "2026-12-08T15:52:31.056Z"
+}
