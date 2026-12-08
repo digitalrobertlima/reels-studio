@@ -1,0 +1,874 @@
+{
+  "id": "p1796709529110",
+  "tema": "Bitcoin livro de ordens e regiões de liquidez: paredões de compra e venda",
+  "dias": 1,
+  "palavras": [
+    "bitcoin",
+    "livro",
+    "ordens",
+    "regioes",
+    "liquidez",
+    "paredoes",
+    "compra",
+    "venda"
+  ],
+  "gerado_em": "2026-12-08T06:00:06.244Z",
+  "noticias": [],
+  "materias": [],
+  "fatos": [],
+  "wikipedia": [],
+  "mercado": {
+    "id": "bitcoin",
+    "nome": "Bitcoin",
+    "simbolo": "BTC",
+    "ranking": 1,
+    "preco_brl": 270407,
+    "preco_usd": 47582,
+    "var24h": -0.3,
+    "var7d": -21.33,
+    "var30d": -37.21,
+    "var1a": -47.86,
+    "mcap_usd": 957467758753,
+    "maxima_historica_usd": 126080,
+    "data_maxima": "2025-10-06",
+    "fonte": "https://www.coingecko.com/pt/moedas/bitcoin",
+    "conferencia": {
+      "ok": true,
+      "coinbase_usd": 47517.445,
+      "paprika_usd": 47576.18673334243,
+      "paprika_var24h": -1.1100000143051147,
+      "paprika_var7d": -21.34000015258789,
+      "paprika_var30d": -36.720001220703125,
+      "diferenca_max_pct": 0.14
+    }
+  },
+  "sentimento": {
+    "valor": 7,
+    "classe": "Extreme Fear",
+    "fonte": "https://alternative.me/crypto/fear-and-greed-index/"
+  },
+  "economia": null,
+  "cambio": null,
+  "ativos": [],
+  "avisos": [
+    "Poucas notícias sobre \"Bitcoin livro de ordens e regiões de liquidez: paredões de compra e venda\" nos últimos 1 dias. Tente um período maior ou palavras mais simples."
+  ],
+  "indicadores": [
+    {
+      "serie": "bitcoin",
+      "nome": "Bitcoin",
+      "media200": {
+        "preco": 47485.89,
+        "media": 70411.9372,
+        "dist_pct": -32.6,
+        "prefixo": "US$ "
+      },
+      "mayer": 0.67,
+      "queda": {
+        "hoje_pct": -61.9,
+        "fundos": [
+          {
+            "data": "2018-12-15",
+            "pct": -83
+          },
+          {
+            "data": "2022-11-21",
+            "pct": -77
+          }
+        ]
+      },
+      "rsi": 26,
+      "media200s": {
+        "media": 68504.9176,
+        "dist_pct": -30.7
+      }
+    }
+  ],
+  "livro": {
+    "brl": {
+      "tipo": "livro",
+      "linhas": [
+        {
+          "lado": "venda",
+          "p0": 274946,
+          "p1": 276300,
+          "btc": 0.0004,
+          "valor": 110,
+          "ordens": 1,
+          "bonecos": 0
+        },
+        {
+          "lado": "venda",
+          "p0": 273591,
+          "p1": 274946,
+          "btc": 0.0061,
+          "valor": 1678,
+          "ordens": 3,
+          "bonecos": 0
+        },
+        {
+          "lado": "venda",
+          "p0": 272237,
+          "p1": 273591,
+          "btc": 0.1094,
+          "valor": 29828,
+          "ordens": 5,
+          "bonecos": 0
+        },
+        {
+          "lado": "venda",
+          "p0": 270883,
+          "p1": 272237,
+          "btc": 3.9335,
+          "valor": 1068125,
+          "ordens": 9,
+          "bonecos": 8,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 269528,
+          "p1": 270883,
+          "btc": 0.516,
+          "valor": 139390,
+          "ordens": 13,
+          "bonecos": 1,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 268174,
+          "p1": 269528,
+          "btc": 0.0871,
+          "valor": 23440,
+          "ordens": 4,
+          "bonecos": 0
+        },
+        {
+          "lado": "compra",
+          "p0": 266819,
+          "p1": 268174,
+          "btc": 0.1287,
+          "valor": 34409,
+          "ordens": 5,
+          "bonecos": 0
+        },
+        {
+          "lado": "compra",
+          "p0": 265465,
+          "p1": 266819,
+          "btc": 0.0312,
+          "valor": 8310,
+          "ordens": 3,
+          "bonecos": 0
+        }
+      ],
+      "unidade": 0.5,
+      "par": "BTC-BRL",
+      "moeda": "BRL",
+      "prefixo": "R$ ",
+      "fonte": "Mercado Bitcoin",
+      "faixa": 2,
+      "quando": 1796709623885,
+      "preco": 270883,
+      "spread": 799,
+      "compra": {
+        "btc": 0.763,
+        "valor": 205549,
+        "ordens": 25
+      },
+      "venda": {
+        "btc": 4.0493,
+        "valor": 1099741,
+        "ordens": 18
+      },
+      "paredoes": {
+        "compra": [
+          {
+            "preco": 270070,
+            "btc": 0.3165
+          },
+          {
+            "preco": 270612,
+            "btc": 0.1642
+          }
+        ],
+        "venda": [
+          {
+            "preco": 271695,
+            "btc": 3.6898
+          },
+          {
+            "preco": 271153,
+            "btc": 0.2437
+          }
+        ]
+      }
+    },
+    "usd": {
+      "tipo": "livro",
+      "linhas": [
+        {
+          "lado": "venda",
+          "p0": 48198,
+          "p1": 48436,
+          "btc": 34.1865,
+          "valor": 1652350,
+          "ordens": 159,
+          "bonecos": 1
+        },
+        {
+          "lado": "venda",
+          "p0": 47961,
+          "p1": 48198,
+          "btc": 158.5903,
+          "valor": 7617163,
+          "ordens": 154,
+          "bonecos": 3
+        },
+        {
+          "lado": "venda",
+          "p0": 47723,
+          "p1": 47961,
+          "btc": 181.1707,
+          "valor": 8665914,
+          "ordens": 184,
+          "bonecos": 4
+        },
+        {
+          "lado": "venda",
+          "p0": 47486,
+          "p1": 47723,
+          "btc": 313.5325,
+          "valor": 14914603,
+          "ordens": 433,
+          "bonecos": 6,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 47249,
+          "p1": 47486,
+          "btc": 326.8864,
+          "valor": 15492562,
+          "ordens": 523,
+          "bonecos": 7,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 47011,
+          "p1": 47249,
+          "btc": 186.965,
+          "valor": 8810682,
+          "ordens": 127,
+          "bonecos": 4
+        },
+        {
+          "lado": "compra",
+          "p0": 46774,
+          "p1": 47011,
+          "btc": 13.1067,
+          "valor": 615008,
+          "ordens": 110,
+          "bonecos": 0
+        },
+        {
+          "lado": "compra",
+          "p0": 46536,
+          "p1": 46774,
+          "btc": 45.2445,
+          "valor": 2109584,
+          "ordens": 104,
+          "bonecos": 1
+        }
+      ],
+      "unidade": 50,
+      "par": "BTC-USD",
+      "moeda": "USD",
+      "prefixo": "US$ ",
+      "fonte": "Coinbase + Kraken",
+      "faixa": 2,
+      "quando": 1796709623854,
+      "preco": 47486,
+      "spread": -0.26,
+      "compra": {
+        "btc": 572.2025,
+        "valor": 27027836,
+        "ordens": 864
+      },
+      "venda": {
+        "btc": 687.48,
+        "valor": 32850031,
+        "ordens": 930
+      },
+      "paredoes": {
+        "compra": [
+          {
+            "preco": 47439,
+            "btc": 181.5413
+          },
+          {
+            "preco": 47344,
+            "btc": 121.3095
+          }
+        ],
+        "venda": [
+          {
+            "preco": 47534,
+            "btc": 182.7127
+          },
+          {
+            "preco": 47628,
+            "btc": 123.1626
+          }
+        ]
+      }
+    },
+    "liquidez": {
+      "tipo": "liquidez",
+      "modo": "livro",
+      "par": "BTC-USD",
+      "moeda": "USD",
+      "prefixo": "US$ ",
+      "fonte": "Coinbase + Kraken",
+      "faixa": 8,
+      "quando": 1796709623884,
+      "preco": 47486,
+      "niveis": [
+        {
+          "p": 43833,
+          "compra": 0.0768,
+          "venda": 0,
+          "btc_compra": 13.5155,
+          "btc_venda": 0
+        },
+        {
+          "p": 44125,
+          "compra": 0.3236,
+          "venda": 0,
+          "btc_compra": 56.929,
+          "btc_venda": 0
+        },
+        {
+          "p": 44418,
+          "compra": 0.336,
+          "venda": 0,
+          "btc_compra": 59.1092,
+          "btc_venda": 0
+        },
+        {
+          "p": 44710,
+          "compra": 0.0693,
+          "venda": 0,
+          "btc_compra": 12.189,
+          "btc_venda": 0
+        },
+        {
+          "p": 45002,
+          "compra": 0.4932,
+          "venda": 0,
+          "btc_compra": 86.7483,
+          "btc_venda": 0
+        },
+        {
+          "p": 45294,
+          "compra": 0.1334,
+          "venda": 0,
+          "btc_compra": 23.4588,
+          "btc_venda": 0
+        },
+        {
+          "p": 45587,
+          "compra": 0.1314,
+          "venda": 0,
+          "btc_compra": 23.1176,
+          "btc_venda": 0
+        },
+        {
+          "p": 45879,
+          "compra": 0.2593,
+          "venda": 0,
+          "btc_compra": 45.6187,
+          "btc_venda": 0
+        },
+        {
+          "p": 46171,
+          "compra": 0.5481,
+          "venda": 0,
+          "btc_compra": 96.4054,
+          "btc_venda": 0
+        },
+        {
+          "p": 46463,
+          "compra": 0.6897,
+          "venda": 0,
+          "btc_compra": 121.3147,
+          "btc_venda": 0
+        },
+        {
+          "p": 46755,
+          "compra": 0.2404,
+          "venda": 0,
+          "btc_compra": 42.2789,
+          "btc_venda": 0
+        },
+        {
+          "p": 47048,
+          "compra": 0.9499,
+          "venda": 0,
+          "btc_compra": 167.0888,
+          "btc_venda": 0
+        },
+        {
+          "p": 47340,
+          "compra": 1,
+          "venda": 0,
+          "btc_compra": 356.1955,
+          "btc_venda": 0
+        },
+        {
+          "p": 47632,
+          "compra": 0,
+          "venda": 1,
+          "btc_compra": 0,
+          "btc_venda": 355.3483
+        },
+        {
+          "p": 47924,
+          "compra": 0,
+          "venda": 1,
+          "btc_compra": 0,
+          "btc_venda": 262.9758
+        },
+        {
+          "p": 48217,
+          "compra": 0,
+          "venda": 0.3262,
+          "btc_compra": 0,
+          "btc_venda": 57.3697
+        },
+        {
+          "p": 48509,
+          "compra": 0,
+          "venda": 1,
+          "btc_compra": 0,
+          "btc_venda": 175.8975
+        },
+        {
+          "p": 48801,
+          "compra": 0,
+          "venda": 0.3018,
+          "btc_compra": 0,
+          "btc_venda": 53.0924
+        },
+        {
+          "p": 49093,
+          "compra": 0,
+          "venda": 0.4038,
+          "btc_compra": 0,
+          "btc_venda": 71.0241
+        },
+        {
+          "p": 49385,
+          "compra": 0,
+          "venda": 0.2921,
+          "btc_compra": 0,
+          "btc_venda": 51.3881
+        },
+        {
+          "p": 49678,
+          "compra": 0,
+          "venda": 0.1006,
+          "btc_compra": 0,
+          "btc_venda": 17.6997
+        },
+        {
+          "p": 49970,
+          "compra": 0,
+          "venda": 0.584,
+          "btc_compra": 0,
+          "btc_venda": 102.7282
+        },
+        {
+          "p": 50262,
+          "compra": 0,
+          "venda": 0.0387,
+          "btc_compra": 0,
+          "btc_venda": 6.8109
+        },
+        {
+          "p": 50554,
+          "compra": 0,
+          "venda": 0.0917,
+          "btc_compra": 0,
+          "btc_venda": 16.1368
+        },
+        {
+          "p": 50847,
+          "compra": 0,
+          "venda": 0.1287,
+          "btc_compra": 0,
+          "btc_venda": 22.6391
+        },
+        {
+          "p": 51139,
+          "compra": 0,
+          "venda": 0.0863,
+          "btc_compra": 0,
+          "btc_venda": 15.1743
+        }
+      ],
+      "paredoes": {
+        "compra": [
+          {
+            "preco": 46463,
+            "btc": 121.3147
+          },
+          {
+            "preco": 46171,
+            "btc": 96.4054
+          }
+        ],
+        "venda": [
+          {
+            "preco": 48509,
+            "btc": 175.8975
+          },
+          {
+            "preco": 49970,
+            "btc": 102.7282
+          }
+        ]
+      },
+      "compra": {
+        "btc": 1103.9694
+      },
+      "venda": {
+        "btc": 1208.285
+      }
+    },
+    "volume": {
+      "tipo": "liquidez",
+      "modo": "volume",
+      "baldes": [
+        {
+          "p0": 40863.9296875,
+          "p1": 42899.525111607145,
+          "vol": 41833586741.09524
+        },
+        {
+          "p0": 42899.525111607145,
+          "p1": 44935.12053571428,
+          "vol": 55316991032.7619
+        },
+        {
+          "p0": 44935.12053571428,
+          "p1": 46970.71595982143,
+          "vol": 76581487672.7619
+        },
+        {
+          "p0": 46970.71595982143,
+          "p1": 49006.31138392857,
+          "vol": 48446566694.09524
+        },
+        {
+          "p0": 49006.31138392857,
+          "p1": 51041.90680803571,
+          "vol": 36682413442.2619
+        },
+        {
+          "p0": 51041.90680803571,
+          "p1": 53077.502232142855,
+          "vol": 36682413442.2619
+        },
+        {
+          "p0": 53077.502232142855,
+          "p1": 55113.09765625,
+          "vol": 36682413442.2619
+        },
+        {
+          "p0": 55113.09765625,
+          "p1": 57148.693080357145,
+          "vol": 42454465837.166664
+        },
+        {
+          "p0": 57148.693080357145,
+          "p1": 59184.28850446429,
+          "vol": 266072291103.00003
+        },
+        {
+          "p0": 59184.28850446429,
+          "p1": 61219.88392857143,
+          "vol": 442810249698.1904
+        },
+        {
+          "p0": 61219.88392857143,
+          "p1": 63255.47935267857,
+          "vol": 778431611198.5238
+        },
+        {
+          "p0": 63255.47935267857,
+          "p1": 65291.07477678571,
+          "vol": 1115950571823.1904
+        },
+        {
+          "p0": 65291.07477678571,
+          "p1": 67326.67020089286,
+          "vol": 890656705525.0237
+        },
+        {
+          "p0": 67326.67020089286,
+          "p1": 69362.265625,
+          "vol": 941751477578.3572
+        },
+        {
+          "p0": 69362.265625,
+          "p1": 71397.86104910714,
+          "vol": 760937192665.3572
+        },
+        {
+          "p0": 71397.86104910714,
+          "p1": 73433.45647321429,
+          "vol": 593589153325.5238
+        },
+        {
+          "p0": 73433.45647321429,
+          "p1": 75469.05189732142,
+          "vol": 656768030439.6667
+        },
+        {
+          "p0": 75469.05189732142,
+          "p1": 77504.64732142858,
+          "vol": 1035731953102.1334
+        },
+        {
+          "p0": 77504.64732142858,
+          "p1": 79540.24274553571,
+          "vol": 1016123927151.8
+        },
+        {
+          "p0": 79540.24274553571,
+          "p1": 81575.83816964286,
+          "vol": 713380316213.8833
+        },
+        {
+          "p0": 81575.83816964286,
+          "p1": 83611.43359375,
+          "vol": 595508054216.8834
+        },
+        {
+          "p0": 83611.43359375,
+          "p1": 85647.02901785714,
+          "vol": 471709664457.30005
+        },
+        {
+          "p0": 85647.02901785714,
+          "p1": 87682.62444196429,
+          "vol": 440369256899.6667
+        },
+        {
+          "p0": 87682.62444196429,
+          "p1": 89718.21986607142,
+          "vol": 599187525542.25
+        },
+        {
+          "p0": 89718.21986607142,
+          "p1": 91753.81529017858,
+          "vol": 560807929520.25
+        },
+        {
+          "p0": 91753.81529017858,
+          "p1": 93789.41071428571,
+          "vol": 277400982943.6667
+        },
+        {
+          "p0": 93789.41071428571,
+          "p1": 95825.00613839286,
+          "vol": 204050704509.1667
+        },
+        {
+          "p0": 95825.00613839286,
+          "p1": 97860.6015625,
+          "vol": 70584595533.5
+        }
+      ],
+      "preco": 47486,
+      "prefixo": "US$ ",
+      "moeda": "USD",
+      "fonte": "Yahoo Finance (volume diário)",
+      "periodo": "1a",
+      "ini": 1765152000000,
+      "fim": 1796709623887,
+      "niveis": [
+        {
+          "p": 41882,
+          "compra": 0.0375,
+          "venda": 0
+        },
+        {
+          "p": 43917,
+          "compra": 0.0496,
+          "venda": 0
+        },
+        {
+          "p": 45953,
+          "compra": 0.0686,
+          "venda": 0
+        },
+        {
+          "p": 47989,
+          "compra": 0.0434,
+          "venda": 0
+        },
+        {
+          "p": 50024,
+          "compra": 0.0329,
+          "venda": 0
+        },
+        {
+          "p": 52060,
+          "compra": 0.0329,
+          "venda": 0
+        },
+        {
+          "p": 54095,
+          "compra": 0.0329,
+          "venda": 0
+        },
+        {
+          "p": 56131,
+          "compra": 0.038,
+          "venda": 0
+        },
+        {
+          "p": 58166,
+          "compra": 0.2384,
+          "venda": 0
+        },
+        {
+          "p": 60202,
+          "compra": 0.3968,
+          "venda": 0
+        },
+        {
+          "p": 62238,
+          "compra": 0.6976,
+          "venda": 0
+        },
+        {
+          "p": 64273,
+          "compra": 1,
+          "venda": 0
+        },
+        {
+          "p": 66309,
+          "compra": 0.7981,
+          "venda": 0
+        },
+        {
+          "p": 68344,
+          "compra": 0.8439,
+          "venda": 0
+        },
+        {
+          "p": 70380,
+          "compra": 0.6819,
+          "venda": 0
+        },
+        {
+          "p": 72416,
+          "compra": 0.5319,
+          "venda": 0
+        },
+        {
+          "p": 74451,
+          "compra": 0.5885,
+          "venda": 0
+        },
+        {
+          "p": 76487,
+          "compra": 0.9281,
+          "venda": 0
+        },
+        {
+          "p": 78522,
+          "compra": 0.9105,
+          "venda": 0
+        },
+        {
+          "p": 80558,
+          "compra": 0.6393,
+          "venda": 0
+        },
+        {
+          "p": 82594,
+          "compra": 0.5336,
+          "venda": 0
+        },
+        {
+          "p": 84629,
+          "compra": 0.4227,
+          "venda": 0
+        },
+        {
+          "p": 86665,
+          "compra": 0.3946,
+          "venda": 0
+        },
+        {
+          "p": 88700,
+          "compra": 0.5369,
+          "venda": 0
+        },
+        {
+          "p": 90736,
+          "compra": 0.5025,
+          "venda": 0
+        },
+        {
+          "p": 92772,
+          "compra": 0.2486,
+          "venda": 0
+        },
+        {
+          "p": 94807,
+          "compra": 0.1828,
+          "venda": 0
+        },
+        {
+          "p": 96843,
+          "compra": 0.0633,
+          "venda": 0
+        }
+      ],
+      "poc": 64273,
+      "regioes": [
+        {
+          "de": 63255,
+          "ate": 65291,
+          "forca": 1
+        },
+        {
+          "de": 75469,
+          "ate": 77505,
+          "forca": 0.928
+        },
+        {
+          "de": 77505,
+          "ate": 79540,
+          "forca": 0.911
+        }
+      ],
+      "quando": 1796709623887
+    }
+  },
+  "cobertura": {
+    "manchetes": 0,
+    "materias_lidas": 0,
+    "fatos": 0,
+    "veiculos": 0
+  },
+  "ok": true,
+  "briefing": "BRIEFING DE PESQUISA\nTema: Bitcoin livro de ordens e regiões de liquidez: paredões de compra e venda\nGerado em 08/12/2026, 03:00 (horário de Brasília), notícias dos últimos 1 dias.\nCobertura: 0 manchetes, 0 matérias lidas, 0 veículos diferentes.\n\nREGRAS PARA A IA ROTEIRISTA\n- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.\n- REGISTRO HISTÓRICO: o vídeo vai ficar no ar por anos. Todo dado ao vivo (preço, cotação, juros, bolsa, clima) vem com a DATA na narração: use {{hoje}} (vira \"hoje, 7 de dezembro de 2026\"), {{data}}, {{dia_semana}} ou {{hora}}. Ex.: \"{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|...}} dólares.\"\n- Diga quando o fato aconteceu se não for de hoje (\"na última sexta, 5 de dezembro\", \"em novembro de 2026\"); variação sempre com o período (\"em 30 dias\", \"no último ano\").\n- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".\n- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).\n- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.\n\n## 1. DADOS (ao vivo ou oficiais, com data)\n- Bitcoin (BTC), CoinGecko conferido com Coinbase e CoinPaprika: R$ 270.407 / US$ 47.582; variação 24h -0,3% · 7 dias -21,3% · 30 dias -37,2% · 1 ano -47,9%; máxima histórica US$ 126.080 em 06/10/2025; ranking #1.\n  MOVIMENTO QUE CONTA A HISTÓRIA: -47,9% em 1 ano. Se for grande, é ele que o vídeo mostra (não só as 24 horas).\n  GRÁFICO REAL SUGERIDO (o app busca a série verdadeira e desenha): {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"7d\", \"title\": \"Bitcoin em *7 dias*\"}\n  INDICADORES PRONTOS (matemática com dados diários reais; escolha 1 ou 2 que contem a história): {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Bitcoin x *média de 200 dias*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"media200s\", \"title\": \"Bitcoin x *200 semanas*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"6m\", \"indicador\": \"rsi\", \"title\": \"Bitcoin: *RSI*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"2a\", \"indicador\": \"medias\", \"title\": \"Cruz dourada ou *da morte*?\"}\n  Tokens: {{bitcoin:preco_brl}} {{bitcoin:preco_usd}} {{bitcoin:var24h}} {{bitcoin:var7d}} {{bitcoin:var30d}} {{bitcoin:var1a}} {{bitcoin:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{bitcoin:preco_brl|270.407}}).\n- Índice de Medo e Ganância (cripto): 7 de 100 (Extreme Fear), alternative.me.\n\n## 2. INDICADORES DE MERCADO (calculados hoje com preços diários reais do Yahoo Finance)\n- Bitcoin: média de 200 dias US$ 70.412 (preço 32,6% abaixo dela) · média de 200 semanas US$ 68.505 (preço 30,7% abaixo dela) · Múltiplo de Mayer 0,67x (preço ÷ média de 200 dias; 1,0 = na média; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo) · 61,9% abaixo da máxima histórica; fundos de ciclos anteriores: -83% em 15/12/2018, -77% em 21/11/2022 · RSI de 14 dias 26 (sobrevendido).\n  CENAS PRONTAS: {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Bitcoin x *média de 200 dias*\"} · {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"}\n  COMO USAR: explique em 1 frase o que o indicador mede, diga a data ({{hoje}}) e leia a linha. Indicador mostra o passado; nada de previsão ou recomendação de compra.\n\n## 3. LIVRO DE ORDENS E REGIÕES DE LIQUIDEZ (ordens reais nas corretoras, foto do momento; o vídeo busca de novo na hora de gerar)\n- BTC/BRL (Mercado Bitcoin, 08/12, 03:00): preço R$ 270.883. Até 2% do preço: 0,76 BTC querendo COMPRAR (16%) × 4,05 BTC querendo VENDER (84%). Paredão de compra: 0,32 BTC perto de R$ 270.070; 0,16 BTC perto de R$ 270.612. Paredão de venda: 3,69 BTC perto de R$ 271.695; 0,24 BTC perto de R$ 271.153.\n- BTC/USD (Coinbase + Kraken, 08/12, 03:00): preço US$ 47.486. Até 2% do preço: 572,2 BTC querendo COMPRAR (45%) × 687,48 BTC querendo VENDER (55%). Paredão de compra: 181,54 BTC perto de US$ 47.439; 121,31 BTC perto de US$ 47.344. Paredão de venda: 182,71 BTC perto de US$ 47.534; 123,16 BTC perto de US$ 47.628.\n- Liquidez até 8% (Coinbase + Kraken): maior paredão de venda 175,9 BTC em US$ 48.509; maior paredão de compra 121,3 BTC em US$ 46.463.\n- Perfil de volume (1 ano, Yahoo Finance): faixa onde MAIS se negociou US$ 63.255 a 65.291; preço agora US$ 47.486.\n  CENAS PRONTAS: {\"layout\": \"livro\", \"par\": \"BTC-BRL\", \"faixa\": 2, \"title\": \"Livro de *ordens*\"} (bonequinhos: compradores segurando reais × vendedores segurando ₿, com aperto de mão no preço) · {\"layout\": \"liquidez\", \"par\": \"BTC-USD\", \"faixa\": 8, \"title\": \"Paredões de *ordens*\"} · {\"layout\": \"liquidez\", \"modo\": \"volume\", \"periodo\": \"1a\", \"title\": \"Onde mais se *negociou*\"}\n  COMO EXPLICAR: paredão de VENDA = muita gente querendo vender naquele preço, o preço costuma travar ali (resistência); paredão de COMPRA = muita gente querendo comprar, o preço costuma segurar ali (suporte). Ordens podem ser canceladas a qualquer momento: é uma foto, não uma promessa. Diga a hora ({{hoje}}, {{hora}}).\n\n## 4. LIMITES DESTA PESQUISA\n- Poucas notícias sobre \"Bitcoin livro de ordens e regiões de liquidez: paredões de compra e venda\" nos últimos 1 dias. Tente um período maior ou palavras mais simples.\n- Nenhuma frase com número foi extraída das matérias: trate os números das manchetes com cuidado e mande-os para \"checar\".\n\nCom base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\"."
+}
