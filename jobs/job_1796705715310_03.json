@@ -1,0 +1,71 @@
+{
+  "title": "Reels BTC 3: O maior erro de quem chega no mundo Bitcoin",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+7%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O maior erro de quem chega no mundo Bitcoin não é começar tarde: é entrar na pressa sem entender o que está fazendo.",
+      "layout": "hook-title",
+      "title": "Não entre na *pressa*",
+      "badge": "Conselho sincero"
+    },
+    {
+      "text": "Quem chega buscando dinheiro fácil da noite para o dia acaba caindo em armadilhas. Já quem para cinco minutos para entender por que o Bitcoin foi criado toma decisões muito mais seguras.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Quem Entra no Hype",
+        "title": "Compra na euforia e vende no medo"
+      },
+      "right": {
+        "label": "Quem Estuda Primeiro",
+        "title": "Entende o valor e constrói com calma"
+      }
+    },
+    {
+      "text": "Para conhecer esse universo do jeito certo, o caminho é simples: estude o básico primeiro, comece com um valor pequeno que não faça falta e aprenda a cuidar da própria segurança.",
+      "layout": "step-list",
+      "title": "Três passos para começar bem",
+      "steps": [
+        "1. Entenda antes de colocar dinheiro",
+        "2. Comece pequeno, sem apertar contas",
+        "3. Aprenda a guardar com segurança"
+      ]
+    },
+    {
+      "text": "Quando você troca o medo pelo estudo, o Bitcoin deixa de parecer um bicho de sete cabeças e vira uma das ferramentas mais fascinantes do nosso tempo.",
+      "layout": "ilustracao",
+      "title": "Conhecimento é o seu *escudo*",
+      "prop": "livro",
+      "action": "abrir",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "estudo"
+    },
+    {
+      "text": "Aqui eu traduzo esse universo na língua do dia a dia, sem complicação. Salva esse vídeo para não esquecer, porque...",
+      "layout": "hook-title",
+      "title": "Aprenda do *zero* aqui",
+      "badge": "@guruinvestidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8403,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O maior erro de quem começa no mundo Bitcoin (e como evitar) #Shorts",
+    "descricao": "O maior erro de quem chega no mundo Bitcoin não é começar tarde: é entrar na pressa sem entender o que está fazendo. Veja os 3 passos para conhecer esse universo com segurança.\n\nSiga @guruinvestidor para aprender do zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Iniciantes #EducaçãoFinanceira #Investimentos #GuruInvestidor"
+  },
+  "format": "9:16",
+  "thumb_text": "Não entre na *pressa*",
+  "avancado": false,
+  "id": "job_1796705715310_03",
+  "created_at": "2026-12-08T04:55:15.310Z"
+}

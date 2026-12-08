@@ -1,0 +1,71 @@
+{
+  "title": "Reels BTC 1: Por que 21 milhões? O segredo do ouro digital",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+7%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você trabalha o mês inteiro por um dinheiro que pode ser impresso sem limite, mas existe uma reserva no mundo que ninguém consegue fabricar a mais.",
+      "layout": "hook-title",
+      "title": "Por que *21 milhões*?",
+      "badge": "Descubra o Bitcoin"
+    },
+    {
+      "text": "Enquanto as moedas comuns perdem poder de compra a cada ano, o Bitcoin nasceu com uma trava matemática eterna: nunca vão existir mais de vinte e um milhões de unidades no planeta.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Dinheiro Comum",
+        "title": "Pode ser impresso e perde força"
+      },
+      "right": {
+        "label": "Bitcoin",
+        "title": "Limite travado em 21 milhões"
+      }
+    },
+    {
+      "text": "É por isso que tanta gente chama o Bitcoin de ouro digital: ninguém pode falsificar, nenhum governo muda a regra e qualquer pessoa pode começar com poucos reais.",
+      "layout": "ilustracao",
+      "title": "O *ouro* da era digital",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "ouro"
+    },
+    {
+      "text": "Muita gente ainda acha que precisa ser rica para entrar, mas um único Bitcoin se divide em cem milhões de pedacinhos, permitindo começar devagar e aprender no seu tempo.",
+      "layout": "quiz",
+      "title": "Precisa comprar *1 Bitcoin* inteiro?",
+      "options": [
+        "Sim, custa uma fortuna",
+        "Não, dá para começar com pouco"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Se você quer conhecer esse universo sem promessa milagrosa e sem palavras difíceis, segue o perfil e salva esse vídeo antes de rolar a tela, porque...",
+      "layout": "hook-title",
+      "title": "Conheça esse *mundo*",
+      "badge": "@guruinvestidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8401,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Por que só vão existir 21 milhões de Bitcoin no mundo? #Shorts",
+    "descricao": "Você trabalha o mês inteiro por um dinheiro que pode ser impresso sem limite, mas existe uma reserva matemática que ninguém consegue fabricar a mais. Conheça o mundo Bitcoin sem complicação.\n\nSiga @guruinvestidor para aprender do zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #EducaçãoFinanceira #OuroDigital #LiberdadeFinanceira #GuruInvestidor"
+  },
+  "format": "9:16",
+  "thumb_text": "Por que *21 milhões*?",
+  "avancado": false,
+  "id": "job_1796705715310_01",
+  "created_at": "2026-12-08T04:55:15.310Z"
+}

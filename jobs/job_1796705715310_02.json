@@ -1,0 +1,82 @@
+{
+  "title": "Reels BTC 2: Um dinheiro sem dono, sem sede e sem horário",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+7%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Já parou para pensar que o Bitcoin não tem sede, não tem dono e nunca fecha nem no domingo à noite?",
+      "layout": "hook-title",
+      "title": "Um dinheiro *sem* dono?",
+      "badge": "O mundo Bitcoin"
+    },
+    {
+      "text": "Diferente de qualquer banco ou aplicativo, não existe um chefe capaz de apertar um botão e desligar o Bitcoin. Ele roda espalhado pelo mundo inteiro há mais de dezessete anos sem parar.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Existe uma empresa mandando no Bitcoin"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Milhares de computadores protegem a rede"
+      }
+    },
+    {
+      "text": "Quando alguém envia Bitcoin direto para outra pessoa, a própria rede confere e grava tudo num registro público que ninguém consegue apagar ou falsificar.",
+      "layout": "processo",
+      "title": "Como a confiança funciona",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "direto",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "rede",
+          "faz": "enviar"
+        },
+        {
+          "quando": "registro",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "E o mais extraordinário: quando você aprende a guardar sua própria chave no celular, o seu dinheiro fica realmente na sua mão, sem precisar pedir permissão a ninguém.",
+      "layout": "ilustracao",
+      "title": "Você guarda a *própria* chave",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "chave"
+    },
+    {
+      "text": "Entender essa liberdade muda a forma como você enxerga o seu futuro financeiro. Manda esse vídeo para alguém curioso e segue o perfil, porque...",
+      "layout": "hook-title",
+      "title": "Abra sua *mente*",
+      "badge": "@guruinvestidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8423,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Como o Bitcoin funciona sem banco, sem chefe e sem fechar? #Shorts",
+    "descricao": "Já parou para pensar que o Bitcoin não tem sede, não tem dono e nunca fecha nem no domingo à noite? Entenda como essa rede funciona há mais de 17 anos.\n\nSiga @guruinvestidor para aprender do zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Autocustódia #EducaçãoFinanceira #Tecnologia #GuruInvestidor"
+  },
+  "format": "9:16",
+  "thumb_text": "Um dinheiro *sem* dono?",
+  "avancado": false,
+  "id": "job_1796705715310_02",
+  "created_at": "2026-12-08T04:55:15.310Z"
+}
