@@ -1,0 +1,190 @@
+{
+  "title": "Caiu aqui de paraquedas? Entenda esse novo dinheiro em 4 minutos",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Se você caiu aqui de paraquedas, calma: este canal não é sobre ficar rico da noite para o dia nem sobre gráficos cheios de siglas difíceis. Ele existe para responder uma pergunta simples que quase ninguém faz: o dinheiro que aparece na tela do seu banco é realmente seu?",
+      "layout": "hook-title",
+      "title": "O dinheiro é *seu* mesmo?",
+      "badge": "Comece por aqui"
+    },
+    {
+      "text": "Nos próximos quatro minutos eu vou te apresentar esse universo do zero, sem palavras complicadas. Você vai entender a diferença entre saldo de banco e dinheiro na mão, como funciona um acordo automático sem gerente e onde entra o Real digital que estamos construindo aqui.",
+      "layout": "step-list",
+      "title": "Seu mapa de entrada",
+      "steps": [
+        "Saldo no banco vs. dinheiro na mão",
+        "O que é um acordo automático",
+        "O que significa guardar sua própria chave",
+        "Por que criar um Real sem dono"
+      ]
+    },
+    {
+      "text": "Quando você tem uma nota de cinquenta reais na carteira, ela é sua de verdade: você entrega na padaria e pronto, ninguém precisa autorizar. Já o número que aparece no aplicativo do banco é apenas uma anotação dizendo que o banco te deve aquele valor.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Nota de Papel",
+        "title": "Está no seu bolso e ninguém bloqueia"
+      },
+      "right": {
+        "label": "Saldo no Banco",
+        "title": "É uma promessa anotada no sistema deles"
+      },
+      "capitulo": "1. O dinheiro que você acha que tem"
+    },
+    {
+      "text": "No dia a dia parece tudo igual ao dinheiro de papel, até o momento em que o aplicativo sai do ar, um bloqueio errado congela sua conta ou você tenta transferir um valor maior no domingo à noite e descobre que precisa pedir permissão para usar o que é seu.",
+      "layout": "ilustracao",
+      "title": "Quando o sistema *trava*",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "papel"
+    },
+    {
+      "text": "Foi para devolver ao dinheiro digital a mesma liberdade da nota de papel que nasceu a tecnologia blockchain. Esqueça o nome em inglês: pense nela como um grande caderno de vidro compartilhado entre milhares de computadores ao mesmo tempo, onde ninguém consegue arrancar uma folha ou adulterar um saldo.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Blockchain é coisa de hacker ou especulador"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "É um caderno público que ninguém apaga"
+      },
+      "capitulo": "2. A tecnologia traduzida"
+    },
+    {
+      "text": "Dentro desse caderno moram os contratos inteligentes, que nada mais são do que regras automáticas. Pense numa máquina de refrigerante transparente: você deposita o valor combinado, a máquina trava o dinheiro na hora e só entrega quando a regra é cumprida, sem precisar de gerente nem intermediário.",
+      "layout": "processo",
+      "title": "Contrato inteligente na prática",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "encher",
+          "valor": 75
+        },
+        {
+          "quando": "trava",
+          "faz": "rotulo",
+          "texto": "Regra gravada",
+          "ate": "entrega"
+        },
+        {
+          "quando": "entrega",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "text": "Mas se não existe gerente nem central de atendimento para pedir senha nova, quem cuida do seu dinheiro nesse novo mundo? A resposta é: você mesmo.",
+      "layout": "hook-title",
+      "title": "Você é o *próprio* cofre",
+      "badge": "Autocustódia"
+    },
+    {
+      "text": "Quando você cria uma carteira própria, o aplicativo gera uma chave secreta formada por doze palavras simples. Quem guarda essas palavras tem controle total sobre o cofre: nenhum banco pode confiscar, mas também ninguém recupera por você se você perder o papel.",
+      "layout": "ilustracao",
+      "title": "A chave de *doze palavras*",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "palavras"
+    },
+    {
+      "text": "Teste rápido para fixar: numa carteira de autocustódia, quem controla o acesso ao saldo? Somente você, através da sua chave secreta, sem depender da autorização de nenhuma empresa.",
+      "layout": "quiz",
+      "title": "Qual é a principal diferença de uma *carteira própria*?",
+      "options": [
+        "O gerente do banco guarda sua senha",
+        "Só você tem a chave do seu dinheiro"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Muita gente também acha que usar essa rede obriga a comprar moedas que sobem e caem feito montanha-russa. Não precisa: existem as moedas estáveis, criadas para valer exatamente um Real ou um Dólar, juntando a estabilidade do dinheiro comum com a velocidade da internet.",
+      "layout": "ilustracao",
+      "title": "Dinheiro *estável* do dia a dia",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "estável"
+    },
+    {
+      "text": "Quando você junta esses quatro ingredientes — a liberdade do dinheiro vivo, a estabilidade do Real, acordos automáticos sem comissão abusiva e privacidade — você entende a missão inteira deste canal.",
+      "layout": "svg-diagram",
+      "title": "Os quatro pilares deste canal",
+      "nodes": [
+        "Liberdade da nota de papel",
+        "Estabilidade do Real no bolso",
+        "Acordos sem intermediário caro",
+        "Privacidade contra curiosos"
+      ],
+      "capitulo": "3. Onde tudo se conecta"
+    },
+    {
+      "text": "É exatamente aqui que nasce o projeto que a gente constrói neste canal: unir a simplicidade do Pix que você já usa no dia a dia com um cofre digital sem dono e contratos que protegem qualquer serviço ou entrega.",
+      "layout": "processo",
+      "title": "A ponte para o Real Soberano",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "Pix",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "cofre",
+          "faz": "enviar"
+        },
+        {
+          "quando": "serviço",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Agora você já tem o mapa completo: saldo de banco é promessa de terceiros, blockchain é um registro público que ninguém frauda, carteira própria devolve a chave do cofre para sua mão e moedas estáveis trazem o Real para esse novo trilho.",
+      "layout": "step-list",
+      "title": "O que você aprendeu hoje",
+      "steps": [
+        "Dinheiro na mão vs. promessa bancária",
+        "Contratos automáticos sem gerente",
+        "Autocustódia e Real digital estável"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Agora que você já entendeu o porquê de tudo isso, o próximo passo é ver a máquina funcionando por dentro. Clica no vídeo que está aparecendo na tela onde eu abro cada engrenagem do Real Soberano, do Pix ao cofre sem internet. Se inscreve no canal para não perder nada e até já!",
+      "layout": "hook-title",
+      "title": "Vamos abrir a *máquina*?",
+      "badge": "Próximo vídeo"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8319,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Caiu aqui de paraquedas? Entenda o dinheiro soberano sem complicação",
+    "descricao": "Novo por aqui? Comece por este vídeo. Antes de falar de tecnologia ou código, você vai entender de um jeito simples por que o dinheiro digital tradicional tem donos, o que são contratos inteligentes na prática e como funciona um Real digital que fica realmente na sua mão.\nNeste vídeo: dinheiro de papel versus saldo de banco, o caderno de vidro auditável, a máquina automática de acordos, o que é autocustódia e a ponte para o ecossistema Real Soberano (xBRL).\n\nInscreva-se no canal para acompanhar toda a série.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Autocustódia #DinheiroDigital #RealSoberano #Iniciantes"
+  },
+  "format": "16:9",
+  "thumb_text": "O dinheiro é *seu* mesmo?",
+  "avancado": false,
+  "id": "job_1796689006357",
+  "created_at": "2026-12-08T00:16:46.357Z"
+}

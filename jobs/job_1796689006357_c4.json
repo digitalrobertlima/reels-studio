@@ -1,0 +1,66 @@
+{
+  "id": "job_1796689006357_c4",
+  "title": "2. A tecnologia traduzida (parte 2) · corte 4/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 8762,
+  "relacionado": "job_1796689006357",
+  "checar": [],
+  "youtube": {
+    "titulo": "2. A tecnologia traduzida (parte 2) #EducaçãoFinanceira #Autocustódia #Shorts",
+    "descricao": "Quando você cria uma carteira própria, o aplicativo gera uma chave secreta formada por doze palavras simples.\n\nVídeo completo: Caiu aqui de paraquedas? Entenda o dinheiro soberano sem complicação — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Autocustódia #Shorts #DinheiroDigital #RealSoberano"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Quando você cria uma carteira própria, o aplicativo gera uma chave secreta formada por doze palavras simples.",
+      "title": "2. A tecnologia *traduzida*",
+      "badge": "Parte 4 de 5"
+    },
+    {
+      "text": "Quem guarda essas palavras tem controle total sobre o cofre: nenhum banco pode confiscar, mas também ninguém recupera por você se você perder o papel.",
+      "layout": "ilustracao",
+      "title": "A chave de *doze palavras*",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "palavras"
+    },
+    {
+      "text": "Teste rápido para fixar: numa carteira de autocustódia, quem controla o acesso ao saldo? Somente você, através da sua chave secreta, sem depender da autorização de nenhuma empresa.",
+      "layout": "quiz",
+      "title": "Qual é a principal diferença de uma *carteira própria*?",
+      "options": [
+        "O gerente do banco guarda sua senha",
+        "Só você tem a chave do seu dinheiro"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Muita gente também acha que usar essa rede obriga a comprar moedas que sobem e caem feito montanha-russa. Não precisa: existem as moedas estáveis, criadas para valer exatamente um Real ou um Dólar, juntando a estabilidade do dinheiro comum com a velocidade da internet.",
+      "layout": "ilustracao",
+      "title": "Dinheiro *estável* do dia a dia",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "estável"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:16:46.357Z"
+}

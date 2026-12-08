@@ -1,0 +1,68 @@
+{
+  "id": "job_1796689006357_c5",
+  "title": "3. Onde tudo se conecta · corte 5/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 8893,
+  "relacionado": "job_1796689006357",
+  "checar": [],
+  "youtube": {
+    "titulo": "3. Onde tudo se conecta #EducaçãoFinanceira #Autocustódia #Shorts",
+    "descricao": "3. Onde tudo se conecta\n\nVídeo completo: Caiu aqui de paraquedas? Entenda o dinheiro soberano sem complicação — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Autocustódia #Shorts #DinheiroDigital #RealSoberano"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Caiu aqui de paraquedas? Entenda o dinheiro soberano sem complicação. Parte 5: 3. Onde tudo se conecta.",
+      "title": "3. Onde tudo se *conecta*",
+      "badge": "Parte 5 de 5"
+    },
+    {
+      "text": "Quando você junta esses quatro ingredientes — a liberdade do dinheiro vivo, a estabilidade do Real, acordos automáticos sem comissão abusiva e privacidade — você entende a missão inteira deste canal.",
+      "layout": "svg-diagram",
+      "title": "Os quatro pilares deste canal",
+      "nodes": [
+        "Liberdade da nota de papel",
+        "Estabilidade do Real no bolso",
+        "Acordos sem intermediário caro",
+        "Privacidade contra curiosos"
+      ]
+    },
+    {
+      "text": "É exatamente aqui que nasce o projeto que a gente constrói neste canal: unir a simplicidade do Pix que você já usa no dia a dia com um cofre digital sem dono e contratos que protegem qualquer serviço ou entrega.",
+      "layout": "processo",
+      "title": "A ponte para o Real Soberano",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "Pix",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "cofre",
+          "faz": "enviar"
+        },
+        {
+          "quando": "serviço",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:16:46.357Z"
+}

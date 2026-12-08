@@ -1,0 +1,53 @@
+{
+  "id": "job_1796689006357_c1",
+  "title": "Introdução · corte 1/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 8369,
+  "relacionado": "job_1796689006357",
+  "checar": [],
+  "youtube": {
+    "titulo": "Introdução #EducaçãoFinanceira #Autocustódia #Shorts",
+    "descricao": "Se você caiu aqui de paraquedas, calma: este canal não é sobre ficar rico da noite para o dia nem sobre gráficos cheios de siglas difíceis.\n\nVídeo completo: Caiu aqui de paraquedas? Entenda o dinheiro soberano sem complicação — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Autocustódia #Shorts #DinheiroDigital #RealSoberano"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Se você caiu aqui de paraquedas, calma: este canal não é sobre ficar rico da noite para o dia nem sobre gráficos cheios de siglas difíceis.",
+      "title": "*Introdução*",
+      "badge": "Parte 1 de 5"
+    },
+    {
+      "text": "Ele existe para responder uma pergunta simples que quase ninguém faz: o dinheiro que aparece na tela do seu banco é realmente seu?",
+      "layout": "hook-title",
+      "title": "O dinheiro é *seu* mesmo?",
+      "badge": "Comece por aqui"
+    },
+    {
+      "text": "Nos próximos quatro minutos eu vou te apresentar esse universo do zero, sem palavras complicadas. Você vai entender a diferença entre saldo de banco e dinheiro na mão, como funciona um acordo automático sem gerente e onde entra o Real digital que estamos construindo aqui.",
+      "layout": "step-list",
+      "title": "Seu mapa de entrada",
+      "steps": [
+        "Saldo no banco vs. dinheiro na mão",
+        "O que é um acordo automático",
+        "O que significa guardar sua própria chave",
+        "Por que criar um Real sem dono"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:16:46.357Z"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "job_1796689006357_c3",
+  "title": "2. A tecnologia traduzida (parte 1) · corte 3/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "normal",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 8631,
+  "relacionado": "job_1796689006357",
+  "checar": [],
+  "youtube": {
+    "titulo": "2. A tecnologia traduzida (parte 1) #EducaçãoFinanceira #Autocustódia #Shorts",
+    "descricao": "Foi para devolver ao dinheiro digital a mesma liberdade da nota de papel que nasceu a tecnologia blockchain.\n\nVídeo completo: Caiu aqui de paraquedas? Entenda o dinheiro soberano sem complicação — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Autocustódia #Shorts #DinheiroDigital #RealSoberano"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Foi para devolver ao dinheiro digital a mesma liberdade da nota de papel que nasceu a tecnologia blockchain.",
+      "title": "2. A tecnologia *traduzida*",
+      "badge": "Parte 3 de 5"
+    },
+    {
+      "text": "Esqueça o nome em inglês: pense nela como um grande caderno de vidro compartilhado entre milhares de computadores ao mesmo tempo, onde ninguém consegue arrancar uma folha ou adulterar um saldo.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Blockchain é coisa de hacker ou especulador"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "É um caderno público que ninguém apaga"
+      }
+    },
+    {
+      "text": "Dentro desse caderno moram os contratos inteligentes, que nada mais são do que regras automáticas. Pense numa máquina de refrigerante transparente: você deposita o valor combinado, a máquina trava o dinheiro na hora e só entrega quando a regra é cumprida, sem precisar de gerente nem intermediário.",
+      "layout": "processo",
+      "title": "Contrato inteligente na prática",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "encher",
+          "valor": 75
+        },
+        {
+          "quando": "trava",
+          "faz": "rotulo",
+          "texto": "Regra gravada",
+          "ate": "entrega"
+        },
+        {
+          "quando": "entrega",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "text": "Mas se não existe gerente nem central de atendimento para pedir senha nova, quem cuida do seu dinheiro nesse novo mundo? A resposta é: você mesmo.",
+      "layout": "hook-title",
+      "title": "Você é o *próprio* cofre",
+      "badge": "Autocustódia"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:16:46.357Z"
+}
