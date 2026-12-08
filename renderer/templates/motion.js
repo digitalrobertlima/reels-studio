@@ -707,11 +707,11 @@
     // apresentador (Nino/Nina) — escolhido pela voz quando "auto"; montado antes das cenas (o layout encolhe)
     const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
     // Guru 3D (modelo GLB) só no modo 💎 máxima qualidade; "auto" no estilo Guru usa o 3D quando o modo é 💎. Se não carregar → Guru 2D.
-    const want3d = wide ? ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar) && job.quality !== "fast"
-      : (job.avatar === "guru3d" || (job.avatar === "auto" && theme === "guru")) && job.quality === "max";
+    // O Guru 3D é o apresentador PADRÃO (vídeo longo e Short). Só o modo ⚡ rápido (testes) usa o 2D, que carrega na hora.
+    const want3d = ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar) && job.quality !== "fast";
     let g3 = false;
     if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
-    const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? (theme === "caderno" ? null : theme === "guru" ? "guru" : FEM.test(job.voice || "") ? "nina" : "nino") : null;
+    const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? "guru" : null;
     if (window.RS_AVATAR) { if (av && !g3) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
     if (g3 && !wide) stage.classList.add("has-avatar");
     if (wide) stage.classList.remove("has-avatar"); // no estúdio o apresentador não divide a área das cenas
@@ -996,7 +996,12 @@
     const box = stage.querySelector(".th-text"), el = box.querySelector("span");
     let fs = 230; box.style.fontSize = fs + "px";
     while ((el.offsetHeight > box.clientHeight || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > 70) { fs -= 6; box.style.fontSize = fs + "px"; }
-    if (window.RS_AVATAR) window.RS_AVATAR.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+    if (S.avatar3d) {
+      window.__guru3d.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+      const cv = stage.querySelector("canvas.guru3d"); if (cv) { cv.style.transformOrigin = "300px 100%"; cv.style.transform = "translateX(240px) scale(1.15)"; stage.classList.add("thumb-v3d"); }
+      window.__guru3d.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+      if (cv) cv.style.transform = "translateX(240px) scale(1.15)";
+    } else if (window.RS_AVATAR) window.RS_AVATAR.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
     await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
     return true;
   }

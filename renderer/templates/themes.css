@@ -1161,5 +1161,6 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 #stage.thumb-v .scene, #stage.thumb-v .hud, #stage.thumb-v .subs, #stage.thumb-v .live-stamp { display: none !important; }
 .thumb-layer.thumb-v { background: radial-gradient(circle at 50% 66%, var(--accent2) 0%, var(--accent) 55%, #120c08 140%); }
 #stage[data-theme="guru"] .thumb-layer.thumb-v { background: radial-gradient(circle at 50% 66%, #FFD23F 0%, #F08A1C 48%, #7A2E0B 120%); }
-.thumb-v .th-text { left: 70px; top: 150px; width: 940px; height: 800px; justify-content: center; text-align: center; font-size: 230px; }
+.thumb-v .th-text { left: 70px; top: 110px; width: 940px; height: 700px; justify-content: center; text-align: center; font-size: 230px; }
 #stage.thumb-v .avatar { left: 290px; top: 1040px; transform: scale(2); transform-origin: 50% 80%; }
+#stage.thumb-v canvas.guru3d { z-index: 5; }
