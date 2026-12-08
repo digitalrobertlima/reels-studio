@@ -1,0 +1,304 @@
+{
+  "id": "p1796710151509",
+  "tema": "Ethereum",
+  "dias": 7,
+  "palavras": [
+    "ethereum"
+  ],
+  "gerado_em": "2026-12-08T06:09:44.818Z",
+  "noticias": [
+    {
+      "titulo": "Tornado Cash perde US$ 44 milhões após alerta sobre a criptografia da Ethereum",
+      "fonte": "TradingView",
+      "data": "2026-12-08",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBuNzFmWGliVEczdjhONUU1YjhrRDZ5bVlUeXdiVDVGZEVoc3FwWng5M1BmUVVGV21IZkd5WDMtQ0dubVhRR3RBQWxPWlMzSVJva0E0TmkyZFFVaEw3STNnejYzUjNQNVotUmRRRW0ydw?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Por que o Bitcoin caiu mais do que o Ethereum por temores sobre computação quântica? Tom Lee explica",
+      "fonte": "BeInCrypto",
+      "data": "2026-12-08",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBLbU9mRkM1czlSQ1RwY003c29NcVcyWXV4SUdELVAyaU40S1hmRVRvR0s2eFNPZk1zWlJhb2FXVWEtQWJoWU96WkxsckZPNXhxSlc4TXVxbWl1bGFJTTNOemIxOTM1THpGYWdXcnJWT2RGUVk?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Previsão Ethereum: ETH testa US$ 1.498 em meio a alerta sobre segurança e saídas em ETFs",
+      "fonte": "BitNotícias",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMkFaQ2RqRzJFbVIwRWo2TlI1OTJIanIzSkNYZF9WRjlQOEVRT1o1WUhiWmtyX3BEWk9QTTlpMllwR2hwdXV1MlFDNThHWjZJb1R4a0VZV2dIWFBFS3ktQmlNS21UNWhaOEFqX1d4ZUpRd2VocG1Xc3lsbXVWX0dwb1N0eGFhY25LVnh3WHNwZXBOajhTTnZseHJhRQ?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Ethereum price surges 19%, but one critical level could kill the rally",
+      "fonte": "TradingView",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOM0dsSTV6Mm9xNk9YZVhQd2sxRVpVS0Y2NzVQeFBhajRtanlndXBKZkhCaUEyWjRodmE1ZTg3a3haTkpteEV5LWswTUhqTDlCa3hpSG0wcDVXVWR5bVNYMzJHaURINXA5RlVJSTZ2MWt2NHBZSXpvSk43N00yS09BMXlhOTlvV3ZqQmdvUUFLdlRrdDlQUFk5UXhNa281X0JMZ2cwdzlldVpOcmlPdnhTUlBqRWFJcTlSUndRbDRZQlhZZw?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "ETFs de Ethereum superam o Bitcoin em sequência recorde de dez semanas de saídas",
+      "fonte": "BeInCrypto",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQ3VITlY0Q04tY0dKcUctcWQxdmFZeGtLRVpGQTBkY3BvdU9GbmxJeEt6Z1pLV1JYU0N2bEl0RDZWdmt1Y0o2dzBOakZ4enNyYlY1MS1RRngwblk1ZVpaSm1jYmNWZ1AwN2lSX3lTZDBPRlFxQzI1cnN1V1FxclNUWA?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Ethereum Price Rebounds After 1.9 Million ETH Change Hands on Binance",
+      "fonte": "TradingView",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPeURvWlg3dTc0ZXFURmZWQTZ0MnJYM0tWUnZQbEJFaFNjeFVvOFQ1eHRmTldzRXpjcHgzY1BvaHA4cjV5cnJNeDRyeVZOSUNlZU9tMjVjc25wMVk3S2ppYkJpYmhnam9fTkRiMmZ2TXgxLURTeW1YN25SYkxmUVBkOTJ5cUlxbVlUOFpDMmxuVXc3VHRaOUMyR3dXcWhaZ21MNmJpdGhxSm9TWGF3VEhkX1drU1l5XzFTSmtIaFpjNjVoZEw0?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "BN254 explicado: o que o alerta da Ethereum significa para as criptomoedas",
+      "fonte": "TradingView",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAyQ2V2dC0xcWNqOHZ1TzZvWGlGNUwxUWs5Mmp6ZloxNi0wbndhNERUZFE5dmx2U1F1R3I2RXAxQ3ptUHZiRGF4TUktbGdneTFKVFVmTEs1YWl3QWxOUEhLcWtGbm1jcUpyeHl5X2Fkcw?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Crypto : Faille de sécurité sur Ethereum, ces utilisateurs doivent retirer leurs fonds",
+      "fonte": "TradingView",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qdnFMR1dPdkkwOFBtWHNjM2Z4SmdOSXNpNUJLX1FFQ3FmdVFYRWhLaVZWMmNZM2JrY1ZjYnhJUDF0SXd4eUJlN1JYckI5OVFySmJnN251T05rUm00Q1JZMF9kVUlBVFVud2tBaQ?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Ethereum Foundation alerta que BN254 deve ser tratada como insegura",
+      "fonte": "Cointelegraph Brasil",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYTlRT1lHMkhiZnpxZUZTUk1CbTFGdEN1amE0dmhrMTN5c09QM04zdS0teXROVGl4U0pySFV4MzJTR3BBdnR2eFpIQV9yazlXeHAtUTNSazZxNlZjTGc4WjgweFRpb0MzSTZ2MEVBWHpwbzRzbEhteFNsYjVDMGlnUngwTkJmVy1UZ2FPNExGazdmMFBXckU5YmpOQzMtcXNh?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "BN254 explained: What Ethereum’s warning means for crypto",
+      "fonte": "TradingView",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNX3NPWkdMdE81SVVFQTRyWko4NDhLSml3QS1ESWtLVGtCZ285TTRvYzJ3V3BGbWNiQ2RvUjAzY1RXMmZkeV82cGMzQXg3aFJGQndKRVFIZGVMbFBaaFoxcWJCX0dkLWtSQUFfNEJXWEVHN0QyTWxVQnVXZ25QTDF6RFU0allyTzNtZTl4ckNZZEdwZUdiWC16U0V1d0h2R2VoUXRKd1l1M0t0TDViRUo4UU95U1hhQkdhR2hr?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitmine Nears 5% of Ethereum Supply, Projects $259M a Year From Staking",
+      "fonte": "ADVFN",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE82eUtBUGFTQ0V0Ukl0SHgxcjgzTVJaNHE1UDdfdUNwQmgxcmJrVURxSVlaOF8zV2hBWVlvME53d0hvTllpMmRaNEx1Z3F4M3BDSzZNNlUyOHlPS2dvMjh0WTVCUnM5SGdGZmc?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "CVM admite redes da ABcripto em piloto de tokenização com Ethereum, XRP Ledger e Solana",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPZWowNldDZFlKSDRfdkNZNDRJRkh1cmFfS2RDMmt0aThrZHlSbExtZ3BzeURUTlZFa0YtYzk2Q0FzdUlQdG1RVTlJZjd5SDRyV2ptcTVEQ01hVWI0VVVMbDZ0d3prdU5fdm9XcXI1VGJYUHk3Y2NvTlM2bHlNblgxY29iaE1rM1ZVWThad21Yb0hkeTlESzdabm1JTlY2d1ZRSk1OX0VURWRMSjVkRXFFeEU3aHMwSzVmRG0ybTR5Y9IBxAFBVV95cUxNRkQ3TE4tVkFVSmdBdWZHSlJJam5kWEVDaEt2c2hYanRraEIzYkJpQ1dWRURYYzZGak5WT3JnbFhwelZUVmt1WUpDcUdCWThod3pMWkZxMzllSFVGV1FwX1RqdTdvd29TYzIwSXMyZVRPNDdXLThtUUY0bzBLUmNzRF9ucmtpR1hvNjhDdFJUTmdlc3llSE9ES2ZyTUI5MHVlVy1kdVhlTU1VejZvZHRLMFQ4U3Q4WjNCZ3Q1Y1o2MHdYNlA0?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Crypto Today: Bitcoin, Ethereum, XRP extend relief rally",
+      "fonte": "tmgm.com",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNEZkWDNNOFNFbFZCZzRORHJHcXRrbWhpTzRtaFgtVWh2bDFJZHVZbUhYZVhCbEphVnNzMkhuMTQwbC0zTUhoRTZJelp0RTNZSFBrREtJRVJpR1BaUi1UTHR1ZGlEZl9mMXhjNGhhSktBNFNCU1BGOEVNZ1BYN0JDM2l3RDdvQkQ1THBQUWVVeDVrQVRseWtLWE5TY2o5dTZvRmlyZjQ1TGhfeFo2T3VvZ0JsMWJ4R2lTZ1NJ?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Ethereum Price Forecast: BitMine buys despite quantum computing-driven sell-off",
+      "fonte": "tmgm.com",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNX0lCclktbFNGOHNwTXJneGZDNENleHJKTWtvVnVsMzFyZ0dzbm8yYTFFcTFJWVpwNURLaUthbzZTTDRFYUpwTlJrWlR3amNtbXoyWE9ZNnA4dWNyYzhHdEFaM2g3OU5WNFlaeEFsMUpmaWhzdEZ4NUtIRUZuOXNQYmJULWU0eUJ5RnVCcWRGeW13UmxkUjlQVWlIV002ZVZaS0F6ZVZ5bGhPcTE5T21qRXdOck9rci1VUDlqSFdJSXUtREZlcTY4R0h2cW4xbGpkcEFkV2FKbFBUY1Fw?oc=5",
+      "relevancia": 1
+    }
+  ],
+  "materias": [
+    {
+      "titulo": "Tornado Cash perde US$ 44 milhões após alerta sobre a criptografia da Ethereum",
+      "fonte": "TradingView",
+      "data": "2026-12-08",
+      "url": "https://br.tradingview.com/news/cointelegraph:f57395f79bc81:0/",
+      "resumo": "Os usuários do Tornado Cash retiraram um total líquido de US$ 44 milhões do misturador de criptomoedas desde domingo, quando a Ethereum Foundation alertou que uma curva elíptica subjacente à criptografia do protocolo não deveria mais ser considerada segura.O Tornado Cash detinha US$ 420,3 milhões n…",
+      "fatos": [
+        "TORNUSD Os usuários do Tornado Cash retiraram um total líquido de US$ 44 milhões do misturador de criptomoedas desde domingo, quando a Ethereum Foundation alertou que uma curva elíptica subjacente à criptografia do protocolo não deveria mais ser considerada segura.",
+        "O Tornado Cash detinha US$ 420,3 milhões no momento da redação, abaixo dos cerca de US$ 464 milhões de domingo, após processar US$ 49,9 milhões em saques e US$ 5,6 milhões em depósitos, de acordo com a ETHBEAT.",
+        "A empresa de análise de blockchain Chainalysis afirmou em uma publicação no X que o Tornado Cash está registrando suas maiores e mais persistentes saídas desde que o Tesouro dos EUA o sancionou em 2022, alertando que saques contínuos poderiam “estrangular a liquidez do misturador e encerrar o serviço”.",
+        "A Galaxy Research afirmou na segunda-feira que os usuários têm retirado ETH do pool do misturador de criptomoedas a uma taxa 10 vezes superior à diária normal desde o alerta da Ethereum Foundation sobre a BN254."
+      ],
+      "lido": true,
+      "caracteres": 4135
+    },
+    {
+      "titulo": "Previsão Ethereum: ETH testa US$ 1.498 em meio a alerta sobre segurança e saídas em ETFs",
+      "fonte": "BitNotícias",
+      "data": "2026-12-07",
+      "url": "https://bitnoticias.com.br/olho-vivo/news/previsao-ethereum-eth-testa-us-1498-em-meio-a-alerta/",
+      "resumo": "Confira a previsão para o Ethereum (ETH), negociado a US$ 1.498, e os cenários de mercado com análises de especialistas.",
+      "fatos": [
+        "O Ethereum (ETH) registrou alta nas últimas 24 horas e é cotado a US$ 1.498,45 ( R$ 8.550,65 ), com variação positiva de 6,20% no período.",
+        "O movimento ocorre após o ativo tocar uma mínima de US$ 1.402,64 ( R$ 7.996,01 ) e alcançar uma máxima de US$ 1.515,68 ( R$ 8.640,46 ), tentando recuperar terreno após perdas acumuladas no trimestre.",
+        "A recuperação do mercado digital nesta segunda-feira ajudou o principal altcoin a ensaiar um resgate após tocar mínimas plurianuais recentes na faixa de US$ 1.243.",
+        "Investidores retiraram aproximadamente US$ 3,4 bilhões desse segmento ao longo do período, reduzindo o patrimônio total para patamares próximos de US$ 7,6 bilhões."
+      ],
+      "lido": true,
+      "caracteres": 2183
+    },
+    {
+      "titulo": "CVM admite redes da ABcripto em piloto de tokenização com Ethereum, XRP Ledger e Solana",
+      "fonte": "Portal do Bitcoin",
+      "data": "2026-12-07",
+      "url": "https://portaldobitcoin.uol.com.br/cvm-admite-redes-da-abcripto-em-piloto-de-tokenizacao-com-ethereum-xrp-ledger-e-solana/",
+      "resumo": "Iniciativa contará com a participação de VERT, Atlas e BRL1 em testes de emissão, negociação e liquidação de valores mobiliários tokenizados",
+      "fatos": [],
+      "lido": true,
+      "caracteres": 3596
+    },
+    {
+      "titulo": "Ethereum Foundation alerta que BN254 deve ser tratada como insegura",
+      "fonte": "Cointelegraph Brasil",
+      "data": "2026-12-06",
+      "url": "https://cointelegraph.com.br/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says",
+      "resumo": "A Ethereum Foundation instou os usuários do Tornado Cash a retirar seus fundos devido a preocupações criptográficas, embora haja dúvidas sobre a praticidade de um ataque.",
+      "fatos": [],
+      "lido": false,
+      "caracteres": 0
+    }
+  ],
+  "fatos": [
+    {
+      "texto": "TORNUSD Os usuários do Tornado Cash retiraram um total líquido de US$ 44 milhões do misturador de criptomoedas desde domingo, quando a Ethereum Foundation alertou que uma curva elíptica subjacente à criptografia do protocolo não deveria mais ser considerada segura.",
+      "fonte": "TradingView",
+      "data": "2026-12-08",
+      "url": "https://br.tradingview.com/news/cointelegraph:f57395f79bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "O Tornado Cash detinha US$ 420,3 milhões no momento da redação, abaixo dos cerca de US$ 464 milhões de domingo, após processar US$ 49,9 milhões em saques e US$ 5,6 milhões em depósitos, de acordo com a ETHBEAT.",
+      "fonte": "TradingView",
+      "data": "2026-12-08",
+      "url": "https://br.tradingview.com/news/cointelegraph:f57395f79bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "A empresa de análise de blockchain Chainalysis afirmou em uma publicação no X que o Tornado Cash está registrando suas maiores e mais persistentes saídas desde que o Tesouro dos EUA o sancionou em 2022, alertando que saques contínuos poderiam “estrangular a liquidez do misturador e encerrar o serviço”.",
+      "fonte": "TradingView",
+      "data": "2026-12-08",
+      "url": "https://br.tradingview.com/news/cointelegraph:f57395f79bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "A Galaxy Research afirmou na segunda-feira que os usuários têm retirado ETH do pool do misturador de criptomoedas a uma taxa 10 vezes superior à diária normal desde o alerta da Ethereum Foundation sobre a BN254.",
+      "fonte": "TradingView",
+      "data": "2026-12-08",
+      "url": "https://br.tradingview.com/news/cointelegraph:f57395f79bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "O Ethereum (ETH) registrou alta nas últimas 24 horas e é cotado a US$ 1.498,45 ( R$ 8.550,65 ), com variação positiva de 6,20% no período.",
+      "fonte": "BitNotícias",
+      "data": "2026-12-07",
+      "url": "https://bitnoticias.com.br/olho-vivo/news/previsao-ethereum-eth-testa-us-1498-em-meio-a-alerta/",
+      "tambem": []
+    },
+    {
+      "texto": "O movimento ocorre após o ativo tocar uma mínima de US$ 1.402,64 ( R$ 7.996,01 ) e alcançar uma máxima de US$ 1.515,68 ( R$ 8.640,46 ), tentando recuperar terreno após perdas acumuladas no trimestre.",
+      "fonte": "BitNotícias",
+      "data": "2026-12-07",
+      "url": "https://bitnoticias.com.br/olho-vivo/news/previsao-ethereum-eth-testa-us-1498-em-meio-a-alerta/",
+      "tambem": []
+    },
+    {
+      "texto": "A recuperação do mercado digital nesta segunda-feira ajudou o principal altcoin a ensaiar um resgate após tocar mínimas plurianuais recentes na faixa de US$ 1.243.",
+      "fonte": "BitNotícias",
+      "data": "2026-12-07",
+      "url": "https://bitnoticias.com.br/olho-vivo/news/previsao-ethereum-eth-testa-us-1498-em-meio-a-alerta/",
+      "tambem": []
+    },
+    {
+      "texto": "Investidores retiraram aproximadamente US$ 3,4 bilhões desse segmento ao longo do período, reduzindo o patrimônio total para patamares próximos de US$ 7,6 bilhões.",
+      "fonte": "BitNotícias",
+      "data": "2026-12-07",
+      "url": "https://bitnoticias.com.br/olho-vivo/news/previsao-ethereum-eth-testa-us-1498-em-meio-a-alerta/",
+      "tambem": []
+    }
+  ],
+  "wikipedia": [
+    {
+      "titulo": "Ethereum",
+      "texto": "Ethereum é uma plataforma descentralizada capaz de executar contratos inteligentes e aplicações descentralizadas usando a tecnologia blockchain. São aplicações que funcionam exatamente como programadas sem qualquer possibilidade de censura, fraude ou interferência de terceiros, isso porque o contrato é imutável. Ele possui uma máquina virtual descentralizada Turing completa, a Ethereum Virtual Machine (EVM), que pode executar scripts usando uma rede internacional de nós públicos.",
+      "link": "https://pt.wikipedia.org/wiki/Ethereum"
+    },
+    {
+      "titulo": "Ethereum Classic",
+      "texto": "Ethereum Classic é uma plataforma pública peer-to-peer descentralizada que executa contratos inteligentes baseada na tecnologia blockchain. É um hard fork do projeto original Ethereum que resultou na bifurcação de duas outras tecnologias: Ethereum Classic (ETC) e simplesmente Ethereum (ETH). Tal hard fork se sucedeu após um hacker roubar cerca de 50 milhões de dólares em Ether de um fundo da The DAO, uma organização autônoma descentralizada digital construída utilizando a blockchain do Ethereum. Nos dias atuais, uma das empresas que coordena a ETC é a Input Output Hong Kong (IOHK).",
+      "link": "https://pt.wikipedia.org/wiki/Ethereum_Classic"
+    }
+  ],
+  "mercado": {
+    "id": "ethereum",
+    "nome": "Ethereum",
+    "simbolo": "ETH",
+    "ranking": 2,
+    "preco_brl": 8236.47,
+    "preco_usd": 1449.32,
+    "var24h": -2.59,
+    "var7d": -14.57,
+    "var30d": -35.07,
+    "var1a": -53.7,
+    "mcap_usd": 177243476186,
+    "maxima_historica_usd": 4946.05,
+    "data_maxima": "2025-08-24",
+    "fonte": "https://www.coingecko.com/pt/moedas/ethereum",
+    "conferencia": {
+      "ok": true,
+      "coinbase_usd": 1449.325,
+      "paprika_usd": 1449.8352592417648,
+      "paprika_var24h": -3.0999999046325684,
+      "paprika_var7d": -14.470000267028809,
+      "paprika_var30d": -31.8799991607666,
+      "diferenca_max_pct": 0.04
+    }
+  },
+  "sentimento": {
+    "valor": 7,
+    "classe": "Extreme Fear",
+    "fonte": "https://alternative.me/crypto/fear-and-greed-index/"
+  },
+  "economia": null,
+  "cambio": null,
+  "ativos": [],
+  "avisos": [],
+  "indicadores": [
+    {
+      "serie": "ethereum",
+      "nome": "Ethereum",
+      "media200": {
+        "preco": 1449.22,
+        "media": 2071.4656,
+        "dist_pct": -30,
+        "prefixo": "US$ "
+      },
+      "mayer": 0.7,
+      "queda": {
+        "hoje_pct": -70,
+        "fundos": [
+          {
+            "data": "2018-12-14",
+            "pct": -94
+          },
+          {
+            "data": "2022-06-18",
+            "pct": -79
+          }
+        ]
+      },
+      "rsi": 30,
+      "media200s": {
+        "media": 2557.0391,
+        "dist_pct": -43.3
+      }
+    }
+  ],
+  "cobertura": {
+    "manchetes": 14,
+    "materias_lidas": 3,
+    "fatos": 8,
+    "veiculos": 7
+  },
+  "ok": true,
+  "briefing": "BRIEFING DE PESQUISA\nTema: Ethereum\nGerado em 08/12/2026, 03:09 (horário de Brasília), notícias dos últimos 7 dias.\nCobertura: 14 manchetes, 3 matérias lidas, 7 veículos diferentes.\n\nREGRAS PARA A IA ROTEIRISTA\n- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.\n- REGISTRO HISTÓRICO: o vídeo vai ficar no ar por anos. Todo dado ao vivo (preço, cotação, juros, bolsa, clima) vem com a DATA na narração: use {{hoje}} (vira \"hoje, 7 de dezembro de 2026\"), {{data}}, {{dia_semana}} ou {{hora}}. Ex.: \"{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|...}} dólares.\"\n- Diga quando o fato aconteceu se não for de hoje (\"na última sexta, 5 de dezembro\", \"em novembro de 2026\"); variação sempre com o período (\"em 30 dias\", \"no último ano\").\n- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".\n- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).\n- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.\n\n## 1. PRINCIPAIS FATOS (frases tiradas das matérias; \"também em\" = confirmado por mais de um veículo)\n- TORNUSD Os usuários do Tornado Cash retiraram um total líquido de US$ 44 milhões do misturador de criptomoedas desde domingo, quando a Ethereum Foundation alertou que uma curva elíptica subjacente à criptografia do protocolo não deveria mais ser considerada segura. [TradingView, 08/12/2026]\n- O Tornado Cash detinha US$ 420,3 milhões no momento da redação, abaixo dos cerca de US$ 464 milhões de domingo, após processar US$ 49,9 milhões em saques e US$ 5,6 milhões em depósitos, de acordo com a ETHBEAT. [TradingView, 08/12/2026]\n- A empresa de análise de blockchain Chainalysis afirmou em uma publicação no X que o Tornado Cash está registrando suas maiores e mais persistentes saídas desde que o Tesouro dos EUA o sancionou em 2022, alertando que saques contínuos poderiam “estrangular a liquidez do misturador e encerrar o serviço”. [TradingView, 08/12/2026]\n- A Galaxy Research afirmou na segunda-feira que os usuários têm retirado ETH do pool do misturador de criptomoedas a uma taxa 10 vezes superior à diária normal desde o alerta da Ethereum Foundation sobre a BN254. [TradingView, 08/12/2026]\n- O Ethereum (ETH) registrou alta nas últimas 24 horas e é cotado a US$ 1.498,45 ( R$ 8.550,65 ), com variação positiva de 6,20% no período. [BitNotícias, 07/12/2026]\n- O movimento ocorre após o ativo tocar uma mínima de US$ 1.402,64 ( R$ 7.996,01 ) e alcançar uma máxima de US$ 1.515,68 ( R$ 8.640,46 ), tentando recuperar terreno após perdas acumuladas no trimestre. [BitNotícias, 07/12/2026]\n- A recuperação do mercado digital nesta segunda-feira ajudou o principal altcoin a ensaiar um resgate após tocar mínimas plurianuais recentes na faixa de US$ 1.243. [BitNotícias, 07/12/2026]\n- Investidores retiraram aproximadamente US$ 3,4 bilhões desse segmento ao longo do período, reduzindo o patrimônio total para patamares próximos de US$ 7,6 bilhões. [BitNotícias, 07/12/2026]\n\n## 2. O QUE AS MATÉRIAS DIZEM\n- 08/12/2026 · TradingView — Tornado Cash perde US$ 44 milhões após alerta sobre a criptografia da Ethereum\n  Resumo: Os usuários do Tornado Cash retiraram um total líquido de US$ 44 milhões do misturador de criptomoedas desde domingo, quando a Ethereum Foundation alertou que uma curva elíptica subjacente à criptografia do protocolo não deveria mais ser considerada segura.O Tornado Cash detinha US$ 420,3 milhões n…\n  Link: https://br.tradingview.com/news/cointelegraph:f57395f79bc81:0/\n- 07/12/2026 · BitNotícias — Previsão Ethereum: ETH testa US$ 1.498 em meio a alerta sobre segurança e saídas em ETFs\n  Resumo: Confira a previsão para o Ethereum (ETH), negociado a US$ 1.498, e os cenários de mercado com análises de especialistas.\n  Link: https://bitnoticias.com.br/olho-vivo/news/previsao-ethereum-eth-testa-us-1498-em-meio-a-alerta/\n- 07/12/2026 · Portal do Bitcoin — CVM admite redes da ABcripto em piloto de tokenização com Ethereum, XRP Ledger e Solana\n  Resumo: Iniciativa contará com a participação de VERT, Atlas e BRL1 em testes de emissão, negociação e liquidação de valores mobiliários tokenizados\n  Link: https://portaldobitcoin.uol.com.br/cvm-admite-redes-da-abcripto-em-piloto-de-tokenizacao-com-ethereum-xrp-ledger-e-solana/\n- 06/12/2026 · Cointelegraph Brasil — Ethereum Foundation alerta que BN254 deve ser tratada como insegura\n  Resumo: A Ethereum Foundation instou os usuários do Tornado Cash a retirar seus fundos devido a preocupações criptográficas, embora haja dúvidas sobre a praticidade de um ataque.\n  Link: https://cointelegraph.com.br/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says\n\n## 3. OUTRAS MANCHETES (só o título; confirme antes de usar como fato)\n- 08/12/2026 · BeInCrypto · Por que o Bitcoin caiu mais do que o Ethereum por temores sobre computação quântica? Tom Lee explica\n- 07/12/2026 · TradingView · Ethereum price surges 19%, but one critical level could kill the rally\n- 07/12/2026 · BeInCrypto · ETFs de Ethereum superam o Bitcoin em sequência recorde de dez semanas de saídas\n- 07/12/2026 · TradingView · Ethereum Price Rebounds After 1.9 Million ETH Change Hands on Binance\n- 07/12/2026 · TradingView · BN254 explicado: o que o alerta da Ethereum significa para as criptomoedas\n- 07/12/2026 · TradingView · Crypto : Faille de sécurité sur Ethereum, ces utilisateurs doivent retirer leurs fonds\n- 07/12/2026 · TradingView · BN254 explained: What Ethereum’s warning means for crypto\n- 07/12/2026 · ADVFN · Bitmine Nears 5% of Ethereum Supply, Projects $259M a Year From Staking\n- 07/12/2026 · tmgm.com · Crypto Today: Bitcoin, Ethereum, XRP extend relief rally\n- 07/12/2026 · tmgm.com · Ethereum Price Forecast: BitMine buys despite quantum computing-driven sell-off\n\n## 4. DADOS (ao vivo ou oficiais, com data)\n- Ethereum (ETH), CoinGecko conferido com Coinbase e CoinPaprika: R$ 8.236 / US$ 1.449; variação 24h -2,6% · 7 dias -14,6% · 30 dias -35,1% · 1 ano -53,7%; máxima histórica US$ 4.946 em 24/08/2025; ranking #2.\n  MOVIMENTO QUE CONTA A HISTÓRIA: -53,7% em 1 ano. Se for grande, é ele que o vídeo mostra (não só as 24 horas).\n  GRÁFICO REAL SUGERIDO (o app busca a série verdadeira e desenha): {\"layout\": \"grafico\", \"serie\": \"ethereum\", \"periodo\": \"7d\", \"title\": \"Ethereum em *7 dias*\"}\n  INDICADORES PRONTOS (matemática com dados diários reais; escolha 1 ou 2 que contem a história): {\"layout\": \"grafico\", \"serie\": \"ethereum\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Ethereum x *média de 200 dias*\"} · {\"serie\": \"ethereum\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"serie\": \"ethereum\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"} · {\"serie\": \"ethereum\", \"periodo\": \"max\", \"indicador\": \"media200s\", \"title\": \"Ethereum x *200 semanas*\"} · {\"serie\": \"ethereum\", \"periodo\": \"6m\", \"indicador\": \"rsi\", \"title\": \"Ethereum: *RSI*\"} · {\"serie\": \"ethereum\", \"periodo\": \"2a\", \"indicador\": \"medias\", \"title\": \"Cruz dourada ou *da morte*?\"}\n  Tokens: {{ethereum:preco_brl}} {{ethereum:preco_usd}} {{ethereum:var24h}} {{ethereum:var7d}} {{ethereum:var30d}} {{ethereum:var1a}} {{ethereum:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{ethereum:preco_brl|8.236}}).\n- Índice de Medo e Ganância (cripto): 7 de 100 (Extreme Fear), alternative.me.\n\n## 5. INDICADORES DE MERCADO (calculados hoje com preços diários reais do Yahoo Finance)\n- Ethereum: média de 200 dias US$ 2.071 (preço 30% abaixo dela) · média de 200 semanas US$ 2.557 (preço 43,3% abaixo dela) · Múltiplo de Mayer 0,7x (preço ÷ média de 200 dias; 1,0 = na média; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo) · 70% abaixo da máxima histórica; fundos de ciclos anteriores: -94% em 14/12/2018, -79% em 18/06/2022 · RSI de 14 dias 30 (sobrevendido).\n  CENAS PRONTAS: {\"layout\": \"grafico\", \"serie\": \"ethereum\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Ethereum x *média de 200 dias*\"} · {\"layout\": \"grafico\", \"serie\": \"ethereum\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"layout\": \"grafico\", \"serie\": \"ethereum\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"}\n  COMO USAR: explique em 1 frase o que o indicador mede, diga a data ({{hoje}}) e leia a linha. Indicador mostra o passado; nada de previsão ou recomendação de compra.\n\n## 6. CONTEXTO (Wikipédia)\n- Ethereum: Ethereum é uma plataforma descentralizada capaz de executar contratos inteligentes e aplicações descentralizadas usando a tecnologia blockchain. São aplicações que funcionam exatamente como programadas sem qualquer possibilidade de censura, fraude ou interferência de terceiros, isso porque o contrato é imutável. Ele possui uma máquina virtual descentralizada Turing completa, a Ethereum Virtual Machine (EVM), que pode executar scripts usando uma rede internacional de nós públicos.\n- Ethereum Classic: Ethereum Classic é uma plataforma pública peer-to-peer descentralizada que executa contratos inteligentes baseada na tecnologia blockchain. É um hard fork do projeto original Ethereum que resultou na bifurcação de duas outras tecnologias: Ethereum Classic (ETC) e simplesmente Ethereum (ETH). Tal hard fork se sucedeu após um hacker roubar cerca de 50 milhões de dólares em Ether de um fundo da The DAO, uma organização autônoma descentralizada digital construída utilizando a blockchain do Ethereum. Nos dias atuais, uma das empresas que coordena a ETC é a Input Output Hong Kong (IOHK).\n\nCom base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\"."
+}

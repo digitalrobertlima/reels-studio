@@ -1,0 +1,1189 @@
+{
+  "id": "p17966696755221",
+  "tema": "Bitcoin",
+  "dias": 180,
+  "palavras": [
+    "bitcoin"
+  ],
+  "gerado_em": "2026-12-08T06:09:30.235Z",
+  "noticias": [
+    {
+      "titulo": "Fundo do bitcoin foi confirmado?",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPelhrcGN6WFZoTHFSS0VFQUI0UVlRdFpwZEtYbXhLQ1drLXpaY1FiSV9fdFNEd0dnclNsanRMX21vVjNhV2FMVGdHLV9LMVJCSWoyYWI2b1lTUExXZDVhS29tRXBnbDQzUFFRdEZBNkhMZUYzdDZ3M2pCcFVFeFh6VVdvQVBsQllaWGJReUdUTHlKX09mMllXMVlhd2FyQ3ptdmFUTnBUN09OcXRkQVdj?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin ronda US$ 46 mil com ETFs ainda no vermelho; Fed vira próximo teste",
+      "fonte": "Valor Econômico",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQLVFmcWRwSE82ZE9KTkJucEhqMFF1TGJjaVR3UFRnSjJicGNtaDBzQmRjRHNFNzBnTTRxWHlmVFMwTFoxU25ka0lPWnk1S2VleTFTNXUtNzhEakpjNElsemFkdHo0dzJoMThoZTEzdFJxNGdkOXFkbFNlbGVCTVkyRzBXQ2FPM1BhdjFXUUo1Vnd0cnc0SklrZFAtN01tREZVczVzY3FFeVRkaVE3dHJVNk1jZFVyeUM1UW9vRV9lUWVCSzdDN291MEhjSWcxdzdVVHNPZGZGanJlR01H0gHrAUFVX3lxTFBIWkNPbloyNnoxUTZ0MWtqZTl5RHJuMGh2WXRJVDItWXBNcDFudU9pc0JSVXFScEhOVV9iY096MmJXczRiQWoxeGlfSTA5dHpLVW93NUxERW04S3RNZGxGaG9Ba3dSTDRXeXRJeEVuZWs0aUJ6V2VaUDVoVVVyWnZieFZ0X0dpME8takhrUGhaeFJTWjBwVWYwVnJtNkZCQzAwWkFJNDdkNVpiY1ZWd3piR2J6N2xLMHZha3R6cTExbEN1SnZ1MVhrQ1hsN2RLbE5BZ3ZIVGlVcG1LdTdleTBZMXF4ZGI1Wk91bVU?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Nvidia e gigantes da tecnologia recuam com temores sobre IA; bitcoin se recupera",
+      "fonte": "Estadão",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQWGx0VHllY04xQ0Nhc0oxSFdlSDNpMzhQS3M4NXpNblFDUkNoLWZqN3BLZXBFYjJ4U1ZMRTJXalNMTEtKR0hqaG0xQV9LWVdoeHZxZHI2RnM2UXB4Y2NaWV8zeXFOT3NWRTBpeXNrV2lCeExDZ25HaEI0SnpTS0p6NGk1ejY5OWszTzlrZl9NeFEzRjVwX2hqME91dy14R2tPSmtsbENjdkNKTG1UV0JOOXptSFJDWFNOLUs2LVdzcjNCRTFLc0pPWVZEM1F4MFZNaENXbGxNeDM4a0E3aXl3?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin já perdeu 63% do valor desde o recorde histórico; há espaço para mais quedas?",
+      "fonte": "Valor Investe",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQZ0ZwMmtKbWsybHNLYV9ab201eHhYQzdnNEI2SDFmaGotQkIyNDUwVE94eXZlaTlqYTR2VFNUMkpfM3hfY1RKd3c2eDR6dXI4LW8zR1BuakVWVzhGblBYMFBnLU5oc1lReUNKSkx2MmV6STdWN1pqNXV2NkVsOWpHTkcybEdOSnltanNMT2U4WGZ1MjlGQnhuN050ekljYXdRZTVNalhia1I2dVl2cVhrWnVTZ05MV2dCLVJ1YTE0NkYwNUE5R2RneU1DbUZySmxOb0pLVTRwb1dodTVBX1dBOGtaR1dKMmdqZldJRmxhTENqMFnSAYICQVVfeXFMT3BUdC1xNWdZdkptRVBSVkFycTJRMjUyM3l4M2lSeHVCT2U2MUhRTDRBM1BNSktEQi1ZdWlqV1VLT0pnemNRTFBlTXczd0lZRnlYLUlDZDI4bEVWVlZ3bDFVcDFQNXNzbkZvdGNmUmVVZVRYMzV2Y3NjZmtqSWV6RERPbEpwakF5aEdORzJuTGVEcDBtWFJVU2xaSDZyQzJSSnhfQ0RzcExUcjFsbGdJUHFMUHc5RzBXTU1xcXVXY08yNlJHaUZacExvREJ2bFRhNmhfSDE1elN3SnNCbExqdFNuU1R5VGNCa2lLdjBkSzZmNThFanRqMjBVMTNJd3hqaFRn?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Tubarão aproveita Bitcoin abaixo de US$ 50 mil e dá recado em 2026",
+      "fonte": "Investidor10",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQd3hyZnlPYkZ1QTM5ZjVDTGJ2M1AzNDZtOUJDQUdMNG56bEplWUtTSV9IdmozN24wUUh0R1Y5QnMwTno0eDctZU12SmZVemZpYW1KY3ZQS01qLUhIYlc2M2dVc1RLMXJRdFZlcTA3clo5NFM1dnJuMnVMb280Z1NBd2tVNFQ2MzZGbDJZdGUzNnJ4Wjl1WVUtWFJkcHp3SmRtb0FEbFUwdDNjQk5xOW5UWldWTW3SAbQBQVVfeXFMUHd4cmZ5T2JGdUEzOWY1Q0xidjNQMzQ2bTlCQ0FHTDRuemxKZVlLU0lfSHZqMzduMFFIdEdWOUJzME56NHg3LWVNdkpmVXpmaWFtSmN2UEtNai1ISGJXNjNnVXNUSzFyUXRWZXEwN3JaOTRTNXZybjJ1TG9vNGdTQXdrVTRUNjM2RmwyWXRlMzZyeFo5dVlVLVhSZHB6d0pkbW9BRGxVMHQzY0JOcTluVFpXVk1t?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Coalizão que inclui Coinbase e BlackRock apoia plano para proteger bitcoin de ameaças",
+      "fonte": "Bloomberg Línea Brasil",
+      "data": "2026-12-07",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaU1KcV9yTEdETXJDWVNDNm1EQWhSLXBHb2w5RVEyVHZXY0kwN2JUY3NoQ3pZTmtFUVBTeWh6ckFJUUpDUzZ2ME5FZ3BWZVFHYkt6MDJ0dDZpV3ZkTjBXZXVRMDA3NDhhVjVIa0tnOTg4cjlQTzgzYXhtOGxuSk1sZGdWeGZPQUZxbFdsQms4a3AxTDMxZHp5cVBDU1hfbWlLclp1Z3BEQlFsNy1XdHhGSmdZemU0NmRlQ0Q5TG90Vzd2V1nSAdcBQVVfeXFMTTN3SWhYbExubkNCcjA2bXF4WTdDeHpNMi1uR3kwRGhfN3h5THhUNzVNM3R0QW1WeGxRSmVMYlk4TndYcmJGT0xlN1NzdkdqcDgzYmZKdFFvWmgwU0NETTRKT3lMZkdPNHJTNF93WDhJNmIzaFRRdDBOUWY3SkJiMlloRzFmbU0yU1ItMU5Bc1RnYjNITFQ3Y3poT0M3YkhPb2tSblBWMmhQdXVqdmdYdXF6M1k4WC13Tmk5bUZnQWFKZUZTS2NzSk5wdWdrR09YUTlUR0sydm8?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin salta após OpenAI e Anthropic reduzirem temor sobre criptografia",
+      "fonte": "Estadão on MSN",
+      "data": "2026-12-07",
+      "link": "https://www.msn.com/pt-br/noticias/noticias/bitcoin-salta-ap%C3%B3s-openai-e-anthropic-reduzirem-temor-sobre-criptografia/ar-AA2j1nbq",
+      "url": "https://www.msn.com/pt-br/noticias/noticias/bitcoin-salta-ap%C3%B3s-openai-e-anthropic-reduzirem-temor-sobre-criptografia/ar-AA2j1nbq",
+      "resumo": "Alta ocorre após empresas afirmarem que vulnerabilidades identificadas em sistemas criptográficos não representam ameaça imediata e anunciarem planos para adotar tecnologias resistentes à computação q ...",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin busca sustentação nos US$ 46 mil após cair 30% em 3 dias",
+      "fonte": "Exame",
+      "data": "2026-12-07",
+      "link": "https://exame.com/future-of-money/bitcoin-busca-sustentacao-nos-us-46-mil-apos-cair-30-em-3-dias/",
+      "url": "https://exame.com/future-of-money/bitcoin-busca-sustentacao-nos-us-46-mil-apos-cair-30-em-3-dias/",
+      "resumo": "Mercado tenta exibir alguma recuperação diante de interpretações de que o risco criptográfico não é tão elevado como se imaginou antes ...",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin interrompe queda e sobe após empresas de IA descartarem ameaça imediata à criptografia",
+      "fonte": "O GLOBO",
+      "data": "2026-12-06",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQcGo4R1hvVmMtX1NGejVudDd1RDFEYU8wLU40M2ZIcHVyLUVGbTl4dFJzR25BdndkTnpfdUE2MElWSXNZWk9LcTV0Qm0wcm94QndqUVZsZHV2X3gwTVduTnE1WlNHeEhKOUswTkpIYlR6RUJ5VXRvSGl1QVM1OUtpN05rdTZOcERLZGY0YTQycGhZaWJqd3gzdEtNNzc0aTc3UVhWVEFob0s4clJOSmtZaHcwTm82VHdXbjBQX2xBVjlrVXhDcVRUZzExblQ4NFE4RzBic21kNllLLUJuZk5mc2ViSC14dnVEU3dIdm1PYTN4Nk5YVlFj0gGGAkFVX3lxTE5mZnlqWU1VSkFuTzgyYzNuSVlWYWNLNkQtZGRfU2dQLWNMcl9kTGRMZktBTlBkOXFTRVpWVEhMeDFuZjNraWpkM3NzOVJoZTJINWE4NlJ4dVRuRnJJWmRzcjNQNTVUOXZxdEN2dmIxeFkycUx2M2RYUEVkOW40bHVSM3JZVFY5YnNRUnZSTlkyT0hEeHFqSXlkZUtXQ1ZBaXpmLTNvUmlpVVcwLU9sT2dQMUZlZy1oM3BqSTBndWd3VjNzT2RpUkJGOG5MTExqZXdJZVVfY2xjOGdIZXJ1Q2xyZ0ZaVUZneHcyTTRBNmNHVGNkSC1xM25Ea0VKSXV2UmprQ0hJblE?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Após cair quase 30% em quatro dias, Bitcoin sobe 8% com alívio sobre riscos da IA",
+      "fonte": "InfoMoney",
+      "data": "2026-12-06",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQmxvZkFsNlktWGZfelYxSEZuSVBWU28wSjQ5S1hwdDhhLUVwX0JCMHJZUGl4UU1BY2R3TjRqaUI2Q0VZRFdFOWtxRUhlOTFpVmFxWUZ5OVg2cXBHMlVmcmljaTZTZ1pQdk1iSjNmRl9JaEtEbnJCWFpkY1ppVVU1NF9ZTmhiV0RkdU5qXzFXT2k2aG9WQzJKemxDTGpBODJlVFhZRWFDQ0PSAa4BQVVfeXFMUHQycnBfODRWeEZOVnJqaTAtLXhQT1VvYVpIaVc0UTF3R2VibllNcjdBdTdQWnFxNEd3TmNYNXdZTERnc1pBMmtld0dRVjlSX3NxMnd2Umx3MUtDYXpOS2pWVXVpOWhZTFRVZ01MekFSRkJFVW9hWUpEWGxSV2NkX0FzYlhsZFpfcGt6TVJ2RllzRGtXLWN0X3Q5ZHJzeDFoYkQwRW9DMW9MT1NKMnB3?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin volta a subir em meio a temor sobre ameaça à criptografia",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-06",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMXlYVktROUlxSFVHTnFHSVV2Yk9IZ0lUeDlWN0drTDh0M3FEdlF1SnBtUmZWMXRMdGtrb1pjNTVLNUhPRWRBTks2SWN6b1ZBMmpCdTNOclk5WC1tU3JCUU9FLVo1SENQQTVHNUcyOFFSbkM4RFNGaDcxai1rb3JVR3phMFpiaXoyblhQU3ZpMDU4a3h3blhiSDhZT3lBbmIwS0VTVjZDZ2FnbVdjOE1KaUVlOTBzZzJ3X0E?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Bitcoin despenca quase 13% hoje, mínima em mais de 2 anos, com alerta tecnológico emitido pelos EUA",
+      "fonte": "Estadão",
+      "data": "2026-12-06",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMEhtWGdXeE01S2p2S1pwcnZLVk1COEVVcXZLZ2ZzS29fUTNpNFNvcEtXNk5XTzRJeUZiMEFkbU1wTXB2dW1lTW9ud0hjT1R0M1BTQ1VVczRYdHhKV185RjdQQmluRFRJaEFYVWd2ZjNyNkt1OFotSi1tNEg0M1lEZkxNeWNJX0ZlcWZwcTlMV2VMOXpLSzYyQWRjbGlDRi1rYVVRMWRGWjYzSmJCaV9hQXdHZw?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Computação Quântica Ameaça Segurança do Bitcoin e Pressiona Desenvolvedores",
+      "fonte": "Forbes Brasil",
+      "data": "2026-12-06",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSFpFX2ZwNEJpT2cwd1hGVWhEQmtWNWRzcXZXUmNIWm9sMFRVVmFpS2x4dEtmQVBKVks5OWludWlRay1TRndKd1o3U295M0lLSHowazRGYzJVV3FRSEM2eWFEM012S09uNmxCZUZnMldKemszZEJFQnV0dnkyelNaR0g3R0YxR19NazdLaURYS0JKa181eGF6eTFqUWduT2hfRUwtVk84cW5yNGU0amw2eEpCRFhxcmN3T2w0?oc=5",
+      "relevancia": 1
+    },
+    {
+      "titulo": "Carteiras antigas de Bitcoin movimentam US$ 1,2 bilhão e abalam o mercado cripto",
+      "fonte": "InfoMoney",
+      "data": "2026-12-05",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZkdkN08zTk5SZTVIN1BOMDBsNVBMWl9mdHB0cWtoYjNRT0Q5cVo3YVpjUHBtcUtzTnh2SlNzX1JIcUc1UHc3S1RLQXlENzZiVWlMYVFrT0d2X2Jzd0VKRVJNUW4yWlZ3SmtzVV9OSV96OXpyVHNTY21fY2c4Z3ZPZVUzajVCREZ5N2ktNFBUR0tZd3BVS1lHREdGTGg1N0YySl9oeDZHLW9ZdVAySUp3bWhRZWI3SW9K0gG-AUFVX3lxTE5jNEhTNklwLWN2MTFFRkdsX1gtcEU3VEFqNEtSR1JjNU91NWd0YlVMeXpfdElubzU1Zm9pdzdvbF91cF9odWFUN3dsbUhodVF6aEpJS0VhZndPeVUzRDRvQ3ZibTRQWm9ybm5iYll6T1lJVm9NS1VmY0U2bXdpQWd3UTJ3NFAyR29iazQtOEl6aUZ2VS1fWi1TWU5aVW1uVk0yMGJWWGtXVkJYbVhtTlVNRzJFNjgwOVN5QkY3aGc?oc=5",
+      "relevancia": 1
+    }
+  ],
+  "materias": [
+    {
+      "titulo": "Coalizão que inclui Coinbase e BlackRock apoia plano para proteger bitcoin de ameaças",
+      "fonte": "Bloomberg Línea Brasil",
+      "data": "2026-12-08",
+      "url": "https://www.bloomberglinea.com.br/crypto/grupo-formado-por-coinbase-e-blackrock-apoia-acoes-para-proteger-bitcoin-de-ameacas/",
+      "resumo": "Uma coalizão que inclui alguns dos maiores nomes do setor de ativos digitais e das finanças tradicionais está apoiando uma iniciativa dos principais desenvolvedores do Bitcoin para tornar seu código-fonte muito mais seguro.",
+      "fatos": [
+        "O Bitcoin Security Consortium, que conta com membros como a Blackrock, Coinbase Global, a Fidelity Digital Assets e a Strategy, afirmou nesta segunda-feira (7) que apoia um plano traçado pelo desenvolvedor de longa data do bitcoin, Matt Corallo, e por outros engenheiros na semana passada.",
+        "Lançado em julho, o Bitcoin Security Consortium comprometeu-se a investir US$ 15 milhões ao longo de três anos para apoiar e financiar a comunidade de segurança do bitcoin, incluindo pesquisas sobre computação quântica."
+      ],
+      "lido": true,
+      "caracteres": 2689
+    },
+    {
+      "titulo": "Fundo do bitcoin foi confirmado?",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-07",
+      "url": "https://www.cnnbrasil.com.br/blogs/bernardo-pascowitch/economia/investimentos/fundo-do-bitcoin-foi-confirmado/",
+      "resumo": "Bitcoin tem o seu pior mês desde 2022 e entra em zona de capitulação. Novembro terminou com queda de 23% e dezembro já começou com quedas da criptomoeda",
+      "fatos": [
+        "Quando o bitcoin cai 14% em um único dia, o investidor faz sempre a mesma pergunta: será que acabou?",
+        "Novembro terminou com queda de 23%, o pior mês desde junho de 2022.",
+        "Na quinta-feira (3), vieram mais 14%, com mínima perto de US$ 50,8 mil, o menor valor desde agosto de 2024.",
+        "Se o bitcoin voltar a fechar as semanas acima de US$ 54 mil, então o rompimento perde força e pode ter sido um movimento de exaustão."
+      ],
+      "lido": true,
+      "caracteres": 5278
+    },
+    {
+      "titulo": "Nvidia e gigantes da tecnologia recuam com temores sobre IA; bitcoin se recupera",
+      "fonte": "Estadão",
+      "data": "2026-12-07",
+      "url": "https://www.estadao.com.br/em-alta/einvestidor/cenarios-e-mercado/nvidia-e-gigantes-da-tecnologia-recuam-com-temores-sobre-ia-bitcoin-se-recupera/",
+      "resumo": "Papéis da Sandisk, Marvell e Micron também ampliam perdas no pré-mercado de Nova York, enquanto as ações da Strategy avançam 1%",
+      "fatos": [
+        "Papéis da Sandisk, Marvell e Micron também ampliam perdas no pré-mercado de Nova York, enquanto as ações da Strategy avançam 1%"
+      ],
+      "lido": false,
+      "caracteres": 0
+    },
+    {
+      "titulo": "Tubarão aproveita Bitcoin abaixo de US$ 50 mil e dá recado em 2026",
+      "fonte": "Investidor10",
+      "data": "2026-12-07",
+      "url": "https://investidor10.com.br/amp/noticias/tubarao-aproveita-bitcoin-abaixo-de-us-50-mil-e-da-recado-em-2026-124334/",
+      "resumo": "Enquanto muitos entusiastas de criptomoedas de primeira viagem estão às turras com os preços do Bitcoin (BTC) abaixo de US$ 50 mil, um dos maximalistas mais célebres...",
+      "fatos": [
+        "Dessa maneira, o \"skin in the game\" da Strategy chega ao acúmulo de 853 mil BTC (lembrando que o total máximo de Bitcoins a existir é limitado a 21 milhões de unidades), quantia atualmente avaliada em torno de US$ 4,5 bilhões.",
+        "Movimentos ousados de tubarões como Michael Saylor, da Strategy, ajudam a entender a recuperação parcial de preços do Bitcoin, que fez fundo aos US$ 41.271,71 no último dia 5 de dezembro, para então negociar nesta segunda-feira (7) ao redor de US$ 47.583,80, valorização de +2,18% no acumulado das últimas 24 horas.",
+        "Embora a maior criptomoeda do mundo tente se afastar de suas mínimas de preços semelhantes aos níveis de 2024, o BTC ainda ostentava desconto de -62% em relação ao seu topo histórico a US$ 126.198,07, registrado no dia 6 de outubro de 2025.",
+        "Segundo dados do Investidor10, se você tivesse investido R$ 1 mil em Bitcoin (BTC) há cinco anos, hoje você teria R$ 825,20."
+      ],
+      "lido": true,
+      "caracteres": 2017
+    },
+    {
+      "titulo": "Bitcoin já perdeu 63% do valor desde o recorde histórico; há espaço para mais quedas?",
+      "fonte": "Valor Investe",
+      "data": "2026-12-07",
+      "url": "https://valorinveste.globo.com/mercados/cripto/noticia/2026/12/07/bitcoin-ja-perdeu-63percent-do-valor-desde-o-recorde-historico-ha-espaco-para-mais-quedas.ghtml",
+      "resumo": "Criptoativo chegou ao menor preço em quase três anos em meio ao temor sobre os avanços da inteligência artificial; enquanto investidores vendem em pânico, grandes carteiras acumulam bitcoins",
+      "fatos": [
+        "A crise de confiança que se abateu sobre o mercado de criptoativos na semana passada, diante do temor de que os avanços da inteligência artificial (IA) comprometam a segurança desses ativos, levou o Bitcoin ao menor preço desde janeiro de 2024.",
+        "Embora tenha recuperado parte das perdas, o criptoativo acumula uma desvalorização de 21% em apenas sete dias.",
+        "Por volta das 12h (horário de Brasília) desta segunda-feira (7), o Bitcoin era negociado a US$ 46,6 mil, praticamente estável em relação às 24 horas anteriores, segundo dados da plataforma agregadora de preços CoinGecko.",
+        "As perdas acumuladas chegam a 38% em 30 dias e a 47% no ano."
+      ],
+      "lido": true,
+      "caracteres": 6000
+    },
+    {
+      "titulo": "Bitcoin busca sustentação nos US$ 46 mil após cair 30% em 3 dias",
+      "fonte": "Exame",
+      "data": "2026-12-07",
+      "url": "https://exame.com/future-of-money/bitcoin-busca-sustentacao-nos-us-46-mil-apos-cair-30-em-3-dias/",
+      "resumo": "Mercado tenta exibir alguma recuperação diante de interpretações de que o risco criptográfico não é tão elevado como se imaginou antes",
+      "fatos": [
+        "Foi o menor patamar de negociação da criptomoeda desde 26 de janeiro de 2024 e representa uma queda de 30,3% sobre o nível em que o token operava no dia 2.",
+        "Às 10h33 (horário de Brasília) o bitcoin subia 0,1% em um período de 24 horas, cotado a US$ 46.724.",
+        "Em relatório, a consultoria Vault Capital afirma que carteiras de todos os tamanhos passaram para o lado comprador, de quem tem menos de 1 bitcoin a quem tem mais de 10 mil, algo que não se via desde o meio do ano.",
+        "O alvo para a retomada agora, seria ultrapassar o nível dos US$ 48,8 mil, que levaria o BTC ao teste da próxima resistência, nos US$ 52,8 mil."
+      ],
+      "lido": true,
+      "caracteres": 3952
+    },
+    {
+      "titulo": "Bitcoin ronda US$ 46 mil com ETFs ainda no vermelho; Fed vira próximo teste",
+      "fonte": "Valor Econômico",
+      "data": "2026-12-07",
+      "url": "https://valor.globo.com/financas/criptomoedas/noticia/2026/12/07/bitcoin-ronda-us-46-mil-com-etfs-ainda-no-vermelho-fed-vira-proximo-teste.ghtml",
+      "resumo": "As medidas anunciadas pela OpenAI e pela Anthropic para reforçar a proteção de seus modelos contra ataques à criptografia ajudaram a reduzir parte do temor que pressionou o setor nos últimos dias",
+      "fatos": [],
+      "lido": false,
+      "caracteres": 0
+    },
+    {
+      "titulo": "Bitcoin interrompe queda e sobe após empresas de IA descartarem ameaça imediata à criptografia",
+      "fonte": "O GLOBO",
+      "data": "2026-12-06",
+      "url": "https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/06/bitcoin-interrompe-queda-e-sobe-apos-empresas-de-ia-descartarem-ameaca-imediata-a-criptografia.ghtml",
+      "resumo": "Bitcoin interrompe queda e sobe após empresas de IA descartarem ameaça imediata à criptografia",
+      "fatos": [
+        "O Bitcoin acumula desvalorização de aproximadamente 60% em relação à máxima histórica de cerca de US$ 126 mil, alcançada em outubro de 2025.",
+        "Mais de US$ 2 bilhões em posições alavancadas foram liquidados em apenas uma hora, quando o Bitcoin despencou para seu menor nível de preço na sexta-feira, segundo dados compilados pela Coinglass.",
+        "A Dune, empresa que analisa movimentações em redes de blockchain utilizadas para registrar transações com criptomoedas, observou que as liquidações de empréstimos garantidos por Bitcoin chegaram a US$ 636 milhões nos sete dias encerrados no sábado.",
+        "Segundo a Dune, a atual onda de vendas tem sido mais lenta e profunda, com o Bitcoin atingindo o menor patamar em um ano e acumulando queda de aproximadamente 48% no ano."
+      ],
+      "lido": true,
+      "caracteres": 5402
+    }
+  ],
+  "fatos": [
+    {
+      "texto": "O Bitcoin Security Consortium, que conta com membros como a Blackrock, Coinbase Global, a Fidelity Digital Assets e a Strategy, afirmou nesta segunda-feira (7) que apoia um plano traçado pelo desenvolvedor de longa data do bitcoin, Matt Corallo, e por outros engenheiros na semana passada.",
+      "fonte": "Bloomberg Línea Brasil",
+      "data": "2026-12-08",
+      "url": "https://www.bloomberglinea.com.br/crypto/grupo-formado-por-coinbase-e-blackrock-apoia-acoes-para-proteger-bitcoin-de-ameacas/",
+      "tambem": []
+    },
+    {
+      "texto": "Lançado em julho, o Bitcoin Security Consortium comprometeu-se a investir US$ 15 milhões ao longo de três anos para apoiar e financiar a comunidade de segurança do bitcoin, incluindo pesquisas sobre computação quântica.",
+      "fonte": "Bloomberg Línea Brasil",
+      "data": "2026-12-08",
+      "url": "https://www.bloomberglinea.com.br/crypto/grupo-formado-por-coinbase-e-blackrock-apoia-acoes-para-proteger-bitcoin-de-ameacas/",
+      "tambem": []
+    },
+    {
+      "texto": "Quando o bitcoin cai 14% em um único dia, o investidor faz sempre a mesma pergunta: será que acabou?",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-07",
+      "url": "https://www.cnnbrasil.com.br/blogs/bernardo-pascowitch/economia/investimentos/fundo-do-bitcoin-foi-confirmado/",
+      "tambem": []
+    },
+    {
+      "texto": "Novembro terminou com queda de 23%, o pior mês desde junho de 2022.",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-07",
+      "url": "https://www.cnnbrasil.com.br/blogs/bernardo-pascowitch/economia/investimentos/fundo-do-bitcoin-foi-confirmado/",
+      "tambem": []
+    },
+    {
+      "texto": "Na quinta-feira (3), vieram mais 14%, com mínima perto de US$ 50,8 mil, o menor valor desde agosto de 2024.",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-07",
+      "url": "https://www.cnnbrasil.com.br/blogs/bernardo-pascowitch/economia/investimentos/fundo-do-bitcoin-foi-confirmado/",
+      "tambem": []
+    },
+    {
+      "texto": "Se o bitcoin voltar a fechar as semanas acima de US$ 54 mil, então o rompimento perde força e pode ter sido um movimento de exaustão.",
+      "fonte": "CNN Brasil",
+      "data": "2026-12-07",
+      "url": "https://www.cnnbrasil.com.br/blogs/bernardo-pascowitch/economia/investimentos/fundo-do-bitcoin-foi-confirmado/",
+      "tambem": []
+    },
+    {
+      "texto": "Papéis da Sandisk, Marvell e Micron também ampliam perdas no pré-mercado de Nova York, enquanto as ações da Strategy avançam 1%",
+      "fonte": "Estadão",
+      "data": "2026-12-07",
+      "url": "https://www.estadao.com.br/em-alta/einvestidor/cenarios-e-mercado/nvidia-e-gigantes-da-tecnologia-recuam-com-temores-sobre-ia-bitcoin-se-recupera/",
+      "tambem": []
+    },
+    {
+      "texto": "Dessa maneira, o \"skin in the game\" da Strategy chega ao acúmulo de 853 mil BTC (lembrando que o total máximo de Bitcoins a existir é limitado a 21 milhões de unidades), quantia atualmente avaliada em torno de US$ 4,5 bilhões.",
+      "fonte": "Investidor10",
+      "data": "2026-12-07",
+      "url": "https://investidor10.com.br/amp/noticias/tubarao-aproveita-bitcoin-abaixo-de-us-50-mil-e-da-recado-em-2026-124334/",
+      "tambem": []
+    },
+    {
+      "texto": "Movimentos ousados de tubarões como Michael Saylor, da Strategy, ajudam a entender a recuperação parcial de preços do Bitcoin, que fez fundo aos US$ 41.271,71 no último dia 5 de dezembro, para então negociar nesta segunda-feira (7) ao redor de US$ 47.583,80, valorização de +2,18% no acumulado das últimas 24 horas.",
+      "fonte": "Investidor10",
+      "data": "2026-12-07",
+      "url": "https://investidor10.com.br/amp/noticias/tubarao-aproveita-bitcoin-abaixo-de-us-50-mil-e-da-recado-em-2026-124334/",
+      "tambem": []
+    },
+    {
+      "texto": "Embora a maior criptomoeda do mundo tente se afastar de suas mínimas de preços semelhantes aos níveis de 2024, o BTC ainda ostentava desconto de -62% em relação ao seu topo histórico a US$ 126.198,07, registrado no dia 6 de outubro de 2025.",
+      "fonte": "Investidor10",
+      "data": "2026-12-07",
+      "url": "https://investidor10.com.br/amp/noticias/tubarao-aproveita-bitcoin-abaixo-de-us-50-mil-e-da-recado-em-2026-124334/",
+      "tambem": []
+    },
+    {
+      "texto": "Segundo dados do Investidor10, se você tivesse investido R$ 1 mil em Bitcoin (BTC) há cinco anos, hoje você teria R$ 825,20.",
+      "fonte": "Investidor10",
+      "data": "2026-12-07",
+      "url": "https://investidor10.com.br/amp/noticias/tubarao-aproveita-bitcoin-abaixo-de-us-50-mil-e-da-recado-em-2026-124334/",
+      "tambem": []
+    },
+    {
+      "texto": "A crise de confiança que se abateu sobre o mercado de criptoativos na semana passada, diante do temor de que os avanços da inteligência artificial (IA) comprometam a segurança desses ativos, levou o Bitcoin ao menor preço desde janeiro de 2024.",
+      "fonte": "Valor Investe",
+      "data": "2026-12-07",
+      "url": "https://valorinveste.globo.com/mercados/cripto/noticia/2026/12/07/bitcoin-ja-perdeu-63percent-do-valor-desde-o-recorde-historico-ha-espaco-para-mais-quedas.ghtml",
+      "tambem": []
+    },
+    {
+      "texto": "Embora tenha recuperado parte das perdas, o criptoativo acumula uma desvalorização de 21% em apenas sete dias.",
+      "fonte": "Valor Investe",
+      "data": "2026-12-07",
+      "url": "https://valorinveste.globo.com/mercados/cripto/noticia/2026/12/07/bitcoin-ja-perdeu-63percent-do-valor-desde-o-recorde-historico-ha-espaco-para-mais-quedas.ghtml",
+      "tambem": []
+    },
+    {
+      "texto": "Por volta das 12h (horário de Brasília) desta segunda-feira (7), o Bitcoin era negociado a US$ 46,6 mil, praticamente estável em relação às 24 horas anteriores, segundo dados da plataforma agregadora de preços CoinGecko.",
+      "fonte": "Valor Investe",
+      "data": "2026-12-07",
+      "url": "https://valorinveste.globo.com/mercados/cripto/noticia/2026/12/07/bitcoin-ja-perdeu-63percent-do-valor-desde-o-recorde-historico-ha-espaco-para-mais-quedas.ghtml",
+      "tambem": []
+    }
+  ],
+  "wikipedia": [
+    {
+      "titulo": "Bitcoin",
+      "texto": "Bitcoin é uma criptomoeda descentralizada e de código aberto, um dinheiro eletrônico para transações financeiras ponto a ponto",
+      "link": "https://pt.wikipedia.org/wiki/Bitcoin"
+    },
+    {
+      "titulo": "Bitcoin Cash",
+      "texto": "Bitcoin Cash é uma criptomoeda criada no dia 1 de agosto de 2017, às 00:20 UTC, em um processo de hard fork, separação, da Bitcoin (BTC). Durante o processo de criação, todos os usuários de Bitcoin tiveram suas reservas privadas duplicadas, sendo as duplicatas nomeadas de \"Bitcoin Cash\", uma criptomoeda aparte do Bitcoin original, com propriedades técnicas distintas. É regida por um protocolo alternativo que aumenta a capacidade de transação em comparação ao Bitcoin \"clássico\", sendo este o ponto principal do fork. Isto será permitido graças ao tamanho de bloco diferenciado, de 8 MB. Este bloco, maior, em comparação ao original, visa auxiliar na correção do problema de escalabilidade, uma solução alternativa àquela adotada pelo Bitcoin, o SegWit , assim chamada a otimização de código polêm",
+      "link": "https://pt.wikipedia.org/wiki/Bitcoin_Cash"
+    }
+  ],
+  "mercado": {
+    "id": "bitcoin",
+    "nome": "Bitcoin",
+    "simbolo": "BTC",
+    "ranking": 1,
+    "preco_brl": 270074,
+    "preco_usd": 47523,
+    "var24h": -0.83,
+    "var7d": -21.31,
+    "var30d": -37.24,
+    "var1a": -47.96,
+    "mcap_usd": 956557011071,
+    "maxima_historica_usd": 126080,
+    "data_maxima": "2025-10-06",
+    "fonte": "https://www.coingecko.com/pt/moedas/bitcoin",
+    "conferencia": {
+      "ok": true,
+      "coinbase_usd": 47526.255,
+      "paprika_usd": 47546.1483010051,
+      "paprika_var24h": -1.5800000429153442,
+      "paprika_var7d": -21.360000610351562,
+      "paprika_var30d": -36.13999938964844,
+      "diferenca_max_pct": 0.05
+    }
+  },
+  "sentimento": {
+    "valor": 7,
+    "classe": "Extreme Fear",
+    "fonte": "https://alternative.me/crypto/fear-and-greed-index/"
+  },
+  "economia": null,
+  "cambio": null,
+  "ativos": [],
+  "avisos": [],
+  "indicadores": [
+    {
+      "serie": "bitcoin",
+      "nome": "Bitcoin",
+      "media200": {
+        "preco": 47499.99,
+        "media": 70412.0782,
+        "dist_pct": -32.5,
+        "prefixo": "US$ "
+      },
+      "mayer": 0.67,
+      "queda": {
+        "hoje_pct": -61.9,
+        "fundos": [
+          {
+            "data": "2018-12-15",
+            "pct": -83
+          },
+          {
+            "data": "2022-11-21",
+            "pct": -77
+          }
+        ]
+      },
+      "rsi": 26,
+      "media200s": {
+        "media": 68504.9378,
+        "dist_pct": -30.7
+      }
+    }
+  ],
+  "livro": {
+    "brl": {
+      "tipo": "livro",
+      "linhas": [
+        {
+          "lado": "venda",
+          "p0": 274437,
+          "p1": 275789,
+          "btc": 0.0005,
+          "valor": 135,
+          "ordens": 2,
+          "bonecos": 0
+        },
+        {
+          "lado": "venda",
+          "p0": 273085,
+          "p1": 274437,
+          "btc": 0.0108,
+          "valor": 2944,
+          "ordens": 3,
+          "bonecos": 0
+        },
+        {
+          "lado": "venda",
+          "p0": 271733,
+          "p1": 273085,
+          "btc": 0.1314,
+          "valor": 35820,
+          "ordens": 5,
+          "bonecos": 0
+        },
+        {
+          "lado": "venda",
+          "p0": 270382,
+          "p1": 271733,
+          "btc": 3.8848,
+          "valor": 1054552,
+          "ordens": 7,
+          "bonecos": 8,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 269030,
+          "p1": 270382,
+          "btc": 0.5023,
+          "valor": 135681,
+          "ordens": 12,
+          "bonecos": 1,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 267678,
+          "p1": 269030,
+          "btc": 0.2289,
+          "valor": 61392,
+          "ordens": 8,
+          "bonecos": 0
+        },
+        {
+          "lado": "compra",
+          "p0": 266326,
+          "p1": 267678,
+          "btc": 0.0009,
+          "valor": 228,
+          "ordens": 2,
+          "bonecos": 0
+        },
+        {
+          "lado": "compra",
+          "p0": 264974,
+          "p1": 266326,
+          "btc": 0.2756,
+          "valor": 73079,
+          "ordens": 4,
+          "bonecos": 1
+        }
+      ],
+      "unidade": 0.5,
+      "par": "BTC-BRL",
+      "moeda": "BRL",
+      "prefixo": "R$ ",
+      "fonte": "Mercado Bitcoin",
+      "faixa": 2,
+      "quando": 1796710174635,
+      "preco": 270382,
+      "spread": 439,
+      "compra": {
+        "btc": 1.0077,
+        "valor": 270380,
+        "ordens": 26
+      },
+      "venda": {
+        "btc": 4.0275,
+        "valor": 1093452,
+        "ordens": 17
+      },
+      "paredoes": {
+        "compra": [
+          {
+            "preco": 270111,
+            "btc": 0.4918
+          },
+          {
+            "preco": 265244,
+            "btc": 0.2446
+          }
+        ],
+        "venda": [
+          {
+            "preco": 271733,
+            "btc": 3.8444
+          },
+          {
+            "preco": 272815,
+            "btc": 0.0864
+          }
+        ]
+      }
+    },
+    "usd": {
+      "tipo": "livro",
+      "linhas": [
+        {
+          "lado": "venda",
+          "p0": 48216,
+          "p1": 48453,
+          "btc": 51.6613,
+          "valor": 2495251,
+          "ordens": 162,
+          "bonecos": 1
+        },
+        {
+          "lado": "venda",
+          "p0": 47978,
+          "p1": 48216,
+          "btc": 132.1181,
+          "valor": 6347673,
+          "ordens": 153,
+          "bonecos": 3
+        },
+        {
+          "lado": "venda",
+          "p0": 47741,
+          "p1": 47978,
+          "btc": 196.304,
+          "valor": 9396768,
+          "ordens": 180,
+          "bonecos": 4
+        },
+        {
+          "lado": "venda",
+          "p0": 47503,
+          "p1": 47741,
+          "btc": 329.7174,
+          "valor": 15692333,
+          "ordens": 420,
+          "bonecos": 7,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 47266,
+          "p1": 47503,
+          "btc": 353.8366,
+          "valor": 16776791,
+          "ordens": 562,
+          "bonecos": 7,
+          "paredao": true
+        },
+        {
+          "lado": "compra",
+          "p0": 47028,
+          "p1": 47266,
+          "btc": 138.4921,
+          "valor": 6534452,
+          "ordens": 125,
+          "bonecos": 3
+        },
+        {
+          "lado": "compra",
+          "p0": 46791,
+          "p1": 47028,
+          "btc": 47.8526,
+          "valor": 2249189,
+          "ordens": 102,
+          "bonecos": 1
+        },
+        {
+          "lado": "compra",
+          "p0": 46553,
+          "p1": 46791,
+          "btc": 47.62,
+          "valor": 2220724,
+          "ordens": 107,
+          "bonecos": 1
+        }
+      ],
+      "unidade": 50,
+      "par": "BTC-USD",
+      "moeda": "USD",
+      "prefixo": "US$ ",
+      "fonte": "Coinbase + Kraken",
+      "faixa": 2,
+      "quando": 1796710174629,
+      "preco": 47503,
+      "spread": -3.62,
+      "compra": {
+        "btc": 587.8012,
+        "valor": 27781155,
+        "ordens": 896
+      },
+      "venda": {
+        "btc": 709.8009,
+        "valor": 33932026,
+        "ordens": 915
+      },
+      "paredoes": {
+        "compra": [
+          {
+            "preco": 47456,
+            "btc": 183.0088
+          },
+          {
+            "preco": 47361,
+            "btc": 151.4113
+          }
+        ],
+        "venda": [
+          {
+            "preco": 47551,
+            "btc": 185.9816
+          },
+          {
+            "preco": 47646,
+            "btc": 118.4453
+          }
+        ]
+      }
+    },
+    "liquidez": {
+      "tipo": "liquidez",
+      "modo": "livro",
+      "par": "BTC-USD",
+      "moeda": "USD",
+      "prefixo": "US$ ",
+      "fonte": "Coinbase + Kraken",
+      "faixa": 8,
+      "quando": 1796710174998,
+      "preco": 47504,
+      "niveis": [
+        {
+          "p": 43850,
+          "compra": 0.076,
+          "venda": 0,
+          "btc_compra": 13.3842,
+          "btc_venda": 0
+        },
+        {
+          "p": 44142,
+          "compra": 0.3228,
+          "venda": 0,
+          "btc_compra": 56.8218,
+          "btc_venda": 0
+        },
+        {
+          "p": 44435,
+          "compra": 0.3543,
+          "venda": 0,
+          "btc_compra": 62.3733,
+          "btc_venda": 0
+        },
+        {
+          "p": 44727,
+          "compra": 0.0499,
+          "venda": 0,
+          "btc_compra": 8.7916,
+          "btc_venda": 0
+        },
+        {
+          "p": 45019,
+          "compra": 0.495,
+          "venda": 0,
+          "btc_compra": 87.1245,
+          "btc_venda": 0
+        },
+        {
+          "p": 45312,
+          "compra": 0.1383,
+          "venda": 0,
+          "btc_compra": 24.3416,
+          "btc_venda": 0
+        },
+        {
+          "p": 45604,
+          "compra": 0.1284,
+          "venda": 0,
+          "btc_compra": 22.5936,
+          "btc_venda": 0
+        },
+        {
+          "p": 45896,
+          "compra": 0.3959,
+          "venda": 0,
+          "btc_compra": 69.6842,
+          "btc_venda": 0
+        },
+        {
+          "p": 46189,
+          "compra": 0.3917,
+          "venda": 0,
+          "btc_compra": 68.9474,
+          "btc_venda": 0
+        },
+        {
+          "p": 46481,
+          "compra": 0.7513,
+          "venda": 0,
+          "btc_compra": 132.2381,
+          "btc_venda": 0
+        },
+        {
+          "p": 46773,
+          "compra": 0.2049,
+          "venda": 0,
+          "btc_compra": 36.0692,
+          "btc_venda": 0
+        },
+        {
+          "p": 47066,
+          "compra": 0.5622,
+          "venda": 0,
+          "btc_compra": 98.9631,
+          "btc_venda": 0
+        },
+        {
+          "p": 47358,
+          "compra": 1,
+          "venda": 0,
+          "btc_compra": 431.4221,
+          "btc_venda": 0
+        },
+        {
+          "p": 47650,
+          "compra": 0,
+          "venda": 1,
+          "btc_compra": 0,
+          "btc_venda": 357.7072
+        },
+        {
+          "p": 47943,
+          "compra": 0,
+          "venda": 1,
+          "btc_compra": 0,
+          "btc_venda": 277.9673
+        },
+        {
+          "p": 48235,
+          "compra": 0,
+          "venda": 0.3582,
+          "btc_compra": 0,
+          "btc_venda": 63.0547
+        },
+        {
+          "p": 48527,
+          "compra": 0,
+          "venda": 1,
+          "btc_compra": 0,
+          "btc_venda": 176.0241
+        },
+        {
+          "p": 48820,
+          "compra": 0,
+          "venda": 0.3209,
+          "btc_compra": 0,
+          "btc_venda": 56.4844
+        },
+        {
+          "p": 49112,
+          "compra": 0,
+          "venda": 0.3866,
+          "btc_compra": 0,
+          "btc_venda": 68.0527
+        },
+        {
+          "p": 49404,
+          "compra": 0,
+          "venda": 0.2899,
+          "btc_compra": 0,
+          "btc_venda": 51.0331
+        },
+        {
+          "p": 49697,
+          "compra": 0,
+          "venda": 0.093,
+          "btc_compra": 0,
+          "btc_venda": 16.3756
+        },
+        {
+          "p": 49989,
+          "compra": 0,
+          "venda": 0.578,
+          "btc_compra": 0,
+          "btc_venda": 101.7377
+        },
+        {
+          "p": 50281,
+          "compra": 0,
+          "venda": 0.0385,
+          "btc_compra": 0,
+          "btc_venda": 6.7754
+        },
+        {
+          "p": 50574,
+          "compra": 0,
+          "venda": 0.0916,
+          "btc_compra": 0,
+          "btc_venda": 16.1324
+        },
+        {
+          "p": 50866,
+          "compra": 0,
+          "venda": 0.1706,
+          "btc_compra": 0,
+          "btc_venda": 30.0309
+        },
+        {
+          "p": 51158,
+          "compra": 0,
+          "venda": 0.0541,
+          "btc_compra": 0,
+          "btc_venda": 9.5216
+        }
+      ],
+      "paredoes": {
+        "compra": [
+          {
+            "preco": 46481,
+            "btc": 132.2381
+          },
+          {
+            "preco": 45019,
+            "btc": 87.1245
+          }
+        ],
+        "venda": [
+          {
+            "preco": 48527,
+            "btc": 176.0241
+          },
+          {
+            "preco": 49989,
+            "btc": 101.7377
+          }
+        ]
+      },
+      "compra": {
+        "btc": 1112.7547
+      },
+      "venda": {
+        "btc": 1230.8973
+      }
+    },
+    "volume": {
+      "tipo": "liquidez",
+      "modo": "volume",
+      "baldes": [
+        {
+          "p0": 40863.9296875,
+          "p1": 42899.525111607145,
+          "vol": 41833586741.09524
+        },
+        {
+          "p0": 42899.525111607145,
+          "p1": 44935.12053571428,
+          "vol": 55316991032.7619
+        },
+        {
+          "p0": 44935.12053571428,
+          "p1": 46970.71595982143,
+          "vol": 76086895672.7619
+        },
+        {
+          "p0": 46970.71595982143,
+          "p1": 49006.31138392857,
+          "vol": 47951974694.09524
+        },
+        {
+          "p0": 49006.31138392857,
+          "p1": 51041.90680803571,
+          "vol": 36682413442.2619
+        },
+        {
+          "p0": 51041.90680803571,
+          "p1": 53077.502232142855,
+          "vol": 36682413442.2619
+        },
+        {
+          "p0": 53077.502232142855,
+          "p1": 55113.09765625,
+          "vol": 36682413442.2619
+        },
+        {
+          "p0": 55113.09765625,
+          "p1": 57148.693080357145,
+          "vol": 42454465837.166664
+        },
+        {
+          "p0": 57148.693080357145,
+          "p1": 59184.28850446429,
+          "vol": 266072291103.00003
+        },
+        {
+          "p0": 59184.28850446429,
+          "p1": 61219.88392857143,
+          "vol": 442810249698.1904
+        },
+        {
+          "p0": 61219.88392857143,
+          "p1": 63255.47935267857,
+          "vol": 778431611198.5238
+        },
+        {
+          "p0": 63255.47935267857,
+          "p1": 65291.07477678571,
+          "vol": 1115950571823.1904
+        },
+        {
+          "p0": 65291.07477678571,
+          "p1": 67326.67020089286,
+          "vol": 890656705525.0237
+        },
+        {
+          "p0": 67326.67020089286,
+          "p1": 69362.265625,
+          "vol": 941751477578.3572
+        },
+        {
+          "p0": 69362.265625,
+          "p1": 71397.86104910714,
+          "vol": 760937192665.3572
+        },
+        {
+          "p0": 71397.86104910714,
+          "p1": 73433.45647321429,
+          "vol": 593589153325.5238
+        },
+        {
+          "p0": 73433.45647321429,
+          "p1": 75469.05189732142,
+          "vol": 656768030439.6667
+        },
+        {
+          "p0": 75469.05189732142,
+          "p1": 77504.64732142858,
+          "vol": 1035731953102.1334
+        },
+        {
+          "p0": 77504.64732142858,
+          "p1": 79540.24274553571,
+          "vol": 1016123927151.8
+        },
+        {
+          "p0": 79540.24274553571,
+          "p1": 81575.83816964286,
+          "vol": 713380316213.8833
+        },
+        {
+          "p0": 81575.83816964286,
+          "p1": 83611.43359375,
+          "vol": 595508054216.8834
+        },
+        {
+          "p0": 83611.43359375,
+          "p1": 85647.02901785714,
+          "vol": 471709664457.30005
+        },
+        {
+          "p0": 85647.02901785714,
+          "p1": 87682.62444196429,
+          "vol": 440369256899.6667
+        },
+        {
+          "p0": 87682.62444196429,
+          "p1": 89718.21986607142,
+          "vol": 599187525542.25
+        },
+        {
+          "p0": 89718.21986607142,
+          "p1": 91753.81529017858,
+          "vol": 560807929520.25
+        },
+        {
+          "p0": 91753.81529017858,
+          "p1": 93789.41071428571,
+          "vol": 277400982943.6667
+        },
+        {
+          "p0": 93789.41071428571,
+          "p1": 95825.00613839286,
+          "vol": 204050704509.1667
+        },
+        {
+          "p0": 95825.00613839286,
+          "p1": 97860.6015625,
+          "vol": 70584595533.5
+        }
+      ],
+      "preco": 47500,
+      "prefixo": "US$ ",
+      "moeda": "USD",
+      "fonte": "Yahoo Finance (volume diário)",
+      "periodo": "1a",
+      "ini": 1765152000000,
+      "fim": 1796710174637,
+      "niveis": [
+        {
+          "p": 41882,
+          "compra": 0.0375,
+          "venda": 0
+        },
+        {
+          "p": 43917,
+          "compra": 0.0496,
+          "venda": 0
+        },
+        {
+          "p": 45953,
+          "compra": 0.0682,
+          "venda": 0
+        },
+        {
+          "p": 47989,
+          "compra": 0.043,
+          "venda": 0
+        },
+        {
+          "p": 50024,
+          "compra": 0.0329,
+          "venda": 0
+        },
+        {
+          "p": 52060,
+          "compra": 0.0329,
+          "venda": 0
+        },
+        {
+          "p": 54095,
+          "compra": 0.0329,
+          "venda": 0
+        },
+        {
+          "p": 56131,
+          "compra": 0.038,
+          "venda": 0
+        },
+        {
+          "p": 58166,
+          "compra": 0.2384,
+          "venda": 0
+        },
+        {
+          "p": 60202,
+          "compra": 0.3968,
+          "venda": 0
+        },
+        {
+          "p": 62238,
+          "compra": 0.6976,
+          "venda": 0
+        },
+        {
+          "p": 64273,
+          "compra": 1,
+          "venda": 0
+        },
+        {
+          "p": 66309,
+          "compra": 0.7981,
+          "venda": 0
+        },
+        {
+          "p": 68344,
+          "compra": 0.8439,
+          "venda": 0
+        },
+        {
+          "p": 70380,
+          "compra": 0.6819,
+          "venda": 0
+        },
+        {
+          "p": 72416,
+          "compra": 0.5319,
+          "venda": 0
+        },
+        {
+          "p": 74451,
+          "compra": 0.5885,
+          "venda": 0
+        },
+        {
+          "p": 76487,
+          "compra": 0.9281,
+          "venda": 0
+        },
+        {
+          "p": 78522,
+          "compra": 0.9105,
+          "venda": 0
+        },
+        {
+          "p": 80558,
+          "compra": 0.6393,
+          "venda": 0
+        },
+        {
+          "p": 82594,
+          "compra": 0.5336,
+          "venda": 0
+        },
+        {
+          "p": 84629,
+          "compra": 0.4227,
+          "venda": 0
+        },
+        {
+          "p": 86665,
+          "compra": 0.3946,
+          "venda": 0
+        },
+        {
+          "p": 88700,
+          "compra": 0.5369,
+          "venda": 0
+        },
+        {
+          "p": 90736,
+          "compra": 0.5025,
+          "venda": 0
+        },
+        {
+          "p": 92772,
+          "compra": 0.2486,
+          "venda": 0
+        },
+        {
+          "p": 94807,
+          "compra": 0.1828,
+          "venda": 0
+        },
+        {
+          "p": 96843,
+          "compra": 0.0633,
+          "venda": 0
+        }
+      ],
+      "poc": 64273,
+      "regioes": [
+        {
+          "de": 63255,
+          "ate": 65291,
+          "forca": 1
+        },
+        {
+          "de": 75469,
+          "ate": 77505,
+          "forca": 0.928
+        },
+        {
+          "de": 77505,
+          "ate": 79540,
+          "forca": 0.911
+        }
+      ],
+      "quando": 1796710174637
+    }
+  },
+  "cobertura": {
+    "manchetes": 14,
+    "materias_lidas": 6,
+    "fatos": 14,
+    "veiculos": 11
+  },
+  "ok": true,
+  "briefing": "BRIEFING DE PESQUISA\nTema: Bitcoin\nGerado em 08/12/2026, 03:09 (horário de Brasília), notícias dos últimos 180 dias.\nCobertura: 14 manchetes, 6 matérias lidas, 11 veículos diferentes.\n\nREGRAS PARA A IA ROTEIRISTA\n- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.\n- REGISTRO HISTÓRICO: o vídeo vai ficar no ar por anos. Todo dado ao vivo (preço, cotação, juros, bolsa, clima) vem com a DATA na narração: use {{hoje}} (vira \"hoje, 7 de dezembro de 2026\"), {{data}}, {{dia_semana}} ou {{hora}}. Ex.: \"{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|...}} dólares.\"\n- Diga quando o fato aconteceu se não for de hoje (\"na última sexta, 5 de dezembro\", \"em novembro de 2026\"); variação sempre com o período (\"em 30 dias\", \"no último ano\").\n- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".\n- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).\n- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.\n\n## 1. PRINCIPAIS FATOS (frases tiradas das matérias; \"também em\" = confirmado por mais de um veículo)\n- O Bitcoin Security Consortium, que conta com membros como a Blackrock, Coinbase Global, a Fidelity Digital Assets e a Strategy, afirmou nesta segunda-feira (7) que apoia um plano traçado pelo desenvolvedor de longa data do bitcoin, Matt Corallo, e por outros engenheiros na semana passada. [Bloomberg Línea Brasil, 08/12/2026]\n- Lançado em julho, o Bitcoin Security Consortium comprometeu-se a investir US$ 15 milhões ao longo de três anos para apoiar e financiar a comunidade de segurança do bitcoin, incluindo pesquisas sobre computação quântica. [Bloomberg Línea Brasil, 08/12/2026]\n- Quando o bitcoin cai 14% em um único dia, o investidor faz sempre a mesma pergunta: será que acabou? [CNN Brasil, 07/12/2026]\n- Novembro terminou com queda de 23%, o pior mês desde junho de 2022. [CNN Brasil, 07/12/2026]\n- Na quinta-feira (3), vieram mais 14%, com mínima perto de US$ 50,8 mil, o menor valor desde agosto de 2024. [CNN Brasil, 07/12/2026]\n- Se o bitcoin voltar a fechar as semanas acima de US$ 54 mil, então o rompimento perde força e pode ter sido um movimento de exaustão. [CNN Brasil, 07/12/2026]\n- Papéis da Sandisk, Marvell e Micron também ampliam perdas no pré-mercado de Nova York, enquanto as ações da Strategy avançam 1% [Estadão, 07/12/2026]\n- Dessa maneira, o \"skin in the game\" da Strategy chega ao acúmulo de 853 mil BTC (lembrando que o total máximo de Bitcoins a existir é limitado a 21 milhões de unidades), quantia atualmente avaliada em torno de US$ 4,5 bilhões. [Investidor10, 07/12/2026]\n- Movimentos ousados de tubarões como Michael Saylor, da Strategy, ajudam a entender a recuperação parcial de preços do Bitcoin, que fez fundo aos US$ 41.271,71 no último dia 5 de dezembro, para então negociar nesta segunda-feira (7) ao redor de US$ 47.583,80, valorização de +2,18% no acumulado das últimas 24 horas. [Investidor10, 07/12/2026]\n- Embora a maior criptomoeda do mundo tente se afastar de suas mínimas de preços semelhantes aos níveis de 2024, o BTC ainda ostentava desconto de -62% em relação ao seu topo histórico a US$ 126.198,07, registrado no dia 6 de outubro de 2025. [Investidor10, 07/12/2026]\n- Segundo dados do Investidor10, se você tivesse investido R$ 1 mil em Bitcoin (BTC) há cinco anos, hoje você teria R$ 825,20. [Investidor10, 07/12/2026]\n- A crise de confiança que se abateu sobre o mercado de criptoativos na semana passada, diante do temor de que os avanços da inteligência artificial (IA) comprometam a segurança desses ativos, levou o Bitcoin ao menor preço desde janeiro de 2024. [Valor Investe, 07/12/2026]\n- Embora tenha recuperado parte das perdas, o criptoativo acumula uma desvalorização de 21% em apenas sete dias. [Valor Investe, 07/12/2026]\n- Por volta das 12h (horário de Brasília) desta segunda-feira (7), o Bitcoin era negociado a US$ 46,6 mil, praticamente estável em relação às 24 horas anteriores, segundo dados da plataforma agregadora de preços CoinGecko. [Valor Investe, 07/12/2026]\n\n## 2. O QUE AS MATÉRIAS DIZEM\n- 08/12/2026 · Bloomberg Línea Brasil — Coalizão que inclui Coinbase e BlackRock apoia plano para proteger bitcoin de ameaças\n  Resumo: Uma coalizão que inclui alguns dos maiores nomes do setor de ativos digitais e das finanças tradicionais está apoiando uma iniciativa dos principais desenvolvedores do Bitcoin para tornar seu código-fonte muito mais seguro.\n  Link: https://www.bloomberglinea.com.br/crypto/grupo-formado-por-coinbase-e-blackrock-apoia-acoes-para-proteger-bitcoin-de-ameacas/\n- 07/12/2026 · CNN Brasil — Fundo do bitcoin foi confirmado?\n  Resumo: Bitcoin tem o seu pior mês desde 2022 e entra em zona de capitulação. Novembro terminou com queda de 23% e dezembro já começou com quedas da criptomoeda\n  Link: https://www.cnnbrasil.com.br/blogs/bernardo-pascowitch/economia/investimentos/fundo-do-bitcoin-foi-confirmado/\n- 07/12/2026 · Estadão — Nvidia e gigantes da tecnologia recuam com temores sobre IA; bitcoin se recupera\n  Resumo: Papéis da Sandisk, Marvell e Micron também ampliam perdas no pré-mercado de Nova York, enquanto as ações da Strategy avançam 1%\n  Link: https://www.estadao.com.br/em-alta/einvestidor/cenarios-e-mercado/nvidia-e-gigantes-da-tecnologia-recuam-com-temores-sobre-ia-bitcoin-se-recupera/\n- 07/12/2026 · Investidor10 — Tubarão aproveita Bitcoin abaixo de US$ 50 mil e dá recado em 2026\n  Resumo: Enquanto muitos entusiastas de criptomoedas de primeira viagem estão às turras com os preços do Bitcoin (BTC) abaixo de US$ 50 mil, um dos maximalistas mais célebres...\n  Link: https://investidor10.com.br/amp/noticias/tubarao-aproveita-bitcoin-abaixo-de-us-50-mil-e-da-recado-em-2026-124334/\n- 07/12/2026 · Valor Investe — Bitcoin já perdeu 63% do valor desde o recorde histórico; há espaço para mais quedas?\n  Resumo: Criptoativo chegou ao menor preço em quase três anos em meio ao temor sobre os avanços da inteligência artificial; enquanto investidores vendem em pânico, grandes carteiras acumulam bitcoins\n  Link: https://valorinveste.globo.com/mercados/cripto/noticia/2026/12/07/bitcoin-ja-perdeu-63percent-do-valor-desde-o-recorde-historico-ha-espaco-para-mais-quedas.ghtml\n- 07/12/2026 · Exame — Bitcoin busca sustentação nos US$ 46 mil após cair 30% em 3 dias\n  Resumo: Mercado tenta exibir alguma recuperação diante de interpretações de que o risco criptográfico não é tão elevado como se imaginou antes\n  Link: https://exame.com/future-of-money/bitcoin-busca-sustentacao-nos-us-46-mil-apos-cair-30-em-3-dias/\n- 07/12/2026 · Valor Econômico — Bitcoin ronda US$ 46 mil com ETFs ainda no vermelho; Fed vira próximo teste\n  Resumo: As medidas anunciadas pela OpenAI e pela Anthropic para reforçar a proteção de seus modelos contra ataques à criptografia ajudaram a reduzir parte do temor que pressionou o setor nos últimos dias\n  Link: https://valor.globo.com/financas/criptomoedas/noticia/2026/12/07/bitcoin-ronda-us-46-mil-com-etfs-ainda-no-vermelho-fed-vira-proximo-teste.ghtml\n- 06/12/2026 · O GLOBO — Bitcoin interrompe queda e sobe após empresas de IA descartarem ameaça imediata à criptografia\n  Resumo: Bitcoin interrompe queda e sobe após empresas de IA descartarem ameaça imediata à criptografia\n  Link: https://oglobo.globo.com/economia/tecnologia/noticia/2026/12/06/bitcoin-interrompe-queda-e-sobe-apos-empresas-de-ia-descartarem-ameaca-imediata-a-criptografia.ghtml\n\n## 3. OUTRAS MANCHETES (só o título; confirme antes de usar como fato)\n- 07/12/2026 · Estadão on MSN · Bitcoin salta após OpenAI e Anthropic reduzirem temor sobre criptografia\n- 06/12/2026 · InfoMoney · Após cair quase 30% em quatro dias, Bitcoin sobe 8% com alívio sobre riscos da IA\n- 06/12/2026 · CNN Brasil · Bitcoin volta a subir em meio a temor sobre ameaça à criptografia\n- 06/12/2026 · Estadão · Bitcoin despenca quase 13% hoje, mínima em mais de 2 anos, com alerta tecnológico emitido pelos EUA\n- 06/12/2026 · Forbes Brasil · Computação Quântica Ameaça Segurança do Bitcoin e Pressiona Desenvolvedores\n- 05/12/2026 · InfoMoney · Carteiras antigas de Bitcoin movimentam US$ 1,2 bilhão e abalam o mercado cripto\n\n## 4. DADOS (ao vivo ou oficiais, com data)\n- Bitcoin (BTC), CoinGecko conferido com Coinbase e CoinPaprika: R$ 270.074 / US$ 47.523; variação 24h -0,8% · 7 dias -21,3% · 30 dias -37,2% · 1 ano -48%; máxima histórica US$ 126.080 em 06/10/2025; ranking #1.\n  MOVIMENTO QUE CONTA A HISTÓRIA: -48% em 1 ano. Se for grande, é ele que o vídeo mostra (não só as 24 horas).\n  GRÁFICO REAL SUGERIDO (o app busca a série verdadeira e desenha): {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"6m\", \"title\": \"Bitcoin em *6 meses*\"}\n  INDICADORES PRONTOS (matemática com dados diários reais; escolha 1 ou 2 que contem a história): {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Bitcoin x *média de 200 dias*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"media200s\", \"title\": \"Bitcoin x *200 semanas*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"6m\", \"indicador\": \"rsi\", \"title\": \"Bitcoin: *RSI*\"} · {\"serie\": \"bitcoin\", \"periodo\": \"2a\", \"indicador\": \"medias\", \"title\": \"Cruz dourada ou *da morte*?\"}\n  Tokens: {{bitcoin:preco_brl}} {{bitcoin:preco_usd}} {{bitcoin:var24h}} {{bitcoin:var7d}} {{bitcoin:var30d}} {{bitcoin:var1a}} {{bitcoin:maxima_usd}} (sufixo _abs = sem sinal; reserva: {{bitcoin:preco_brl|270.074}}).\n- Índice de Medo e Ganância (cripto): 7 de 100 (Extreme Fear), alternative.me.\n\n## 5. INDICADORES DE MERCADO (calculados hoje com preços diários reais do Yahoo Finance)\n- Bitcoin: média de 200 dias US$ 70.412 (preço 32,5% abaixo dela) · média de 200 semanas US$ 68.505 (preço 30,7% abaixo dela) · Múltiplo de Mayer 0,67x (preço ÷ média de 200 dias; 1,0 = na média; acima de 2,4 foi euforia no passado; abaixo de 0,8, pessimismo) · 61,9% abaixo da máxima histórica; fundos de ciclos anteriores: -83% em 15/12/2018, -77% em 21/11/2022 · RSI de 14 dias 26 (sobrevendido).\n  CENAS PRONTAS: {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"1a\", \"indicador\": \"media200\", \"title\": \"Bitcoin x *média de 200 dias*\"} · {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"max\", \"indicador\": \"queda\", \"title\": \"Capitulação: *queda da máxima*\"} · {\"layout\": \"grafico\", \"serie\": \"bitcoin\", \"periodo\": \"5a\", \"indicador\": \"mayer\", \"title\": \"Múltiplo de *Mayer*\"}\n  COMO USAR: explique em 1 frase o que o indicador mede, diga a data ({{hoje}}) e leia a linha. Indicador mostra o passado; nada de previsão ou recomendação de compra.\n\n## 6. LIVRO DE ORDENS E REGIÕES DE LIQUIDEZ (ordens reais nas corretoras, foto do momento; o vídeo busca de novo na hora de gerar)\n- BTC/BRL (Mercado Bitcoin, 08/12, 03:09): preço R$ 270.382. Até 2% do preço: 1,01 BTC querendo COMPRAR (20%) × 4,03 BTC querendo VENDER (80%). Paredão de compra: 0,49 BTC perto de R$ 270.111; 0,24 BTC perto de R$ 265.244. Paredão de venda: 3,84 BTC perto de R$ 271.733; 0,09 BTC perto de R$ 272.815.\n- BTC/USD (Coinbase + Kraken, 08/12, 03:09): preço US$ 47.503. Até 2% do preço: 587,8 BTC querendo COMPRAR (45%) × 709,8 BTC querendo VENDER (55%). Paredão de compra: 183,01 BTC perto de US$ 47.456; 151,41 BTC perto de US$ 47.361. Paredão de venda: 185,98 BTC perto de US$ 47.551; 118,45 BTC perto de US$ 47.646.\n- Liquidez até 8% (Coinbase + Kraken): maior paredão de venda 176 BTC em US$ 48.527; maior paredão de compra 132,2 BTC em US$ 46.481.\n- Perfil de volume (1 ano, Yahoo Finance): faixa onde MAIS se negociou US$ 63.255 a 65.291; preço agora US$ 47.500.\n  CENAS PRONTAS: {\"layout\": \"livro\", \"par\": \"BTC-BRL\", \"faixa\": 2, \"title\": \"Livro de *ordens*\"} (bonequinhos: compradores segurando reais × vendedores segurando ₿, com aperto de mão no preço) · {\"layout\": \"liquidez\", \"par\": \"BTC-USD\", \"faixa\": 8, \"title\": \"Paredões de *ordens*\"} · {\"layout\": \"liquidez\", \"modo\": \"volume\", \"periodo\": \"1a\", \"title\": \"Onde mais se *negociou*\"}\n  COMO EXPLICAR: paredão de VENDA = muita gente querendo vender naquele preço, o preço costuma travar ali (resistência); paredão de COMPRA = muita gente querendo comprar, o preço costuma segurar ali (suporte). Ordens podem ser canceladas a qualquer momento: é uma foto, não uma promessa. Diga a hora ({{hoje}}, {{hora}}).\n\n## 7. CONTEXTO (Wikipédia)\n- Bitcoin: Bitcoin é uma criptomoeda descentralizada e de código aberto, um dinheiro eletrônico para transações financeiras ponto a ponto\n- Bitcoin Cash: Bitcoin Cash é uma criptomoeda criada no dia 1 de agosto de 2017, às 00:20 UTC, em um processo de hard fork, separação, da Bitcoin (BTC). Durante o processo de criação, todos os usuários de Bitcoin tiveram suas reservas privadas duplicadas, sendo as duplicatas nomeadas de \"Bitcoin Cash\", uma criptomoeda aparte do Bitcoin original, com propriedades técnicas distintas. É regida por um protocolo alternativo que aumenta a capacidade de transação em comparação ao Bitcoin \"clássico\", sendo este o ponto principal do fork. Isto será permitido graças ao tamanho de bloco diferenciado, de 8 MB. Este bloco, maior, em comparação ao original, visa auxiliar na correção do problema de escalabilidade, uma solução alternativa àquela adotada pelo Bitcoin, o SegWit , assim chamada a otimização de código polêm\n\nCom base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\"."
+}
