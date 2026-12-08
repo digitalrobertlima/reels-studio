@@ -1,0 +1,291 @@
+{
+  "title": "O banco inteiro dentro do seu celular (sem gerente e sem calote)",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Imagina ter dentro do seu celular um banco inteiro que não tem gerente, não fecha às quatro da tarde, nunca bloqueia sua conta por engano e ainda garante o pagamento de um frete ou de um serviço sem cobrar comissão abusiva. Hoje eu vou abrir cada engrenagem desse sistema usando exemplos simples do seu dia a dia.",
+      "layout": "hook-title",
+      "title": "Um banco *sem dono* no bolso",
+      "badge": "Por dentro do sistema"
+    },
+    {
+      "text": "Nos próximos minutos você vai conhecer quatro peças que trabalham juntas como uma cidade financeira: o Real digital sem administrador, o cofre transparente com freio anti-pânico, o juiz automático para serviços e entregas, e o aplicativo blindado que fala a língua do Pix.",
+      "layout": "step-list",
+      "title": "O que vamos abrir hoje",
+      "steps": [
+        "O Real digital sem administrador",
+        "O cofre de lastro e penhor cripto",
+        "O juiz automático de fretes e serviços",
+        "O app com Pix, Tor e modo sem internet"
+      ]
+    },
+    {
+      "text": "A primeira peça do sistema é o próprio dinheiro, chamado Real Soberano, ou BRLS. Muita gente acha que toda moeda digital tem um dono escondido que pode congelar saldos ou mudar as regras depois. Aqui, assim que o contrato nasce na rede Polygon, ele abre mão da chave de administração para sempre.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Todo dinheiro digital pode ser congelado"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "No Real Soberano ninguém tem botão de bloqueio"
+      },
+      "capitulo": "1. O dinheiro sem dono"
+    },
+    {
+      "text": "Cada unidade vale sempre um Real, não existe lista negra nem pausa, e mandar dinheiro de uma pessoa para outra não cobra nenhum pedágio. E se você recebeu BRLS mas não tem outra moeda para pagar a taxa da rede, o próprio sistema deixa você assinar o envio e descontar esses centavos em BRLS.",
+      "layout": "ilustracao",
+      "title": "Taxa *zero* para transferir",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "pedágio"
+    },
+    {
+      "text": "Mas como ter certeza de que cada Real digital tem um Real verdadeiro guardado por trás? Entra a ReservaBRL, uma caixa-forte de vidro. Quando alguém deposita moedas pareadas ao Real de uma lista fixa e imutável, o cofre emite o BRLS na hora, cobra zero vírgula um por cento para proteção e ainda aplica um ajuste de equilíbrio que fica retido lá dentro, deixando o lastro acima de cem por cento.",
+      "layout": "processo",
+      "title": "Lastro 1 para 1 com proteção",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "proteção",
+          "faz": "rotulo",
+          "texto": "Colchão de segurança",
+          "ate": "equilíbrio"
+        },
+        {
+          "quando": "equilíbrio",
+          "faz": "subir",
+          "texto": "Lastro > 100%"
+        }
+      ],
+      "capitulo": "2. A caixa-forte transparente"
+    },
+    {
+      "text": "E se uma das moedas de lastro entrar em crise ou todo mundo tentar sacar no mesmo dia? O contrato tem dois freios automáticos: limita quanto pode ser emitido por dia em cada moeda e, quando o sistema passa de um milhão de Reais, libera os resgates em fatias de até vinte por cento ao dia, evitando qualquer pânico bancário.",
+      "layout": "ilustracao",
+      "title": "Freio *anti-pânico* automático",
+      "prop": "cofre",
+      "action": "pulsar",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "pânico"
+    },
+    {
+      "text": "Agora imagina outra situação comum: você tem criptomoedas guardadas, precisa de Reais para pagar uma conta hoje, mas não quer vender seus ativos. É aí que entra a terceira engrenagem.",
+      "layout": "hook-title",
+      "title": "Reais sem *vender* sua cripto",
+      "badge": "Cofre Cripto"
+    },
+    {
+      "text": "Funciona como uma casa de penhor matemática. Você tranca Ethereum deixando duzentos por cento de garantia, ou Polygon deixando duzentos e cinquenta por cento, paga meio por cento de taxa e emite BRLS na hora. Suas moedas continuam sendo suas e o cofre nunca vende nada por conta própria.",
+      "layout": "ilustracao",
+      "title": "Penhor *automático* sem gerente",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "garantia"
+    },
+    {
+      "text": "Para ninguém fraudar o preço, o cofre confere duas fontes ao mesmo tempo e trava novas emissões se elas discordarem em mais de cinco por cento. Se o mercado despencar e a garantia cair abaixo do mínimo, qualquer pessoa pode quitar aquela dívida, levar a garantia equivalente com dez por cento de bônus e devolver o que sobrar ao dono.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Vigia Duplo de Preço",
+        "title": "Cruza Chainlink e Uniswap; trava se divergir 5%"
+      },
+      "right": {
+        "label": "Liquidação Justa",
+        "title": "Quita a dívida com 10% de bônus e devolve o troco"
+      }
+    },
+    {
+      "text": "Pergunta rápida para fixar: quando alguém desequilibra as moedas da reserva e paga aquela taxa extra de até zero vírgula quatro por cento, para onde vai esse dinheiro? Ele fica retido dentro da própria reserva, aumentando a garantia de todo mundo.",
+      "layout": "quiz",
+      "title": "Para onde vai a taxa extra de *equilíbrio* da reserva?",
+      "options": [
+        "Para o bolso do criador do sistema",
+        "Fica retida na reserva aumentando o lastro"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Até aqui falamos de guardar e emitir dinheiro. Mas onde o Real Soberano realmente muda o jogo na rua é no trabalho autônomo, no comércio e nas entregas. Conheça o contrato de Escrow.",
+      "layout": "hook-title",
+      "title": "O fim do *calote* no serviço",
+      "badge": "Escrow de Trabalho"
+    },
+    {
+      "text": "Em vez de pagar vinte ou trinta por cento de comissão para um aplicativo intermediário, o cliente trava o pagamento direto no contrato pagando apenas zero vírgula um por cento de taxa. O sistema atende quatro situações: serviço presencial, entrega de mercadoria, trabalho remoto e projetos divididos em até cinquenta etapas.",
+      "layout": "svg-diagram",
+      "title": "Quatro modos no contrato",
+      "nodes": [
+        "Presencial com senha no local",
+        "Entrega com código e caução",
+        "Remoto com 3 dias de revisão",
+        "Etapas de 2 a 50 parcelas"
+      ],
+      "capitulo": "3. O juiz invisível do trabalho"
+    },
+    {
+      "text": "GPS de celular pode ser falsificado por aplicativos. Por isso, no serviço presencial, o profissional prova que chegou escaneando ou digitando uma senha secreta que está com o cliente. E na entrega, o pagamento só é liberado quando o entregador digita o código que está nas mãos de quem recebeu o pacote.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Confiar no GPS do celular para provar entrega"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Senhas secretas e QR Code impossíveis de falsificar"
+      }
+    },
+    {
+      "text": "E se a mercadoria transportada for valiosa? O cliente pode exigir uma caução do entregador a partir de duzentos BRLS. Se entregar com o código, recebe o frete e a caução de volta. Se devolver o pacote com código de devolução, cada um pega o seu. Mas se o prazo vencer sem nenhum código, o cliente recebe o pagamento e a caução como indenização.",
+      "layout": "processo",
+      "title": "Entrega protegida por caução",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "caução",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "código",
+          "faz": "enviar"
+        },
+        {
+          "quando": "indenização",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Nos trabalhos remotos, o cliente tem três dias para revisar; se ficar em silêncio, o trabalhador saca sozinho. O cliente também pode deixar um kit de gás para o trabalhador não travar por falta de taxa. E se houver briga, os dois podem fechar acordo direto, chamar árbitros ou deixar o contrato dividir após trinta dias.",
+      "layout": "ilustracao",
+      "title": "Revisão rápida e *disputa* justa",
+      "prop": "balanca",
+      "action": "pulsar",
+      "prop2": "ampulheta",
+      "action2": "girar",
+      "quando": "acordo"
+    },
+    {
+      "text": "Para ninguém criar duas contas falsas e ficar trocando notas cinco estrelas entre si, a reputação de nível zero a cinco só sobe quando você conclui trabalhos com pessoas diferentes, movimenta volume real e acumula até um ano de histórico verdadeiro na rede.",
+      "layout": "ilustracao",
+      "title": "Reputação *impossível* de forjar",
+      "prop": "grafico",
+      "action": "subir",
+      "prop2": "escudo",
+      "action2": "pulsar",
+      "quando": "histórico"
+    },
+    {
+      "text": "Mas de nada adianta ter contratos perfeitos se o aplicativo no celular for difícil ou inseguro. Vamos abrir agora a carteira e o cofre que ficam na mão do usuário.",
+      "layout": "hook-title",
+      "title": "Privacidade e *Pix* no celular",
+      "badge": "O Aplicativo"
+    },
+    {
+      "text": "Para combinar o endereço da entrega sem expor dados pessoais, o contrato Mensageiro embaralha a conversa dentro do celular para até seis pessoas, como um bilhete lacrado que nem o criador da rede lê. Já o Encaminhador funciona como uma carta com selo pago: quem não tem moeda de taxa apenas assina no aparelho e o outro lado despacha.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Mensageiro Lacrado",
+        "title": "Conversa cifrada no aparelho sem nenhum servidor"
+      },
+      "right": {
+        "label": "Encaminhador Selo Pago",
+        "title": "Assina offline de graça e a outra ponta envia"
+      },
+      "capitulo": "4. Privacidade e facilidade"
+    },
+    {
+      "text": "Dentro do aplicativo, a pessoa comum entra e sai usando o Pix que já conhece, conectado às piscinas de liquidez. A chave secreta é gerada em palavras em português, trancada na biometria do Android, com uma alavanca deslizante para ninguém transferir dinheiro sem querer, além de vitrine e mapa para o comércio do bairro.",
+      "layout": "svg-diagram",
+      "title": "Tudo em português no bolso",
+      "nodes": [
+        "Ponte Pix e Pools de Liquidez",
+        "Chave em português + Biometria",
+        "Alavanca anti-toque acidental",
+        "Vitrine local, mapa e recibo"
+      ]
+    },
+    {
+      "text": "No nível máximo de proteção, o aplicativo Android já traz a rede Tor embutida com pontes disfarçadas, escondendo sua localização de qualquer espião. E no modo Air-Gap, você pode usar um celular antigo sem chip e sem internet para assinar transações apenas pela câmera via QR Code.",
+      "layout": "ilustracao",
+      "title": "Rede *Tor* e modo sem internet",
+      "prop": "cadeado",
+      "action": "fechar",
+      "prop2": "cofre",
+      "action2": "pulsar",
+      "quando": "internet"
+    },
+    {
+      "text": "E para ninguém ter medo de errar no começo, o próprio aplicativo vem com aulas faladas pelos guias Bit e Duda e um modo treino com dinheiro de mentira, onde você testa cada botão antes de movimentar um único centavo real.",
+      "layout": "ilustracao",
+      "title": "Escola falada e *modo treino*",
+      "prop": "livro",
+      "action": "abrir",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "treino"
+    },
+    {
+      "text": "Último teste antes de fechar: como o modo Air-Gap protege quem guarda valores maiores? Ele permite assinar as transações pela câmera via QR Code em um aparelho totalmente desconectado da internet, para que a chave nunca encoste na rede.",
+      "layout": "quiz",
+      "title": "Como o modo *Air-Gap* protege a sua chave secreta?",
+      "options": [
+        "Salva uma cópia da senha na nuvem",
+        "Assina por QR Code num celular sem internet"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Resumindo toda essa arquitetura: você tem um Real digital sem dono com lastro transparente de um para um, contratos que garantem o pagamento de serviços e entregas sem intermediários caros, e um aplicativo blindado com Pix, rede Tor e assinatura sem internet.",
+      "layout": "step-list",
+      "title": "O que você viu hoje",
+      "steps": [
+        "Real digital sem dono e lastreado 1 para 1",
+        "Contratos que protegem quem trabalha e entrega",
+        "Cofre offline, Pix e privacidade via Tor"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se você quer ver cada uma dessas funções rodando na prática, já se inscreve no canal para acompanhar os próximos vídeos onde eu mostro como usar o cofre, criar um contrato de entrega e testar tudo sem gastar nada. Manda esse vídeo para alguém que precisa conhecer o futuro do dinheiro no dia a dia. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 7640,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O banco inteiro dentro do seu celular (sem gerente, sem taxa e sem calote)",
+    "descricao": "Conheça por dentro toda a engenharia do protocolo xBRL (Real Soberano): um ecossistema financeiro completo explicado com exemplos simples do dia a dia.\nNeste vídeo: como funciona um Real digital sem administrador, o cofre de lastro 1 para 1 com freio anti-pânico, o penhor automático de cripto, o contrato de garantia para fretes e serviços sem GPS e o cofre offline com rede Tor no celular.\n\nInscreva-se no canal para aprender finanças e tecnologia do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #EducaçãoFinanceira #FinançasDescentralizadas #Tecnologia"
+  },
+  "format": "16:9",
+  "thumb_text": "Um banco *sem dono*?",
+  "avancado": false,
+  "id": "job_1796688050165",
+  "created_at": "2026-12-08T00:00:50.165Z"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "job_1796688050165_c5",
+  "title": "4. Privacidade e facilidade · corte 5/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 4140,
+  "relacionado": "job_1796688050165",
+  "checar": [],
+  "youtube": {
+    "titulo": "4. Privacidade e facilidade #RealSoberano #xBRL #Shorts",
+    "descricao": "Para combinar o endereço da entrega sem expor dados pessoais, o contrato Mensageiro embaralha a conversa dentro do celular para até seis pessoas, como um bilhete lacrado que nem o criador da rede lê.\n\nVídeo completo: O banco inteiro dentro do seu celular (sem gerente, sem taxa e sem calote) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #Shorts #EducaçãoFinanceira #FinançasDescentralizadas"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Para combinar o endereço da entrega sem expor dados pessoais, o contrato Mensageiro embaralha a conversa dentro do celular para até seis pessoas, como um bilhete lacrado que nem o criador da rede lê.",
+      "title": "4. Privacidade e *facilidade*",
+      "badge": "Parte 5 de 5"
+    },
+    {
+      "text": "Já o Encaminhador funciona como uma carta com selo pago: quem não tem moeda de taxa apenas assina no aparelho e o outro lado despacha.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Mensageiro Lacrado",
+        "title": "Conversa cifrada no aparelho sem nenhum servidor"
+      },
+      "right": {
+        "label": "Encaminhador Selo Pago",
+        "title": "Assina offline de graça e a outra ponta envia"
+      }
+    },
+    {
+      "text": "Dentro do aplicativo, a pessoa comum entra e sai usando o Pix que já conhece, conectado às piscinas de liquidez. A chave secreta é gerada em palavras em português, trancada na biometria do Android, com uma alavanca deslizante para ninguém transferir dinheiro sem querer, além de vitrine e mapa para o comércio do bairro.",
+      "layout": "svg-diagram",
+      "title": "Tudo em português no bolso",
+      "nodes": [
+        "Ponte Pix e Pools de Liquidez",
+        "Chave em português + Biometria",
+        "Alavanca anti-toque acidental",
+        "Vitrine local, mapa e recibo"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:00:50.165Z"
+}

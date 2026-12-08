@@ -1,0 +1,70 @@
+{
+  "id": "job_1796688050165_c2",
+  "title": "2. A caixa-forte transparente (parte 1) · corte 2/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 3747,
+  "relacionado": "job_1796688050165",
+  "checar": [],
+  "youtube": {
+    "titulo": "2. A caixa-forte transparente (parte 1) #RealSoberano #xBRL #Shorts",
+    "descricao": "2. A caixa-forte transparente (parte 1)\n\nVídeo completo: O banco inteiro dentro do seu celular (sem gerente, sem taxa e sem calote) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #Shorts #EducaçãoFinanceira #FinançasDescentralizadas"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "O banco inteiro dentro do seu celular. Parte 2: 2. A caixa-forte transparente.",
+      "title": "2. A caixa-forte *transparente*",
+      "badge": "Parte 2 de 5"
+    },
+    {
+      "text": "Mas como ter certeza de que cada Real digital tem um Real verdadeiro guardado por trás? Entra a ReservaBRL, uma caixa-forte de vidro. Quando alguém deposita moedas pareadas ao Real de uma lista fixa e imutável, o cofre emite o BRLS na hora, cobra zero vírgula um por cento para proteção e ainda aplica um ajuste de equilíbrio que fica retido lá dentro, deixando o lastro acima de cem por cento.",
+      "layout": "processo",
+      "title": "Lastro 1 para 1 com proteção",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "proteção",
+          "faz": "rotulo",
+          "texto": "Colchão de segurança",
+          "ate": "equilíbrio"
+        },
+        {
+          "quando": "equilíbrio",
+          "faz": "subir",
+          "texto": "Lastro > 100%"
+        }
+      ]
+    },
+    {
+      "text": "E se uma das moedas de lastro entrar em crise ou todo mundo tentar sacar no mesmo dia? O contrato tem dois freios automáticos: limita quanto pode ser emitido por dia em cada moeda e, quando o sistema passa de um milhão de Reais, libera os resgates em fatias de até vinte por cento ao dia, evitando qualquer pânico bancário.",
+      "layout": "ilustracao",
+      "title": "Freio *anti-pânico* automático",
+      "prop": "cofre",
+      "action": "pulsar",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "pânico"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:00:50.165Z"
+}

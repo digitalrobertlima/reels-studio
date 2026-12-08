@@ -1,0 +1,59 @@
+{
+  "id": "job_1796688050165_c1",
+  "title": "1. O dinheiro sem dono · corte 1/5",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "quality": "max",
+  "music": "auto",
+  "handle": "@guruinvestidorbrasil",
+  "seed": 3616,
+  "relacionado": "job_1796688050165",
+  "checar": [],
+  "youtube": {
+    "titulo": "1. O dinheiro sem dono #RealSoberano #xBRL #Shorts",
+    "descricao": "A primeira peça do sistema é o próprio dinheiro, chamado Real Soberano, ou BRLS.\n\nVídeo completo: O banco inteiro dentro do seu celular (sem gerente, sem taxa e sem calote) — toque em \"vídeo relacionado\" aqui em cima.\n\nSiga o canal para mais.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #Shorts #EducaçãoFinanceira #FinançasDescentralizadas"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "A primeira peça do sistema é o próprio dinheiro, chamado Real Soberano, ou BRLS.",
+      "title": "1. O dinheiro sem *dono*",
+      "badge": "Parte 1 de 5"
+    },
+    {
+      "text": "Muita gente acha que toda moeda digital tem um dono escondido que pode congelar saldos ou mudar as regras depois. Aqui, assim que o contrato nasce na rede Polygon, ele abre mão da chave de administração para sempre.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Todo dinheiro digital pode ser congelado"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "No Real Soberano ninguém tem botão de bloqueio"
+      }
+    },
+    {
+      "text": "Cada unidade vale sempre um Real, não existe lista negra nem pausa, e mandar dinheiro de uma pessoa para outra não cobra nenhum pedágio. E se você recebeu BRLS mas não tem outra moeda para pagar a taxa da rede, o próprio sistema deixa você assinar o envio e descontar esses centavos em BRLS.",
+      "layout": "ilustracao",
+      "title": "Taxa *zero* para transferir",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "pedágio"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Isso é só um pedaço. O vídeo completo está no link aqui embaixo.",
+      "title": "Vídeo *completo* no canal",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "created_at": "2026-12-08T00:00:50.165Z"
+}
