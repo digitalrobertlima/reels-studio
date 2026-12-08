@@ -1,0 +1,117 @@
+{
+  "title": "Episódio 0: Bem-vindo ao Real Soberano — o guia simples antes de começar",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Se você já ouviu falar de dinheiro digital e achou tudo complicado demais, cheio de palavras em inglês e conversa difícil, respira fundo porque hoje isso muda. Antes de começar a nossa série de cinco episódios, eu preparei este Episódio Zero para te dar as boas-vindas e mostrar, na língua do dia a dia, o que você vai descobrir aqui.",
+      "layout": "hook-title",
+      "title": "Bem-vindo à *nossa* série",
+      "badge": "Episódio 0 • Pré-Introdução"
+    },
+    {
+      "text": "Aqui você não vai ouvir termos complicados de computador nem promessa milagrosa de dinheiro fácil. Essa série foi pensada para o brasileiro que acorda cedo, trabalha por conta própria, tem um pequeno comércio ou só quer cuidar melhor do suor do próprio trabalho.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Dinheiro digital é só para especialista ou gente rica"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Se você sabe mandar áudio e fazer Pix, já está pronto"
+      },
+      "capitulo": "1. Feito para a vida real"
+    },
+    {
+      "text": "Durante cinco vídeos curtos e diretos, você vai conhecer um jeito novo de usar o Real no celular que funciona igual a uma nota de papel na mão: passou, tá pago, sem gerente no meio, sem banco travando seu saldo e sem taxa comendo o seu troco.",
+      "layout": "ilustracao",
+      "title": "A ideia central em *uma* frase",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "papel"
+    },
+    {
+      "text": "Olha só a jornada que preparamos para você nos primeiros três episódios: no Episódio um, você entende como funciona esse Real digital sem dono; no dois, vê como cada centavo fica guardado com transparência; e no três, conhece o acordo automático que acaba com o calote no frete e no serviço.",
+      "layout": "step-list",
+      "title": "Episódios 1 a 3: A base e o trabalho",
+      "steps": [
+        "Ep. 1: O Real digital sem dono e sem pedágio",
+        "Ep. 2: O cofre transparente e crédito próprio",
+        "Ep. 3: Serviço e entrega protegidos contra calote"
+      ],
+      "capitulo": "2. O mapa dos cinco episódios"
+    },
+    {
+      "text": "Depois, na reta final da série, tudo se encaixa na palma da sua mão: no Episódio quatro você descobre como proteger sua privacidade de curiosos, e no Episódio cinco vê como usar tudo isso com o Pix do dia a dia e praticar antes com dinheiro de mentira.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Episódio 4 • Privacidade",
+        "title": "Conversa protegida e cofre até sem internet"
+      },
+      "right": {
+        "label": "Episódio 5 • Na Prática",
+        "title": "Ponte com o Pix, comércio local e Modo Treino"
+      }
+    },
+    {
+      "text": "Você não precisa ter pressa e nem precisa colocar dinheiro real para aprender. A série foi montada como uma conversa calma, passo a passo, mostrando inclusive um ambiente de treino onde qualquer pessoa pode testar tudo sem nenhum risco.",
+      "layout": "ilustracao",
+      "title": "Aprenda no seu *ritmo* e sem risco",
+      "prop": "livro",
+      "action": "abrir",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "risco"
+    },
+    {
+      "text": "Só para confirmar antes de começarmos: você precisa saber programar ou entender palavras difíceis para acompanhar os cinco vídeos? De jeito nenhum! Basta saber usar o celular no dia a dia.",
+      "layout": "quiz",
+      "title": "Precisa entender de *tecnologia* difícil para assistir?",
+      "options": [
+        "Sim, precisa saber programar computadores",
+        "Não, basta saber usar o celular no dia a dia"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Para tirar o máximo proveito dessa jornada, a dica é simples: assista os episódios na ordem do um ao cinco, anote suas dúvidas nos comentários e compartilhe com aquele amigo autônomo ou comerciante que cansou de pagar taxa alta.",
+      "layout": "step-list",
+      "title": "Seu combinado antes do play",
+      "steps": [
+        "Assista na ordem do Episódio 1 ao 5",
+        "Deixe suas dúvidas nos comentários",
+        "Compartilhe com quem trabalha por conta própria"
+      ],
+      "capitulo": "3. Como aproveitar melhor"
+    },
+    {
+      "text": "As portas estão abertas e o café já está passado. Agora sim, clica no Episódio um da série e vem descobrir como funciona um dinheiro digital que não tem dono, não cobra pedágio e devolve o controle para o seu bolso. Te espero lá!",
+      "layout": "hook-title",
+      "title": "Bora para o *Episódio 1*?",
+      "badge": "Próximo: Episódio 1 de 5"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8100,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "COMECE POR AQUI: O que você vai descobrir na série Real Soberano (Ep. 0/5)",
+    "descricao": "Antes de dar o play no Episódio 1, assista a este vídeo rápido de boas-vindas! Sem palavras difíceis e sem enrolação, explicamos para qualquer brasileiro que trabalha, vende ou cuida da família o que você vai aprender nos 5 episódios da série Real Soberano.\n\nSérie Real Soberano — Episódio 0 (Pré-Introdução).\nAssista na sequência: Episódio 0 → 1 → 2 → 3 → 4 → 5.\nInscreva-se no canal para acompanhar toda a jornada.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #EducaçãoFinanceira #DinheiroDigital #Pix #ComecePorAqui"
+  },
+  "format": "16:9",
+  "thumb_text": "Comece por *aqui* (Ep. 0)",
+  "avancado": false,
+  "id": "job_1796696663749",
+  "created_at": "2026-12-08T02:24:23.749Z"
+}
