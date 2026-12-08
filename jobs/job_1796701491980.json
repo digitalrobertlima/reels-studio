@@ -1,0 +1,161 @@
+{
+  "title": "Episódio 2: Como garantir que 1 BRLS vale 1 Real (Reserva e Cofre)",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "No episódio anterior você conheceu o Real Soberano, um Real digital sem dono e sem botão de bloqueio. Mas qualquer pessoa sensata faz logo uma pergunta: como ter certeza de que ninguém está imprimindo essa moeda do nada e que cada unidade vale mesmo um Real?",
+      "layout": "hook-title",
+      "title": "Quem garante o *valor*?",
+      "badge": "Episódio 2 de 5",
+      "subtitle": "Lastro do BRLS"
+    },
+    {
+      "text": "Hoje vamos abrir as duas portas por onde o Real Soberano nasce... uma caixa-forte de vidro lastreada um para um em Reais digitais como BRZ, BRLA e BRLS e também uma casa de penhor matemática para quem já guarda criptomoedas e não quer vendê-las.",
+      "layout": "step-list",
+      "title": "O que vamos abrir hoje",
+      "steps": [
+        "A caixa-forte de lastro 1 para 1",
+        "O seguro Colchão e os freios anti-pânico",
+        "O penhor automático sem gerente",
+        "O vigia duplo de preços na rede"
+      ]
+    },
+    {
+      "text": "A primeira porta é a ReservaBRL. Quando ele entra no ar, grava uma lista fechada com até três moedas digitais pareadas ao Real, como a mais antiga BRZ e outras como BRLA e BRL1. Nem o dono do projeto consegue adicionar um token novo depois, eliminando o golpe do lastro falso.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "O dono pode colocar moeda falsa como garantia"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "A lista de lastros é fixa e imutável no contrato"
+      },
+      "capitulo": "1. A caixa-forte de vidro"
+    },
+    {
+      "text": "Quando alguém deposita uma dessas moedas, a reserva emite BRLS na hora e cobra apenas zero vírgula um por cento, mandando metade para um fundo de emergência chamado Colchão. E se uma moeda passar da sua fatia ideal, cobra um ajuste extra de equilíbrio que fica retido lá dentro, deixando o lastro acima de cem por cento.",
+      "layout": "processo",
+      "title": "Lastro 1 para 1 com seguro embutido",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "Colchão",
+          "faz": "rotulo",
+          "texto": "Fundo de segurança",
+          "ate": "equilíbrio"
+        },
+        {
+          "quando": "equilíbrio",
+          "faz": "subir",
+          "texto": "Lastro > 100%"
+        }
+      ]
+    },
+    {
+      "text": "Para evitar ataques ou corrida bancária, a reserva tem dois freios... ela limita quanto pode ser emitido por dia em cada moeda ao maior valor entre cinquenta mil ou dez por cento do caixa; e quando o sistema passa de um milhão de Reais, libera resgates de até vinte por cento ao dia, evitando pânico.",
+      "layout": "ilustracao",
+      "title": "Freio *anti-pânico* automático",
+      "prop": "cofre",
+      "action": "pulsar",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "pânico"
+    },
+    {
+      "text": "Vamos a um teste rápido... quando alguém desequilibra as moedas da reserva e paga aquela taxa extra de até zero vírgula quatro por cento, para onde vai esse valor? Pense... Ele fica retido dentro do próprio cofre, aumentando o lastro de todo mundo. A tendência é que sempre o cofre tenha um lastro maior do que as moedas em circulação, garantindo ainda uma margem de segurança para o lastro da moeda.",
+      "layout": "quiz",
+      "title": "Para onde vai o ajuste extra de *equilíbrio* da reserva?",
+      "options": [
+        "Para a conta pessoal do criador",
+        "Fica dentro da reserva aumentando o lastro real"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Agora imagina outra situação: você tem Ethereum ou Polygon guardados, precisa de Reais para pagar uma conta hoje, mas não quer vender suas moedas. É aí que entra a nossa segunda porta...",
+      "layout": "hook-title",
+      "title": "Reais sem *vender* sua cripto",
+      "badge": "Cofre Cripto"
+    },
+    {
+      "text": "O CofreCripto funciona como uma casa de penhor matemática, sem dono e sem botão de pausa. Você deposita Ethereum exigindo duzentos por cento de garantia, ou Polygon exigindo duzentos e cinquenta por cento, paga meio por cento de taxa e emite BRLS na hora. Sua cripto continua sendo sua.",
+      "layout": "ilustracao",
+      "title": "Penhor *automático* sem gerente",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "garantia"
+    },
+    {
+      "text": "Para ninguém manipular cotações, o contrato consulta a rede Chainlink e a média de trinta minutos da Uniswap ao mesmo tempo, travando novas emissões se discordarem do preço em mais de cinco por cento. Se o preço cair abaixo do limite, qualquer pessoa quita a dívida com dez por cento de bônus e devolve o troco ao dono.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "title": "Travas de segurança",
+      "left": {
+        "label": "Vigia Duplo de Preço",
+        "title": "Cruza Chainlink e Uniswap; trava se divergir 5%"
+      },
+      "right": {
+        "label": "Liquidação Justa",
+        "title": "Quita abaixo de 150% com bônus e devolve troco"
+      },
+      "capitulo": "2. Proteção contra fraude e queda"
+    },
+    {
+      "text": "E se o mercado despencar rápido demais antes de alguém liquidar? Aquele fundo de emergência chamado Colchão, alimentado pelas taxas de todo o protocolo, entra automaticamente para queimar a diferença da dívida e manter o sistema saudável.",
+      "layout": "ilustracao",
+      "title": "O *Colchão* protege o sistema",
+      "prop": "escudo",
+      "action": "crescer",
+      "prop2": "cofre",
+      "action2": "pulsar",
+      "quando": "colchão"
+    },
+    {
+      "text": "Agora você viu de onde vem a confiança matemática do Real Soberano... é uma fantástica reserva transparente com lista imutável de moedas e freios contra pânico, somada a um cofre de penhor com vigia duplo de preços.",
+      "layout": "step-list",
+      "title": "O que você aprendeu hoje",
+      "steps": [
+        "Reserva 1 para 1 com lista fixa e lastro acima de 100%",
+        "Freios diários contra ataques e corrida bancária",
+        "Penhor de cripto com vigia duplo e fundo Colchão"
+      ],
+      "capitulo": "Resumo do Episódio 2"
+    },
+    {
+      "text": "Agora que você sabe como esse dinheiro nasce e se protege, como usar ele na rua para contratar um serviço ou pagar uma entrega sem levar calote e sem pagar vinte por cento de taxa para aplicativo? É o tema do Episódio três. Clica para assistir!",
+      "layout": "hook-title",
+      "title": "O fim do *calote* na rua",
+      "badge": "Próximo: Episódio 3",
+      "subtitle": "Fim do calote?"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8102,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Como garantir que 1 BRLS vale 1 Real? Reserva e Cofre Cripto (Ep. 2/5)",
+    "descricao": "No segundo episódio da série Real Soberano (xBRL), abrimos os dois cofres que garantem o valor da moeda sem depender da promessa de nenhum banco: a ReservaBRL (lastro 1 para 1 com freio anti-pânico) e o CofreCripto (penhor automático de Ethereum e Polygon com vigia duplo de preços).\n\nSérie Real Soberano (xBRL) — Episódio 2 de 5.\nInscreva-se no canal para acompanhar os próximos episódios.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #Stablecoin #EducaçãoFinanceira #DeFi"
+  },
+  "format": "16:9",
+  "thumb_text": "Lastro *100%* auditável?",
+  "avancado": false,
+  "id": "job_1796701491980",
+  "created_at": "2026-12-08T03:44:51.980Z"
+}
