@@ -1,0 +1,71 @@
+{
+  "title": "Short 2: O aplicativo leva 30% do seu suor? Acordo direto a 0,1%",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+7%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você acorda cedo, faz a entrega ou o serviço, e um aplicativo no meio abocanha até trinta por cento do seu pagamento. E se existisse um acordo direto sem esse pedágio?",
+      "layout": "hook-title",
+      "title": "O app leva *30%* do seu suor?",
+      "badge": "Quem trabalha sente"
+    },
+    {
+      "text": "Nesse sistema, o cliente trava o dinheiro antes do serviço pagando apenas zero vírgula um por cento, e a liberação acontece com uma senha secreta na entrega.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Aplicativo Caro",
+        "title": "Cobra 30% e confia em GPS falho"
+      },
+      "right": {
+        "label": "Acordo Direto",
+        "title": "Taxa de 0,1% com senha secreta"
+      }
+    },
+    {
+      "text": "Para entregas valiosas, o entregador ainda pode deixar uma caução de garantia: entregou com o código certo, recebe o frete e a caução na hora.",
+      "layout": "ilustracao",
+      "title": "Proteção *dupla* na rua",
+      "prop": "cadeado",
+      "action": "fechar",
+      "prop2": "balanca",
+      "action2": "pulsar",
+      "quando": "caução"
+    },
+    {
+      "text": "Acertou quem escolheu zero vírgula um por cento: quase todo o valor fica no bolso de quem realmente trabalhou.",
+      "layout": "quiz",
+      "title": "Quanto custa a *taxa* desse contrato?",
+      "options": [
+        "30% do seu trabalho",
+        "Apenas 0,1%"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Quer ver como isso funciona na prática para autônomos e comércios? Clica no canal e começa pelo Episódio Zero!",
+      "layout": "hook-title",
+      "title": "Assista ao *Episódio 0*",
+      "badge": "Série Gratuita"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8302,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O app leva 30% do seu suor? Conheça o acordo direto a 0,1% #Shorts",
+    "descricao": "Por que entregar até 30% do seu serviço ou frete para aplicativos intermediários? Veja como funciona o acordo automático com senha secreta e caução pagando apenas 0,1%.\n\nAssista agora ao Episódio 0 da série Real Soberano aqui no canal!\nConteúdo educativo. Não é recomendação de investimento.\n\n#TrabalhoAutônomo #Entregas #RealSoberano #EducaçãoFinanceira #Shorts"
+  },
+  "format": "9:16",
+  "thumb_text": "O app leva *30%* do seu suor?",
+  "avancado": false,
+  "id": "job_1796700000032_02",
+  "created_at": "2026-12-08T03:20:00.032Z"
+}

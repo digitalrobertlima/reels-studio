@@ -1,0 +1,78 @@
+{
+  "title": "Short 1: Cem reais encolheram no mercado? Conheça as duas marchas",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+7%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Cem reais hoje enchem metade do carrinho de mercado que enchiam há poucos anos. O problema não é você trabalhar pouco, é deixar seu dinheiro derretendo parado.",
+      "layout": "hook-title",
+      "title": "Cem reais *encolheram*?",
+      "badge": "Pare e pense"
+    },
+    {
+      "text": "Quando você deixa tudo na conta comum, cada mês a inflação esvazia o seu pote silenciosamente sem você perceber.",
+      "layout": "processo",
+      "title": "O poder de compra sumindo",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "conta",
+          "faz": "encher",
+          "valor": 85
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "text": "A saída inteligente funciona como um carro de duas marchas: dinheiro estável e sem taxa para girar hoje, e reserva forte para atravessar décadas.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Primeira Marcha",
+        "title": "Real digital sem taxa para gastar hoje"
+      },
+      "right": {
+        "label": "Segunda Marcha",
+        "title": "Reserva forte para guardar por anos"
+      }
+    },
+    {
+      "text": "No nosso projeto, você controla as duas marchas no próprio celular, protegidas pela sua chave em português e sem depender de gerente.",
+      "layout": "ilustracao",
+      "title": "Tudo na *sua* chave",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "chave"
+    },
+    {
+      "text": "Quer entender esse sistema do zero sem palavras difíceis? Entra no canal e assiste agora ao Episódio Zero da nossa série!",
+      "layout": "hook-title",
+      "title": "Comece pelo *Episódio 0*",
+      "badge": "Série Gratuita"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8301,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Cem reais encolheram no mercado? Conheça o sistema de duas marchas #Shorts",
+    "descricao": "Por que R$ 100 hoje enchem metade do carrinho de supermercado? Entenda de forma simples como separar o dinheiro estável do dia a dia da reserva forte de longo prazo.\n\nAssista agora ao Episódio 0 da série Real Soberano aqui no canal!\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #Inflação #RealSoberano #Dinheiro #Shorts"
+  },
+  "format": "9:16",
+  "thumb_text": "Cem reais *encolheram*?",
+  "avancado": false,
+  "id": "job_1796700000032_01",
+  "created_at": "2026-12-08T03:20:00.032Z"
+}
