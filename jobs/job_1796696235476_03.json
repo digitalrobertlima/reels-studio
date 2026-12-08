@@ -1,0 +1,152 @@
+{
+  "title": "A Cidade Invisível no Bolso: crédito, trabalho e reputação sem patrão",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Hoje, se um aplicativo bloqueia a conta de um entregador ou de um prestador de serviço, anos de boas avaliações desaparecem num segundo. E se um pequeno comerciante precisa de crédito, ouve um não do gerente. Hoje eu vou te mostrar como uma economia inteira pode rodar direto no seu bolso, sem dono e sem intermediário.",
+      "layout": "hook-title",
+      "title": "A *cidade* invisível no bolso",
+      "badge": "Trilogia Extraordinária • 3/3"
+    },
+    {
+      "text": "Neste terceiro vídeo independente da Trilogia Extraordinária, vamos conectar três ferramentas do ecossistema xBRL que devolvem o poder econômico para quem trabalha e empreende: reputação portável, crédito matemático e uma praça aberta de negócios.",
+      "layout": "step-list",
+      "title": "Os três pilares dessa economia",
+      "steps": [
+        "Currículo e reputação que ninguém apaga",
+        "Crédito automático sem pedir favor",
+        "Contratos de serviço com taxa de 0,1%",
+        "Praça aberta de mini-apps locais"
+      ]
+    },
+    {
+      "text": "No contrato de trabalho do Real Soberano, cada serviço concluído registra suas estrelas, o volume movimentado e o número de clientes diferentes diretamente no seu endereço público. Nenhuma empresa pode confiscar sua reputação, e ninguém consegue forjar notas usando contas falsas.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Aplicativo Tradicional",
+        "title": "A plataforma é dona das suas estrelas e clientes"
+      },
+      "right": {
+        "label": "Reputação na Rede",
+        "title": "Seu histórico viaja com a sua chave para sempre"
+      },
+      "capitulo": "1. Seu currículo pertence a você"
+    },
+    {
+      "text": "Para subir do nível zero ao cinco, o contrato exige clientes distintos, volume verdadeiro e até um ano de histórico ativo. Assim, qualquer morador ou comerciante do bairro bate o olho e sabe quem realmente entrega o que promete.",
+      "layout": "ilustracao",
+      "title": "Níveis de *confiança* reais",
+      "prop": "grafico",
+      "action": "subir",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "histórico"
+    },
+    {
+      "text": "E quando falta capital de giro? Pelo Cofre Cripto, quem possui ativos digitais deposita sua própria garantia e emite Reais na hora pagando meio por cento de taxa, sem análise de score, sem burocracia e mantendo a propriedade das suas moedas.",
+      "layout": "ilustracao",
+      "title": "Crédito sem *gerente* e sem fila",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "garantia"
+    },
+    {
+      "text": "Olha como tudo fecha um círculo virtuoso: o comerciante anuncia na vitrine digital, o cliente paga em BRLS sem pedágio, o entregador garante o frete com senha secreta e caução, e cada centavo gira na comunidade pagando apenas zero vírgula um por cento.",
+      "layout": "processo",
+      "title": "O ciclo do dinheiro no bairro",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "vitrine",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "frete",
+          "faz": "enviar"
+        },
+        {
+          "quando": "comunidade",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Ainda mais poderoso: o sistema traz um registro aberto onde qualquer desenvolvedor pode criar novos mini-aplicativos para o comércio ou serviços, aproveitando a infraestrutura de pagamentos sem gás direto na carteira.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Registro Aberto",
+        "title": "Qualquer criador pluga novos mini-apps"
+      },
+      "right": {
+        "label": "Sem Gás Integrado",
+        "title": "Pagamentos fluidos sem exigir moeda extra"
+      },
+      "capitulo": "2. Uma plataforma aberta para criadores"
+    },
+    {
+      "text": "Cada novo mini-aplicativo já nasce herdando o chat cifrado sem servidor central e o comprovante público verificável, transformando a carteira numa verdadeira praça aberta de negócios.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Chat Sem Servidor",
+        "title": "Conversa cifrada ponta a ponta no aparelho"
+      },
+      "right": {
+        "label": "Recibo Público",
+        "title": "Comprovante verificável por qualquer pessoa"
+      }
+    },
+    {
+      "text": "Teste rápido: o que impede alguém de criar duas contas falsas e ficar dando cinco estrelas para si mesmo? O contrato exige contrapartes distintas, volume real e tempo verdadeiro de histórico.",
+      "layout": "quiz",
+      "title": "Por que ninguém consegue *forjar* reputação nesse sistema?",
+      "options": [
+        "Porque um funcionário aprova cada nota manualmente",
+        "Porque exige clientes distintos e até 1 ano de histórico"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Hoje você viu como a tecnologia deixa de ser abstrata e vira autonomia econômica real: reputação que ninguém apaga, crédito garantido por matemática, contratos de trabalho justos e um ecossistema aberto para negócios locais.",
+      "layout": "step-list",
+      "title": "O que você levou daqui",
+      "steps": [
+        "Reputação verificável que pertence ao trabalhador",
+        "Emissão de crédito próprio sem análise bancária",
+        "Comércio e entregas rodando com taxa de 0,1%"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Com essa visão você fecha a nossa Trilogia Extraordinária. Mas ainda falta responder uma pergunta delicada e essencial para qualquer família: o que acontece com o seu cofre digital se um dia você faltar? No próximo vídeo independente eu te mostro como resolver a herança digital sem inventário travado!",
+      "layout": "hook-title",
+      "title": "E a *herança* da sua família?",
+      "badge": "Próximo Vídeo Especial"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8203,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "A economia paralela do bairro: crédito e trabalho sem patrão (Trilogia Extraordinária 3/3)",
+    "descricao": "Imagine um ecossistema onde o seu histórico de trabalho pertence a você, onde você emite crédito usando suas próprias garantias sem falar com gerente e onde qualquer comércio local vende sem pagar 30% de comissão para aplicativos. Conheça a visão completa por trás do xBRL.\n\nTrilogia Extraordinária — Parte 3 de 3 (episódio 100% independente).\nInscreva-se no canal para acompanhar os próximos vídeos.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EconomiaLocal #TrabalhoAutônomo #RealSoberano #xBRL #EducaçãoFinanceira"
+  },
+  "format": "16:9",
+  "thumb_text": "Crédito e trabalho *sem patrão*",
+  "avancado": false,
+  "id": "job_1796696235476_03",
+  "created_at": "2026-12-08T02:17:15.476Z"
+}
