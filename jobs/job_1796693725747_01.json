@@ -1,0 +1,149 @@
+{
+  "title": "O Carro de Duas Marchas: como vencer a inflação sem depender de corretora",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você já reparou que cem reais hoje enchem metade do carrinho de supermercado que enchiam há poucos anos? O problema não é você ganhar pouco, é guardar sua reserva numa moeda que derrete devagar enquanto você dorme. Hoje eu vou te mostrar como funciona um sistema de duas marchas direto no seu celular.",
+      "layout": "hook-title",
+      "title": "Por que seu dinheiro *derrete*?",
+      "badge": "Trilogia Extraordinária • 1/3"
+    },
+    {
+      "text": "Neste vídeo completo e independente, você vai entender por que tentar investir tudo de uma vez trava a sua rotina, como separar o dinheiro de gastar do dinheiro de guardar e como o ecossistema xBRL junta Real digital e Bitcoin sem precisar de corretora.",
+      "layout": "step-list",
+      "title": "O plano de hoje",
+      "steps": [
+        "A armadilha do dinheiro parado",
+        "A metáfora do carro de duas marchas",
+        "Real Soberano para girar no dia a dia",
+        "Bitcoin em satoshis no próprio cofre"
+      ]
+    },
+    {
+      "text": "Quem deixa todo o dinheiro parado na conta comum sente a inflação corroer o poder de compra mês após mês. Por outro lado, quem coloca o dinheiro do aluguel ou da feira num ativo que sobe e desce todo dia acaba vendendo na hora errada por necessidade.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Só na Conta Comum",
+        "title": "Fácil de gastar, mas perde valor todo ano"
+      },
+      "right": {
+        "label": "Só em Ativo Volátil",
+        "title": "Protege no futuro, mas oscila na hora da conta"
+      },
+      "capitulo": "1. O dilema do bolso brasileiro"
+    },
+    {
+      "text": "A solução usada na engenharia do cofre xBRL funciona como um carro de duas marchas. Na primeira marcha fica o dinheiro estável para pagar contas hoje; na segunda marcha fica a reserva forte que atravessa décadas sem perder força.",
+      "layout": "processo",
+      "title": "O carro de duas marchas",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "primeira",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "estável",
+          "faz": "enviar"
+        },
+        {
+          "quando": "décadas",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Para o dia a dia, o sistema usa o Real Soberano, chamado de BRLS. Ele vale sempre um Real, tem lastro transparente de um para um e circula sem dono e sem nenhum pedágio na transferência, permitindo pagar o comércio ou fazer Pix sem fricção.",
+      "layout": "ilustracao",
+      "title": "Primeira marcha: *Real Soberano*",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "carrinho",
+      "action2": "pagar",
+      "quando": "pedágio"
+    },
+    {
+      "text": "Já o troco que sobra ou a poupança do mês entra na segunda marcha: o Bitcoin. Dentro do mesmo aplicativo, um motor leve criado para celulares guarda suas frações, os chamados satoshis, mostrando a trilha exata de cada centavo acumulado.",
+      "layout": "ilustracao",
+      "title": "Segunda marcha: *Bitcoin* direto",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "grafico",
+      "action2": "subir",
+      "quando": "satoshis"
+    },
+    {
+      "text": "Quando você deixa dinheiro numa corretora, o saldo fica na mão de terceiros e pode ser travado se a empresa enfrentar problemas. Aqui, tanto o Real Soberano quanto o Bitcoin ficam sob a sua própria chave de doze palavras em português, sem intermediário.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Você precisa deixar saldo numa corretora para ter Bitcoin"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Seu cofre guarda BRLS e Bitcoin com a mesma chave"
+      },
+      "capitulo": "2. Sem intermediário no meio"
+    },
+    {
+      "text": "Teste rápido para fixar: para que serve a primeira marcha com o Real Soberano? Para manter o dinheiro estável em Reais e com taxa zero nas compras e pagamentos do dia a dia.",
+      "layout": "quiz",
+      "title": "Qual é o papel da *primeira marcha* nesse sistema?",
+      "options": [
+        "Especular com oscilações diárias de preço",
+        "Garantir estabilidade e taxa zero no gasto diário"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Quando você separa o dinheiro de girar do dinheiro de construir patrimônio dentro do mesmo cofre seguro, o seu orçamento ganha equilíbrio: você paga suas contas sem sustos hoje e constrói proteção real contra a inflação ao longo dos anos.",
+      "layout": "ilustracao",
+      "title": "Paz mental para o *presente* e futuro",
+      "prop": "escudo",
+      "action": "crescer",
+      "prop2": "balanca",
+      "action2": "girar",
+      "quando": "equilíbrio"
+    },
+    {
+      "text": "Hoje você viu como escapar da armadilha do dinheiro parado sem correr riscos desnecessários: usar o Real Soberano para a rotina com taxa zero e acumular Bitcoin em satoshis no próprio aparelho para o longo prazo.",
+      "layout": "step-list",
+      "title": "O que você levou daqui",
+      "steps": [
+        "Separar dinheiro de giro e reserva de décadas",
+        "BRLS sem dono e sem taxa para o dia a dia",
+        "Satoshis de Bitcoin sob sua própria chave"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Esse foi o primeiro vídeo da nossa Trilogia Extraordinária. No próximo episódio independente, vamos responder uma pergunta ainda mais radical: o que acontece se tentarem desligar esse sistema ou cortar a internet? Se inscreve no canal para acompanhar!",
+      "layout": "hook-title",
+      "title": "E se tentarem *desligar*?",
+      "badge": "Próximo: Parte 2 de 3"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8201,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Como proteger seu dinheiro da inflação sem corretora (Trilogia Extraordinária 1/3)",
+    "descricao": "Neste primeiro vídeo independente da nossa Trilogia Extraordinária, você vai entender por que o dinheiro parado perde poder de compra no supermercado e como a arquitetura do cofre xBRL une duas velocidades no mesmo celular: o Real Soberano (BRLS) para o gasto do dia a dia com taxa zero e o Bitcoin (Satoshis) para poupança de longo prazo sem depender de corretoras.\n\nTrilogia Extraordinária — Parte 1 de 3 (episódio 100% independente).\nInscreva-se no canal para acompanhar os próximos vídeos.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Inflação #Bitcoin #RealSoberano #xBRL #EducaçãoFinanceira"
+  },
+  "format": "16:9",
+  "thumb_text": "Seu dinheiro *derrete*?",
+  "avancado": false,
+  "id": "job_1796693725747_01",
+  "created_at": "2026-12-08T01:35:25.747Z"
+}

@@ -1,0 +1,139 @@
+{
+  "title": "O Dinheiro que Sobrevive ao Fim da Internet e ao Bloqueio",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Já parou para pensar no que acontece se o servidor do seu banco cair, se um bloqueio judicial atingir uma empresa por engano ou se a internet da sua região ficar fora do ar? Todo sistema com um centro único pode ser desligado. Hoje eu vou te mostrar uma arquitetura desenhada para sobreviver até sem internet.",
+      "layout": "hook-title",
+      "title": "Impossível de *desligar*?",
+      "badge": "Trilogia Extraordinária • 2/3"
+    },
+    {
+      "text": "Neste segundo vídeo independente da Trilogia Extraordinária, vamos abrir as três camadas de resistência do projeto xBRL: como o código continua rodando mesmo sem o criador, como ele atravessa bloqueios de rede e como assina pagamentos dentro de um quarto sem sinal.",
+      "layout": "step-list",
+      "title": "As três camadas de resistência",
+      "steps": [
+        "Contratos sem botão de desligar",
+        "Pontes disfarçadas na rede Tor",
+        "Assinatura offline por QR Code",
+        "Validação mesmo em queda de sinal"
+      ]
+    },
+    {
+      "text": "Em aplicativos financeiros comuns, basta desligar um servidor central para tudo parar. No contrato do Real Soberano, assim que o sistema nasce na rede Polygon, ele apaga o próprio administrador para sempre. Mesmo que o criador desapareça amanhã, as regras continuam rodando.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Se o criador sumir, o dinheiro digital trava"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "O contrato queima a chave de admin e roda sozinho"
+      },
+      "capitulo": "1. A semente que não depende do jardineiro"
+    },
+    {
+      "text": "E se algum provedor tentar impedir o acesso aos servidores da rede? O aplicativo Android do projeto já traz a rede Tor embutida por dentro, usando pontes especiais que disfarçam o tráfego e atravessam bloqueios sem revelar sua localização.",
+      "layout": "ilustracao",
+      "title": "Túnel *Tor* com pontes camufladas",
+      "prop": "escudo",
+      "action": "crescer",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "bloqueios"
+    },
+    {
+      "text": "Agora vem a camada mais impressionante: o modo Air-Gap. Você pega um celular antigo sem chip e sem Wi-Fi, onde fica guardada sua chave secreta, e faz esse aparelho conversar com o mundo apenas pela câmera através de QR Codes.",
+      "layout": "processo",
+      "title": "Como funciona o modo sem internet",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "antigo",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "câmera",
+          "faz": "enviar"
+        },
+        {
+          "quando": "Codes",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Funciona como assinar um documento dentro de um quarto blindado: o aparelho conectado prepara o pagamento, o celular desconectado lê o QR Code, assina sem jamais tocar na rede e devolve a autorização pela tela. Nenhum vírus remoto consegue alcançar sua chave.",
+      "layout": "ilustracao",
+      "title": "O quarto *trancado* do seu dinheiro",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "vírus"
+    },
+    {
+      "text": "Além disso, o aplicativo foi testado contra quedas bruscas de conexão e traz suporte até para ambientes portáteis isolados, como o sistema Tails, garantindo que você possa consultar informações e preparar assinaturas mesmo longe de uma rede estável.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Sistema Frágil",
+        "title": "Depende de um único servidor e trava sem sinal"
+      },
+      "right": {
+        "label": "Cofre Resiliente",
+        "title": "Opera offline, valida saldos e sincroniza depois"
+      },
+      "capitulo": "2. Preparado para o mundo real"
+    },
+    {
+      "text": "Teste rápido: no modo Air-Gap, como a chave secreta autoriza uma transferência sem correr risco de invasão? Lendo e exibindo QR Codes pela câmera, sem nunca ligar internet ou Bluetooth.",
+      "layout": "quiz",
+      "title": "Como o aparelho offline assina um pagamento no modo *Air-Gap*?",
+      "options": [
+        "Conectando-se rapidamente no Wi-Fi público",
+        "Lendo e exibindo QR Codes pela câmera sem rede"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Você acabou de ver como se constrói um dinheiro verdadeiramente resiliente: código público sem dono, túneis anônimos com pontes contra bloqueios e assinatura física por QR Code totalmente fora da internet.",
+      "layout": "step-list",
+      "title": "O que você levou daqui",
+      "steps": [
+        "Contratos imutáveis sem botão de desligar",
+        "Rede Tor e pontes contra censura de conexão",
+        "Cofre offline assinado apenas pela câmera"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "No terceiro e último vídeo da nossa Trilogia Extraordinária, vamos mostrar o que acontece quando um bairro inteiro usa esse sistema para gerar crédito, fechar serviços e construir reputação sem pedir permissão a nenhum banco. Se inscreve no canal para assistir!",
+      "layout": "hook-title",
+      "title": "A *cidade* invisível no bolso",
+      "badge": "Próximo: Parte 3 de 3"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8202,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O dinheiro que sobrevive ao apagão e ao bloqueio (Trilogia Extraordinária 2/3)",
+    "descricao": "O que acontece quando um sistema financeiro não tem servidor central, não tem botão de pausa e funciona até sem internet? Neste vídeo independente da Trilogia Extraordinária, abrimos as três defesas do protocolo xBRL: contratos sem administrador na Polygon, pontes camufladas na rede Tor e assinatura offline por QR Code no modo Air-Gap.\n\nTrilogia Extraordinária — Parte 2 de 3 (episódio 100% independente).\nInscreva-se no canal para acompanhar os próximos vídeos.\nConteúdo educativo. Não é recomendação de investimento.\n\n#SegurançaDigital #AirGap #RedeTor #RealSoberano #xBRL"
+  },
+  "format": "16:9",
+  "thumb_text": "Impossível de *desligar*?",
+  "avancado": false,
+  "id": "job_1796693725747_02",
+  "created_at": "2026-12-08T01:35:25.747Z"
+}

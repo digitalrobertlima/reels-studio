@@ -1,0 +1,149 @@
+{
+  "title": "Herança Digital: como proteger sua família sem deixar o dinheiro travado",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Ninguém gosta de pensar em imprevistos, mas quem cuida da família precisa fazer uma pergunta sincera: se algo acontecesse com você hoje, as pessoas que você ama conseguiriam pagar as contas da casa amanhã ou o seu dinheiro ficaria preso por anos num processo burocrático?",
+      "layout": "hook-title",
+      "title": "Sua família *acessa* seu cofre?",
+      "badge": "Vídeo Especial • Independente"
+    },
+    {
+      "text": "Neste vídeo educativo e independente, vamos falar de um assunto que quase ninguém planeja: a herança digital. Você vai entender os dois riscos mais comuns que deixam famílias desamparadas e como organizar um plano simples de acesso seguro em português.",
+      "layout": "step-list",
+      "title": "O que vamos organizar hoje",
+      "steps": [
+        "O problema da conta congelada por anos",
+        "O risco da chave perdida para sempre",
+        "O método do cofre dividido em duas partes",
+        "O caderno de instruções para a família"
+      ]
+    },
+    {
+      "text": "No sistema tradicional, quando o titular falta, as contas costumam ser bloqueadas imediatamente e a família pode esperar meses ou anos até liberar recursos básicos. Já numa carteira própria sem gerente, ninguém congela o saldo, mas se ninguém souber onde está a chave, o dinheiro se perde para sempre.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Banco Tradicional",
+        "title": "Contas bloqueadas até o fim de um longo inventário"
+      },
+      "right": {
+        "label": "Cofre Sem Plano",
+        "title": "Ninguém bloqueia, mas sem a chave ninguém abre"
+      },
+      "capitulo": "1. Os dois extremos que travam a família"
+    },
+    {
+      "text": "É aqui que a engenharia do cofre xBRL ajuda famílias comuns: em vez de códigos técnicos ou listas em inglês que assustam quem não é da área, a chave mestra é gerada em doze palavras simples em português, acompanhada de uma grade visual fácil de conferir.",
+      "layout": "ilustracao",
+      "title": "Chave em *português* facilita tudo",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "livro",
+      "action2": "abrir",
+      "quando": "palavras"
+    },
+    {
+      "text": "Muita gente fica presa num dilema: se entrega a chave hoje, perde privacidade em vida; se esconde demais, ninguém acha depois. A solução clássica da segurança patrimonial é dividir as doze palavras em duas metades guardadas em locais físicos distintos e confiáveis.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Você precisa entregar sua senha hoje ou esconder tudo"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Você pode dividir a chave em dois lugares físicos"
+      },
+      "capitulo": "2. Segurança em vida e acesso no futuro"
+    },
+    {
+      "text": "Funciona como dois cofres físicos que só abrem juntos: seis palavras ficam num envelope lacrado em casa e as outras seis ficam com uma pessoa de confiança ou num segundo local seguro. Sozinha, nenhuma metade abre o saldo; juntas, devolvem acesso imediato à família.",
+      "layout": "processo",
+      "title": "A regra das duas metades",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "envelope",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "segundo",
+          "faz": "enviar"
+        },
+        {
+          "quando": "juntas",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Como o contrato do Real Soberano não possui botão de congelamento e pode ser mantido até num aparelho offline via modo Air-Gap, a família não fica refém de horário bancário nem de bloqueio automático na hora de pagar despesas urgentes.",
+      "layout": "ilustracao",
+      "title": "Cofre *offline* e zero bloqueio",
+      "prop": "cadeado",
+      "action": "fechar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "bloqueio"
+    },
+    {
+      "text": "Mais importante do que guardar as palavras é deixar uma folha simples explicando os primeiros passos: qual aplicativo abrir, como usar o Modo Treino para praticar antes e como converter o saldo para Pix com calma, sem depender de estranhos.",
+      "layout": "ilustracao",
+      "title": "Deixe um *guia* simples escrito",
+      "prop": "livro",
+      "action": "abrir",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "passos"
+    },
+    {
+      "text": "Teste rápido: qual é a vantagem de separar a chave em duas partes guardadas em locais diferentes? Ninguém acessa seu cofre sozinho enquanto você vive, mas sua família reúne as duas partes sem burocracia se precisar.",
+      "layout": "quiz",
+      "title": "Por que dividir as *doze palavras* em dois locais é tão eficaz?",
+      "options": [
+        "Porque duplica o valor guardado na carteira",
+        "Porque protege em vida e libera acesso quando unidas"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Cuidar do futuro de quem você ama não exige complicação jurídica para uma reserva de emergência: basta organizar suas palavras em português, dividir o acesso com inteligência e deixar um guia claro de uso.",
+      "layout": "step-list",
+      "title": "Seu checklist de proteção",
+      "steps": [
+        "Anote suas 12 palavras em português no papel",
+        "Divida a guarda em dois locais físicos seguros",
+        "Deixe instruções simples de resgate via Pix"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Lembrando que este vídeo tem caráter educativo sobre segurança digital e não substitui orientação jurídica formal para bens registráveis. Se esse alerta abriu seus olhos, compartilha com quem cuida da família junto com você e se inscreve no canal para mais conteúdos práticos. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Proteja quem *você ama*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8204,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Herança Digital sem inventário travado: como proteger sua família",
+    "descricao": "Você já pensou no que acontece com suas economias digitais se um imprevisto acontecer com você amanhã? Neste vídeo educativo e independente, explicamos os dois extremos da herança financeira — a conta bancária congelada por anos de inventário e a chave secreta perdida para sempre — e como organizar um plano simples, seguro e em português usando autocustódia.\n\nConteúdo educativo sobre organização patrimonial e segurança digital. Não substitui orientação jurídica ou sucessória.\nInscreva-se no canal para acompanhar toda a série.\n\n#HerançaDigital #PlanejamentoFamiliar #Autocustódia #RealSoberano #EducaçãoFinanceira"
+  },
+  "format": "16:9",
+  "thumb_text": "Sua família *acessa* seu cofre?",
+  "avancado": false,
+  "id": "job_1796693725747_04",
+  "created_at": "2026-12-08T01:35:25.747Z"
+}
