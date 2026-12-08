@@ -1,0 +1,169 @@
+{
+  "title": "Episódio 1: O dinheiro no banco é seu mesmo? (Real Soberano)",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Se você caiu aqui de paraquedas, calma: este canal não é sobre ficar rico da noite para o dia nem sobre gráficos cheios de siglas difíceis. Ele existe para responder uma pergunta simples que quase ninguém faz: o dinheiro que aparece na tela do seu banco é realmente seu?",
+      "layout": "hook-title",
+      "title": "O dinheiro é *seu* mesmo?",
+      "badge": "Episódio 1 de 5"
+    },
+    {
+      "text": "Neste primeiro episódio da nossa série, vamos construir a base de tudo do zero. Você vai entender a diferença entre saldo bancário e nota de papel, como funciona um caderno público que ninguém adultera, o que é guardar sua chave em português e como nasce um Real digital sem dono.",
+      "layout": "step-list",
+      "title": "O que você vai ver hoje",
+      "steps": [
+        "Saldo no banco vs. dinheiro na mão",
+        "O caderno de vidro auditável",
+        "Sua chave secreta em português",
+        "O Real Soberano com taxa zero"
+      ]
+    },
+    {
+      "text": "Quando você tem uma nota de cinquenta reais na carteira, ela é sua de verdade: você entrega na padaria e pronto, ninguém precisa autorizar. Já o número que aparece no aplicativo do banco é apenas uma anotação dizendo que a instituição te deve aquele valor.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Nota de Papel",
+        "title": "Está no seu bolso e ninguém bloqueia"
+      },
+      "right": {
+        "label": "Saldo no Banco",
+        "title": "É uma promessa anotada no sistema deles"
+      },
+      "capitulo": "1. Dinheiro na mão vs. promessa"
+    },
+    {
+      "text": "No dia a dia parece tudo igual ao dinheiro de papel, até o momento em que o aplicativo sai do ar, um bloqueio por engano congela sua conta ou você tenta movimentar um valor no domingo à noite e descobre que precisa pedir permissão para usar o que é seu.",
+      "layout": "ilustracao",
+      "title": "Quando o sistema *trava*",
+      "prop": "banco",
+      "action": "pulsar",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "bloqueio"
+    },
+    {
+      "text": "Foi para devolver ao dinheiro digital a mesma liberdade da nota de papel que nasceu a rede blockchain. Esqueça o nome em inglês: pense nela como um grande caderno de vidro compartilhado entre milhares de computadores ao mesmo tempo, onde ninguém consegue arrancar uma folha ou alterar um saldo.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Blockchain é só gráfico e especulação"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "É um caderno de vidro que ninguém apaga"
+      },
+      "capitulo": "2. A tecnologia traduzida"
+    },
+    {
+      "text": "Mas se não existe gerente para pedir senha nova, quem guarda seu dinheiro? Você mesmo. Em vez de obrigar o brasileiro a decorar termos em inglês, o nosso aplicativo gera a chave do seu cofre usando doze palavras simples em português. Quem tem essas palavras controla o cofre sem depender de ninguém.",
+      "layout": "ilustracao",
+      "title": "Sua chave em *português*",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "palavras"
+    },
+    {
+      "text": "Teste rápido para fixar: quando você usa uma carteira própria de autocustódia, quem tem a chave para movimentar o seu saldo? Somente você, através das suas doze palavras.",
+      "layout": "quiz",
+      "title": "Quem controla o cofre na *autocustódia*?",
+      "options": [
+        "O gerente do banco ou a central",
+        "Só você, com suas doze palavras"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Agora que você já sabe guardar sua própria chave, falta a peça principal: o dinheiro que vai morar dentro desse cofre. Conheça o Real Soberano, também chamado de BRLS.",
+      "layout": "hook-title",
+      "title": "Nasce o *Real Soberano*",
+      "badge": "Token BRLS"
+    },
+    {
+      "text": "Muita gente não sabe, mas várias moedas digitais famosas têm um botão secreto onde o criador pode congelar contas ou pausar transferências. No contrato do Real Soberano, assim que ele entra no ar na rede Polygon, o inicializador abre mão da chave de administração para sempre.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Todo dinheiro digital tem um dono escondido"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "No BRLS o criador abre mão do controle"
+      },
+      "capitulo": "3. O dinheiro sem administrador"
+    },
+    {
+      "text": "Cada unidade do BRLS vale sempre um Real, não existe lista negra, não existe congelamento e mandar dinheiro de uma pessoa para outra tem zero por cento de taxa de transferência. É literalmente uma nota de papel transportada para a internet.",
+      "layout": "ilustracao",
+      "title": "Taxa *zero* para transferir",
+      "prop": "moeda",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "transferência"
+    },
+    {
+      "text": "E se você recebeu BRLS no celular, mas não tem a moeda da rede para pagar aqueles centavos de envio? O contrato resolve isso: você apenas assina o pedido no aparelho, um carteiro envia para a rede e desconta a pequena taxa usando o próprio BRLS.",
+      "layout": "processo",
+      "title": "Sem moeda de taxa? Sem problema",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "assina",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "carteiro",
+          "faz": "enviar"
+        },
+        {
+          "quando": "BRLS",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Para fechar nosso primeiro passo: você viu que saldo de banco é promessa de terceiros, que o caderno público e as doze palavras em português devolvem o controle para sua mão, e que o Real Soberano circula com taxa zero e sem botão de bloqueio.",
+      "layout": "step-list",
+      "title": "O que você levou daqui",
+      "steps": [
+        "Diferença entre saldo bancário e dinheiro próprio",
+        "Chave de doze palavras em português no seu controle",
+        "Real Soberano sem dono e com taxa zero de envio"
+      ],
+      "capitulo": "Resumo do Episódio 1"
+    },
+    {
+      "text": "Mas agora vem a pergunta mais importante de todas: se ninguém manda na moeda, como ter certeza de que existe um Real verdadeiro por trás de cada BRLS emitido? É exatamente isso que eu te mostro no Episódio dois. Se inscreve no canal e clica para continuar!",
+      "layout": "hook-title",
+      "title": "De onde vem o *lastro*?",
+      "badge": "Próximo: Episódio 2"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8101,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O dinheiro no banco é seu mesmo? Conheça o Real Soberano (Ep. 1/5)",
+    "descricao": "Caiu aqui de paraquedas? Comece por este episódio. Sem termos difíceis, você vai entender a diferença entre saldo de banco e dinheiro na mão, o que é um registro público que ninguém apaga, como guardar sua própria chave em português e como funciona o Real Soberano (BRLS) com taxa zero de transferência.\n\nSérie Real Soberano (xBRL) — Episódio 1 de 5.\nInscreva-se no canal para acompanhar os próximos episódios.\nConteúdo educativo. Não é recomendação de investimento.\n\n#EducaçãoFinanceira #RealSoberano #xBRL #Autocustódia #Iniciantes"
+  },
+  "format": "16:9",
+  "thumb_text": "O dinheiro é *seu* mesmo?",
+  "avancado": false,
+  "id": "job_1796692927976_01",
+  "created_at": "2026-12-08T01:22:07.976Z"
+}

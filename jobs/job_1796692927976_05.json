@@ -1,0 +1,148 @@
+{
+  "title": "Episódio 5: Pix, comércio do bairro e Modo Treino na prática",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Chegamos ao quinto e último episódio da nossa série. Nos quatro primeiros vídeos você conheceu o dinheiro sem dono, o lastro transparente, o juiz automático do trabalho e a blindagem de privacidade. Hoje vamos juntar tudo isso na tela do aplicativo que vai na mão de qualquer pessoa.",
+      "layout": "hook-title",
+      "title": "Do *Pix* ao bairro sem medo",
+      "badge": "Episódio 5 de 5"
+    },
+    {
+      "text": "Para fechar nossa jornada, você vai ver como o aplicativo fala a língua do Pix que o brasileiro já domina, como transforma o comércio do bairro e como traz dois professores e um simulador para ninguém errar no começo.",
+      "layout": "step-list",
+      "title": "O encerramento da série",
+      "steps": [
+        "A ponte direta com o Pix comum",
+        "Piscinas de liquidez explicadas",
+        "Vitrine, mapa e recibo no bairro",
+        "Aulas com Bit e Duda + Modo Treino"
+      ]
+    },
+    {
+      "text": "Ninguém precisa virar especialista em corretoras para usar o Real Soberano. O aplicativo traz uma ponte direta com o Pix: você paga ou recebe usando o Pix que já conhece, e nos bastidores o serviço conecta sua operação às piscinas de liquidez para entregar o saldo direto na carteira.",
+      "layout": "processo",
+      "title": "A ponte com o Pix do dia a dia",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "Pix",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "piscinas",
+          "faz": "enviar"
+        },
+        {
+          "quando": "carteira",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "E o que são essas piscinas? Imagine uma caixa de câmbio comunitária onde pessoas comuns deixam pares de moedas disponíveis numa faixa de preço. Sempre que alguém faz trocas ali dentro, quem forneceu liquidez ganha uma pequena comissão automática.",
+      "layout": "ilustracao",
+      "title": "O que são *piscinas* de liquidez?",
+      "prop": "grafico",
+      "action": "subir",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "trocas"
+    },
+    {
+      "text": "Na rua e no bairro, a carteira já vem equipada para a economia real: comerciantes montam sua vitrine, combinam entregas no mapa, pagam sem taxa de transferência, emitem comprovante verificável e ainda podem abrir mini-aplicativos extras dentro do mesmo sistema.",
+      "layout": "svg-diagram",
+      "title": "Ferramentas para o comércio local",
+      "nodes": [
+        "Vitrine digital de produtos",
+        "Mapa e corrida de entrega",
+        "Comprovante digital verificável",
+        "Loja de mini-apps integrados"
+      ],
+      "capitulo": "1. Economia girando na rua"
+    },
+    {
+      "text": "Pensa na padaria, no pet shop ou na entrega do bairro: o cliente escolhe na vitrine, paga em BRLS sem pedágio, acompanha pelo mapa com código seguro e sai com um comprovante digital que qualquer pessoa pode conferir na hora.",
+      "layout": "ilustracao",
+      "title": "Compra local com *comprovante*",
+      "prop": "carrinho",
+      "action": "pulsar",
+      "prop2": "cartao",
+      "action2": "pagar",
+      "quando": "comprovante"
+    },
+    {
+      "text": "Mas e o medo de apertar o botão errado na primeira vez? Pensando nisso, o aplicativo inclui um Modo Treino completo: ele cria um ambiente de simulação com dinheiro de mentira para você testar Pix, trocas e contratos sem arriscar um centavo.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Você precisa arriscar dinheiro real para aprender"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "O Modo Treino simula tudo com saldo fictício"
+      },
+      "capitulo": "2. Aprender antes de arriscar"
+    },
+    {
+      "text": "Além do simulador, o próprio aplicativo traz uma escola interativa falada em português com dois guias, Bit e Duda, que acompanham suas primeiras lições e explicam cada conceito com calma antes de você dar o primeiro passo real.",
+      "layout": "ilustracao",
+      "title": "Dois *guias* no seu bolso",
+      "prop": "livro",
+      "action": "abrir",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "guias"
+    },
+    {
+      "text": "Última pergunta da nossa série: qual é a função do Modo Treino dentro do aplicativo? Permitir que você pratique todas as operações com dinheiro fictício antes de movimentar qualquer valor real.",
+      "layout": "quiz",
+      "title": "Para que serve o *Modo Treino* do aplicativo?",
+      "options": [
+        "Para minerar moedas enquanto o celular carrega",
+        "Para praticar com dinheiro fictício sem risco"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Você completou toda a jornada pelos cinco episódios: do Real digital sem dono e lastreado um para um, passando pelo juiz automático do trabalho e pela blindagem com rede Tor, até o uso prático com Pix e Modo Treino.",
+      "layout": "step-list",
+      "title": "Os 5 episódios na memória",
+      "steps": [
+        "Ep. 1 e 2: Real sem dono, lastro 1:1 e penhor cripto",
+        "Ep. 3: Contratos de serviço e entrega sem calote",
+        "Ep. 4: Chat cifrado, rede Tor e cofre offline",
+        "Ep. 5: Ponte Pix, comércio do bairro e Modo Treino"
+      ],
+      "capitulo": "Fechamento da Série"
+    },
+    {
+      "text": "Agora é a sua vez de colocar a mão na massa sem medo. Se inscreve no canal para acompanhar os próximos tutoriais na tela do celular, compartilha essa série de cinco episódios com alguém que precisa conhecer essa tecnologia e até o próximo vídeo!",
+      "layout": "hook-title",
+      "title": "Bem-vindo ao *Real Soberano*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8273,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Do Pix ao comércio do bairro e Modo Treino sem risco (Ep. 5/5)",
+    "descricao": "No quinto e último episódio da série Real Soberano (xBRL), juntamos todas as peças na palma da sua mão: a ponte com o Pix comum conectada às piscinas de liquidez, a vitrine e o mapa para o comércio local, e a escola falada com os guias Bit e Duda junto do Modo Treino com dinheiro fictício.\n\nSérie Real Soberano (xBRL) — Episódio 5 de 5.\nInscreva-se no canal e ative o sininho para acompanhar os tutoriais práticos.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #Pix #EducaçãoFinanceira #ComércioLocal"
+  },
+  "format": "16:9",
+  "thumb_text": "Treine sem *arriscar* nada",
+  "avancado": false,
+  "id": "job_1796692927976_05",
+  "created_at": "2026-12-08T01:22:07.976Z"
+}

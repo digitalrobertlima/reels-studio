@@ -1,0 +1,149 @@
+{
+  "title": "Episódio 4: Privacidade total, rede Tor e cofre sem internet",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Muita gente tem medo de usar dinheiro digital por dois motivos bem claros: achar que tudo fica escancarado para curiosos na internet ou ter pavor de pegar um vírus no celular e perder suas economias. Hoje eu vou te mostrar como esse sistema blinda sua privacidade e seu aparelho.",
+      "layout": "hook-title",
+      "title": "Privacidade *blindada* no bolso",
+      "badge": "Episódio 4 de 5"
+    },
+    {
+      "text": "Neste quarto episódio da série, vamos abrir as quatro camadas de invisibilidade e segurança física do projeto: desde assinar sem pagar taxa de rede até transformar um celular antigo desconectado em um cofre de alta segurança.",
+      "layout": "step-list",
+      "title": "As quatro blindagens de hoje",
+      "steps": [
+        "Assinatura sem gás com selo pago",
+        "Chat cifrado sem servidor central",
+        "Rede Tor embutida no celular",
+        "Cofre offline via QR Code"
+      ]
+    },
+    {
+      "text": "Primeiro, quem está sem moeda de taxa usa o Encaminhador: funciona como uma carta com selo pago, onde você assina a ordem de graça no aparelho e a outra parte do trabalho despacha. Segundo, para combinar endereços sem expor dados, entra o contrato Mensageiro.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Encaminhador Selo Pago",
+        "title": "Assina offline de graça e a outra ponta envia"
+      },
+      "right": {
+        "label": "Mensageiro Lacrado",
+        "title": "Cifra no celular sem nenhum servidor lendo"
+      },
+      "capitulo": "1. Facilidade e sigilo na rede"
+    },
+    {
+      "text": "No Mensageiro, a conversa é embaralhada dentro do próprio aparelho antes mesmo de sair para a rede, valendo para até seis participantes. Apenas um código ilegível passa pelo cartório público, garantindo que somente o destinatário consiga ler — nem o criador da rede tem acesso.",
+      "layout": "processo",
+      "title": "O bilhete lacrado no cartório",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "aparelho",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "ilegível",
+          "faz": "enviar"
+        },
+        {
+          "quando": "destinatário",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Quando você usa um aplicativo comum, o servidor sabe seu endereço de rede e sua cidade. Na versão Android do nosso cofre, a rede Tor e pontes disfarçadas já vêm integradas por dentro: suas consultas viajam por um túnel cifrado sem revelar sua localização.",
+      "layout": "ilustracao",
+      "title": "Túnel *Tor* embutido no app",
+      "prop": "cadeado",
+      "action": "fechar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "túnel"
+    },
+    {
+      "text": "Dentro do aparelho, a chave secreta fica trancada no chip de biometria do celular. E para ninguém transferir dinheiro encostando sem querer na tela, o aplicativo exige puxar uma alavanca física deslizante na tela antes de confirmar qualquer envio.",
+      "layout": "ilustracao",
+      "title": "Biometria e *alavanca* segura",
+      "prop": "cofre",
+      "action": "abrir",
+      "prop2": "cartao",
+      "action2": "pagar",
+      "quando": "alavanca"
+    },
+    {
+      "text": "Para quem guarda valores maiores e quer dormir tranquilo, existe o modo Air-Gap. Você pega um celular antigo sem chip e sem Wi-Fi, ou um sistema portátil Tails, e usa esse aparelho desconectado apenas para ler e mostrar QR Codes pela câmera.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Sua chave secreta precisa ficar num celular online"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "No modo Air-Gap você assina via QR Code offline"
+      },
+      "capitulo": "2. Proteção máxima contra invasões"
+    },
+    {
+      "text": "Funciona como assinar um cheque dentro de um quarto trancado: o celular conectado monta o pedido, a câmera do aparelho sem internet lê, assina com sua chave protegida e devolve a assinatura por QR Code. O vírus nunca tem como alcançar seu cofre.",
+      "layout": "ilustracao",
+      "title": "A chave nunca toca a *internet*",
+      "prop": "cofre",
+      "action": "pulsar",
+      "prop2": "cadeado",
+      "action2": "fechar",
+      "quando": "câmera"
+    },
+    {
+      "text": "Teste rápido: no modo Air-Gap, como o aparelho onde está sua chave secreta conversa com o celular conectado? Exclusivamente pela câmera através de QR Codes, mantendo o cofre cem por cento fora da internet.",
+      "layout": "quiz",
+      "title": "Como o modo *Air-Gap* assina uma transação?",
+      "options": [
+        "Envia a chave secreta por Bluetooth",
+        "Lê e gera QR Codes pela câmera sem internet"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Hoje você viu que privacidade e segurança não precisam ser coisas de filme de espionagem: mensagens cifradas no aparelho, túnel Tor automático, trava deslizante contra toque acidental e assinatura offline pela câmera.",
+      "layout": "step-list",
+      "title": "O que você levou daqui",
+      "steps": [
+        "Chat cifrado sem servidor e ações sem gás",
+        "Rede Tor integrada escondendo sua localização",
+        "Assinatura offline via QR Code no modo Air-Gap"
+      ],
+      "capitulo": "Resumo do Episódio 4"
+    },
+    {
+      "text": "Agora falta a última peça para fechar nossa série: como uma pessoa comum, que só usa Pix hoje, entra nesse aplicativo, usa no comércio do bairro e treina tudo sem arriscar um único centavo real? É o que vamos ver no Episódio cinco!",
+      "layout": "hook-title",
+      "title": "Do *Pix* ao comércio local",
+      "badge": "Próximo: Episódio 5"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8104,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Privacidade blindada: chat cifrado, rede Tor e modo sem internet (Ep. 4/5)",
+    "descricao": "No quarto episódio da série Real Soberano (xBRL), mostramos as quatro camadas de privacidade e proteção física do ecossistema: ações sem gás pelo Encaminhador, chat cifrado no aparelho sem servidor pelo Mensageiro, rede Tor embutida no Android e assinatura offline por QR Code no modo Air-Gap.\n\nSérie Real Soberano (xBRL) — Episódio 4 de 5.\nInscreva-se no canal para acompanhar os próximos episódios.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Privacidade #RealSoberano #xBRL #SegurançaDigital #AirGap"
+  },
+  "format": "16:9",
+  "thumb_text": "Cofre *sem internet*?",
+  "avancado": false,
+  "id": "job_1796692927976_04",
+  "created_at": "2026-12-08T01:22:07.976Z"
+}

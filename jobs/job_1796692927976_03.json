@@ -1,0 +1,147 @@
+{
+  "title": "Episódio 3: O juiz automático do trabalho e das entregas (Escrow)",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Quem trabalha por conta própria ou faz entregas conhece bem esse dilema: ou você entrega primeiro e reza para o cliente pagar, ou usa um aplicativo intermediário que abocanha vinte a trinta por cento do seu suor. Hoje você vai conhecer um juiz automático que cobra apenas zero vírgula um por cento.",
+      "layout": "hook-title",
+      "title": "O fim do *calote* no serviço",
+      "badge": "Episódio 3 de 5"
+    },
+    {
+      "text": "Neste terceiro episódio, vamos abrir o contrato de garantia de trabalho do ecossistema Real Soberano. Você vai ver como ele funciona sem depender de GPS mentiroso, como protege mercadorias valiosas com caução e como cria uma reputação à prova de contas falsas.",
+      "layout": "step-list",
+      "title": "O que vamos abrir hoje",
+      "steps": [
+        "Quatro modos para qualquer serviço",
+        "Senhas secretas no lugar do GPS",
+        "Caução contra sumiço na entrega",
+        "Disputa justa e reputação real"
+      ]
+    },
+    {
+      "text": "O cliente deposita o pagamento travado dentro do contrato antes de o serviço começar, e o profissional vê que o dinheiro já está garantido. O sistema atende quatro realidades: serviço presencial, entrega de pacote, trabalho remoto e projetos divididos em até cinquenta parcelas.",
+      "layout": "svg-diagram",
+      "title": "As quatro modalidades",
+      "nodes": [
+        "Presencial com senha no local",
+        "Entrega com código e caução",
+        "Remoto com 3 dias de revisão",
+        "Etapas de 2 a 50 parcelas"
+      ],
+      "capitulo": "1. Um contrato para cada situação"
+    },
+    {
+      "text": "Localização de GPS pode ser falsificada por aplicativos simples. Por isso, no serviço presencial, o profissional prova que chegou digitando ou escaneando um código secreto que fica no local com o cliente. E na entrega, o pagamento só libera com o código que está nas mãos de quem recebeu o pacote.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Confiar no GPS do celular para provar entrega"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Senhas secretas e QR Code impossíveis de falsificar"
+      },
+      "capitulo": "2. Prova real sem espionar ninguém"
+    },
+    {
+      "text": "E se a mercadoria transportada for cara? O cliente exige uma caução do entregador a partir de duzentos BRLS. Se entregar com o código, leva o frete e a caução de volta. Se devolver com código de devolução, cada um pega o seu. Mas se o prazo vencer sem código, o cliente recebe o pagamento e a caução como indenização.",
+      "layout": "processo",
+      "title": "Entrega protegida por caução",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "caução",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "código",
+          "faz": "enviar"
+        },
+        {
+          "quando": "indenização",
+          "faz": "consenso"
+        }
+      ]
+    },
+    {
+      "text": "Nos trabalhos remotos ou por etapas, o trabalhador marca a entrega e o cliente tem três dias de revisão; se ficar em silêncio, o profissional saca sozinho. Além disso, o cliente pode deixar um pequeno kit de gás junto do contrato para o trabalhador nunca travar por falta de taxa de rede.",
+      "layout": "ilustracao",
+      "title": "Revisão rápida e *kit de gás*",
+      "prop": "ampulheta",
+      "action": "girar",
+      "prop2": "moeda",
+      "action2": "pulsar",
+      "quando": "revisão"
+    },
+    {
+      "text": "Pergunta rápida: na modalidade de entrega, por que não existe briga de versão entre cliente e entregador? Porque o dinheiro só é liberado mediante o código secreto que está exclusivamente com o destinatário.",
+      "layout": "quiz",
+      "title": "Por que a modalidade *Entrega* não precisa de disputa?",
+      "options": [
+        "Porque o GPS avisa quando o motoboy chega",
+        "Porque só libera com o código do destinatário"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Nos serviços presenciais e remotos, se houver desentendimento, as partes podem fechar acordo direto a qualquer hora, escolher árbitros de confiança para propor uma divisão justa ou deixar o contrato dividir automaticamente após trinta dias, sem deixar o dinheiro preso para sempre.",
+      "layout": "ilustracao",
+      "title": "Disputa com *árbitros* e prazo",
+      "prop": "balanca",
+      "action": "pulsar",
+      "prop2": "escudo",
+      "action2": "crescer",
+      "quando": "árbitros"
+    },
+    {
+      "text": "E para evitar o truque de criar duas contas falsas trocando elogios entre si, o nível de reputação de zero a cinco exige trabalhos concluídos com clientes diferentes, volume real movimentado e até um ano de histórico verdadeiro na rede.",
+      "layout": "ilustracao",
+      "title": "Reputação *impossível* de forjar",
+      "prop": "grafico",
+      "action": "subir",
+      "prop2": "escudo",
+      "action2": "pulsar",
+      "quando": "histórico"
+    },
+    {
+      "text": "Você acabou de ver como a tecnologia sai da tela e resolve a vida real: pagamento travado antes do serviço, senhas secretas no lugar de GPS, caução para entregas valiosas e taxa de apenas zero vírgula um por cento.",
+      "layout": "step-list",
+      "title": "O que você aprendeu hoje",
+      "steps": [
+        "Pagamento garantido com taxa de 0,1%",
+        "Códigos secretos e caução contra sumiço",
+        "Reputação real baseada em clientes distintos"
+      ],
+      "capitulo": "Resumo do Episódio 3"
+    },
+    {
+      "text": "Mas se tudo fica registrado num caderno público, como combinar o endereço da entrega sem expor seus dados? E como esconder sua localização de curiosos na internet? É isso que abrimos no Episódio quatro. Clica para assistir!",
+      "layout": "hook-title",
+      "title": "Privacidade *blindada* no bolso",
+      "badge": "Próximo: Episódio 4"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8103,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "O fim do calote no frete e no serviço autônomo: Escrow xBRL (Ep. 3/5)",
+    "descricao": "No terceiro episódio da série Real Soberano (xBRL), mostramos como o contrato EscrowTrabalho protege quem contrata e quem trabalha pagando apenas 0,1% de taxa: códigos secretos no lugar de GPS falsificável, caução contra sumiço de mercadoria, revisão em 3 dias e reputação impossível de forjar.\n\nSérie Real Soberano (xBRL) — Episódio 3 de 5.\nInscreva-se no canal para acompanhar os próximos episódios.\nConteúdo educativo. Não é recomendação de investimento.\n\n#RealSoberano #xBRL #TrabalhoAutônomo #Entregas #EducaçãoFinanceira"
+  },
+  "format": "16:9",
+  "thumb_text": "O fim do *calote* no serviço",
+  "avancado": false,
+  "id": "job_1796692927976_03",
+  "created_at": "2026-12-08T01:22:07.976Z"
+}
