@@ -272,7 +272,7 @@
           <div class="grid2">${inp("prop2", "2º objeto (opcional)", "carteira", 'list="dl-props"')}${inp("action2", "Ação do 2º", "abrir", 'list="dl-acts"')}</div>
           ${inp("label", "Legenda (opcional)")}`;
       case "processo":
-        return `${inp("title", "Título do quadro", "Dentro do pastel")}
+        return `${inp("title", "Título do quadro (use *destaque*)", "Dentro do *pastel*")}
           ${inp("base", "Desenho base (blockchain, rede, rede-central, internet, mineracao, transacao, chaves, domo, pote, barras, linha ou qualquer objeto)", "blockchain", 'list="dl-props"')}
           <label class="field"><span>Etapas — uma por linha: palavra dita | ação | texto (ações: rotulo, setas-dentro, setas-fora, calor, numero, rachar, riscar, certo, destacar, trocar, adicionar, encher, esvaziar, subir, descer, moedas, titulo, limpar…)</span>
           <textarea data-k="etapas" rows="5">${esc((sc.etapas || []).map((e) => [e.quando || "", e.faz || "", e.texto ?? e.objeto ?? e.valor ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n"))}</textarea></label>`;

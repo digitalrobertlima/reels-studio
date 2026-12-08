@@ -1155,3 +1155,4 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .lq-lt { font: 900 27px var(--font-body); fill: var(--dg-ink); paint-order: stroke; stroke: #FFFCF5; stroke-width: 7px; }
 .lq-nl { stroke: #2A1A0A; stroke-width: 4; stroke-dasharray: 10 8; } .lq-nt { font: 900 26px var(--font-body); fill: #2A1A0A; }
 .bk-unit { font: 900 28px var(--font-body); fill: var(--dg-ink); }
+.dg-title mark.hl.static { margin: 0 .14em; }

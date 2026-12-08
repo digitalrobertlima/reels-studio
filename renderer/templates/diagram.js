@@ -23,6 +23,9 @@
   const io = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
   const back = (p) => { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
   const f = (n) => (+n).toFixed(2);
+  // *palavra* = destaque (HTML: marca; SVG: cor de destaque). Sem isso o asterisco aparecia na tela.
+  const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<mark class="hl static">$1</mark>');
+  const richS = (s) => esc(s).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>');
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const D2R = Math.PI / 180;
 
@@ -172,12 +175,12 @@
         }
         case "subir": case "descer": {
           const up = e.faz === "subir", x = Math.min(905, GEO.x + GEO.rx + 120), y1 = up ? 760 : 380, y2 = up ? 380 : 760;
-          return `<g data-e="${i}" class="dg-fx"><path class="dg-arrow big ${up ? "good" : "bad"}" pathLength="100" d="${arrowPath(x, y1, x, y2, 46)}"/>${e.texto || e.valor != null ? `<text x="${x}" y="${up ? 340 : 820}" text-anchor="middle" class="dg-tag ${up ? "good" : "bad"}">${esc(e.texto || e.valor)}</text>` : ""}</g>`;
+          return `<g data-e="${i}" class="dg-fx"><path class="dg-arrow big ${up ? "good" : "bad"}" pathLength="100" d="${arrowPath(x, y1, x, y2, 46)}"/>${e.texto || e.valor != null ? `<text x="${x}" y="${up ? 340 : 820}" text-anchor="middle" class="dg-tag ${up ? "good" : "bad"}">${richS(e.texto || e.valor)}</text>` : ""}</g>`;
         }
         case "calor": return `<g data-e="${i}" class="dg-fx">${[0, 1, 2, 3].map((k) => `<path class="dg-heat" d="M${360 + k * 95} 960 q 22 -30 0 -60 q -22 -30 0 -60 q 22 -30 0 -60" pathLength="100"/>`).join("")}</g>`;
         case "numero": {
           const txt = String(e.texto ?? e.valor ?? "");
-          return `<g data-e="${i}" class="dg-fx"><text x="${C.x}" y="${GEO.up ? 700 : Math.max(170, GEO.top - 30)}" text-anchor="middle" class="dg-num" data-num="${esc(txt)}"></text></g>`;
+          return `<g data-e="${i}" class="dg-fx"><text x="${C.x}" y="${GEO.up ? 700 : Math.max(170, GEO.top - 30)}" text-anchor="middle" class="dg-num" data-num="${esc(String(txt).replace(/\*/g, ""))}"></text></g>`;
         }
         case "rachar": case "explodir": {
           const y = GEO.up ? GEO.top + 2 : C.y - R * 0.55;
@@ -191,7 +194,7 @@
         case "multiplicar": return `<g data-e="${i}" class="dg-fx">${[[-330, -250], [330, -250], [-360, 60], [360, 60], [-280, 330], [280, 330]].map(([dx, dy], k) => `<g class="dg-copy" data-k="${k}" data-dx="${dx}" data-dy="${dy}"><g transform="translate(${C.x + dx} ${C.y + dy}) scale(.32) translate(${-C.x} ${-C.y})">${propSVG(B ? "moedas" : baseName)}</g></g>`).join("")}</g>`;
         case "moedas": return `<g data-e="${i}" class="dg-fx">${Array.from({ length: 14 }, (_, k) => `<g class="dg-coin" data-k="${k}"><ellipse rx="30" ry="30" class="dg-coinc"/><ellipse rx="19" ry="19" class="dg-coini"/></g>`).join("")}</g>`;
         case "trocar": case "adicionar":
-          return `<g data-e="${i}" class="dg-fx dg-obj2" data-kind="${e.faz}">${e.faz === "adicionar" ? `<path class="dg-arrow mid" d="${arrowPath(C.x - 60, C.y, C.x + 60, C.y, 30)}"/>` : ""}<g class="dg-o2">${BASES[String(e.objeto || "").toLowerCase()] ? "" : propSVG(String(e.objeto || "moedas").toLowerCase())}</g>${e.texto && e.faz === "adicionar" ? `<text x="${C.x + 230}" y="${C.y + 250}" text-anchor="middle" class="dg-lab">${esc(e.texto)}</text>` : ""}</g>`;
+          return `<g data-e="${i}" class="dg-fx dg-obj2" data-kind="${e.faz}">${e.faz === "adicionar" ? `<path class="dg-arrow mid" d="${arrowPath(C.x - 60, C.y, C.x + 60, C.y, 30)}"/>` : ""}<g class="dg-o2">${BASES[String(e.objeto || "").toLowerCase()] ? "" : propSVG(String(e.objeto || "moedas").toLowerCase())}</g>${e.texto && e.faz === "adicionar" ? `<text x="${C.x + 230}" y="${C.y + 250}" text-anchor="middle" class="dg-lab">${richS(e.texto)}</text>` : ""}</g>`;
         case "rotulo": {
           const cand = SLOTS.map((v, k) => k).filter((k) => (!GEO.up || SLOTS[k][1] < 1) && (e.lado === "direita" ? SLOTS[k][0] > 0 : e.lado === "esquerda" ? SLOTS[k][0] < 0 : true));
           const pick = cand.find((k) => !usedSlots.has(k)) ?? cand[0]; usedSlots.add(pick);
@@ -199,7 +202,7 @@
           const ang = sy < 0 ? (sx < 0 ? -130 : -50) : sy > 0.5 ? (sx < 0 ? 130 : 50) : (sx < 0 ? (GEO.up ? -158 : 180) : (GEO.up ? -22 : 0));
           const [tx, ty] = onEdge(ang, GEO.up ? 0.8 : 0.82);
           const lx = GEO.x + sx * (GEO.rx + 40), ly = sy < 0 ? GEO.top - 85 : sy > 0.5 ? GEO.y + GEO.ry + 90 : (GEO.up ? GEO.top + 40 : GEO.y);
-          return `<g data-e="${i}" class="dg-fx dg-callout" data-lx="${f(lx)}" data-ly="${f(ly)}" data-tx="${f(tx)}" data-ty="${f(ty)}"><path class="dg-leader" pathLength="100"/><circle cx="${f(tx)}" cy="${f(ty)}" r="10" class="dg-pin"/><rect class="dg-labbg" rx="12"/><text x="${f(lx)}" y="${f(ly + 16)}" text-anchor="middle" class="dg-lab">${esc(e.texto || e.quando)}</text></g>`;
+          return `<g data-e="${i}" class="dg-fx dg-callout" data-lx="${f(lx)}" data-ly="${f(ly)}" data-tx="${f(tx)}" data-ty="${f(ty)}"><path class="dg-leader" pathLength="100"/><circle cx="${f(tx)}" cy="${f(ty)}" r="10" class="dg-pin"/><rect class="dg-labbg" rx="12"/><text x="${f(lx)}" y="${f(ly + 16)}" text-anchor="middle" class="dg-lab">${richS(e.texto || e.quando)}</text></g>`;
         }
         default: return `<g data-e="${i}"></g>`;
       }
@@ -207,7 +210,7 @@
 
     const el = document.createElement("section");
     el.className = "scene l-proc";
-    el.innerHTML = `<div class="dg-head"><div class="dg-title">${esc(sc.title || "")}</div>${etapas.filter((e) => e.faz === "titulo").map((e, k) => `<div class="dg-title alt" data-t="${k}">${esc(e.texto || e.quando)}</div>`).join("")}</div>
+    el.innerHTML = `<div class="dg-head"><div class="dg-title">${rich(sc.title || "")}</div>${etapas.filter((e) => e.faz === "titulo").map((e, k) => `<div class="dg-title alt" data-t="${k}">${rich(e.texto || e.quando)}</div>`).join("")}</div>
       <svg class="dg-svg" viewBox="${GEO.up ? "0 300 1000 690" : "0 100 1000 880"}" overflow="visible">
         <g class="dg-cam"><g class="dg-back"></g>
           <g class="dg-objw"><g class="dg-obj">${baseSvg}</g></g>

@@ -72,7 +72,7 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
 
 ## OS 12 TIPOS DE CENA (campo "layout") — com os limites do TELÃO
 0. "processo" — DIAGRAMA VIVO (o mais importante para explicar). Campos:
-   - "title": até 4 palavras (nome do quadro). "text": 2 a 5 frases (25–70 palavras).
+   - "title": até 4 palavras (nome do quadro; para destacar UMA palavra escreva-a entre asteriscos, ex.: "Dentro do *pastel*" — nunca use ** nem aspas). "text": 2 a 5 frases (25–70 palavras).
    - "base": o desenho base. Esquemas: "domo" (corte de algo com casca e recheio: pastel, pão, bolha, pneu) · "pote" (recipiente com nível: oferta e procura, poupança, reserva, inflação) · "barras" (comparar 2 a 4 valores; use "valores": [100, 12], "rotulos": ["1994", "Hoje"], "sufixo": "%") · "linha" (gráfico que se desenha; "tendencia": "sobe" | "desce" | "oscila") · "corrente" (blocos encadeados: blockchain). Ou QUALQUER objeto da lista de objetos (cofre, banco, carteira, bitcoin, impressora…).
    - CENAS DE TECNOLOGIA (desenhos ricos e animados; use SEMPRE que o assunto for cripto, internet ou tecnologia, em vez de um objeto solto):
      · "blockchain": blocos 3D encadeados; cada bloco mostra o código do anterior na mesma cor. Ações: "adicionar" (novo bloco minerado entra), "adulterar" + "alvo" (índice do bloco: ele fica vermelho e a corrente quebra dali em diante — mostra por que não dá para fraudar), "validar" (check em cada bloco), "minerar", "destacar" + "alvo".
@@ -87,7 +87,7 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
      "quando" = 1 a 3 palavras COPIADAS do "text" (de preferência uma palavra que só aparece uma vez).
    - Ações ("faz"):
      · "rotulo" + "texto" (até 3 palavras): etiqueta com seta apontando o objeto ("lado": "esquerda" | "direita" opcional)
-     · "titulo" + "texto": troca o nome do quadro (ex.: "Crosta rígida", "Sem ar, sem ruptura")
+     · "titulo" + "texto": troca o nome do quadro (ex.: "Crosta *rígida*", "Sem ar, sem *ruptura*"; o *destaque* vale aqui também e nos textos dos rótulos)
      · "numero" + "texto": número grande que conta até o valor ("70%", "21 mi", "R$ 100")
      · "setas-dentro" (força vindo de fora: calor, pressão externa, ataque) · "setas-fora" (expansão, pressão interna, saída)
      · "calor" (ondas de calor; esquenta a cor do domo) · "endurecer" (casca do domo fica rígida)

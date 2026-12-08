@@ -63,7 +63,7 @@ Nunca coloque dado importante numa cena leve. Se precisar forçar, use "foco": "
 Use pelo menos 3 tipos diferentes; não repita o mesmo tipo em cenas seguidas (exceto "ilustracao" e "processo").
 
 0. "processo" — DIAGRAMA VIVO (o mais importante para explicar). Campos:
-   - "title": até 4 palavras (nome do quadro). "text": 2 a 5 frases (25–70 palavras).
+   - "title": até 4 palavras (nome do quadro; para destacar UMA palavra escreva-a entre asteriscos, ex.: "Dentro do *pastel*" — nunca use ** nem aspas). "text": 2 a 5 frases (25–70 palavras).
    - "base": o desenho base. Esquemas: "domo" (corte de algo com casca e recheio: pastel, pão, bolha, pneu) · "pote" (recipiente com nível: poupança, reserva, inflação) · "barras" (comparar 2 a 4 valores; use "valores": [100, 12], "rotulos": ["1994", "Hoje"], "sufixo": "%") · "linha" (gráfico que se desenha; "tendencia": "sobe" | "desce" | "oscila") · "corrente" (blocos encadeados: blockchain). Ou QUALQUER objeto da lista de objetos (cofre, banco, carteira, bitcoin, impressora…).
    - CENAS DE TECNOLOGIA (desenhos ricos e animados; use SEMPRE que o assunto for cripto, internet ou tecnologia, em vez de um objeto solto):
      · "blockchain": blocos 3D encadeados; cada bloco mostra o código do anterior na mesma cor. Ações: "adicionar" (novo bloco minerado entra), "adulterar" + "alvo" (índice do bloco: ele fica vermelho e a corrente quebra dali em diante — mostra por que não dá para fraudar), "validar" (check em cada bloco), "minerar", "destacar" + "alvo".
@@ -78,7 +78,7 @@ Use pelo menos 3 tipos diferentes; não repita o mesmo tipo em cenas seguidas (e
      "quando" = 1 a 3 palavras COPIADAS do "text" (de preferência uma palavra que só aparece uma vez).
    - Ações ("faz"):
      · "rotulo" + "texto" (até 3 palavras): etiqueta com seta apontando o objeto ("lado": "esquerda" | "direita" opcional)
-     · "titulo" + "texto": troca o nome do quadro (ex.: "Crosta rígida", "Sem ar, sem ruptura")
+     · "titulo" + "texto": troca o nome do quadro (ex.: "Crosta *rígida*", "Sem ar, sem *ruptura*"; o *destaque* vale aqui também e nos textos dos rótulos)
      · "numero" + "texto": número grande que conta até o valor ("70%", "21 mi", "R$ 100")
      · "setas-dentro" (força vindo de fora: calor, pressão externa, ataque) · "setas-fora" (expansão, pressão interna)
      · "calor" (ondas de calor; esquenta a cor do domo) · "endurecer" (casca do domo fica rígida)
@@ -229,7 +229,7 @@ O vídeo fica no ar por anos: quem assistir depois precisa saber DE QUANDO é ca
   },
   "scenes": [
     {"layout": "hook-title", "text": "Por que o pastel estoura na panela? A culpa não é do óleo.", "title": "Por que o pastel *estoura*?", "badge": "Ciência da cozinha"},
-    {"layout": "processo", "title": "Dentro do pastel", "base": "domo",
+    {"layout": "processo", "title": "Dentro do *pastel*", "base": "domo",
      "text": "Olha o que acontece por dentro. Quase sempre o culpado é o ar preso no recheio. No óleo quente, esse ar aquece e expande. Só que a fritura endurece a massa, e a pressão escapa pelo ponto mais fraco.",
      "etapas": [
        {"quando": "ar preso", "faz": "rotulo", "texto": "Ar preso"},
@@ -250,4 +250,4 @@ O vídeo fica no ar por anos: quem assistir depois precisa saber DE QUANDO é ca
 }
 ```
 
-Antes de responder, confira em silêncio: "format": "9:16"; gancho ≤ 12 palavras e sem saudação; uma ideia só; 80–150 palavras e 4–8 cenas; a última frase emenda na primeira (loop); ≥ 1 "processo" quando houver algo a explicar; cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; dado importante só em cena de foco; 1 *destaque* por título; nenhum asterisco no "text"; "youtube" com título ≤ 100 caracteres e 3 hashtags (a última #Shorts), descrição com 5 hashtags na última linha; preço/variação só por token {{moeda:campo}} e com a DATA dita na narração ({{hoje}}, {{data}}); tema de cripto/internet/tecnologia usa as cenas de tecnologia ou objetos específicos da biblioteca (nada de repetir o mesmo objeto no vídeo); ações existem nas listas; tema com preço/juros/inflação/câmbio/bolsa tem 1 cena "grafico" com "serie" e "periodo"; tema de suporte, resistência, paredão ou "até onde o preço vai" usa "livro" ou "liquidez"; JSON válido (aspas duplas, sem vírgula sobrando).
+Antes de responder, confira em silêncio: "format": "9:16"; gancho ≤ 12 palavras e sem saudação; uma ideia só; 80–150 palavras e 4–8 cenas; a última frase emenda na primeira (loop); ≥ 1 "processo" quando houver algo a explicar (título do quadro com 1 *destaque*); cada "quando" existe ESCRITO IGUAL no "text" da cena e as etapas estão na ordem da fala; dado importante só em cena de foco; 1 *destaque* por título; nenhum asterisco no "text"; "youtube" com título ≤ 100 caracteres e 3 hashtags (a última #Shorts), descrição com 5 hashtags na última linha; preço/variação só por token {{moeda:campo}} e com a DATA dita na narração ({{hoje}}, {{data}}); tema de cripto/internet/tecnologia usa as cenas de tecnologia ou objetos específicos da biblioteca (nada de repetir o mesmo objeto no vídeo); ações existem nas listas; tema com preço/juros/inflação/câmbio/bolsa tem 1 cena "grafico" com "serie" e "periodo"; tema de suporte, resistência, paredão ou "até onde o preço vai" usa "livro" ou "liquidez"; JSON válido (aspas duplas, sem vírgula sobrando).
