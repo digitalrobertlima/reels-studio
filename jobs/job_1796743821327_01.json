@@ -1,0 +1,102 @@
+{
+  "title": "O que é investir de verdade",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Investir não é apostar na sorte nem olhar gráficos complicados.",
+      "layout": "hook-title",
+      "title": "Investir não é *apostar*",
+      "badge": "Episódio 1 de 3"
+    },
+    {
+      "text": "Muita gente confunde investir com apostar. Na prática, investir é comprar ativos que trabalham por você.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "O que parece",
+        "title": "Apostar dinheiro rápido e torcer pra subir"
+      },
+      "right": {
+        "label": "O que realmente é",
+        "title": "Comprar ativos que geram renda sozinhos"
+      }
+    },
+    {
+      "text": "Funciona assim. Primeiro você troca suas horas de trabalho por salário. Se você gasta tudo, o ciclo morre ali. Mas quando você separa uma parte e compra um ativo, esse dinheiro se multiplica sozinho e gera novos frutos todos os meses.",
+      "layout": "processo",
+      "title": "Como o dinheiro trabalha?",
+      "base": "moedas",
+      "etapas": [
+        {
+          "quando": "salário",
+          "faz": "rotulo",
+          "texto": "Seu trabalho"
+        },
+        {
+          "quando": "gasta tudo",
+          "faz": "riscar",
+          "ate": "separa"
+        },
+        {
+          "quando": "separa",
+          "faz": "limpar"
+        },
+        {
+          "quando": "ativo",
+          "faz": "adicionar",
+          "texto": "Ativo gerador",
+          "objeto": "planta"
+        },
+        {
+          "quando": "multiplica",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "novos frutos",
+          "faz": "moedas"
+        },
+        {
+          "quando": "todos os meses",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Teste rápido: o que define um ativo de verdade? É tudo aquilo que coloca dinheiro no seu bolso.",
+      "layout": "quiz",
+      "title": "O que define um *ativo*?",
+      "options": [
+        "Algo que tira dinheiro do bolso",
+        "Algo que coloca dinheiro no bolso",
+        "Dinheiro parado na conta"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Salva pra não esquecer essa regra. Porque agora você sabe que investir não é apostar na sorte nem olhar gráficos complicados.",
+      "layout": "hook-title",
+      "title": "Faça o dinheiro *trabalhar*",
+      "badge": "Salve este guia"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 1042,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, clear and welcoming, slight smile",
+  "youtube": {
+    "titulo": "O que é investir de verdade #Investimentos #Finanças #Shorts",
+    "descricao": "Entenda o que significa investir na prática e pare de confundir investimento com aposta.\nSaiba como diferenciar gastos de ativos que colocam dinheiro no seu bolso.\n\nSiga o Guru Investidor para aprender a investir do zero.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Investimentos #Finanças #Shorts #EducaçãoFinanceira #Dinheiro"
+  },
+  "format": "9:16",
+  "thumb_text": "Alerta no *Ethereum*?",
+  "avancado": false,
+  "id": "job_1796743821327_01",
+  "created_at": "2026-12-08T15:30:21.328Z"
+}

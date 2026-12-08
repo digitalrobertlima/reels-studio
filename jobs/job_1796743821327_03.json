@@ -1,0 +1,92 @@
+{
+  "title": "Por que dinheiro parado encolhe",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+8%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Deixar seu dinheiro parado no banco está te deixando pobre.",
+      "layout": "hook-title",
+      "title": "Dinheiro parado *encolhe*",
+      "badge": "Episódio 2 de 3"
+    },
+    {
+      "text": "Quando mais dinheiro é criado na economia, cada nota compra menos coisas no mercado todos os anos.",
+      "layout": "ilustracao",
+      "title": "O efeito da *inflação*",
+      "prop": "impressora",
+      "action": "imprimir",
+      "prop2": "moedas",
+      "action2": "cair",
+      "label": "Mais dinheiro circulando, menor o valor",
+      "quando": "menos"
+    },
+    {
+      "text": "Imagina que seu dinheiro é esse pote cheio. O número na tela do banco continua igual, mas os preços sobem. Ano após ano, a inflação fura o fundo desse pote e esvazia o que você realmente consegue comprar com ele.",
+      "layout": "processo",
+      "title": "Seu poder de compra",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "pote cheio",
+          "faz": "encher",
+          "valor": 95
+        },
+        {
+          "quando": "pote cheio",
+          "faz": "rotulo",
+          "texto": "100% poder"
+        },
+        {
+          "quando": "preços sobem",
+          "faz": "setas-dentro",
+          "ate": "fura"
+        },
+        {
+          "quando": "fura",
+          "faz": "rachar"
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "realmente consegue comprar",
+          "faz": "descer",
+          "texto": "Menos valor"
+        }
+      ]
+    },
+    {
+      "text": "Olha a linha da inflação oficial nos últimos 10 anos. Ela nunca para de subir e corroer dinheiro parado.",
+      "layout": "grafico",
+      "title": "Inflação oficial em *10 anos*",
+      "serie": "ipca",
+      "periodo": "10a"
+    },
+    {
+      "text": "Manda pra quem guarda tudo na conta. Agora você entendeu por que deixar seu dinheiro parado no banco está te deixando pobre.",
+      "layout": "hook-title",
+      "title": "Proteja seu *patrimônio*",
+      "badge": "Compartilhe"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 2084,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, serious and clear, engaging tone",
+  "youtube": {
+    "titulo": "Dinheiro parado no banco encolhe #Inflação #Dinheiro #Shorts",
+    "descricao": "Descubra como a inflação corrói o seu poder de compra quando o dinheiro fica parado.\nEntenda por que o saldo da conta não muda enquanto o que você compra diminui.\n\nSiga o Guru Investidor para proteger seu patrimônio.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Inflação #Dinheiro #Shorts #Finanças #Investimentos"
+  },
+  "format": "9:16",
+  "thumb_text": "Alerta no *Ethereum*?",
+  "avancado": false,
+  "id": "job_1796743821327_03",
+  "created_at": "2026-12-08T15:30:21.328Z"
+}

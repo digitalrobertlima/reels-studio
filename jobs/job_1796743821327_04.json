@@ -1,0 +1,86 @@
+{
+  "title": "Como começar a investir com pouco",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Você não precisa ser rico pra começar a investir hoje.",
+      "layout": "hook-title",
+      "title": "Comece com *pouco*",
+      "badge": "Episódio 3 de 3"
+    },
+    {
+      "text": "Siga esta ordem simples: primeiro organize suas contas, depois monte sua reserva segura e invista todo mês com constância.",
+      "layout": "step-list",
+      "title": "Os 3 passos *iniciais*",
+      "steps": [
+        "Organizar suas contas básicas",
+        "Montar sua reserva segura",
+        "Investir todo mês com constância"
+      ]
+    },
+    {
+      "text": "No começo, os rendimentos parecem pequenos e a linha anda devagar. Mas quando você reinveste o que ganha, os juros passam a render sobre os próprios juros. Com o tempo, a curva acelera e o dinheiro cresce sozinho.",
+      "layout": "processo",
+      "title": "A bola de neve ⛄",
+      "base": "linha",
+      "etapas": [
+        {
+          "quando": "rendimentos parecem pequenos",
+          "faz": "rotulo",
+          "texto": "Início lento"
+        },
+        {
+          "quando": "reinveste",
+          "faz": "moedas"
+        },
+        {
+          "quando": "próprios juros",
+          "faz": "subir",
+          "texto": "Juros compostos"
+        },
+        {
+          "quando": "curva acelera",
+          "faz": "crescer"
+        },
+        {
+          "quando": "cresce sozinho",
+          "faz": "certo"
+        }
+      ],
+      "tendencia": "sobe"
+    },
+    {
+      "text": "Veja a curva da taxa básica acumulada em 10 anos. A constância vence a pressa em qualquer cenário.",
+      "layout": "grafico",
+      "title": "Juros acumulados em *10 anos*",
+      "serie": "cdi",
+      "periodo": "10a"
+    },
+    {
+      "text": "Segue o Guru Investidor pra dominar renda fixa e cripto. Porque você não precisa ser rico pra começar a investir hoje.",
+      "layout": "hook-title",
+      "title": "O melhor dia é *hoje*",
+      "badge": "Siga o canal"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 3126,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Comece a investir com pouco hoje #Investir #JurosCompostos #Shorts",
+    "descricao": "Aprenda os 3 passos simples para sair do zero e começar a investir com constância.\nVeja como os juros compostos transformam pequenos aportes em patrimônio ao longo do tempo.\n\nSiga o Guru Investidor para dominar renda fixa e cripto.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Investir #JurosCompostos #Shorts #EducaçãoFinanceira #Finanças"
+  },
+  "format": "9:16",
+  "thumb_text": "Alerta no *Ethereum*?",
+  "avancado": false,
+  "id": "job_1796743821327_04",
+  "created_at": "2026-12-08T15:30:21.328Z"
+}
