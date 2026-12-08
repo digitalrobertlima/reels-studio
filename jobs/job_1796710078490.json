@@ -1,0 +1,324 @@
+{
+  "title": "Livro de ordens do Bitcoin: paredões de compra e venda",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+18%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que o Bitcoin trava exatamente em certos preços e parece bater num muro invisível? A resposta está escondida no livro de ordens das corretoras.",
+      "layout": "hook-title",
+      "title": "O muro invisível do *Bitcoin*",
+      "badge": "Liquidez"
+    },
+    {
+      "text": "Se você acompanha o mercado, entender onde estão esses paredões muda a forma como você enxerga cada movimento de alta ou queda.",
+      "layout": "ilustracao",
+      "title": "Enxergue além do *gráfico*",
+      "prop": "lupa",
+      "action": "pulsar",
+      "prop2": "grafico de velas",
+      "action2": "brilhar",
+      "quando": "enxerga"
+    },
+    {
+      "text": "Hoje você vai aprender três coisas: o cenário atual do Bitcoin, como funciona o livro de ordens e como ler os paredões de liquidez.",
+      "layout": "step-list",
+      "title": "O que você vai aprender",
+      "steps": [
+        "O cenário atual do Bitcoin",
+        "Como funciona o livro",
+        "Paredões e armadilhas"
+      ]
+    },
+    {
+      "text": "Para entender por que todo mundo olha para os suportes agora, veja o tamanho da queda. {{hoje}}, o Bitcoin vale cerca de {{bitcoin:preco_usd|47.582}} dólares.",
+      "layout": "big-stat",
+      "value": "{{bitcoin:preco_usd|47582}}",
+      "prefix": "US$",
+      "label": "preço do Bitcoin *hoje*",
+      "capitulo": "O cenário atual do mercado"
+    },
+    {
+      "text": "No último ano até {{data}}, a queda acumulada chega a {{bitcoin:var1a_abs|47,9}}%. Em apenas trinta dias, o recuo foi de {{bitcoin:var30d_abs|37,2}}%.",
+      "layout": "big-stat",
+      "value": "{{bitcoin:var1a_abs|47,9}}",
+      "suffix": "%",
+      "label": "de queda em *1 ano*"
+    },
+    {
+      "text": "Olha a linha do último ano. Depois de bater a máxima histórica em outubro de 2025, o preço recuou forte e perdeu a média de duzentos dias.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "Com essa queda, o Índice de Medo e Ganância caiu para sete de cem, nível de medo extremo. Muita gente está nervosa sem saber onde o preço para.",
+      "layout": "ilustracao",
+      "title": "Medo *extremo* no mercado",
+      "prop": "alerta",
+      "action": "tremer",
+      "label": "Índice em 7 de 100",
+      "quando": "nervosa"
+    },
+    {
+      "text": "É nessas horas de medo extremo que os paredões entram em cena. Mas antes de olhar os números de hoje, você precisa entender como a fila funciona.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Quem olha só o gráfico",
+        "title": "Vê apenas o passado"
+      },
+      "right": {
+        "label": "Quem olha o livro",
+        "title": "Vê as intenções agora"
+      }
+    },
+    {
+      "text": "Uma corretora não inventa o preço do Bitcoin. Ela funciona como uma feira organizada. De um lado fica quem quer comprar barato, e do outro quem quer vender caro. O negócio fecha quando os dois lados concordam no valor.",
+      "layout": "processo",
+      "title": "Como nasce o preço",
+      "base": "balanca",
+      "etapas": [
+        {
+          "quando": "feira",
+          "faz": "rotulo",
+          "texto": "Encontro de ofertas",
+          "ate": "comprar"
+        },
+        {
+          "quando": "comprar",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "vender",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "concordam",
+          "faz": "certo",
+          "texto": "Negócio fechado"
+        }
+      ],
+      "capitulo": "O que é o livro de ordens"
+    },
+    {
+      "text": "Veja essa escada no mercado brasileiro em reais, {{hoje}}, às {{hora}}. Acima do preço atual fica a fila de quem quer vender, e abaixo fica quem quer comprar.",
+      "layout": "livro",
+      "title": "Livro de *ordens* em reais",
+      "par": "BTC-BRL",
+      "faixa": "2"
+    },
+    {
+      "text": "No livro em reais, a pressão de venda perto do preço atual está bem maior que a de compra. Isso mostra mais gente querendo sair do que entrar.",
+      "layout": "ilustracao",
+      "title": "Mais *vendedores* na fila",
+      "prop": "corretora",
+      "action": "pulsar",
+      "prop2": "queda",
+      "action2": "cair",
+      "quando": "maior"
+    },
+    {
+      "text": "Quando muitas ordens se acumulam numa mesma faixa de preço, nasce um paredão. Se o paredão é de compra, ele segura a queda como um colchão. Se é de venda, vira um teto difícil de furar.",
+      "layout": "processo",
+      "title": "Força dos paredões",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "acumulam",
+          "faz": "encher",
+          "valor": 85
+        },
+        {
+          "quando": "compra",
+          "faz": "rotulo",
+          "texto": "Suporte segura",
+          "lado": "esquerda",
+          "ate": "venda"
+        },
+        {
+          "quando": "venda",
+          "faz": "rotulo",
+          "texto": "Resistência trava",
+          "lado": "direita"
+        },
+        {
+          "quando": "furar",
+          "faz": "destacar"
+        }
+      ]
+    },
+    {
+      "text": "Resumindo este ponto: o livro mostra a intenção imediata dos investidores. Agora vem a pergunta principal: onde estão os maiores paredões do mundo hoje?",
+      "layout": "svg-diagram",
+      "title": "Da ordem ao *paredão*",
+      "nodes": [
+        "Ordem na fila",
+        "Acúmulo na faixa",
+        "Suporte ou teto"
+      ]
+    },
+    {
+      "text": "Olhando as grandes corretoras em dólares, {{hoje}}, às {{hora}}, vemos as barras vermelhas de venda logo acima do preço e as verdes de compra logo abaixo.",
+      "layout": "liquidez",
+      "title": "Paredões de *ordens* em dólar",
+      "par": "BTC-USD",
+      "faixa": "8",
+      "modo": "livro",
+      "capitulo": "Os paredões de liquidez hoje"
+    },
+    {
+      "text": "As barras mostram uma disputa equilibrada perto do preço atual, mas com grandes blocos esperando um pouco acima e um pouco abaixo para reagir.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Abaixo do preço",
+        "title": "Paredão de compra segura"
+      },
+      "right": {
+        "label": "Acima do preço",
+        "title": "Paredão de venda trava"
+      }
+    },
+    {
+      "text": "Além das ordens abertas agora, existe a memória do mercado. Este perfil mostra onde mais Bitcoin trocou de mãos no último ano, bem acima da cotação atual.",
+      "layout": "liquidez",
+      "title": "Onde mais se *negociou*",
+      "modo": "volume",
+      "periodo": "1a"
+    },
+    {
+      "text": "Quem comprou naquela faixa mais alta e ainda não vendeu pode querer sair no zero a zero se o preço voltar lá, criando nova resistência.",
+      "layout": "ilustracao",
+      "title": "A memória dos *compradores*",
+      "prop": "baleia",
+      "action": "pulsar",
+      "quando": "resistência"
+    },
+    {
+      "text": "Hora de testar o que você aprendeu. Se aparece um paredão gigante de compra logo abaixo do preço, o que isso tende a formar? Pensa aí. Forma um suporte.",
+      "layout": "quiz",
+      "title": "Paredão de compra forma *o quê*?",
+      "options": [
+        "Uma resistência",
+        "Um suporte",
+        "Garantia de alta"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Mas cuidado com a empolgação. O Índice de Força Relativa mostra que o ativo está sobrevendido, porém os indicadores olham o passado e não preveem o futuro.",
+      "layout": "grafico",
+      "title": "Bitcoin: *força relativa*",
+      "serie": "bitcoin",
+      "periodo": "6m",
+      "indicador": "rsi"
+    },
+    {
+      "text": "Um detalhe derruba muita gente desavisada. Uma ordem no livro não é um contrato fechado. Grandes jogadores podem colocar um paredão enorme para assustar e cancelar tudo em segundos antes do preço chegar lá.",
+      "layout": "processo",
+      "title": "A foto do momento",
+      "base": "linha",
+      "etapas": [
+        {
+          "quando": "detalhe",
+          "faz": "rotulo",
+          "texto": "Ordem aberta",
+          "ate": "assustar"
+        },
+        {
+          "quando": "assustar",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "cancelar",
+          "faz": "riscar",
+          "texto": "Ordem cancelada"
+        },
+        {
+          "quando": "chegar",
+          "faz": "descer",
+          "texto": "Sem proteção"
+        }
+      ],
+      "tendencia": "oscila",
+      "capitulo": "A armadilha dos paredões falsos"
+    },
+    {
+      "text": "Por isso, encare o livro de ordens como uma fotografia do segundo atual, e nunca como uma promessa de que o preço vai respeitar aquela linha.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito comum",
+        "title": "Paredão garante que não cai"
+      },
+      "right": {
+        "label": "Fato real",
+        "title": "Ordem pode sumir rápido"
+      }
+    },
+    {
+      "text": "Veja a história completa das quedas desde cada máxima histórica. Nos fundos de 2018 e 2022 o recuo passou de setenta e cinco por cento.",
+      "layout": "grafico",
+      "title": "Capitulação: *queda da máxima*",
+      "serie": "bitcoin",
+      "periodo": "max",
+      "indicador": "queda"
+    },
+    {
+      "text": "Em ciclos anteriores, o mercado só encontrou o fundo definitivo depois de paciência e absorção real de vendas, não apenas por uma ordem parada na tela.",
+      "layout": "timeline",
+      "title": "Fundos de ciclos anteriores",
+      "items": [
+        "2018 | Queda de 83%",
+        "2022 | Queda de 77%",
+        "Agora | Mercado em ajuste"
+      ]
+    },
+    {
+      "text": "A lição aqui é clara: use os paredões como mapa de curto prazo, mas jamais tome decisões baseadas em uma única ordem isolada.",
+      "layout": "ilustracao",
+      "title": "Use como *mapa*, não promessa",
+      "prop": "escudo",
+      "action": "proteger",
+      "quando": "mapa"
+    },
+    {
+      "text": "Para fechar, guarde três pontos essenciais: primeiro, paredões de venda criam resistência e os de compra formam suporte; segundo, o perfil de volume mostra onde houve negociação real; terceiro, toda ordem aberta pode ser cancelada.",
+      "layout": "step-list",
+      "title": "O que levar daqui",
+      "steps": [
+        "Compra é suporte, venda é teto",
+        "Volume mostra memória real",
+        "Ordens somem a qualquer hora"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se esse vídeo abriu a sua visão sobre como o mercado funciona por dentro, assista ao próximo vídeo do canal sobre como proteger suas criptomoedas com segurança. Já se inscreve aqui para não perder as próximas análises e manda esse conteúdo para quem acompanha Bitcoin. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 42,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Livro de ordens do Bitcoin: como ler paredões de compra e venda",
+    "descricao": "Entenda como funciona o livro de ordens do Bitcoin e o que são os paredões de compra e venda.\nNeste vídeo: o cenário atual do mercado, como funciona a fila de negociação, onde estão os maiores paredões de liquidez e o risco das ordens canceladas. Dados de 8 de dezembro de 2026.\n\nInscreva-se no canal para aprender sobre criptomoedas com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #LivroDeOrdens #Liquidez #Criptomoedas #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Onde o preço *trava*?",
+  "avancado": false,
+  "id": "job_1796710078490",
+  "created_at": "2026-12-08T06:07:58.490Z"
+}
