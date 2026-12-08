@@ -140,7 +140,13 @@
           <select id="r-dias"><option value="1">24 horas</option><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="180">6 meses</option><option value="365">1 ano</option></select></label>
         <div class="row end"><button class="btn primary" id="r-go">Pesquisar</button></div>
         <div id="r-status" class="status"></div>
+        <p class="muted">Pode tocar em vários atalhos seguidos: cada um entra na <b>fila</b> aqui embaixo e o GitHub pesquisa todos, sem você esperar.</p>
         <p class="muted">Funciona com qualquer assunto. O GitHub busca as notícias (Google e Bing), abre e lê as matérias, separa os fatos com números, e junta contexto (Wikipédia) e dados reais quando o tema pede: cripto, Selic, inflação, dólar, ações, ouro, petróleo. Leva 1 a 2 minutos. Nada é inventado: cada dado vem com fonte e data.</p>
+      </div>
+      <div class="card" id="card-fila">
+        <div class="card-h"><h2>🗂️ Fila e histórico de pesquisas</h2><button class="btn ghost sm" id="rq-refresh">Atualizar</button></div>
+        <div id="rq-list" class="list"></div>
+        <p class="muted">As pesquisas ficam guardadas: as 40 mais recentes, em qualquer aparelho. As mais antigas são apagadas sozinhas para não ocupar espaço. Toque em uma para abrir ou copiar o briefing.</p>
       </div>
       <div class="card" id="card-ia">
         <div class="card-h"><h2>✨ Vídeo completo com IA</h2><span class="hint">tema → roteiro → vídeo</span></div>

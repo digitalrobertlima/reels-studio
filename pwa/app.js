@@ -547,29 +547,88 @@
     L.push("Com base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\" (titulo e descricao).");
     return L.join("\n");
   }
-  async function runResearch() {
+  /* ---- fila de pesquisas: cada pedido vira um arquivo no repositório; o GitHub responde todos ---- */
+  let fila = load("rs.pfila", []);          // [{id, tema, dias, estado: enviando|pesquisando|pronto|falhou, em, erro?, ok?}]
+  const salvarFila = () => { fila = fila.slice(0, 60); save("rs.pfila", fila); renderFila(); };
+  let envio = Promise.resolve();            // envia um de cada vez (a API do GitHub recusa commits simultâneos)
+  const quando = (t) => new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  function renderFila() {
+    const box = $("#rq-list"); if (!box) return;
+    if (!fila.length) { box.innerHTML = `<div class="empty">Nenhuma pesquisa ainda. Toque em um atalho ou digite um tema.</div>`; return; }
+    const ico = { enviando: "⏫", pesquisando: "⏳", pronto: "✅", falhou: "⚠️" };
+    const txt = { enviando: "enviando…", pesquisando: "pesquisando…", pronto: "pronta", falhou: "falhou" };
+    box.innerHTML = fila.map((q) => `<div class="card rq-item ${q.estado}" data-id="${esc(q.id)}">
+      <div class="rq-t"><b>${ico[q.estado] || "•"} ${esc(q.tema)}</b><small>${quando(q.em)} · ${q.dias === 1 ? "24 h" : q.dias + " dias"} · ${txt[q.estado] || ""}${q.ok === false ? " · sem resultados" : ""}${q.erro ? " · " + esc(q.erro) : ""}</small></div>
+      <div class="row wrap">${q.estado === "pronto" ? `<button class="btn sm primary" data-rq="abrir">Abrir</button><button class="btn sm" data-rq="copiar">Copiar briefing</button>` : ""}${q.estado === "falhou" ? `<button class="btn sm" data-rq="repetir">Tentar de novo</button>` : ""}<button class="btn ghost sm" data-rq="tirar" title="Tira só da lista">✕</button></div></div>`).join("");
+  }
+  async function lerResultado(id) {
+    const f = await gh(`${repoPath()}/contents/pesquisas/res_${id}.json?ref=main&t=${Date.now()}`);
+    return JSON.parse(fromB64utf8(f.content));
+  }
+  function enfileirar(tema, dias) {
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    const q = { id: `p${Date.now()}${Math.floor(Math.random() * 90 + 10)}`, tema, dias: +dias, estado: "enviando", em: Date.now() };
+    fila.unshift(q); salvarFila();
+    toast(`Na fila: ${tema.slice(0, 40)}`);
+    envio = envio.then(async () => {
+      try {
+        await gh(`${repoPath()}/contents/pesquisas/req_${q.id}.json`, { method: "PUT", body: JSON.stringify({ message: `pesquisa: ${tema.slice(0, 50)}`, content: b64utf8(JSON.stringify({ id: q.id, tema, dias: q.dias })) }) });
+        q.estado = "pesquisando"; q.enviado = Date.now();
+      } catch (e) { q.estado = "falhou"; q.erro = String(e.message || e).slice(0, 80); }
+      salvarFila(); vigiarFila();
+    });
+  }
+  let vigia = null;
+  function vigiarFila() {
+    if (vigia || !fila.some((q) => q.estado === "pesquisando")) return;
+    vigia = setInterval(async () => {
+      const pend = fila.filter((q) => q.estado === "pesquisando");
+      if (!pend.length) { clearInterval(vigia); vigia = null; return; }
+      for (const q of pend) {
+        try {
+          const r = await lerResultado(q.id);
+          q.estado = "pronto"; q.ok = r.ok !== false;
+          research = r; save("rs.research", r); $("#r-tema").value = r.tema || q.tema; renderResearch();
+          toast(`Pesquisa pronta: ${q.tema.slice(0, 40)}`);
+        } catch (e) {
+          if (!/^404/.test(e.message)) continue;
+          if (Date.now() - (q.enviado || q.em) > 900000) { q.estado = "falhou"; q.erro = "demorou mais de 15 min (veja a aba Actions)"; }
+        }
+      }
+      salvarFila();
+    }, 7000);
+  }
+  /* histórico guardado no repositório (índice mantido pelo workflow): traz as de outros aparelhos */
+  async function carregarHistorico() {
+    if (!settings.token) return;
+    try {
+      const f = await gh(`${repoPath()}/contents/pesquisas/indice.json?ref=main&t=${Date.now()}`);
+      const idx = JSON.parse(fromB64utf8(f.content));
+      for (const x of idx) {
+        const q = fila.find((y) => y.id === x.id);
+        if (q) { if (q.estado === "pesquisando" || q.estado === "enviando") { q.estado = "pronto"; q.ok = x.ok; } }
+        else fila.push({ id: x.id, tema: x.tema, dias: x.dias, estado: "pronto", ok: x.ok, em: Date.parse(x.gerado_em) || Date.now() });
+      }
+      fila.sort((a, b) => b.em - a.em); salvarFila(); vigiarFila();
+    } catch {}
+  }
+  async function acaoFila(e) {
+    const b = e.target.closest("[data-rq]"); if (!b) return;
+    const id = b.closest("[data-id]").dataset.id, q = fila.find((x) => x.id === id); if (!q) return;
+    if (b.dataset.rq === "tirar") { fila = fila.filter((x) => x !== q); return salvarFila(); }
+    if (b.dataset.rq === "repetir") { fila = fila.filter((x) => x !== q); return enfileirar(q.tema, q.dias); }
+    try {
+      b.disabled = true;
+      const r = research && research.id === id ? research : await lerResultado(id);
+      if (b.dataset.rq === "abrir") { research = r; save("rs.research", r); $("#r-tema").value = r.tema || ""; renderResearch(); $("#r-out").scrollIntoView({ behavior: "smooth" }); }
+      else copyText(r.briefing || briefing(r), "Briefing copiado. Cole na sua IA roteirista.");
+    } catch (er) { toast(/^404/.test(er.message) ? "Essa pesquisa já foi apagada (só as 40 mais recentes ficam)." : "Falhou: " + er.message, true); }
+    finally { b.disabled = false; }
+  }
+  function runResearch() {
     const tema = $("#r-tema").value.trim();
     if (tema.length < 2) return toast("Digite o tema da pesquisa.", true);
-    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
-    const st = $("#r-status"), btn = $("#r-go"); btn.disabled = true;
-    const say = (m, c = "") => { st.textContent = m; st.className = "status " + c; };
-    try {
-      const id = `p${Date.now()}`;
-      say("Enviando o pedido…");
-      await gh(`${repoPath()}/contents/pesquisas/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: `pesquisa: ${tema.slice(0, 50)}`, content: b64utf8(JSON.stringify({ id, tema, dias: +$("#r-dias").value })) }) });
-      const t0 = Date.now();
-      for (;;) {
-        await new Promise((r) => setTimeout(r, 6000));
-        say(`Pesquisando… ${Math.round((Date.now() - t0) / 1000)} s (o GitHub leva cerca de 1 minuto)`);
-        try {
-          const f = await gh(`${repoPath()}/contents/pesquisas/res_${id}.json?ref=main&t=${Date.now()}`);
-          research = JSON.parse(fromB64utf8(f.content)); save("rs.research", research); renderResearch();
-          say(research.ok ? "Pronto!" : "Terminou, mas sem resultados.", research.ok ? "ok" : "err"); break;
-        } catch (e) { if (!/^404/.test(e.message)) throw e; }
-        if (Date.now() - t0 > 360000) throw new Error("Demorou mais de 6 minutos. Veja a aba Actions do repositório e tente de novo.");
-      }
-    } catch (e) { say("Falhou: " + e.message, "err"); }
-    finally { btn.disabled = false; }
+    enfileirar(tema, $("#r-dias").value);
   }
   /* roteiro automático (recurso avançado): o GitHub pesquisa, a IA escreve e o render começa sozinho */
   let iaFormat = "9:16";
@@ -607,6 +666,9 @@
     $("#ia-format").onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; iaFormat = b.dataset.f; $$("#ia-format button").forEach((x) => x.classList.toggle("on", x === b)); };
     $("#r-go").onclick = runResearch;
     $("#r-presets").onclick = (e) => { const b = e.target.closest("[data-tema]"); if (!b) return; $("#r-tema").value = b.dataset.tema; $("#r-dias").value = b.dataset.dias; runResearch(); };
+    $("#rq-list").onclick = acaoFila; $("#rq-refresh").onclick = carregarHistorico;
+    fila.filter((q) => q.estado === "enviando").forEach((q) => { q.estado = "falhou"; q.erro = "envio interrompido"; });
+    renderFila(); vigiarFila(); carregarHistorico();
     $("#r-tema").onkeydown = (e) => { if (e.key === "Enter") runResearch(); };
     $("#r-out").addEventListener("click", (e) => { if (e.target.id === "r-copy" && research) copyText(research.briefing || briefing(research), "Briefing copiado. Cole na sua IA roteirista."); });
     if (research) { $("#r-tema").value = research.tema || ""; renderResearch(); }

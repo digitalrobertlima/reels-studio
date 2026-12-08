@@ -33,12 +33,11 @@ jobs:
             [ -e "pesquisas/res_${id}.json" ] && continue
             node scripts/pesquisa.mjs "$f" || echo "{\"id\":\"$id\",\"ok\":false,\"erro\":\"falha ao pesquisar\",\"noticias\":[],\"wikipedia\":[],\"avisos\":[]}" > "pesquisas/res_${id}.json"
           done
-      - name: Guardar resultados e limpar pedidos antigos
+      - name: Guardar resultados, limpar antigos e atualizar o histórico
         run: |
           set -e
-          # mantém só os 30 resultados/pedidos mais recentes
-          ls -1t pesquisas/res_*.json 2>/dev/null | tail -n +31 | xargs -r rm -f
-          ls -1t pesquisas/req_*.json 2>/dev/null | tail -n +31 | xargs -r rm -f
+          # guarda as 40 pesquisas mais recentes, apaga as antigas e atualiza o índice do histórico
+          node scripts/pesquisa-limpar.mjs
           git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
           git add pesquisas
           git diff --cached --quiet && exit 0

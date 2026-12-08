@@ -211,3 +211,8 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - **Conexões de IA** (docs/IA-PROPRIA.md): seu servidor (VPS), Ollama Cloud, Claude, ChatGPT e Gemini, com reserva automática.
 - **Atalhos de pesquisa** do dia a dia (Bitcoin 24 h/7 d/30 d/6 m/1 a, cripto, dólar, euro, Selic, IPCA, Ibovespa, bolsa americana, Petrobras, Vale, ouro, petróleo e resumo do mercado), cada um com o gráfico real sugerido no briefing.
 - **Vídeo longo toca no app**: além do arquivo completo (Releases, para baixar e postar), sai uma versão leve servida pelo próprio site.
+
+## v6.3 — Fila e histórico de pesquisas
+- Na aba **Pesquisa**, cada atalho/tema entra numa **fila** (pode tocar vários seguidos); o GitHub responde todos.
+- A lista **🗂️ Fila e histórico** mostra o estado (⏫ enviando, ⏳ pesquisando, ✅ pronta, ⚠️ falhou) e permite **Abrir** ou **Copiar briefing** a qualquer hora.
+- As **40 pesquisas mais recentes** ficam guardadas no repositório (`pesquisas/`, com `indice.json`) e aparecem em qualquer aparelho. As antigas são apagadas sozinhas (`scripts/pesquisa-limpar.mjs`, ordenando pela hora de criação).
