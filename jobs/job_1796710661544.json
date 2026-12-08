@@ -1,0 +1,351 @@
+{
+  "title": "Ethereum em alerta e queda forte: o que está acontecendo?",
+  "theme": "prism-dream",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O Ethereum perdeu mais da metade do valor em um ano e ainda recebeu um alerta de segurança da própria fundação. O que realmente está acontecendo com a segunda maior criptomoeda?",
+      "layout": "hook-title",
+      "title": "Alerta e queda no *Ethereum*",
+      "badge": "Análise"
+    },
+    {
+      "text": "Se você acompanha o mercado, precisa separar o que é pânico passageiro de um risco real para o seu dinheiro.",
+      "layout": "ilustracao",
+      "title": "Separe *pânico* de risco real",
+      "prop": "escudo-alerta",
+      "action": "pulsar",
+      "prop2": "ethereum-icone",
+      "action2": "brilhar",
+      "quando": "separar"
+    },
+    {
+      "text": "Hoje você vai entender três pontos: o tamanho real da queda, o alerta criptográfico que provocou saques milionários e o que segue avançando nos bastidores.",
+      "layout": "step-list",
+      "title": "O que você vai entender",
+      "steps": [
+        "O tamanho real da queda",
+        "O alerta na criptografia",
+        "Saídas e avanços reais"
+      ]
+    },
+    {
+      "text": "Vamos começar pelos números reais. {{hoje}}, o Ethereum é negociado perto de {{ethereum:preco_usd|1.449}} dólares.",
+      "layout": "big-stat",
+      "value": "{{ethereum:preco_usd|1449}}",
+      "prefix": "US$",
+      "label": "preço do Ethereum *hoje*",
+      "capitulo": "O tamanho real da queda"
+    },
+    {
+      "text": "No último ano até {{data}}, a queda acumulada chega a {{ethereum:var1a_abs|53,7}}%. Apenas nos últimos trinta dias, o recuo foi de {{ethereum:var30d_abs|35,1}}%.",
+      "layout": "big-stat",
+      "value": "{{ethereum:var1a_abs|53,7}}",
+      "suffix": "%",
+      "label": "de queda em *1 ano*"
+    },
+    {
+      "text": "Este gráfico compara o preço com a média de duzentos dias, que mostra a tendência média recente. {{hoje}}, o Ethereum segue bem abaixo dessa linha desde a máxima de agosto de 2025.",
+      "layout": "grafico",
+      "title": "Ethereum x *média de 200 dias*",
+      "serie": "ethereum",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "Mas quedas profundas não são novidade na história do ativo. Nos fundos de 2018 e 2022, a desvalorização foi ainda mais severa.",
+      "layout": "timeline",
+      "title": "Grandes quedas do *Ethereum*",
+      "items": [
+        "2018 | Queda de 94%",
+        "2022 | Queda de 79%",
+        "Hoje | Cerca de 70% abaixo do topo"
+      ]
+    },
+    {
+      "text": "Aqui vemos quanto o ativo caiu desde cada máxima histórica. {{hoje}}, o recuo está na casa de setenta por cento, aproximando-se das grandes correções anteriores.",
+      "layout": "grafico",
+      "title": "Capitulação: *queda da máxima*",
+      "serie": "ethereum",
+      "periodo": "max",
+      "indicador": "queda"
+    },
+    {
+      "text": "Com tanta queda acumulada, o Índice de Medo e Ganância despencou para sete de cem, marcando medo extremo. Mas o susto deste fim de semana teve outro gatilho.",
+      "layout": "ilustracao",
+      "title": "Medo *extremo* no mercado",
+      "prop": "alerta",
+      "action": "tremer",
+      "label": "Índice em 7 de 100",
+      "quando": "despencou"
+    },
+    {
+      "text": "Para proteger a privacidade das transações, alguns aplicativos usam fórmulas matemáticas chamadas curvas elípticas. No domingo, seis de dezembro, a Ethereum Foundation alertou que a curva BN254 não deve mais ser considerada segura, expondo o risco de falha.",
+      "layout": "processo",
+      "title": "O alerta na curva BN254",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "privacidade",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "domingo",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "alertou",
+          "faz": "rotulo",
+          "texto": "Alerta na BN254",
+          "ate": "falha"
+        },
+        {
+          "quando": "falha",
+          "faz": "riscar"
+        }
+      ],
+      "capitulo": "O alerta de criptografia"
+    },
+    {
+      "text": "Mas atenção para não confundir as coisas. O alerta não significa que a rede principal do Ethereum foi invadida, e sim que protocolos específicos de privacidade correm risco.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "A rede Ethereum inteira falhou"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Risco afeta protocolos como Tornado Cash"
+      }
+    },
+    {
+      "text": "O impacto no Tornado Cash foi imediato. O protocolo tinha cerca de quatrocentos e sessenta e quatro milhões de dólares no domingo, mas os usuários sacaram quase cinquenta milhões e depositaram menos de seis milhões, derrubando a reserva para quatrocentos e vinte milhões.",
+      "layout": "processo",
+      "title": "Corrida por saques",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "tinha",
+          "faz": "encher",
+          "valor": 90
+        },
+        {
+          "quando": "domingo",
+          "faz": "rotulo",
+          "texto": "US$ 464 milhões",
+          "ate": "sacaram"
+        },
+        {
+          "quando": "sacaram",
+          "faz": "setas-fora"
+        },
+        {
+          "quando": "derrubando",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "vinte",
+          "faz": "descer",
+          "texto": "-US$ 44 mi"
+        }
+      ]
+    },
+    {
+      "text": "Segundo a empresa de pesquisa Galaxy Research, a velocidade de retirada de fundos saltou para dez vezes a média diária normal logo após o comunicado.",
+      "layout": "big-stat",
+      "value": 10,
+      "suffix": "x",
+      "label": "ritmo de *saques* acima do normal"
+    },
+    {
+      "text": "A empresa de análise Chainalysis alertou que essa sequência de saídas pode estrangular a liquidez do misturador. Além desse susto técnico, grandes investidores também vêm reduzindo posição.",
+      "layout": "svg-diagram",
+      "title": "Efeito dominó no *protocolo*",
+      "nodes": [
+        "Alerta técnico",
+        "Saques em massa",
+        "Falta de liquidez"
+      ]
+    },
+    {
+      "text": "Antes de vermos o lado institucional, responde rápido: quando um ativo cai setenta por cento da máxima e o medo bate sete de cem, como costuma estar o Índice de Força Relativa? Pensa aí. Ele entra na zona sobrevendida.",
+      "layout": "quiz",
+      "title": "Como fica o *indicador* na queda?",
+      "options": [
+        "Sobrecomprado",
+        "Sobrevendido",
+        "Em euforia"
+      ],
+      "answer": 1,
+      "capitulo": "Saídas de fundos e adoção"
+    },
+    {
+      "text": "No mercado de fundos ligados ao segmento, investidores retiraram cerca de três vírgula quatro bilhões de dólares no período recente, reduzindo o patrimônio total para perto de sete vírgula seis bilhões.",
+      "layout": "big-stat",
+      "value": 3.4,
+      "prefix": "US$",
+      "suffix": " bi",
+      "label": "retirados por *investidores*"
+    },
+    {
+      "text": "Por baixo do capô, o Ethereum funciona como um computador mundial descentralizado. Ele executa contratos inteligentes, que são programas imutáveis que rodam sozinhos na rede sem depender de nenhum banco ou intermediário.",
+      "layout": "processo",
+      "title": "O motor do Ethereum",
+      "base": "blockchain",
+      "etapas": [
+        {
+          "quando": "computador",
+          "faz": "minerar"
+        },
+        {
+          "quando": "contratos",
+          "faz": "adicionar"
+        },
+        {
+          "quando": "imutáveis",
+          "faz": "validar"
+        },
+        {
+          "quando": "intermediário",
+          "faz": "rotulo",
+          "texto": "Sem terceiros"
+        }
+      ]
+    },
+    {
+      "text": "No Brasil, a Comissão de Valores Mobiliários admitiu redes da associação ABcripto em um piloto de tokenização que usa o Ethereum para testar ativos digitais.",
+      "layout": "ilustracao",
+      "title": "Testes reais de *tokenização*",
+      "prop": "contrato inteligente",
+      "action": "brilhar",
+      "prop2": "banco",
+      "action2": "pulsar",
+      "quando": "piloto"
+    },
+    {
+      "text": "Essa iniciativa regulatória no Brasil envolve empresas testando emissão e liquidação de valores mobiliários tokenizados ao lado de outras redes públicas.",
+      "layout": "step-list",
+      "title": "Participantes do *piloto*",
+      "steps": [
+        "VERT",
+        "Atlas",
+        "BRL1"
+      ]
+    },
+    {
+      "text": "Isso mostra um contraste claro: enquanto o preço sofre no curto prazo com medo e saídas de capital, o uso da infraestrutura continua sendo testado.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Curto prazo",
+        "title": "Queda forte e medo extremo"
+      },
+      "right": {
+        "label": "Infraestrutura",
+        "title": "Pilotos regulados avançando"
+      }
+    },
+    {
+      "text": "O Índice de Força Relativa de quatorze dias mede o ritmo das quedas recentes. {{hoje}}, ele marca trinta pontos, região considerada sobrevendida pelo mercado.",
+      "layout": "grafico",
+      "title": "Ethereum: *força relativa*",
+      "serie": "ethereum",
+      "periodo": "6m",
+      "indicador": "rsi",
+      "capitulo": "O que os indicadores mostram"
+    },
+    {
+      "text": "Já o Múltiplo de Mayer divide o preço atual pela média de duzentos dias. {{hoje}}, ele está em zero vírgula sete, abaixo da marca de zero vírgula oito que historicamente indica pessimismo.",
+      "layout": "grafico",
+      "title": "Múltiplo de *Mayer*",
+      "serie": "ethereum",
+      "periodo": "5a",
+      "indicador": "mayer"
+    },
+    {
+      "text": "Enquanto o preço oscila lá fora, a rede continua operando normalmente. Milhares de computadores espalhados pelo mundo validam cada operação em consenso, e o sistema segue firme mesmo se alguns participantes saírem.",
+      "layout": "processo",
+      "title": "Rede descentralizada",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "operando",
+          "faz": "enviar"
+        },
+        {
+          "quando": "consenso",
+          "faz": "consenso"
+        },
+        {
+          "quando": "saírem",
+          "faz": "desconectar",
+          "alvo": 1
+        },
+        {
+          "quando": "firme",
+          "faz": "rotulo",
+          "texto": "Rede ativa"
+        }
+      ]
+    },
+    {
+      "text": "Mas lembre-se sempre: indicadores técnicos fotografam o que já aconteceu e nunca servem como garantia de que o preço vai subir amanhã.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Erro comum",
+        "title": "Achar que indicador prevê o futuro"
+      },
+      "right": {
+        "label": "Visão correta",
+        "title": "Indicador mede apenas o passado"
+      }
+    },
+    {
+      "text": "Por isso, em momentos de forte turbulência, vale olhar os fundamentos com calma em vez de agir no impulso.",
+      "layout": "ilustracao",
+      "title": "Calma diante da *volatilidade*",
+      "prop": "bussola",
+      "action": "girar",
+      "quando": "calma"
+    },
+    {
+      "text": "Resumindo tudo: o Ethereum enfrenta queda forte no ano e medo extremo; o alerta sobre a curva BN254 atingiu protocolos como o Tornado Cash, e não a rede principal; e os testes de tokenização seguem avançando.",
+      "layout": "step-list",
+      "title": "O que levar daqui",
+      "steps": [
+        "Queda forte e medo extremo",
+        "Alerta focado em privacidade",
+        "Testes de tokenização seguem"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se esse vídeo ajudou você a entender o momento do Ethereum, assista ao próximo vídeo do canal sobre como funcionam os contratos inteligentes na prática. Já se inscreve aqui para acompanhar as próximas análises e manda esse conteúdo para quem investe em cripto. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 28,
+  "avatar": "guru3d",
+  "quality": "max",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "youtube": {
+    "titulo": "Ethereum em alerta e queda forte: o que está acontecendo",
+    "descricao": "Entenda por que o Ethereum enfrenta forte queda e um alerta de segurança criptográfica.\nNeste vídeo: o tamanho real da desvalorização do Ethereum, o alerta da Ethereum Foundation sobre a curva BN254 que gerou saques milionários no Tornado Cash e os testes de tokenização aprovados pela CVM. Dados de 8 de dezembro de 2026.\n\nInscreva-se no canal para acompanhar análises educativas sobre o mercado cripto.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Ethereum #Criptomoedas #Blockchain #MercadoCripto #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Alerta no *Ethereum*?",
+  "avancado": false,
+  "id": "job_1796710661544",
+  "created_at": "2026-12-08T06:17:41.544Z"
+}
