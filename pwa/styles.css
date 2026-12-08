@@ -223,3 +223,4 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .rq-t small { color: var(--muted); }
 .rq-item.pesquisando .rq-t b, .rq-item.enviando .rq-t b { opacity: .8; }
 .rq-item.falhou { border-color: var(--err); }
+.rq-arq { margin-top: 6px; } .rq-arq summary { cursor: pointer; color: var(--muted); font-weight: 700; padding: 10px 2px; } .rq-arq .rq-item { opacity: .85; }

@@ -557,9 +557,13 @@
     if (!fila.length) { box.innerHTML = `<div class="empty">Nenhuma pesquisa ainda. Toque em um atalho ou digite um tema.</div>`; return; }
     const ico = { enviando: "⏫", pesquisando: "⏳", pronto: "✅", falhou: "⚠️" };
     const txt = { enviando: "enviando…", pesquisando: "pesquisando…", pronto: "pronta", falhou: "falhou" };
-    box.innerHTML = fila.map((q) => `<div class="card rq-item ${q.estado}" data-id="${esc(q.id)}">
+    const hoje = new Date().toDateString(), card = (q) => `<div class="card rq-item ${q.estado}" data-id="${esc(q.id)}">
       <div class="rq-t"><b>${ico[q.estado] || "•"} ${esc(q.tema)}</b><small>${quando(q.em)} · ${q.dias === 1 ? "24 h" : q.dias + " dias"} · ${txt[q.estado] || ""}${q.ok === false ? " · sem resultados" : ""}${q.erro ? " · " + esc(q.erro) : ""}</small></div>
-      <div class="row wrap">${q.estado === "pronto" ? `<button class="btn sm primary" data-rq="abrir">Abrir</button><button class="btn sm" data-rq="copiar">Copiar briefing</button>` : ""}${q.estado === "falhou" ? `<button class="btn sm" data-rq="repetir">Tentar de novo</button>` : ""}<button class="btn ghost sm" data-rq="tirar" title="Tira só da lista">✕</button></div></div>`).join("");
+      <div class="row wrap">${q.estado === "pronto" ? `<button class="btn sm primary" data-rq="abrir">Abrir</button><button class="btn sm" data-rq="copiar">Copiar briefing</button>` : ""}${q.estado === "falhou" ? `<button class="btn sm" data-rq="repetir">Tentar de novo</button>` : ""}${q.estado !== "pronto" ? `<button class="btn ghost sm" data-rq="tirar" title="Tira da lista">✕</button>` : ""}</div></div>`;
+    const doDia = fila.filter((q) => new Date(q.em).toDateString() === hoje || q.estado === "enviando" || q.estado === "pesquisando");
+    const arq = fila.filter((q) => !doDia.includes(q));
+    box.innerHTML = (doDia.length ? doDia.map(card).join("") : `<div class="empty">Nenhuma pesquisa hoje ainda.</div>`)
+      + (arq.length ? `<details class="rq-arq"${box.querySelector(".rq-arq")?.open ? " open" : ""}><summary>🗄️ Arquivadas (${arq.length}) — somem sozinhas com o tempo</summary>${arq.map(card).join("")}</details>` : "");
   }
   async function lerResultado(id) {
     const f = await gh(`${repoPath()}/contents/pesquisas/res_${id}.json?ref=main&t=${Date.now()}`);

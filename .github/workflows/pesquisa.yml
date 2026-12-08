@@ -18,29 +18,36 @@ concurrency:
 jobs:
   pesquisar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - name: Pesquisar pedidos sem resposta
+      - name: Pesquisar pedidos (3 por vez) e guardar a cada rodada
         run: |
-          set -e
-          for f in pesquisas/req_*.json; do
-            [ -e "$f" ] || continue
-            id="${f#pesquisas/req_}"; id="${id%.json}"
-            [ -e "pesquisas/res_${id}.json" ] && continue
-            node scripts/pesquisa.mjs "$f" || echo "{\"id\":\"$id\",\"ok\":false,\"erro\":\"falha ao pesquisar\",\"noticias\":[],\"wikipedia\":[],\"avisos\":[]}" > "pesquisas/res_${id}.json"
-          done
-      - name: Guardar resultados, limpar antigos e atualizar o histórico
-        run: |
-          set -e
-          # guarda as 40 pesquisas mais recentes, apaga as antigas e atualiza o índice do histórico
-          node scripts/pesquisa-limpar.mjs
           git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
-          git add pesquisas
-          git diff --cached --quiet && exit 0
-          git commit -m "pesquisa: resultados"
-          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i*3)); done
-          exit 1
+          pendentes() { for f in pesquisas/req_*.json; do [ -e "$f" ] || continue; id="${f#pesquisas/req_}"; id="${id%.json}"; [ -e "pesquisas/res_${id}.json" ] || echo "$id"; done; }
+          pesquisar() { id="$1"; node scripts/pesquisa.mjs "pesquisas/req_${id}.json" || echo "{\"id\":\"$id\",\"ok\":false,\"erro\":\"falha ao pesquisar\",\"noticias\":[],\"wikipedia\":[],\"avisos\":[]}" > "pesquisas/res_${id}.json"; }
+          # grava no main sem depender de rebase: refaz a partir do main atual e recoloca só os resultados novos
+          salvar() {
+            rm -rf /tmp/novos; mkdir -p /tmp/novos; cp pesquisas/res_*.json /tmp/novos/ 2>/dev/null || true
+            for i in 1 2 3 4 5 6; do
+              git fetch -q origin main && git reset -q --hard origin/main
+              cp -n /tmp/novos/res_*.json pesquisas/ 2>/dev/null || true
+              node scripts/pesquisa-limpar.mjs
+              git add -A pesquisas
+              git diff --cached --quiet && return 0
+              git commit -qm "pesquisa: resultados" && git push -q origin HEAD:main && return 0
+              sleep $((i*3))
+            done
+            return 1
+          }
+          rodadas=0
+          while [ $rodadas -lt 8 ]; do
+            lote=$(pendentes | head -3); [ -z "$lote" ] && break
+            for id in $lote; do pesquisar "$id" & done; wait
+            salvar
+            git fetch -q origin main && git reset -q --hard origin/main   # pega pedidos que chegaram durante a rodada
+            rodadas=$((rodadas+1))
+          done
