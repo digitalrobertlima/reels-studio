@@ -145,11 +145,11 @@ function montar(P) {
     cabeca.add(casca(1.75, 0.7));
     const costas = esfera(0.09, cab, 1.2, 2.1, 0.5); costas.position.set(0, -0.04, -0.055); cabeca.add(costas);
     for (const s of [-1, 1]) { const m = esfera(0.03, cab, 0.95, 3.6, 0.7); m.position.set(0.078 * s, -0.01, 0.022); m.rotation.z = 0.08 * s; cabeca.add(m); }
-    const franja = esfera(0.05, cab, 1.5, 0.36, 0.5); franja.position.set(-0.024, 0.158, 0.066); franja.rotation.set(-0.55, 0, 0.3); cabeca.add(franja);
+    const franja = new THREE.Mesh(new THREE.SphereGeometry(0.103, 40, 16, Math.PI * 0.3, Math.PI * 0.55, Math.PI * 0.12, Math.PI * 0.2), cab); franja.scale.set(1.0, 1.12, 1.04); franja.position.set(0, 0.086, -0.002); franja.rotation.z = 0.18; cabeca.add(franja); // franja de lado, colada na testa
   } else if (P.tipo === "chanel") {
     cabeca.add(casca(1.7, 0.8));
-    for (const s of [-1, 1]) { const p = esfera(0.034, cab, 0.85, 1.75, 0.95); p.position.set(0.08 * s, 0.028, 0.026); p.rotation.z = -0.12 * s; cabeca.add(p); }
-    const franja = esfera(0.052, cab, 1.5, 0.36, 0.5); franja.position.set(0.026, 0.158, 0.066); franja.rotation.set(-0.55, 0, -0.34); cabeca.add(franja);
+    for (const s of [-1, 1]) { const p = esfera(0.032, cab, 0.72, 1.65, 0.9); p.position.set(0.083 * s, 0.03, 0.018); p.rotation.z = -0.12 * s; cabeca.add(p); }
+    const franja = new THREE.Mesh(new THREE.SphereGeometry(0.103, 40, 16, Math.PI * 0.15, Math.PI * 0.55, Math.PI * 0.12, Math.PI * 0.2), cab); franja.scale.set(1.0, 1.12, 1.04); franja.position.set(0, 0.086, -0.002); franja.rotation.z = -0.2; cabeca.add(franja); // franja de lado, colada na testa
   } else {
     // cachos: coque alto volumoso + cachinhos na linha do cabelo
     cabeca.add(casca(1.9, 0.5, 0.095));
