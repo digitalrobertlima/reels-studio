@@ -1164,3 +1164,42 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .thumb-v .th-text { left: 70px; top: 110px; width: 940px; height: 700px; justify-content: center; text-align: center; font-size: 230px; }
 #stage.thumb-v .avatar { left: 290px; top: 1040px; transform: scale(2); transform-origin: 50% 80%; }
 #stage.thumb-v canvas.guru3d { z-index: 5; }
+
+/* ===== LIVRO AO VIVO (layout "aovivo") ===== */
+.lv-svg .bk-title { font-size: 48px; }
+.lv-dot { fill: #E5484D; }
+.lv-ont { font: 900 26px var(--font-body); fill: #E5484D; letter-spacing: .08em; }
+.lv-price { font: 900 62px var(--font-body); fill: var(--dg-ink); font-variant-numeric: tabular-nums; transition: fill .2s; }
+.lv-price.up { fill: var(--c); } .lv-price.down { fill: var(--v); }
+.lv-var { font: 800 24px var(--font-body); fill: var(--dg-ink); opacity: .7; } .lv-var.up { fill: var(--c); opacity: 1; } .lv-var.down { fill: var(--v); opacity: 1; }
+.lv-spark { fill: none; stroke: var(--dg-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.lv-spark.up { stroke: var(--c); } .lv-spark.down { stroke: var(--v); }
+.lv-row .bk-band { opacity: .08; } .lv-row.wall .bk-band { opacity: .2; }
+.lv-wallb { fill: none; stroke: none; } .lv-row.wall .lv-wallb { stroke: currentColor; stroke-width: 4; stroke-dasharray: 14 8; opacity: .55; }
+.lv-row.v .lv-wallb { color: var(--v); } .lv-row.c .lv-wallb { color: var(--c); }
+.lv-px { font-size: 24px; } .lv-side { font-size: 18px; } .lv-amt { font-size: 27px; } .lv-val { font-size: 19px; }
+.lv-more { font: italic 700 20px var(--font-body); fill: var(--dg-ink); opacity: .45; } .lv-more.big { font: 900 24px var(--font-body); font-style: normal; opacity: .8; }
+.lv-delta { font: 900 24px var(--font-body); } .lv-delta.up { fill: var(--c); } .lv-delta.down { fill: var(--v); }
+.lv-row .lv-tag .bk-tagt { font-size: 20px; }
+.lv-stb { fill: #2A1A0A; stroke: #F2C40F; stroke-width: 4; }
+.lv-stamp.sumiu .lv-stb { fill: #6B7091; } .lv-stamp.rompeu .lv-stb { fill: #D9480F; } .lv-stamp.baleia .lv-stb { fill: #1E5BB8; } .lv-stamp.parede .lv-stb { fill: #2A1A0A; }
+.lv-stt { font: 900 26px var(--font-body); fill: #FFF3C4; letter-spacing: .03em; }
+.lv-pl { font-size: 22px; } .lv-pv { font-size: 34px; }
+.lv-here, .lv-here2 { font: 800 20px var(--font-body); fill: #2A1A0A; opacity: .75; }
+.lv-hq { font: 900 24px var(--font-body); paint-order: stroke; stroke: #FFF3C4; stroke-width: 6px; } .lv-hq.c { fill: #12804F; } .lv-hq.v { fill: #C9363B; }
+.tr-burst.c .tr-ray { stroke: #1FA971; } .tr-burst.v .tr-ray { stroke: #E5484D; }
+.lv-agt { font: 900 25px var(--font-body); fill: var(--dg-ink); }
+.lv-base { stroke: var(--dg-ink); stroke-width: 2; opacity: .3; }
+.lv-bar.c { fill: var(--c); } .lv-bar.v { fill: var(--v); } .lv-bar.now { stroke: #2A1A0A; stroke-width: 2.5; }
+.lv-svg .bk-balt { font-size: 24px; }
+/* aba "Ao vivo" do app */
+#stage.ao-vivo .hud, #stage.ao-vivo .subs, #stage.ao-vivo .progress, #stage.ao-vivo .counter, #stage.ao-vivo .live-stamp { display: none !important; }
+.lv-balao { position: absolute; left: 430px; right: 36px; top: 1090px; z-index: 9; opacity: 0; transform-origin: 0% 100%;
+  background: #FFFCF5; color: #2A2233; border: 5px solid #2A1A0A; border-radius: 40px; padding: 30px 36px; box-shadow: 0 14px 0 rgba(0,0,0,.22);
+  font: 800 44px/1.22 var(--font-body); }
+.lv-balao::after { content: ""; position: absolute; left: -34px; bottom: 60px; border: 22px solid transparent; border-right: 34px solid #2A1A0A; }
+.lv-onb { fill: #E5484D; opacity: .12; }
+#stage:not(.wide) .scene.l-live { left: 36px; right: 36px; top: 186px; bottom: auto; height: 1030px; justify-content: flex-start; }
+#stage:not(.wide) .l-live .dg-svg { max-height: none; height: 100%; }
+#stage.ao-vivo:not(.wide) .scene.l-live { top: 50px; }
+#stage.lv-cur:not(.wide) .avatar, #stage.lv-cur:not(.wide) canvas.guru3d { translate: 0 130px; transition: translate .5s; }

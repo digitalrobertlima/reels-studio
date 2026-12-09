@@ -96,7 +96,7 @@ output { color: var(--accent); font-family: var(--mono); }
 .dur-bar i.over { background: var(--warn); }
 #dur-text { font: 12px var(--mono); color: var(--muted); }
 
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 16; display: grid; grid-template-columns: repeat(4, 1fr);
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 16; display: grid; grid-template-columns: repeat(5, 1fr);
   padding-bottom: var(--safe-b); background: #0E0E13; border-top: 1px solid var(--line); }
 .tab { position: relative; background: none; border: none; padding: 8px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
 .tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -224,3 +224,13 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .rq-item.pesquisando .rq-t b, .rq-item.enviando .rq-t b { opacity: .8; }
 .rq-item.falhou { border-color: var(--err); }
 .rq-arq { margin-top: 6px; } .rq-arq summary { cursor: pointer; color: var(--muted); font-weight: 700; padding: 10px 2px; } .rq-arq .rq-item { opacity: .85; }
+
+/* ===== Ao vivo ===== */
+.lv-box { display: flex; justify-content: center; margin: 0 0 12px; }
+.lv-frame { position: relative; border-radius: 14px; overflow: hidden; background: #0d0b10; box-shadow: 0 20px 60px rgba(0,0,0,.6); width: 100%; max-width: 560px; aspect-ratio: 9 / 16; }
+.lv-frame iframe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; border: 0; transform-origin: 0 0; pointer-events: none; background: #000; }
+.lv-recpill { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(229,72,77,.92); color: #fff; font: 800 13px/1 var(--font); letter-spacing: .06em; }
+.lv-recpill i { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: lvpisca 1s infinite; }
+@keyframes lvpisca { 50% { opacity: .2; } }
+.lv-ctrl .chip.on { border-color: var(--accent); color: var(--accent); }
+.badge-dot.rec { background: #E5484D; }

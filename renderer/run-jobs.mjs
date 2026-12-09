@@ -28,7 +28,7 @@ const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos ar
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
-const LAYOUTS = ["livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
+const LAYOUTS = ["aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -45,7 +45,7 @@ export function sanitizeJob(raw, fallbackId) {
   const wide = raw.format === "16:9";
   const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).slice(0, wide ? 80 : 14).map((s) => {
     const sc = { ...s };
-    sc.text = clip(s.text, s.layout === "processo" ? 900 : 600);
+    sc.text = clip(s.text, s.layout === "processo" || s.layout === "aovivo" ? 900 : 600);
     sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
     for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
     if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
@@ -78,6 +78,18 @@ export function sanitizeJob(raw, fallbackId) {
       if (s.faixa != null) sc.faixa = Math.max(0.3, Math.min(15, Number(String(s.faixa).replace(",", ".")) || 2));
       if (sc.layout === "liquidez") { sc.modo = s.modo === "volume" ? "volume" : "livro"; sc.periodo = clip(s.periodo || "1a", 8); }
     }
+    if (sc.layout === "aovivo") {
+      // livro gravado ao vivo no app: só números, com tamanho limitado
+      const d = s.dados && typeof s.dados === "object" ? s.dados : null;
+      const num = (v) => (Number.isFinite(+v) ? +v : 0), arr = (a, n) => (Array.isArray(a) ? a.slice(0, n).map(num) : []);
+      if (!d || !Array.isArray(d.q) || d.q.length < 2 || !(num(d.passo) > 0) || !(num(d.unidade) > 0)) { sc.layout = "hook-title"; sc.title = sc.title || "Livro de ordens"; delete sc.dados; }
+      else sc.dados = {
+        par: clip(d.par, 12), moeda: d.moeda === "BRL" ? "BRL" : "USD", prefixo: d.moeda === "BRL" ? "R$ " : "US$ ", fonte: clip(d.fonte, 20), t0: num(d.t0), passo: num(d.passo), unidade: num(d.unidade),
+        q: d.q.slice(0, 400).filter(Array.isArray).map((x) => [num(x[0]), num(x[1]), num(x[2]) | 0, arr(x[3], 8), arr(x[4], 8), arr(x[5], 2)]),
+        n: (Array.isArray(d.n) ? d.n : []).slice(0, 8000).filter(Array.isArray).map((x) => [num(x[0]), num(x[1]), num(x[2]), num(x[3]) > 0 ? 1 : -1]),
+        m30: (Array.isArray(d.m30) ? d.m30 : []).slice(-40).filter(Array.isArray).map((x) => [num(x[0]), num(x[1]), num(x[2])]),
+      };
+    } else delete sc.dados;
     if (s.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(s.action_at) || 0));
     return sc;
   }).filter((s) => s.text.trim() && s.layout !== "intro");

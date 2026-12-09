@@ -188,5 +188,5 @@
     };
   }
 
-  window.RS_BOOK = { livro, liquidez };
+  window.RS_BOOK = { livro, liquidez, boneco, pessoaLado, moedaBTC, nota };
 })();

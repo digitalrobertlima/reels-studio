@@ -82,7 +82,7 @@ export async function resolveLive(job, { fetcher = fetchCoins, log = console.log
   // registro histórico: marca as cenas que usam dado ao vivo (ganham um selo com a data na tela) e troca as datas
   const D = datas();
   job.__agora = { data_curta: D.data_curta, hora: D.hora, data: D.data };
-  for (const sc of job.scenes || []) if (["grafico", "livro", "liquidez"].includes(sc.layout) || [sc.text, sc.title, sc.label, String(sc.value ?? "")].some((x) => typeof x === "string" && /\{\{\s*[a-z0-9-]+\s*:\s*[a-z0-9_]+/i.test(x))) sc.__live = true; // só dado ao vivo (data sozinha não ganha selo)
+  for (const sc of job.scenes || []) if (["grafico", "livro", "liquidez", "aovivo"].includes(sc.layout) || [sc.text, sc.title, sc.label, String(sc.value ?? "")].some((x) => typeof x === "string" && /\{\{\s*[a-z0-9-]+\s*:\s*[a-z0-9_]+/i.test(x))) sc.__live = true; // só dado ao vivo (data sozinha não ganha selo)
   const walkD = (o) => { for (const k of Object.keys(o || {})) { if (k === "__agora") continue; if (typeof o[k] === "string" && temData(o[k])) o[k] = o[k].replace(DATA_TOKEN, (_, n, at, str) => { const v = D[n.toLowerCase()]; return at === 0 || /[.!?]\s*$/.test(str.slice(0, at)) ? v.charAt(0).toUpperCase() + v.slice(1) : v; }); else if (o[k] && typeof o[k] === "object") walkD(o[k]); } };
   walkD(job);
   const found = [];

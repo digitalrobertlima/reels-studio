@@ -127,6 +127,7 @@
       <div class="card">
         <div class="card-h"><h2>Pesquisar um tema</h2><span class="hint">notícias, contexto e preços reais</span></div>
         <div class="field"><span>Atalhos do dia a dia (um toque já pesquisa; depois toque em Copiar briefing)</span>
+          <div class="chip-grp"><small>📡 Mercado ao vivo (Bitcoin)</small><div class="chips"><button type="button" class="chip" data-lv="ver">▶ Ver o livro ao vivo</button><button type="button" class="chip" data-lv="rec">⚡ Livro agora (vídeo 60 s)</button><button type="button" class="chip" data-lv="macro">🌍 24 h + macro + livro</button></div></div>
           <div id="r-presets">
             <div class="chip-grp"><small>📊 Todo dia</small><div class="chips"><button type="button" class="chip" data-tema="Bolsas do mundo hoje" data-dias="1">🌍 Bolsas do mundo</button><button type="button" class="chip" data-tema="Resumo do mercado financeiro hoje: Ibovespa, dólar e Bitcoin" data-dias="1">📊 Resumo do mercado de hoje</button></div></div>
             <div class="chip-grp"><small>₿ Cripto</small><div class="chips"><button type="button" class="chip" data-tema="Bitcoin" data-dias="1">Bitcoin 24 h</button><button type="button" class="chip" data-tema="Bitcoin" data-dias="7">7 dias</button><button type="button" class="chip" data-tema="Bitcoin" data-dias="30">30 dias</button><button type="button" class="chip" data-tema="Bitcoin" data-dias="180">6 meses</button><button type="button" class="chip" data-tema="Bitcoin" data-dias="365">1 ano</button><button type="button" class="chip" data-tema="Ethereum" data-dias="7">Ethereum</button><button type="button" class="chip" data-tema="Mercado de criptomoedas hoje" data-dias="1">Cripto hoje</button></div></div>
@@ -166,6 +167,20 @@
     </section>
 
     <!-- GALERIA -->
+    <section class="view" id="view-live" aria-label="Ao vivo">
+      <div class="lv-box"><div class="lv-frame" id="lv-frame"><div class="lv-recpill" id="lv-recpill" hidden><i></i><span>GRAVANDO</span><b id="lv-rect">0:60</b></div></div></div>
+      <div class="card lv-ctrl">
+        <div id="lv-status" class="status">Toque em ▶ para ver o mercado ao vivo.</div>
+        <div class="row wrap"><button class="btn primary" id="lv-play">▶ Ver ao vivo</button><button class="btn" id="lv-voz">🔇 Voz do Guru</button></div>
+        <label class="field"><span>De onde vêm as ordens</span><select id="lv-fonte"></select></label>
+        <div class="field"><span>Tamanho de cada faixa de preço</span><div class="chips" id="lv-zoom"><button type="button" class="chip" data-z="perto">🔍 Perto (faixas pequenas)</button><button type="button" class="chip" data-z="medio">Médio</button><button type="button" class="chip" data-z="longe">🔭 Longe (faixas grandes)</button></div></div>
+        <div class="card-h"><h2>🎬 Virar vídeo</h2></div>
+        <div class="row wrap"><button class="btn primary" id="lv-rec">⚡ Livro agora · vídeo de 60 s</button><button class="btn" id="lv-macro">🌍 24 h + macro + livro</button></div>
+        <div class="field"><span>Formato do "24 h + macro + livro"</span><div class="chips" id="lv-mfmt"><button type="button" class="chip" data-f="9:16">📱 Short</button><button type="button" class="chip" data-f="16:9">🖥️ Vídeo longo</button></div></div>
+        <p class="muted"><b>⚡ Livro agora</b>: grava 60 segundos do livro de verdade e manda virar vídeo narrado pelo Guru (paredões, ordens canceladas, negócios, quem está com pressa). <b>🌍 24 h + macro + livro</b>: grava 45 segundos do livro e a IA escreve a primeira parte (o que aconteceu nas últimas 24 horas e o cenário macro); o livro gravado entra no fim. Os números são os do momento da gravação.</p>
+        <p class="muted">Isso mostra o momento do mercado. Paredão pode ser blefe (alguém coloca e cancela). Não é recomendação de compra ou venda.</p>
+      </div>
+    </section>
     <section class="view" id="view-gallery" aria-label="Galeria">
       <div class="card-h pad"><h2>Galeria</h2><button class="btn ghost sm" id="btn-refresh-gallery">Atualizar</button></div>
       <div id="gallery" class="gallery"></div>
@@ -190,6 +205,7 @@
     <button class="tab active" data-view="view-editor"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Roteiro</button>
     <button class="tab" data-view="view-runs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Renders<i class="badge-dot" id="runs-dot" hidden></i></button>
     <button class="tab" data-view="view-research"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Pesquisa</button>
+    <button class="tab" data-view="view-live"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Ao vivo<i class="badge-dot rec" id="lv-dot" hidden></i></button>
     <button class="tab" data-view="view-gallery"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Galeria</button>
   </nav>
 
@@ -290,6 +306,8 @@
   <script src="preview-engine.js"></script>
   <script src="publicacao.js"></script>
   <script src="cortes.js"></script>
+  <script src="templates/live.js"></script>
+  <script src="livefeed.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

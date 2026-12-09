@@ -154,6 +154,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const { raw, job, capitulos } = await escrever({ ...req, id });
     const jobId = `job_${Date.now()}_ia`;
+    // cenas prontas gravadas no app (ex.: livro de ordens ao vivo) entram no FIM, depois da parte escrita pela IA
+    const anexo = Array.isArray(req.anexo) ? req.anexo.filter((x) => x && typeof x === "object" && x.text).slice(0, 4) : [];
+    if (anexo.length) {
+      const max = (job.format === "16:9" ? 80 : 14) - anexo.length;
+      job.scenes = [...job.scenes.filter((x) => !["livro", "liquidez", "aovivo"].includes(x.layout)).slice(0, max), ...anexo];
+    }
     const final = {
       ...raw, format: job.format, id: jobId, created_at: new Date().toISOString(), avancado: true,
       theme: req.tema_visual || raw.theme || "guru", voice: req.voz || raw.voice || "pt-BR-AntonioNeural",

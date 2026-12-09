@@ -629,6 +629,7 @@
   const semLivro = (sc) => BUILDERS["hook-title"]({ ...sc, layout: "hook-title", title: sc.title || "Livro de ordens" }, THEME_MOTION["brutalist-tech"]);
   BUILDERS.livro = function (sc) { return window.RS_BOOK && sc.dados && sc.dados.linhas ? window.RS_BOOK.livro(sc, { h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') }) : semLivro(sc); };
   BUILDERS.liquidez = function (sc) { return window.RS_BOOK && sc.dados && sc.dados.niveis ? window.RS_BOOK.liquidez(sc, { h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') }) : semLivro(sc); };
+  BUILDERS.aovivo = function (sc) { return window.RS_LIVE && sc.dados && Array.isArray(sc.dados.q) ? window.RS_LIVE.aovivo(sc, { h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') }) : semLivro(sc); };
   BUILDERS.intro = function () { return { el: h(`<section class="scene l-intro"></section>`), anims: [] }; }; // a vinheta é desenhada pelo RS_INTRO por cima de tudo
   BUILDERS["default"] = BUILDERS["hook-title"];
 
@@ -693,6 +694,8 @@
     const theme = THEME_MOTION[job.theme] ? job.theme : "brutalist-tech";
     stage.dataset.theme = theme;
     stage.classList.toggle("no-subs", job.subtitles === false);
+    stage.classList.toggle("ao-vivo", !!job.aoVivo); // aba "Ao vivo" do app: sem legenda/contador, balões do Guru
+    stage.querySelector(".lv-balao")?.remove();
     // 16:9 = estúdio (vídeo longo): palco 1920x1080, cenas no telão, Guru 3D andando pelo cenário
     const wide = (S.wide = job.format === "16:9");
     document.documentElement.classList.toggle("wide", wide);
@@ -708,7 +711,7 @@
     const FEM = /Francisca|Thalita|Ava|Emma|Vivienne|Seraphina/;
     // Guru 3D (modelo GLB) só no modo 💎 máxima qualidade; "auto" no estilo Guru usa o 3D quando o modo é 💎. Se não carregar → Guru 2D.
     // O Guru 3D é o apresentador PADRÃO (vídeo longo e Short). Só o modo ⚡ rápido (testes) usa o 2D, que carrega na hora.
-    const want3d = ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar) && job.quality !== "fast";
+    const want3d = ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar) && (job.quality !== "fast" || job.aoVivo);
     let g3 = false;
     if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
     const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? "guru" : null;
@@ -762,9 +765,9 @@
       const words = sceneWords(sc0.text, S.tl.scenes[i], w.as, w.ae);
       const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m, words, wordAt: (q, after) => wordAt(words, q, after) };
       b.el.dataset.layout = sc.layout || "hook-title";
-      b.live = !!sc0.__live; // cena com dado ao vivo → selo com a data na tela (registro histórico)
+      b.live = !!sc0.__live || lay === "aovivo"; // cena com dado ao vivo → selo com a data na tela (registro histórico)
       // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
-      const FOCUS = { grafico: 1, livro: 1, liquidez: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
+      const FOCUS = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
       const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
       b.focus = fz ?? Math.max(FOCUS[lay] ?? 0.5, lay === "hook-title" && /\d/.test(sc0.title || "") ? 0.5 : 0);
       b.el.style.visibility = "hidden";
@@ -787,7 +790,7 @@
     const set2d = shuffle(pool2d.length).slice(0, Math.min(3, pool2d.length)).map((i) => pool2d[i]);
     S.bg2d = S.scenes.map((_, i) => set2d[i % set2d.length]);
     // ⚡ modo rápido: sem 3D (os temas caem no fundo 2D próprio, que renderiza muito mais rápido)
-    const gl = !wide && job.quality !== "fast" && !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [], quality: job.quality }));
+    const gl = !wide && job.quality !== "fast" && !job.aoVivo && !!(window.__gl && window.__gl.setup(theme, { starts: S.scenes.map((x) => x.w.vs), total: S.tl.total_ms, set: set3d, plan: S.bgPlan || [], quality: job.quality }));
     if (!gl && window.__gl) window.__gl.setup("none");
     stage.classList.toggle("gl-on", gl);
     // estúdio: marcação de palco do Guru (onde fica, quando anda) e capítulos
@@ -840,6 +843,7 @@
     rs.setProperty("--stripe", ((k * 60) % 73.539).toFixed(2) + "px"); // período da listra a -45°
     // cenas ilustradas: o fundo 3D recua para a ilustração ser a protagonista (princípio de coerência)
     const cts = cur ? t - cur.w.vs : 0;
+    stage.classList.toggle("lv-cur", !!cur && cur.el.dataset.layout === "aovivo"); // livro ao vivo ocupa a tela: o Guru desce um pouco
     const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
     const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
@@ -906,7 +910,10 @@
       let amp;
       if (mouth && mouth.length) amp = (mouth[Math.min(mouth.length - 1, Math.floor(t / (1000 / 30)))] || 0) / 99;
       else { const inSp = lts >= ctx.as && lts <= ctx.ae; amp = inSp ? clamp(0.55 + 0.45 * Math.sin(t * 0.031) * Math.sin(t * 0.0137 + 1.3)) : 0; }
-      const speaking = lts >= ctx.as - 100 && lts <= ctx.ae + 150 ? 1 : 0;
+      let speaking = lts >= ctx.as - 100 && lts <= ctx.ae + 150 ? 1 : 0;
+      // ao vivo: o Guru fala só enquanto há balão na tela
+      const vz = cur.voz ? cur.voz(lts) : null;
+      if (vz != null) { speaking = vz; amp = vz ? clamp(0.55 + 0.45 * Math.sin(t * 0.031) * Math.sin(t * 0.0137 + 1.3)) : 0; }
       let gesture = "explain", gw = 0, target = null;
       if (S.wide) {
         // estúdio: acena ao chegar (depois de entrar andando) e no fim do vídeo
@@ -915,7 +922,7 @@
         else if (t > end - 2600) { gesture = "wave"; gw = E.out3(seg(t, end - 2600, end - 2150)) * (1 - E.out3(seg(t, end - 500, end))); }
       } else if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
       // aponta com parcimônia: 1 vez por cena, só em cenas visuais, e alternando as cenas (senão vira "mão levantada" o tempo todo)
-      const POINTY = S.wide ? { grafico: 1, livro: 1, liquidez: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, livro: 1, liquidez: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
+      const POINTY = S.wide ? { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
       if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (S.wide || k++ % 2 === 0) : false); }
       const cues = S.pointPlan[idx] ? (cur.cues || []).slice(0, 1) : [];
       for (const c of cues) {

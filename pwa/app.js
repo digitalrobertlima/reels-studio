@@ -981,12 +981,168 @@
   }
 
   /* ---------------- navegação ---------------- */
+  /* ---------------- AO VIVO: o mercado acontecendo na sua frente ---------------- */
+  // O app lê o livro e os negócios direto da corretora (sem servidor) e o MESMO motor dos vídeos desenha tudo:
+  // bonequinhos chegando e indo embora, apertos de mão a cada negócio, paredões, e o Guru 3D comentando.
+  const AV = { s: null, ifr: null, win: null, raf: 0, voz: load("rs.lvvoz", false), fonte: load("rs.lvfonte", "binance-usdt"), zoom: load("rs.lvzoom", "medio"),
+    mfmt: load("rs.lvmfmt", "9:16"), rec: null, falado: 0, wake: null, abrindo: false };
+  const AV_ATRASO = 2600; // ms: tempo para os negócios chegarem antes de desenhar (fica tudo no compasso certo)
+  const avSt = (m, c = "") => { const e = $("#lv-status"); if (e) { e.textContent = m; e.className = "status " + c; } };
+  function avFit() {
+    if (!AV.ifr) return;
+    const fr = $("#lv-frame"), k = fr.clientWidth / 1080;
+    AV.ifr.style.transform = `scale(${k})`;
+  }
+  function avAbrir() { if (AV.s) return Promise.resolve(); if (!AV.abrindo) AV.abrindo = avAbrir0(); return AV.abrindo; }
+  async function avAbrir0() { $("#lv-play").textContent = "⏳ Conectando…";
+    try {
+      avSt("Conectando à corretora…");
+      if (!AV.ifr) {
+        AV.ifr = document.createElement("iframe"); AV.ifr.title = "Mercado ao vivo"; AV.ifr.setAttribute("aria-hidden", "true");
+        $("#lv-frame").appendChild(AV.ifr);
+        await new Promise((res, rej) => { AV.ifr.onload = res; AV.ifr.onerror = rej; AV.ifr.src = "templates/master.html?aovivo=" + Date.now(); });
+      }
+      AV.win = AV.ifr.contentWindow; avFit();
+      const s = new window.RS_FEED.Sessao(AV.fonte, AV.zoom);
+      const D = await s.iniciar();
+      s.onerro = (e) => avSt(`A corretora não respondeu (${e.message}). Tentando de novo…`, "err");
+      AV.s = s;
+      const H = 6 * 36e5, tl = { fps: 30, pause_ms: 0, lead_in_ms: 0, tail_ms: 0, total_ms: H, scenes: [{ index: 0, start_ms: 0, end_ms: H, audio_ms: H, duration_ms: H }] };
+      await AV.win.__load({ id: "aovivo", theme: job.theme || "guru", format: "9:16", quality: "normal", avatar: "auto", voice: job.voice, aoVivo: true, subtitles: false, handle: job.handle || "",
+        scenes: [{ layout: "aovivo", title: "Livro *ao vivo*", text: "", dados: D }] }, tl);
+      const F = window.RS_FEED.FONTES[AV.fonte];
+      avSt(`● Ao vivo · ${F.rotulo} · faixas de ${F.prefixo}${D.passo.toLocaleString("pt-BR")} · cada bonequinho = ${String(D.unidade).replace(".", ",")} BTC`, "ok");
+      let last = 0;
+      const tick = (now) => {
+        AV.raf = requestAnimationFrame(tick);
+        if (now - last < 32) return; // ~30 quadros por segundo (economiza bateria)
+        last = now;
+        AV.win.__seekTo(Math.max(0, Date.now() - s.t0 - AV_ATRASO));
+        avFala(D); avRecTick();
+      };
+      AV.raf = requestAnimationFrame(tick);
+      try { AV.wake = await navigator.wakeLock?.request("screen"); } catch {}
+      $("#lv-play").textContent = "⏹ Parar";
+    } catch (e) {
+      avSt(`Não consegui ler a corretora (${e.message}). Tente outra fonte em "De onde vêm as ordens".`, "err");
+      $("#lv-play").textContent = "▶ Ver ao vivo";
+    } finally { AV.abrindo = null; }
+  }
+  function avFechar() {
+    cancelAnimationFrame(AV.raf); AV.raf = 0;
+    if (AV.s) AV.s.parar(); AV.s = null;
+    try { AV.wake?.release?.(); } catch {} AV.wake = null;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    $("#lv-play").textContent = "▶ Ver ao vivo";
+    avSt("Parado. Toque em ▶ para ver de novo.");
+  }
+  async function avReabrir() { if (AV.rec) return toast("Espere a gravação terminar.", true); const on = !!AV.s; avFechar(); if (on) await avAbrir(); }
+  // voz do Guru: o celular lê cada balão em voz alta
+  let avVozPt = null;
+  function avFala(D) {
+    const b = window.RS_LIVE && AV.win?.RS_LIVE?.balao(D);
+    if (!b || b.id === AV.falado) return;
+    AV.falado = b.id;
+    if (!AV.voz || !("speechSynthesis" in window)) return;
+    if (!avVozPt) avVozPt = speechSynthesis.getVoices().find((v) => /pt[-_]BR/i.test(v.lang)) || speechSynthesis.getVoices().find((v) => /^pt/i.test(v.lang)) || null;
+    const u = new SpeechSynthesisUtterance(b.texto.replace(/US\$ ?/g, "").replace(/R\$ ?/g, "")); u.lang = "pt-BR"; if (avVozPt) u.voice = avVozPt; u.rate = 1.05;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  // gravação: guarda um trecho do livro e manda virar vídeo
+  function avRecTick() {
+    const r = AV.rec; if (!r || !AV.s) return;
+    const falta = Math.max(0, Math.ceil((r.fim - Date.now()) / 1000));
+    $("#lv-rect").textContent = `0:${String(falta).padStart(2, "0")}`;
+    if (Date.now() >= r.fim && !r.feito) { r.feito = true; avRecFim(); }
+  }
+  async function avGravar(tipo) {
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    if (AV.rec) return toast("Já estou gravando.", true);
+    if (!(await guardBudget())) return;
+    switchView("view-live");
+    if (!AV.s) await avAbrir();
+    if (!AV.s) return;
+    const seg = tipo === "macro" ? 45 : 60;
+    const ini = Date.now() - AV.s.t0;
+    AV.rec = { tipo, ini, fim: Date.now() + seg * 1000 + AV_ATRASO, seg, fmt: AV.mfmt };
+    $("#lv-recpill").hidden = false; $("#lv-dot").hidden = false;
+    avSt(`⏺ Gravando ${seg} segundos do livro de verdade… pode só assistir.`, "ok");
+  }
+  async function avRecFim() {
+    const r = AV.rec, s = AV.s;
+    $("#lv-recpill").hidden = true; $("#lv-dot").hidden = true;
+    try {
+      if (!s) throw new Error("a conexão com a corretora caiu");
+      const R = window.RS_FEED.recortar(s.D, r.ini, r.ini + r.seg * 1000);
+      if (R.q.length < 5) throw new Error("chegaram poucos dados da corretora (internet fraca?)");
+      const base = { theme: job.theme || "guru", voice: job.voice || "pt-BR-AntonioNeural", quality: "normal", avatar: "auto", music: "auto", sfx: "epic", handle: job.handle || "", seed: Math.floor(Math.random() * 9999) };
+      if (r.tipo === "livro") {
+        const j = { ...window.RS_FEED.jobLivro(R, base), id: `job_${Date.now()}_livro`, created_at: new Date().toISOString() };
+        avSt("Enviando a gravação para virar vídeo…");
+        await commitJobs([{ path: `jobs/${j.id}.json`, content: JSON.stringify(j) }], `render: livro ao vivo ${j.id}`);
+        submitted.unshift({ id: j.id, at: j.created_at, title: j.title }); submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
+        avSt("✅ Gravado e enviado! O vídeo de 60 s está renderizando (veja em Renders).", "ok");
+        toast("Livro gravado! O vídeo já está renderizando.");
+      } else {
+        const { cenas } = window.RS_FEED.cenasLivro(R, { titulo: "E o livro *agora*", abertura: false });
+        const id = `i${Date.now()}`, Q = window.RS_FEED.quandoFala(R.t0);
+        const req = { id, tema: "Bitcoin nas últimas 24 horas: preço, notícias e o cenário macro (dólar, juros e bolsas)", dias: 1, formato: r.fmt, handle: base.handle, tema_visual: base.theme, voz: base.voice, qualidade: "normal",
+          instrucoes: `Este roteiro é só a PRIMEIRA PARTE do vídeo: o que aconteceu com o Bitcoin nas últimas 24 horas e o contexto macro (dólar, juros, bolsas, notícias que mexeram no preço). Use a data de hoje (${Q.dia}). NÃO faça cena de livro de ordens nem de liquidez: o livro de ordens AO VIVO, gravado às ${Q.hora}, entra sozinho no fim. A última cena deve preparar a passagem, por exemplo: "e agora, olha o livro de ordens ao vivo".${r.fmt === "9:16" ? " Nesta parte use no máximo 35 segundos (até 90 palavras e 6 cenas)." : ""}`,
+          anexo: cenas };
+        avSt("Enviando a gravação e pedindo o roteiro do macro para a IA…");
+        await gh(`${repoPath()}/contents/ideias/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: "ideia: 24 h + macro + livro ao vivo", content: b64utf8(JSON.stringify(req)) }) });
+        avSt("✅ Gravado! A IA está escrevendo a parte das 24 h e do macro; depois o vídeo renderiza sozinho (uns minutos). Acompanhe em Renders.", "ok");
+        toast("Livro gravado! A IA está escrevendo o macro.");
+        avEsperarIA(id);
+      }
+    } catch (e) { avSt("Não deu para gravar: " + e.message, "err"); toast("Falhou: " + e.message, true); }
+    finally { AV.rec = null; }
+  }
+  async function avEsperarIA(id) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < 600000) {
+      await new Promise((r) => setTimeout(r, 9000));
+      try {
+        const f = await gh(`${repoPath()}/contents/ideias/res_${id}.json?ref=main&t=${Date.now()}`);
+        const r = JSON.parse(fromB64utf8(f.content));
+        if (!r.ok) { toast("A IA não conseguiu escrever: " + (r.erro || ""), true); avSt("A IA não conseguiu escrever a parte do macro: " + (r.erro || ""), "err"); return; }
+        submitted.unshift({ id: r.job_id, at: new Date().toISOString(), title: r.titulo }); submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
+        toast(`Roteiro pronto: “${r.titulo}”. Renderizando!`); startPolling(true); return;
+      } catch (e) { if (!/^404/.test(e.message)) return; }
+    }
+  }
+  function bindLive() {
+    const sel = $("#lv-fonte");
+    sel.innerHTML = Object.entries(window.RS_FEED.FONTES).map(([k, F]) => `<option value="${k}">${F.rotulo}</option>`).join("");
+    sel.value = AV.fonte;
+    sel.onchange = () => { AV.fonte = sel.value; save("rs.lvfonte", AV.fonte); avReabrir(); };
+    const marca = (box, attr, v) => $$(`#${box} [data-${attr}]`).forEach((b) => b.classList.toggle("on", b.dataset[attr] === v));
+    marca("lv-zoom", "z", AV.zoom); marca("lv-mfmt", "f", AV.mfmt);
+    $("#lv-zoom").onclick = (e) => { const b = e.target.closest("[data-z]"); if (!b) return; AV.zoom = b.dataset.z; save("rs.lvzoom", AV.zoom); marca("lv-zoom", "z", AV.zoom); avReabrir(); };
+    $("#lv-mfmt").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; AV.mfmt = b.dataset.f; save("rs.lvmfmt", AV.mfmt); marca("lv-mfmt", "f", AV.mfmt); };
+    const vozTxt = () => ($("#lv-voz").textContent = AV.voz ? "🔊 Voz do Guru" : "🔇 Voz do Guru");
+    vozTxt();
+    $("#lv-voz").onclick = () => {
+      AV.voz = !AV.voz; save("rs.lvvoz", AV.voz); vozTxt();
+      if (AV.voz && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance("Pode deixar, eu leio pra você."); u.lang = "pt-BR"; speechSynthesis.speak(u); } // o celular só libera a voz depois de um toque
+      else if ("speechSynthesis" in window) speechSynthesis.cancel();
+    };
+    $("#lv-play").onclick = () => (AV.s ? (AV.rec ? toast("Espere a gravação terminar.", true) : avFechar()) : avAbrir());
+    $("#lv-rec").onclick = () => avGravar("livro");
+    $("#lv-macro").onclick = () => avGravar("macro");
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-lv]"); if (!b) return; const a = b.dataset.lv; if (a === "ver") { switchView("view-live"); avAbrir(); } else avGravar(a === "rec" ? "livro" : "macro"); });
+    window.addEventListener("resize", avFit);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && AV.s && !AV.rec) avFechar(); });
+  }
+
   function switchView(id) {
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === id));
     $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === id));
     $("#action-bar").classList.toggle("hidden", id !== "view-editor");
     if (id === "view-runs") startPolling();
     if (id === "view-gallery") refreshGallery();
+    if (id === "view-live") { requestAnimationFrame(avFit); if (!AV.s) avAbrir(); }
+    else if (AV.s && !AV.rec) avFechar(); // sai da aba: para de baixar dados (a gravação continua até terminar)
     window.scrollTo({ top: 0 });
   }
 
@@ -1068,6 +1224,7 @@
     $("#btn-render").onclick = submit;
     $("#btn-preview").onclick = openPreview;
     $$(".tab").forEach((t) => (t.onclick = () => switchView(t.dataset.view)));
+    if (window.RS_FEED) bindLive();
     $("#btn-refresh-runs").onclick = () => startPolling(true);
     $("#btn-refresh-gallery").onclick = refreshGallery;
     $("#gallery").onclick = (e) => { const b = e.target.closest(".thumb[data-i]"); if (b) openPlayer(galleryItems[+b.dataset.i]); };

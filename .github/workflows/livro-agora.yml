@@ -1,0 +1,28 @@
+# LIVRO AGORA pelo GitHub: grava o livro de ordens de verdade por 60 s e manda renderizar o vídeo narrado.
+# (No app, o botão ⚡ da aba "Ao vivo" faz o mesmo gravando do próprio celular.)
+name: livro-agora
+on:
+  workflow_dispatch:
+    inputs:
+      fonte: { description: "binance-usdt | binance-brl | kraken-usd", default: "binance-usdt" }
+      segundos: { description: "segundos de gravação", default: "60" }
+permissions:
+  contents: write
+  actions: write
+jobs:
+  gravar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Gravar o livro
+        run: node scripts/livro-agora.mjs "${{ inputs.fonte }}" "${{ inputs.segundos }}"
+      - name: Guardar e mandar renderizar
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add jobs && git commit -qm "livro ao vivo: gravação para vídeo"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done
+          gh workflow run render-video.yml --ref main
