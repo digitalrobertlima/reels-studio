@@ -1,0 +1,8 @@
+{"id":"job_tempo_1796855000","title":"Calor e ciclone no Brasil hoje","theme":"guru","format":"9:16","avatar":"auto","music":"auto","sfx":"epic","quality":"normal","voice":"pt-BR-AntonioNeural","thumb_text":"Calor e *ciclone* hoje",
+"scenes":[
+{"layout":"hook-title","title":"Calor e *ciclone* juntos?","text":"Calor forte e risco de ciclone no mesmo dia? Olha o mapa."},
+{"layout":"mapa-tempo","regiao":"brasil","mostrar":"temperatura","dia":"hoje","alerta":{"estados":["RS","SC","PR"],"texto":"Temporais e granizo"},"title":"Calor no *Brasil* hoje","text":"{{hoje}}, quase todo o país está em laranja e vermelho: são as máximas de hoje em cada capital. Mas repara no Sul, em vermelho piscando: alerta de temporais e granizo."},
+{"layout":"satelite","regiao":"sul","modo":"tempestade","alerta":{"estados":["RS"],"texto":"Vento forte"},"title":"As *nuvens* agora","text":"Essa é a imagem real de satélite de agora. As manchas coloridas são nuvens de tempestade, as mais altas e frias, em cima do Sul."},
+{"layout":"mapa-tempo","regiao":"sul","mostrar":"chuva","dia":"hoje","title":"Chance de *chuva* no Sul","text":"E a chance de chuva hoje no Sul: quanto mais azul, maior o risco de pancada forte."},
+{"layout":"previsao","cidade":"Porto Alegre","title":"Porto Alegre: *5 dias*","text":"Para quem está em Porto Alegre, a previsão dos próximos cinco dias, com máxima, mínima e chance de chuva."},
+{"layout":"hook-title","title":"Salve e *compartilhe*","text":"Manda para quem vai sair de casa {{hoje}} e segue o Guru para o tempo todo dia."}]}

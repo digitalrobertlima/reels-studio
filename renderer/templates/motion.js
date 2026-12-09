@@ -630,6 +630,11 @@
   BUILDERS.livro = function (sc) { return window.RS_BOOK && sc.dados && sc.dados.linhas ? window.RS_BOOK.livro(sc, { h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') }) : semLivro(sc); };
   BUILDERS.liquidez = function (sc) { return window.RS_BOOK && sc.dados && sc.dados.niveis ? window.RS_BOOK.liquidez(sc, { h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') }) : semLivro(sc); };
   BUILDERS.aovivo = function (sc) { return window.RS_LIVE && sc.dados && Array.isArray(sc.dados.q) ? window.RS_LIVE.aovivo(sc, { h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') }) : semLivro(sc); };
+  const semTempo = (sc) => BUILDERS["hook-title"]({ ...sc, layout: "hook-title", title: sc.title || "Previsão do *tempo*" });
+  const Hwx = () => ({ h, richHTML, richSVG: (t) => esc(t).replace(/\*([^*]+)\*/g, '<tspan class="ch-hl">$1</tspan>') });
+  BUILDERS["mapa-tempo"] = function (sc) { return window.RS_TEMPO && window.RS_GEO && sc.dados && sc.dados.cidades ? window.RS_TEMPO.mapa(sc, Hwx()) : semTempo(sc); };
+  BUILDERS.satelite = function (sc) { return window.RS_TEMPO && window.RS_GEO && sc.dados && sc.dados.imagem ? window.RS_TEMPO.satelite(sc, Hwx()) : semTempo(sc); };
+  BUILDERS.previsao = function (sc) { return window.RS_TEMPO && sc.dados && Array.isArray(sc.dados.dias) && sc.dados.dias.length ? window.RS_TEMPO.previsao(sc, Hwx()) : semTempo(sc); };
   BUILDERS.intro = function () { return { el: h(`<section class="scene l-intro"></section>`), anims: [] }; }; // a vinheta é desenhada pelo RS_INTRO por cima de tudo
   BUILDERS["default"] = BUILDERS["hook-title"];
 
@@ -767,7 +772,7 @@
       b.el.dataset.layout = sc.layout || "hook-title";
       b.live = !!sc0.__live && lay !== "aovivo"; // o livro ao vivo já mostra a própria hora de gravação // cena com dado ao vivo → selo com a data na tela (registro histórico)
       // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
-      const FOCUS = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
+      const FOCUS = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
       const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
       b.focus = fz ?? Math.max(FOCUS[lay] ?? 0.5, lay === "hook-title" && /\d/.test(sc0.title || "") ? 0.5 : 0);
       b.el.style.visibility = "hidden";
@@ -843,7 +848,7 @@
     rs.setProperty("--stripe", ((k * 60) % 73.539).toFixed(2) + "px"); // período da listra a -45°
     // cenas ilustradas: o fundo 3D recua para a ilustração ser a protagonista (princípio de coerência)
     const cts = cur ? t - cur.w.vs : 0;
-    stage.classList.toggle("lv-cur", !!cur && cur.el.dataset.layout === "aovivo"); // livro ao vivo ocupa a tela: o Guru desce um pouco
+    stage.classList.toggle("lv-cur", !!cur && ["aovivo", "mapa-tempo", "satelite", "previsao"].includes(cur.el.dataset.layout)); // livro ao vivo ocupa a tela: o Guru desce um pouco
     const DIM = { "hook-title": 0, "big-stat": 0.35, "citacao": 0.5 };
     const il = cur ? (DIM[cur.el.dataset.layout] ?? 1) * clamp(cts / 450) * clamp((cur.ctx.dur - cts) / 350) : 0;
     rs.setProperty("--illu", il.toFixed(3));
@@ -922,7 +927,7 @@
         else if (t > end - 2600) { gesture = "wave"; gw = E.out3(seg(t, end - 2600, end - 2150)) * (1 - E.out3(seg(t, end - 500, end))); }
       } else if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
       // aponta com parcimônia: 1 vez por cena, só em cenas visuais, e alternando as cenas (senão vira "mão levantada" o tempo todo)
-      const POINTY = S.wide ? { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
+      const POINTY = S.wide ? { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
       if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (S.wide || k++ % 2 === 0) : false); }
       const cues = S.pointPlan[idx] ? (cur.cues || []).slice(0, 1) : [];
       for (const c of cues) {

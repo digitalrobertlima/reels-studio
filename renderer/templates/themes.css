@@ -1204,3 +1204,55 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 #stage.ao-vivo:not(.wide) .scene.l-live { top: 50px; }
 #stage.lv-cur:not(.wide) .avatar, #stage.lv-cur:not(.wide) canvas.guru3d { translate: 0 130px; transition: translate .5s; }
 #stage.lv-cur:not(.wide) .avatar { translate: 0 270px; }
+
+/* ===== JORNAL DO TEMPO (mapa-tempo, satelite, previsao) ===== */
+.wx-svg { background: #0E1726; border-radius: 34px; }
+.wx-title { font: 900 50px var(--font-display, var(--font-body)); fill: #F4F7FB; }
+.wx-title .ch-hl { fill: #FFD23F; }
+.wx-sub { font: 700 25px var(--font-body); fill: #9FB3C8; }
+.wx-src { font: 600 17px var(--font-body); fill: #7D8DA3; }
+.wx-viz { fill: #253041; stroke: #3A475B; stroke-width: 1.4; }
+.wx-ufp { fill: var(--fill); fill-opacity: 0; stroke: #F4F7FB; stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.wx-uf.fora .wx-ufp { stroke: #8391A6; stroke-width: 1.1; }
+.wx-uf.alerta .wx-ufp { stroke: #FF3B3B; stroke-width: 3.2; }
+.wx-alh { stroke: none; pointer-events: none; }
+.wx-moldura { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 2; }
+.wx-pin { fill: #fff; stroke: #0E1726; stroke-width: 3; }
+.wx-lead { stroke: rgba(255,255,255,.75); stroke-width: 2; }
+.wx-tagb { fill: rgba(9,16,28,.86); stroke: rgba(255,255,255,.25); stroke-width: 1.5; }
+.wx-val { font: 900 30px var(--font-body); }
+.wx-un { font-size: 17px; font-weight: 800; }
+.wx-nome { font: 700 17px var(--font-body); fill: #C9D6E5; }
+.wx-legt { font: 800 21px var(--font-body); fill: #C9D6E5; }
+.wx-tick { font: 800 19px var(--font-body); fill: #C9D6E5; }
+.wx-alt { opacity: 0; }
+.wx-altb { fill: #D91E1E; stroke: #FFD2D2; stroke-width: 2; }
+.wx-altt { font: 900 27px var(--font-body); fill: #fff; }
+.wx-svg.sat .wx-ufp { stroke: rgba(255,255,255,.8); stroke-width: 1.3; }
+.wx-svg.sat .wx-viz { fill: none; stroke: rgba(255,255,255,.35); }
+.wx-svg.sat .wx-uf.alerta .wx-ufp { stroke: #FF4747; stroke-width: 3.4; }
+/* ícones */
+.wx-raios path { stroke: #FFC21A; stroke-width: 6; stroke-linecap: round; }
+.wx-solc { fill: #FFD23F; stroke: #FF9F1A; stroke-width: 4; }
+.wx-nuvem { fill: #F3F6FA; stroke: #A9B8CA; stroke-width: 3; }
+.wx-escura .wx-nuvem { fill: #8E9DB2; stroke: #5D6B80; }
+.wx-gota { stroke: #5AB0FF; stroke-width: 5; stroke-linecap: round; }
+.wx-floco { fill: #fff; }
+.wx-raio { fill: #FFE14A; stroke: #FF9F1A; stroke-width: 2; }
+/* previsão */
+.wx-card { fill: #16233A; stroke: rgba(255,255,255,.1); stroke-width: 2; }
+.wx-card.hoje { fill: #1D3253; stroke: #FFD23F; stroke-width: 3; }
+.wx-dnome { font: 900 34px var(--font-body); fill: #F4F7FB; }
+.wx-ddata { font: 700 22px var(--font-body); fill: #9FB3C8; }
+.wx-tmax { font: 900 46px var(--font-body); fill: #FF7A45; }
+.wx-tmin { font: 900 38px var(--font-body); fill: #5AB0FF; }
+.wx-lmax, .wx-lmin { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.wx-lmax { stroke: #FF7A45; } .wx-lmin { stroke: #5AB0FF; }
+.wx-pmax { fill: #FF7A45; stroke: #0E1726; stroke-width: 3; } .wx-pmin { fill: #5AB0FF; stroke: #0E1726; stroke-width: 3; }
+.wx-drop { fill: #5AB0FF; }
+.wx-prob { font: 900 32px var(--font-body); fill: #F4F7FB; }
+.wx-mm { font: 700 21px var(--font-body); fill: #9FB3C8; }
+#stage:not(.wide) .scene.l-wx { left: 36px; right: 36px; top: 186px; bottom: auto; height: 1008px; justify-content: flex-start; }
+#stage:not(.wide) .l-wx .dg-svg { max-height: none; height: 100%; }
+#stage .l-proc.l-wx .dg-svg, #stage:not([data-theme="caderno"]) .l-proc.l-wx .dg-svg { background: #0E1726; border-radius: 34px; box-shadow: 0 18px 0 rgba(0,0,0,.25), 0 0 0 4px rgba(255,255,255,.18); }
+#stage:not(.wide) .scene.l-wx { height: 960px; }

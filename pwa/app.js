@@ -31,6 +31,9 @@
     "hook-title": "Título",
     "processo": "Diagrama vivo",
     "grafico": "Gráfico com dados reais",
+    "mapa-tempo": "🌦️ Mapa do tempo (real)",
+    "satelite": "🛰️ Satélite (imagem real)",
+    "previsao": "📅 Previsão de 5 dias",
     "livro": "Livro de ordens (bonequinhos)",
     "liquidez": "Regiões de liquidez",
     "big-stat": "Número",
@@ -179,7 +182,7 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez"];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao"];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
     const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
@@ -276,6 +279,16 @@
           ${inp("base", "Desenho base (blockchain, rede, rede-central, internet, mineracao, transacao, chaves, domo, pote, barras, linha ou qualquer objeto)", "blockchain", 'list="dl-props"')}
           <label class="field"><span>Etapas — uma por linha: palavra dita | ação | texto (ações: rotulo, setas-dentro, setas-fora, calor, numero, rachar, riscar, certo, destacar, trocar, adicionar, encher, esvaziar, subir, descer, moedas, titulo, limpar…)</span>
           <textarea data-k="etapas" rows="5">${esc((sc.etapas || []).map((e) => [e.quando || "", e.faz || "", e.texto ?? e.objeto ?? e.valor ?? ""].join(" | ").replace(/( \| )+$/, "")).join("\n"))}</textarea></label>`;
+      case "mapa-tempo":
+      case "satelite":
+        return `${inp("title", "Título (use *destaque*)", sc.layout === "satelite" ? "As *nuvens* agora" : "Calor no *Brasil* hoje")}
+          <div class="grid2">${inp("regiao", "Região: brasil, sul, sudeste, nordeste, norte, centro-oeste", "brasil")}${inp("estados", "Ou estados (siglas): RS, SC", "")}</div>
+          <div class="grid2">${sc.layout === "satelite" ? inp("modo", "Modo: tempestade (infravermelho, 10 em 10 min) ou cor (foto do dia)", "tempestade") : inp("mostrar", "Mostrar: temperatura, chuva ou vento", "temperatura") + inp("dia", "Dia: hoje, amanha ou agora", "hoje")}</div>
+          <div class="grid2">${inp("alerta_estados", "Alerta em vermelho: estados (RS, SC)", "")}${inp("alerta_texto", "Texto do alerta (até 4 palavras)", "Temporais")}</div>
+          <p class="muted">${sc.layout === "satelite" ? "Imagem REAL de satélite (NASA/NOAA) buscada na hora de gerar, com os estados e as temperaturas de agora por cima." : "Mapa real do Brasil pintado pelos números de cada capital (Open-Meteo), buscados na hora de gerar."}</p>`;
+      case "previsao":
+        return `${inp("title", "Título (use *destaque*)", "São Paulo: *5 dias*")}${inp("cidade", "Cidade", "São Paulo")}
+          <p class="muted">Previsão real dos próximos 5 dias (Open-Meteo), buscada na hora de gerar.</p>`;
       case "livro":
         return `${inp("title", "Título (use *destaque*)", "Livro de *ordens*")}
           <div class="grid2">${inp("par", "Par: BTC-BRL (Mercado Bitcoin) ou BTC-USD (Coinbase + Kraken)", "BTC-BRL")}${inp("faixa", "Até quantos % do preço (0,5 a 5)", "2")}</div>
@@ -428,7 +441,8 @@
         "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"],
-        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "indicador", "marcos", "destaque"], "livro": ["title", "par", "faixa"], "liquidez": ["title", "par", "faixa", "modo", "periodo"] }[s.layout] || [];
+        "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "indicador", "marcos", "destaque"], "livro": ["title", "par", "faixa"], "liquidez": ["title", "par", "faixa", "modo", "periodo"],
+        "mapa-tempo": ["title", "regiao", "estados", "mostrar", "dia", "cidades", "alerta", "alerta_estados", "alerta_texto"], "satelite": ["title", "regiao", "estados", "modo", "alerta", "alerta_estados", "alerta_texto"], "previsao": ["title", "cidade"] }[s.layout] || [];
       for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(j.format === "16:9" ? ["capitulo"] : []), ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
       if (o.value !== undefined && !/\{\{[^}]+\}\}/.test(String(o.value))) o.value = Number(String(o.value).replace(",", ".")) || 0;
       return o;

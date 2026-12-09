@@ -20,6 +20,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolveLive, hasToken } from "./live-data.mjs";
 import { resolveSeries } from "./series.mjs";
 import { resolveLivros } from "./orderbook.mjs";
+import { resolveTempo } from "./weather.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
@@ -28,7 +29,7 @@ const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos ar
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
-const LAYOUTS = ["aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
+const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -77,6 +78,25 @@ export function sanitizeJob(raw, fallbackId) {
       sc.par = /usd|d[oó]lar/i.test(s.par || "") ? "BTC-USD" : sc.layout === "liquidez" && !s.par ? "BTC-USD" : /brl|real/i.test(s.par || "BTC-BRL") ? "BTC-BRL" : "BTC-USD";
       if (s.faixa != null) sc.faixa = Math.max(0.3, Math.min(15, Number(String(s.faixa).replace(",", ".")) || 2));
       if (sc.layout === "liquidez") { sc.modo = s.modo === "volume" ? "volume" : "livro"; sc.periodo = clip(s.periodo || "1a", 8); }
+    }
+    if (["processo", "svg-diagram"].includes(sc.layout) && /\b(chuvas?|temporal|temporais|tempestades?|ciclones?|granizo|frente fria|onda de calor|massa de ar|previs[aã]o do tempo|garoa|trovoadas?|vendaval)\b/i.test(`${s.title || ""} ${s.text || ""}`)) {
+      const tx = `${s.title || ""} ${s.text || ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const reg = /\bsul\b|rio grande do sul|santa catarina|parana|porto alegre/.test(tx) ? "sul" : /sudeste|sao paulo|rio de janeiro|minas gerais/.test(tx) ? "sudeste" : /nordeste/.test(tx) ? "nordeste" : /\bnorte\b|amazon/.test(tx) ? "norte" : "brasil";
+      sc.layout = /tempestade|temporal|ciclone|granizo|trovoada|vendaval/.test(tx) ? "satelite" : "mapa-tempo";
+      s = { ...s, regiao: s.regiao || reg, modo: "tempestade" };
+      delete sc.etapas; delete sc.base;
+    }
+    if (["mapa-tempo", "satelite", "previsao"].includes(sc.layout)) {
+      // jornal do tempo: os números vêm na hora de gerar (Open-Meteo / satélite da NASA)
+      if (s.regiao) sc.regiao = clip(s.regiao, 20);
+      if (s.estados) sc.estados = (Array.isArray(s.estados) ? s.estados : String(s.estados).split(/[,\s]+/)).slice(0, 27).map((x) => clip(x, 2).toUpperCase());
+      if (s.mostrar) sc.mostrar = clip(s.mostrar, 12);
+      if (s.dia) sc.dia = clip(s.dia, 10);
+      if (s.modo) sc.modo = clip(s.modo, 12);
+      if (s.cidade) sc.cidade = clip(s.cidade, 40);
+      if (Array.isArray(s.cidades)) sc.cidades = s.cidades.slice(0, 10).map((x) => clip(x, 30));
+      if (!s.alerta && s.alerta_estados) s.alerta = { estados: s.alerta_estados, texto: s.alerta_texto || "Alerta" };
+      if (s.alerta && typeof s.alerta === "object") sc.alerta = { estados: (Array.isArray(s.alerta.estados) ? s.alerta.estados : String(s.alerta.estados || "").split(/[,\s]+/)).slice(0, 27).map((x) => clip(x, 2).toUpperCase()), texto: clip(s.alerta.texto, 40) };
     }
     if (sc.layout === "aovivo") {
       // livro gravado ao vivo no app: só números, com tamanho limitado
@@ -180,7 +200,7 @@ async function genImages(job, outDir) {
 export async function renderOne(job, outDir, engine) {
   mkdirSync(outDir, { recursive: true });
   await resolveLive(job, { log });
-  await resolveSeries(job, { log }); await resolveLivros(job, { log });
+  await resolveSeries(job, { log }); await resolveLivros(job, { log }); await resolveTempo(job);
   await genImages(job, outDir);
   const jobPath = join(outDir, "job.json");
   writeFileSync(jobPath, JSON.stringify(job, null, 2));
@@ -349,7 +369,7 @@ async function prepMode(a) {
     const job = loadJob(a, id);
     log(`▶ preparando ${id} — "${job.title}" (${job.scenes.length} cenas, 16:9)`);
     await resolveLive(job, { log });
-    await resolveSeries(job, { log }); await resolveLivros(job, { log });
+    await resolveSeries(job, { log }); await resolveLivros(job, { log }); await resolveTempo(job);
     await genImages(job, out);
     const jobPath = join(out, "job.json");
     writeFileSync(jobPath, JSON.stringify(job, null, 2));
