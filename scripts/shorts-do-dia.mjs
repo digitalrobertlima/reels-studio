@@ -105,7 +105,9 @@ async function noticias(cfg) {
   const itens = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
     const t = limpa((/<title>([\s\S]*?)<\/title>/.exec(m[1]) || [])[1] || ""), f = limpa((/<source[^>]*>([\s\S]*?)<\/source>/.exec(m[1]) || [])[1] || "");
     return { titulo: t.replace(new RegExp(`\\s+-\\s+${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "").trim(), fonte: f };
-  }).filter((x) => x.titulo.length > 25 && x.titulo.length < 140);
+  }).filter((x) => x.titulo.length > 25 && x.titulo.length < 140)
+    // status é para compartilhar: evita tragédia e violência (fica para o jornal de verdade)
+    .filter((x) => !/assassin|morre|morte|mort[oa]s?\b|homic|estupr|tirote|baleado|esfaque|chacina|suic|cad[aá]ver|corpo de|ped[oó]fil|sequestr|feminic|massacre|atentado/i.test(x.titulo));
   // 3 assuntos diferentes (nada de duas manchetes sobre a mesma coisa)
   const pal = (t) => new Set(t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length > 4));
   const top = [];
@@ -116,7 +118,7 @@ async function noticias(cfg) {
   j.thumb_text = "3 notícias de *hoje*";
   j.scenes = [
     { layout: "hook-title", title: "3 notícias de *hoje*", badge: hojeTxt(), text: "{{hoje}}: as três notícias que todo mundo está lendo, em menos de um minuto." },
-    ...top.map((x, i) => ({ layout: "citacao", title: x.titulo.split(/\s+/).length > 3 ? x.titulo.replace(/^(\S+(?:\s+\S+){0,1})/, "*$1*") : x.titulo, label: `${i + 1} · ${x.fonte || "manchete do dia"}`, text: `${ord[i]}: ${x.titulo.replace(/[.!]?$/, ".")} A notícia é ${x.fonte ? `do ${x.fonte}` : "de hoje"}.` })),
+    ...top.map((x, i) => ({ layout: "citacao", title: x.titulo.split(/\s+/).length > 3 ? x.titulo.replace(/^(\S+(?:\s+\S+){0,1})/, "*$1*") : x.titulo, label: `${i + 1} · ${x.fonte || "manchete do dia"}`, text: `${ord[i]}: ${x.titulo.replace(/[.!]?$/, ".")}${x.fonte ? ` Fonte: ${x.fonte}.` : ""}` })),
     fecho("Manda para quem ainda não viu. Segue para as notícias do dia, todo dia."),
   ];
   j.youtube = yt(`3 notícias de hoje (${hojeTxt()})`, `As 3 manchetes mais lidas do Brasil em ${hojeTxt()}, com a fonte de cada uma.`, "#noticias #brasil #hoje #resumo #shorts");
