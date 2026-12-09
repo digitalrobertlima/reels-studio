@@ -1,0 +1,107 @@
+{
+  "title": "Milícia e apostas no futebol",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Como milicianos e dirigentes se uniram para manipular jogos de futebol?",
+      "layout": "hook-title",
+      "title": "Milícia e *apostas* no futebol?",
+      "badge": "Bastidores do esporte"
+    },
+    {
+      "text": "Na terça-feira, 8 de dezembro de 2026, a Polícia Civil cumpriu 25 mandados no Rio de Janeiro e em São Paulo.",
+      "layout": "big-stat",
+      "value": 25,
+      "suffix": " mandados",
+      "label": "Cumpridos no *Rio de Janeiro* e em São Paulo"
+    },
+    {
+      "text": "Segundo a investigação, apostadores de São Paulo e milicianos se ligaram à cúpula do Barra Mansa. Presidente, diretor de futebol e técnico entraram na mira por suspeita de manipular uma partida em 26 de outubro de 2025. A operação da Delegacia do Consumidor bloqueou essa rede.",
+      "layout": "processo",
+      "title": "Como o *esquema* funcionava",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "apostadores",
+          "faz": "rotulo",
+          "texto": "Apostadores e milícia",
+          "ate": "operação"
+        },
+        {
+          "quando": "se ligaram",
+          "faz": "enviar",
+          "ate": "operação"
+        },
+        {
+          "quando": "Barra Mansa",
+          "faz": "rotulo",
+          "texto": "Cúpula do clube",
+          "lado": "esquerda",
+          "ate": "operação"
+        },
+        {
+          "quando": "manipular",
+          "faz": "riscar",
+          "ate": "operação"
+        },
+        {
+          "quando": "operação",
+          "faz": "limpar"
+        },
+        {
+          "quando": "bloqueou",
+          "faz": "desconectar"
+        },
+        {
+          "quando": "bloqueou",
+          "faz": "titulo",
+          "texto": "Esquema *bloqueado*"
+        }
+      ]
+    },
+    {
+      "text": "A suspeita recai sobre o jogo entre Barra Mansa e Sociedade Esportiva Paraty, pela Série B2 do Carioca.",
+      "layout": "svg-diagram",
+      "title": "O alvo da *investigação*",
+      "nodes": [
+        "Série B2 Carioca",
+        "Barra Mansa x Paraty",
+        "26 de outubro de 2025",
+        "Operação policial"
+      ]
+    },
+    {
+      "text": "Até hoje, {{data}}, a Polícia segue apurando como o grupo atuava nos bastidores.",
+      "layout": "ilustracao",
+      "title": "Cerco contra *fraudes*",
+      "prop": "policia",
+      "action": "pulsar",
+      "quando": "Polícia"
+    },
+    {
+      "text": "Salva esse vídeo para acompanhar o caso e entender como milicianos e dirigentes se uniram para manipular jogos de futebol.",
+      "layout": "hook-title",
+      "title": "Salve e *compartilhe*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 7384,
+  "avatar": "nina",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Milícia e apostas no futebol #Futebol #Investigacao #Shorts",
+    "descricao": "Entenda a operação policial que investiga manipulação de resultados no futebol brasileiro.\nNotícias reunidas até 9 de dezembro de 2026 apontam mandados no Rio de Janeiro e em São Paulo.\n\nSiga o canal para mais explicações rápidas.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Futebol #Investigacao #Shorts #Policia #Esporte"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1796847602181",
+  "created_at": "2026-12-09T20:20:02.181Z"
+}
