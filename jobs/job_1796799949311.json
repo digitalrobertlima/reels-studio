@@ -1,0 +1,94 @@
+{
+  "title": "O Real digital que banco nenhum bloqueia",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+16%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Por que o seu dinheiro no banco nunca é realmente seu de verdade?",
+      "layout": "hook-title",
+      "title": "Seu dinheiro é realmente *seu*?",
+      "badge": "Menos de 1 minuto"
+    },
+    {
+      "text": "No banco é fácil de pagar usando um Pix, mas qualquer bloqueio judicial, falha ou limites noturnos travam o seu saldo te deixando impossibilitado de mover algo que teoricamente é seu. No mundo cripto ninguém trava seu dinheiro, só que usar dá um pouquinho a mais de trabalho.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Banco tradicional",
+        "title": "Prático no dia a dia, mas pode bloquear"
+      },
+      "right": {
+        "label": "Cripto comum",
+        "title": "Livre de bloqueio, mas difícil e volátil"
+      }
+    },
+    {
+      "text": "Eu criei o Real Soberano com o ticker BRLS para juntar os dois mundos. Funciona assim: você deposita 1 Real de garantia num cofre automático sem dono que obedece um código na rede imutável, e nasce 1 Real digital na hora. Ele vale sempre 1 Real, ninguém consegue congelar, e você paga com a mesma facilidade do Pix...",
+      "layout": "processo",
+      "title": "O *Real* Soberano",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "deposita",
+          "faz": "acao",
+          "nome": "abrir"
+        },
+        {
+          "quando": "garantia",
+          "faz": "rotulo",
+          "texto": "Lastro 1 para 1"
+        },
+        {
+          "quando": "nasce 1 Real",
+          "faz": "moedas"
+        },
+        {
+          "quando": "congelar",
+          "faz": "adicionar",
+          "texto": "Sem bloqueio",
+          "objeto": "escudo"
+        },
+        {
+          "quando": "sem precisar",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "A tecnologia já está pronta e testada. Agora só falta uma cabeça financeira brilhante como você ao meu lado para escalar isso. Será que você consegue?",
+      "layout": "ilustracao",
+      "title": "Código pronto. Falta *escala*.",
+      "prop": "notebook",
+      "action": "brilhar",
+      "prop2": "foguete",
+      "action2": "decolar",
+      "label": "Engenharia e visão financeira",
+      "quando": "cabeça financeira"
+    },
+    {
+      "text": "Se você curtiu a ideia, bora tomar um café essa semana e descobrir o que podemos fazer juntos?",
+      "layout": "hook-title",
+      "title": "Bora tomar um *café*?",
+      "badge": "Sem enrolação"
+    }
+  ],
+  "sfx": "soft",
+  "seed": 17,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "O Real digital que banco nenhum bloqueia #Cripto #Finanças #Shorts",
+    "descricao": "Entenda como funciona um Real digital lastreado 1 para 1 e sem risco de bloqueio.\nUma arquitetura criada para unir a praticidade do dia a dia com autonomia financeira.\n\nSiga o canal para acompanhar essa construção.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Cripto #Finanças #Shorts #RealDigital #Inovação"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1796799949311",
+  "created_at": "2026-12-09T07:05:49.311Z"
+}
