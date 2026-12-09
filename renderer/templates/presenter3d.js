@@ -9,7 +9,7 @@
 import * as THREE from "./vendor/three.module.js";
 
 const PORTRAIT = { left: 0, top: 1000, w: 800, h: 920, ppu: 1180, cx: 300, ty: 0.65, pr: 1.5 }; // da cabeça até a coxa (enquadramento de âncora de TV)
-const WIDE = { left: 0, top: -32, w: 900, h: 1040, ppu: 820, cx: 450, ty: 0.62, pr: 1.15, wide: true };
+const WIDE = { left: 0, top: -32, w: 900, h: 1040, ppu: 800, cx: 450, ty: 0.7, pr: 1.15, wide: true };
 let BOX = PORTRAIT;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const D2R = Math.PI / 180;
