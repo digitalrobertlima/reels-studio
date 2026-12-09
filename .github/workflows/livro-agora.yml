@@ -6,6 +6,8 @@ on:
     inputs:
       fonte: { description: "binance-usdt | binance-brl | kraken-usd", default: "binance-usdt" }
       segundos: { description: "segundos de gravação", default: "60" }
+      tipo: { description: "livro (vídeo de 60 s) | macro (24 h + macro + livro, a IA escreve a 1ª parte)", default: "livro" }
+      formato: { description: "9:16 (Short) | 16:9 (longo) — só no macro", default: "9:16" }
 permissions:
   contents: write
   actions: write
@@ -18,11 +20,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: Gravar o livro
-        run: node scripts/livro-agora.mjs "${{ inputs.fonte }}" "${{ inputs.segundos }}"
+        run: node scripts/livro-agora.mjs "${{ inputs.fonte }}" "${{ inputs.segundos }}" medio "${{ inputs.tipo }}" "${{ inputs.formato }}"
       - name: Guardar e mandar renderizar
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
-          git add jobs && git commit -qm "livro ao vivo: gravação para vídeo"
+          git add jobs ideias 2>/dev/null; git commit -qm "livro ao vivo: gravação para vídeo"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done
-          gh workflow run render-video.yml --ref main
+          # commits do robô não disparam outros workflows: chama o próximo passo
+          if [ "${{ inputs.tipo }}" = "macro" ]; then gh workflow run roteiro.yml --ref main; else gh workflow run render-video.yml --ref main; fi

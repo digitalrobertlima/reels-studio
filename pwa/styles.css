@@ -234,3 +234,4 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 @keyframes lvpisca { 50% { opacity: .2; } }
 .lv-ctrl .chip.on { border-color: var(--accent); color: var(--accent); }
 .badge-dot.rec { background: #E5484D; }
+.lv-recpill[hidden] { display: none; }

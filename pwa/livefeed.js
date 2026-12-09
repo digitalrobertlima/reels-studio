@@ -8,7 +8,7 @@
   "use strict";
   const BIN = "https://data-api.binance.vision/api/v3";
   const FONTES = {
-    "binance-usdt": { nome: "Binance", par: "BTC-USDT", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Binance (BTC/USDT)", tipo: "binance", sym: "BTCUSDT", limite: 5000, cada: 4000 },
+    "binance-usdt": { nome: "Binance", par: "BTC-USDT", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Binance (BTC/USDT)", tipo: "binance", sym: "BTCUSDT", limite: 1000, cada: 1600, longe: { limite: 5000, cada: 4000 } },
     "binance-brl": { nome: "Binance", par: "BTC-BRL", moeda: "BRL", prefixo: "R$ ", rotulo: "Reais · Binance (BTC/BRL)", tipo: "binance", sym: "BTCBRL", limite: 1000, cada: 2500 },
     "kraken-usd": { nome: "Kraken", par: "BTC-USD", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Kraken (BTC/USD)", tipo: "kraken", cada: 2000 },
   };
@@ -49,7 +49,7 @@
 
   /* ---------- sessão ao vivo ---------- */
   class Sessao {
-    constructor(fonte, zoom) { this.F = FONTES[fonte] || FONTES["binance-usdt"]; this.fonte = fonte; this.zoom = ZOOM[zoom] ? zoom : "medio"; this.on = false; this.erros = 0; this.onerro = null; this.st = {}; }
+    constructor(fonte, zoom) { this.F = FONTES[fonte] || FONTES["binance-usdt"]; if (zoom === "longe" && this.F.longe) this.F = { ...this.F, ...this.F.longe }; /* faixas grandes: livro mais fundo, atualiza mais devagar */ this.fonte = fonte; this.zoom = ZOOM[zoom] ? zoom : "medio"; this.on = false; this.erros = 0; this.onerro = null; this.st = {}; }
     async iniciar() {
       const F = this.F, A = AD[F.tipo];
       const L = await A.livro(F);
@@ -121,7 +121,7 @@
   /* ---------- narração por regras (números de verdade) ---------- */
   const moedaNome = (D) => (D.moeda === "BRL" ? "reais" : "dólares");
   const precoFala = (D, p) => `${br(Math.round(p))} ${moedaNome(D)}`;
-  const btcFala = (v) => (Math.abs(v - 0.5) < 1e-9 ? "meio bitcoin" : v >= 1.95 ? `${br(v, v >= 10 ? 0 : 1)} bitcoins` : v >= 0.95 ? `${br(v, 1)} bitcoin` : `${br(v, v >= 0.1 ? 2 : 3)} bitcoin`);
+  const btcFala = (v) => (Math.abs(v - 0.5) < 1e-9 ? "meio bitcoin" : v >= 1.95 ? `${br(v, v >= 10 || Number.isInteger(v) ? 0 : 1)} bitcoins` : v >= 0.95 ? `${br(v, 1)} bitcoin` : `${br(v, v >= 0.1 ? 2 : 3)} bitcoin`);
   const quandoFala = (ms) => {
     const d = new Date(ms), z = { timeZone: "America/Sao_Paulo" };
     const dia = d.toLocaleString("pt-BR", { ...z, day: "numeric" }), mes = d.toLocaleString("pt-BR", { ...z, month: "long" });
@@ -179,5 +179,6 @@
     };
   }
 
-  window.RS_FEED = { FONTES, ZOOM, Sessao, recortar, cenasLivro, jobLivro, quandoFala };
+  const instrucoesMacro = (Q, formato) => `Este roteiro é só a PRIMEIRA PARTE do vídeo: o que aconteceu com o Bitcoin nas últimas 24 horas e o contexto macro (dólar, juros, bolsas, notícias que mexeram no preço). Use a data de hoje (${Q.dia}). NÃO faça cena de livro de ordens nem de liquidez: o livro de ordens AO VIVO, gravado às ${Q.hora}, entra sozinho no fim. A última cena deve preparar a passagem, por exemplo: "e agora, olha o livro de ordens ao vivo".${formato === "9:16" ? " Nesta parte use no máximo 35 segundos (até 90 palavras e 6 cenas)." : " Nesta parte use de 2 a 3 minutos (300 a 450 palavras), com 3 ou 4 capítulos."}`;
+  window.RS_FEED = { FONTES, ZOOM, Sessao, recortar, cenasLivro, jobLivro, quandoFala, instrucoesMacro };
 })();

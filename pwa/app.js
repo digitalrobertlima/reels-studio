@@ -1087,7 +1087,7 @@
         const { cenas } = window.RS_FEED.cenasLivro(R, { titulo: "E o livro *agora*", abertura: false });
         const id = `i${Date.now()}`, Q = window.RS_FEED.quandoFala(R.t0);
         const req = { id, tema: "Bitcoin nas últimas 24 horas: preço, notícias e o cenário macro (dólar, juros e bolsas)", dias: 1, formato: r.fmt, handle: base.handle, tema_visual: base.theme, voz: base.voice, qualidade: "normal",
-          instrucoes: `Este roteiro é só a PRIMEIRA PARTE do vídeo: o que aconteceu com o Bitcoin nas últimas 24 horas e o contexto macro (dólar, juros, bolsas, notícias que mexeram no preço). Use a data de hoje (${Q.dia}). NÃO faça cena de livro de ordens nem de liquidez: o livro de ordens AO VIVO, gravado às ${Q.hora}, entra sozinho no fim. A última cena deve preparar a passagem, por exemplo: "e agora, olha o livro de ordens ao vivo".${r.fmt === "9:16" ? " Nesta parte use no máximo 35 segundos (até 90 palavras e 6 cenas)." : ""}`,
+          instrucoes: window.RS_FEED.instrucoesMacro(Q, r.fmt),
           anexo: cenas };
         avSt("Enviando a gravação e pedindo o roteiro do macro para a IA…");
         await gh(`${repoPath()}/contents/ideias/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: "ideia: 24 h + macro + livro ao vivo", content: b64utf8(JSON.stringify(req)) }) });

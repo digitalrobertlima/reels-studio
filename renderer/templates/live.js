@@ -290,7 +290,7 @@
             r.stt.textContent = e0.curto;
             r.stamp.setAttribute("class", `lv-stamp ${e0.tipo}`);
             r.stamp.setAttribute("opacity", (clamp(ea * 2) * (1 - ez)).toFixed(3));
-            r.stamp.setAttribute("transform", `translate(560 0) rotate(-5) scale(${(Math.max(0.001, back(ea)) * (1 + 0.6 * (1 - ea))).toFixed(3)})`);
+            r.stamp.setAttribute("transform", `translate(170 0) rotate(-4) scale(${(Math.max(0.001, back(ea)) * (1 + 0.6 * (1 - ea))).toFixed(3)})`);
           } else r.stamp.setAttribute("opacity", "0");
         }
         rows.forEach((r, b) => { if (!usados.has(b)) r.g.style.display = "none"; });
