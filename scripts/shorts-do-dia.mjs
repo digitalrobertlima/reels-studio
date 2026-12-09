@@ -106,7 +106,7 @@ async function livro(cfg) {
   s.parar();
   const R = window.RS_FEED.recortar(s.D, ini, ini + 60000);
   const b = base(cfg, "livro", "");
-  return { ...window.RS_FEED.jobLivro(R, b), id: b.id, created_at: b.created_at, serie_diaria: "livro" };
+  return { ...window.RS_FEED.jobLivro(R, b, { curto: true }), id: b.id, created_at: b.created_at, serie_diaria: "livro" };
 }
 
 /* ---------------- 📰 3 NOTÍCIAS DO DIA ---------------- */

@@ -140,7 +140,7 @@
     const vies = (pAg >= 55 ? 1 : pAg <= 45 ? -1 : 0) + (pLivro >= 58 ? 1 : pLivro <= 42 ? -1 : 0);
     return { fr, w, pLivro, pAg, ag, ev, vies, p0: q[0][1] };
   }
-  function cenasLivro(R, { titulo = "Livro *ao vivo*", abertura = true } = {}) {
+  function cenasLivro(R, { titulo = "Livro *ao vivo*", abertura = true, curto = false } = {}) {
     const z = leitura(R), Q = quandoFala(R.t0), u = R.unidade, cs = R.passo < 1 ? 2 : 0;
     const wv = z.w.venda && { p: window.RS_LIVE.precoDe(R, z.w.venda.b, "venda"), v: z.w.venda.v };
     const wc = z.w.compra && { p: window.RS_LIVE.precoDe(R, z.w.compra.b, "compra"), v: z.w.compra.v };
@@ -172,11 +172,11 @@
     const cena3 = { layout: "hook-title", title: teto && piso ? `Teto *${teto}* · piso ${piso}` : teto ? `Teto em *${teto}*` : piso ? `Piso em *${piso}*` : "Livro *equilibrado*",
       text: `Resumindo: ${teto || piso ? `${teto ? `barreira em cima, em ${precoFala(R, wv.p)}` : "sem barreira forte em cima"}${piso ? `, e apoio embaixo, em ${precoFala(R, wc.p)}` : ", e sem apoio forte embaixo"}` : "sem paredões fortes perto do preço, o caminho está aberto para os dois lados"}. ${resumo} Isso é a foto do momento, não é recomendação. Segue o Guru para ver o livro todo dia.` };
     // no "24 h + macro + livro" o vídeo já é longo: a pressa dos últimos 30 min entra na fala do livro (o painel mostra as barras)
-    if (!abertura) { cena1.text += ` Nos últimos 30 minutos, ${pct} por cento dos negócios com pressa foram de ${domC ? "compra" : "venda"}.`; return { cenas: [cena1, cena3], z, Q }; }
+    if (!abertura || curto) { cena1.text += ` Nos últimos 30 minutos, ${pct} por cento dos negócios com pressa foram de ${domC ? "compra" : "venda"}.`; return { cenas: [cena1, cena3], z, Q }; }
     return { cenas: [cena1, cena2, cena3], z, Q };
   }
-  function jobLivro(R, base) {
-    const { cenas, Q } = cenasLivro(R);
+  function jobLivro(R, base, opts = {}) {
+    const { cenas, Q } = cenasLivro(R, opts);
     const preco = br(Math.round(R.q[0][1]));
     return {
       ...base, title: `Livro de ordens do Bitcoin ao vivo · ${Q.curta}`, thumb_text: "O livro do Bitcoin *agora*", intro: false, format: "9:16",
