@@ -1,28 +1,25 @@
-# Teste temporário: quais corretoras deixam o navegador (app) ler o livro direto
 name: teste-cors
 on: { workflow_dispatch: {} }
 jobs:
   t:
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
       - run: |
-          O="https://digitalrobertlima.github.io"
-          for u in \
-            "https://api.binance.com/api/v3/depth?symbol=BTCBRL&limit=1000" \
-            "https://data-api.binance.vision/api/v3/depth?symbol=BTCBRL&limit=1000" \
-            "https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=1000" \
-            "https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDT&limit=1000" \
-            "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=1m&limit=30" \
-            "https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=500" \
-            "https://api.kraken.com/0/public/Trades?pair=XBTUSD" \
-            "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2" \
-            "https://api.exchange.coinbase.com/products/BTC-USD/trades?limit=1000" \
-            "https://api.mercadobitcoin.net/api/v4/BTC-BRL/orderbook?limit=1000" \
-            "https://api.mercadobitcoin.net/api/v4/BTC-BRL/trades" \
-            "https://www.okx.com/api/v5/market/books?instId=BTC-USDT&sz=400" \
-            "https://api.bybit.com/v5/market/orderbook?category=spot&symbol=BTCUSDT&limit=200" \
-            ; do
-            h=$(curl -s -m 15 -D - -o /tmp/b -H "Origin: $O" "$u" | tr -d '\r')
-            st=$(echo "$h" | head -1); ac=$(echo "$h" | grep -i '^access-control-allow-origin' | head -1)
-            echo "$u"; echo "   $st | ${ac:-SEM CORS} | $(head -c 120 /tmp/b | tr '\n' ' ')"
-          done
+          cat > t.mjs <<'X'
+          const j = async (u) => (await fetch(u)).json();
+          const rng = (nome, bids, asks) => { const bb = +bids[0][0], ba = +asks[0][0], mid = (bb + ba) / 2;
+            const lo = +bids[bids.length - 1][0], hi = +asks[asks.length - 1][0];
+            const sum = (a, lim) => a.filter((x) => Math.abs(+x[0] / mid - 1) <= lim).reduce((s, x) => s + +x[1], 0);
+            console.log(nome, "mid", mid.toFixed(2), "cobre -" + ((1 - lo / mid) * 100).toFixed(3) + "% +" + ((hi / mid - 1) * 100).toFixed(3) + "%", "BTC até 0,5%: compra", sum(bids, 0.005).toFixed(2), "venda", sum(asks, 0.005).toFixed(2), "| até 1,5%:", sum(bids, 0.015).toFixed(1), sum(asks, 0.015).toFixed(1)); };
+          for (const [s, l] of [["BTCUSDT", 5000], ["BTCBRL", 1000], ["BTCBRL", 5000]]) { const d = await j(`https://data-api.binance.vision/api/v3/depth?symbol=${s}&limit=${l}`); rng(`binance ${s} ${l}`, d.bids, d.asks); }
+          const k = await j("https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=500"); const kk = Object.values(k.result)[0]; rng("kraken 500", kk.bids, kk.asks);
+          const o = await j("https://www.okx.com/api/v5/market/books?instId=BTC-USDT&sz=400"); rng("okx 400", o.data[0].bids, o.data[0].asks);
+          const t = await j("https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDT&limit=1000"); console.log("binance usdt aggTrades 1000 cobrem", ((t.at(-1).T - t[0].T) / 1000).toFixed(1), "s");
+          const t2 = await j("https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCBRL&limit=1000"); console.log("binance brl aggTrades 1000 cobrem", ((t2.at(-1).T - t2[0].T) / 1000).toFixed(1), "s");
+          const kl = await j("https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=30"); console.log("vol 30min usdt", kl.reduce((s, x) => s + +x[5], 0).toFixed(1));
+          const kb = await j("https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=1m&limit=30"); console.log("vol 30min brl", kb.reduce((s, x) => s + +x[5], 0).toFixed(2));
+          const r = await fetch("https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=5000"); console.log("peso usado", r.headers.get("x-mbx-used-weight-1m"));
+          X
+          node t.mjs
