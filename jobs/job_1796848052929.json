@@ -1,0 +1,102 @@
+{
+  "title": "O maior ataque hacker da história",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Como hackers roubaram 6,3 bilhões de dólares em apenas 20 minutos?",
+      "layout": "hook-title",
+      "title": "O maior *roubo* da história",
+      "badge": "Ataque cripto"
+    },
+    {
+      "text": "Em 29 de outubro de 2026, a Binance sofreu o maior ataque hacker da história, com 6,3 bilhões de dólares levados.",
+      "layout": "big-stat",
+      "value": 6.3,
+      "prefix": "US$ ",
+      "suffix": " bi",
+      "label": "Maior ataque *hacker* da história das criptomoedas"
+    },
+    {
+      "text": "Tudo começou em setembro de 2026, quando criminosos fingiram ser recrutadores e enganaram um engenheiro da corretora. Com o acesso interno, o grupo suspeito ligado à Coreia do Norte drenou os fundos da plataforma em cerca de 20 minutos.",
+      "layout": "processo",
+      "title": "Como a *invasão* aconteceu",
+      "base": "rede-central",
+      "etapas": [
+        {
+          "quando": "recrutadores",
+          "faz": "rotulo",
+          "texto": "Falso recrutador",
+          "ate": "acesso interno"
+        },
+        {
+          "quando": "enganaram",
+          "faz": "setas-dentro",
+          "ate": "acesso interno"
+        },
+        {
+          "quando": "acesso interno",
+          "faz": "rachar"
+        },
+        {
+          "quando": "Coreia do Norte",
+          "faz": "titulo",
+          "texto": "Rede *invadida*"
+        },
+        {
+          "quando": "drenou os fundos",
+          "faz": "moedas"
+        },
+        {
+          "quando": "20 minutos",
+          "faz": "desconectar"
+        }
+      ]
+    },
+    {
+      "text": "Após suspender saques e enfrentar retiradas bilionárias, a Binance anunciou em 13 de novembro de 2026 a cobertura total das perdas.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Outubro de 2026",
+        "title": "Operações suspensas e bilhão sacado na retomada"
+      },
+      "right": {
+        "label": "Novembro de 2026",
+        "title": "Cobertura total dos 6,3 bilhões anunciada"
+      }
+    },
+    {
+      "text": "Até hoje, {{data}}, o caso mostra por que você precisa desconfiar de abordagens suspeitas para proteger seus ativos.",
+      "layout": "ilustracao",
+      "title": "Lição de *segurança*",
+      "prop": "escudo",
+      "action": "proteger",
+      "quando": "proteger"
+    },
+    {
+      "text": "Salva pra não cair em golpes e descubra como hackers roubaram 6,3 bilhões de dólares em apenas 20 minutos.",
+      "layout": "hook-title",
+      "title": "Salve e *compartilhe*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 5812,
+  "avatar": "none",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "O maior ataque hacker da história #Cripto #Binance #Shorts",
+    "descricao": "Entenda como aconteceu o maior ataque hacker da história das criptomoedas na Binance.\nNotícias reunidas até 9 de dezembro de 2026 detalham o roubo de 6,3 bilhões de dólares ocorrido em 29 de outubro de 2026.\n\nSiga o canal para mais explicações rápidas.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Cripto #Binance #Shorts #Ciberseguranca #Hackers"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1796848052929",
+  "created_at": "2026-12-09T20:27:32.929Z"
+}
