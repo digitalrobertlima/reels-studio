@@ -8,7 +8,7 @@
   "use strict";
   const BIN = "https://data-api.binance.vision/api/v3";
   const FONTES = {
-    "binance-usdt": { nome: "Binance", par: "BTC-USDT", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Binance (BTC/USDT)", tipo: "binance", sym: "BTCUSDT", limite: 1000, cada: 1600, longe: { limite: 5000, cada: 4000 } },
+    "binance-usdt": { nome: "Binance", par: "BTC-USDT", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Binance (BTC/USDT)", tipo: "binance", sym: "BTCUSDT", limite: 5000, cada: 3600, perto: { limite: 1000, cada: 1600 } },
     "binance-brl": { nome: "Binance", par: "BTC-BRL", moeda: "BRL", prefixo: "R$ ", rotulo: "Reais · Binance (BTC/BRL)", tipo: "binance", sym: "BTCBRL", limite: 1000, cada: 2500 },
     "kraken-usd": { nome: "Kraken", par: "BTC-USD", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Kraken (BTC/USD)", tipo: "kraken", cada: 2000 },
   };
@@ -49,15 +49,19 @@
 
   /* ---------- sessão ao vivo ---------- */
   class Sessao {
-    constructor(fonte, zoom) { this.F = FONTES[fonte] || FONTES["binance-usdt"]; if (zoom === "longe" && this.F.longe) this.F = { ...this.F, ...this.F.longe }; /* faixas grandes: livro mais fundo, atualiza mais devagar */ this.fonte = fonte; this.zoom = ZOOM[zoom] ? zoom : "medio"; this.on = false; this.erros = 0; this.onerro = null; this.st = {}; }
+    constructor(fonte, zoom) { this.F = FONTES[fonte] || FONTES["binance-usdt"]; if (this.F[zoom] && typeof this.F[zoom] === "object") this.F = { ...this.F, ...this.F[zoom] }; /* faixas pequenas: livro mais raso, atualiza mais rápido */ this.fonte = fonte; this.zoom = ZOOM[zoom] ? zoom : "medio"; this.on = false; this.erros = 0; this.onerro = null; this.st = {}; }
     async iniciar() {
       const F = this.F, A = AD[F.tipo];
       const L = await A.livro(F);
       const mid = (L.bids[0][0] + L.asks[0][0]) / 2;
       const passo = nice(mid * ZOOM[this.zoom], PASSOS);
       // cada bonequinho vale um "tanto redondo" de BTC: a maior faixa perto do preço fica com ~9 bonequinhos
-      const tmp = this.quadro(L, passo, 0), mx = Math.max(0.0001, ...tmp[3].slice(0, 5), ...tmp[4].slice(0, 5));
-      const unidade = UNIDS.find((u) => mx / u <= 9) || 100;
+      // a faixa típica fica com ~5 bonequinhos e a maior com no máximo ~15 (multidão de verdade, sem estourar a linha)
+      const tmp = this.quadro(L, passo, 0), vis = [...tmp[3].slice(0, 5), ...tmp[4].slice(0, 5)].filter((v) => v > 0).sort((x, y) => x - y);
+      const md = vis[vis.length >> 1] || 0.001, mx = vis[vis.length - 1] || 0.001;
+      let ui = UNIDS.findIndex((u) => md / u <= 5.5); if (ui < 0) ui = UNIDS.length - 1;
+      while (ui < UNIDS.length - 1 && mx / UNIDS[ui] > 15) ui++;
+      const unidade = UNIDS[ui];
       this.t0 = Date.now();
       this.D = { par: F.par, moeda: F.moeda, prefixo: F.prefixo, fonte: F.nome, t0: this.t0, passo, unidade, q: [], n: [], m30: [], live: true };
       this.D.q.push(this.quadro(L, passo, 0));
@@ -166,7 +170,7 @@
       : z.vies <= -2 ? "Vendedores com mais pressa e mais ordens de venda no livro: a pressão agora é vendedora."
       : "Um lado agride, o outro segura: o mercado está indeciso neste momento.";
     const cena3 = { layout: "hook-title", title: teto && piso ? `Teto *${teto}* · piso ${piso}` : teto ? `Teto em *${teto}*` : piso ? `Piso em *${piso}*` : "Livro *equilibrado*",
-      text: `Resumindo: ${teto ? `barreira em cima, em ${precoFala(R, wv.p)}` : "sem barreira forte em cima"}${piso ? `, e apoio embaixo, em ${precoFala(R, wc.p)}` : ""}. ${resumo} Isso é a foto do momento, não é recomendação. Segue o Guru para ver o livro todo dia.` };
+      text: `Resumindo: ${teto || piso ? `${teto ? `barreira em cima, em ${precoFala(R, wv.p)}` : "sem barreira forte em cima"}${piso ? `, e apoio embaixo, em ${precoFala(R, wc.p)}` : ", e sem apoio forte embaixo"}` : "sem paredões fortes perto do preço, o caminho está aberto para os dois lados"}. ${resumo} Isso é a foto do momento, não é recomendação. Segue o Guru para ver o livro todo dia.` };
     return { cenas: [cena1, cena2, cena3], z, Q };
   }
   function jobLivro(R, base) {

@@ -52,7 +52,8 @@
     for (const [lado, arr, sinal] of [["venda", fr[3], 1], ["compra", fr[4], -1]]) {
       const vis = arr.slice(0, NR); if (!vis.length) continue;
       const mx = Math.max(...vis), k = vis.indexOf(mx), md = median(vis);
-      if (mx >= Math.max(2.2 * md, 3 * D.unidade)) w[lado] = { b: fr[2] + sinal * (k + 1), v: mx };
+      // a maior multidão de cada lado vira PAREDÃO quando se destaca (≥ 1,5× a faixa típica); "forte" quando ≥ 2,2×
+      if (mx >= Math.max(1.5 * md, 2 * D.unidade)) w[lado] = { b: fr[2] + sinal * (k + 1), v: mx, forte: mx >= 2.2 * md };
     }
     return (fr.__w = w);
   }
@@ -66,7 +67,7 @@
       const fr = q[j], t = fr[0], w = paredoes(D, j), w1 = paredoes(D, j - 1), w2 = j >= 2 ? paredoes(D, j - 2) : {};
       for (const lado of ["venda", "compra"]) {
         // paredão novo
-        if (w[lado] && j >= 2 && !(w1[lado] && w1[lado].b === w[lado].b) && !(w2[lado] && w2[lado].b === w[lado].b)) {
+        if (w[lado] && w[lado].forte && j >= 2 && !(w1[lado] && w1[lado].b === w[lado].b) && !(w2[lado] && w2[lado].b === w[lado].b)) {
           const p = precoDe(D, w[lado].b, lado);
           ev.push({ t, tipo: "parede", lado, b: w[lado].b, qtd: w[lado].v, preco: p, curto: "🧱 NOVO PAREDÃO",
             texto: lado === "venda" ? `Apareceu um paredão de venda em ${pf}${br(p, cs)}: ${btc(w[lado].v)} esperando. O preço costuma travar aí.` : `Paredão de compra em ${pf}${br(p, cs)}: ${btc(w[lado].v)}. É um apoio: os vendedores costumam parar aí.` });
