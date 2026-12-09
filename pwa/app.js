@@ -425,7 +425,12 @@
     $("#f-quality").value = job.quality || "normal";
     $("#f-quality").onchange = (e) => { job.quality = e.target.value; persist(); toast(e.target.value === "fast" ? "⚡ Ultra rápido: 2D em meia resolução — pronto em ~1–2 min." : e.target.value === "max" ? "💎 Qualidade máxima: 3D em resolução cheia — demora mais (10–20 min)." : "Padrão: equilíbrio entre qualidade e tempo."); };
     $("#f-avatar").value = job.avatar || "auto";
-    $("#f-avatar").onchange = (e) => { job.avatar = e.target.value; persist(); };
+    $("#f-avatar").onchange = (e) => {
+      job.avatar = e.target.value;
+      // apresentadoras 3D falam com a voz da Ava
+      if (["social", "jovem", "jornalista"].includes(job.avatar) && !/Ava|Francisca|Thalita|Emma/.test(job.voice || "")) { job.voice = "en-US-AvaMultilingualNeural"; const v = $("#f-voice"); if (v) v.value = job.voice; toast("Voz trocada para a Ava (a voz das apresentadoras)."); }
+      persist();
+    };
     $("#o-seed").textContent = "#" + (job.seed || 0);
     $("#b-seed").onclick = () => { job.seed = ((job.seed || 0) + 1 + Math.floor(Math.random() * 97)) % 10000; $("#o-seed").textContent = "#" + job.seed; persist(); toast("Novo visual sorteado: transições, câmera, composição e cores mudam."); };
     $("#f-subs").onchange = (e) => { job.subtitles = e.target.checked; persist(); };

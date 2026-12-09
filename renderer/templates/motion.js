@@ -719,8 +719,13 @@
     // O Guru 3D é o apresentador PADRÃO (vídeo longo e Short). Só o modo ⚡ rápido (testes) usa o 2D, que carrega na hora.
     const want3d = ["auto", "guru", "guru3d", undefined, ""].includes(job.avatar) && (job.quality !== "fast" || job.aoVivo);
     let g3 = false;
-    if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
-    const av = g3 ? "guru" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? "guru" : null;
+    // apresentadoras 3D (Three.js): social (Bia), jovem (Lia), jornalista (Marina) — funcionam em qualquer modo
+    const APR = { social: 1, jovem: 1, jornalista: 1, bia: "social", lia: "jovem", marina: "jornalista" };
+    const quem = APR[job.avatar] === 1 ? job.avatar : APR[job.avatar] || null;
+    S.a3 = window.__guru3d;
+    if (quem && window.__presenter3d) { try { g3 = await window.__presenter3d.mount(stage, { wide, quem }); if (g3) S.a3 = window.__presenter3d; } catch (_) { g3 = false; } }
+    else if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
+    const av = g3 ? "guru" : quem ? "nina" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? "guru" : null;
     if (window.RS_AVATAR) { if (av && !g3) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
     if (g3 && !wide) stage.classList.add("has-avatar");
     if (wide) stage.classList.remove("has-avatar"); // no estúdio o apresentador não divide a área das cenas
@@ -942,7 +947,7 @@
       // não aponta enquanto anda
       if (S.wide && S.st && S.st.walk > 0.05 && gesture === "point") gw *= 1 - clamp(S.st.walk * 2);
       const pos = S.wide && S.st ? { x: S.st.x, walk: S.st.walk, phase: S.st.phase, yaw: S.st.yaw + (gesture === "point" ? S.st.toward * 24 * gw : 0) } : {};
-      (S.avatar3d ? window.__guru3d : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos });
+      (S.avatar3d ? S.a3 : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos });
     }
 
     // Legendas sincronizadas com a janela de fala
@@ -989,7 +994,7 @@
     void longest;
     const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1920;
     const target = { x: (r.left - sr.left) / k + 40, y: (r.top - sr.top) / k + r.height / k * 0.45 };
-    if (S.avatar3d) window.__guru3d.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target, x: 500, walk: 0, phase: 0, yaw: 26, scale: 1.18 });
+    if (S.avatar3d) S.a3.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target, x: 500, walk: 0, phase: 0, yaw: 26, scale: 1.18 });
     await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
     return true;
   }
@@ -1010,9 +1015,9 @@
     let fs = 230; box.style.fontSize = fs + "px";
     while ((el.offsetHeight > box.clientHeight || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > 70) { fs -= 6; box.style.fontSize = fs + "px"; }
     if (S.avatar3d) {
-      window.__guru3d.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+      S.a3.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
       const cv = stage.querySelector("canvas.guru3d"); if (cv) { cv.style.transformOrigin = "300px 100%"; cv.style.transform = "translateX(240px) scale(1.15)"; stage.classList.add("thumb-v3d"); }
-      window.__guru3d.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+      S.a3.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
       if (cv) cv.style.transform = "translateX(240px) scale(1.15)";
     } else if (window.RS_AVATAR) window.RS_AVATAR.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
     await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));

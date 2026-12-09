@@ -233,3 +233,7 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 ## v6.5 — Jornal do tempo real + 5 Shorts do dia
 - **Jornal do tempo** (layouts `mapa-tempo`, `satelite`, `previsao`): mapa real do Brasil (estados do IBGE) pintado pela máxima / chance de chuva / vento de cada capital (Open-Meteo), com ícones animados e alertas em vermelho; **imagem real de satélite** (NASA GIBS: GOES-16 infravermelho a cada 10 min, ou cor real do VIIRS); previsão de 5 dias de qualquer cidade. Clima explicado com "processo" vira jornal do tempo automaticamente.
 - **📅 5 Shorts do dia** (aba Pesquisa): um toque gera 5 vídeos verticais de 30–60 s com os números reais do dia — 🌦️ tempo, 💵 dólar/Bitcoin/bolsa, 📖 livro do Bitcoin ao vivo, 📰 3 notícias do dia, 💰 quanto rende o dinheiro. Sem IA. Opção de fazer sozinho todo dia às 6h40 (`diario/config.json` → `"auto": true`). Workflow `shorts-do-dia`.
+
+## v6.6 — Apresentadoras 3D (Three.js) + quadro das capitais
+- Três apresentadoras 3D feitas 100% em código (`renderer/templates/presenter3d.js`): **Marina** (jornalista morena), **Bia** (social, elegante) e **Lia** (jovem, cachos). Piscam, mexem a boca com a voz, sobem as sobrancelhas, gesticulam enquanto falam, apontam para o conteúdo e acenam. No app: Apresentador → "Marina 3D · jornalista", "Bia 3D · social" ou "Lia 3D · jovem" (a voz vira a **Ava**).
+- O Short do tempo dos "5 do dia" é apresentado pela Marina, com o mapa do Brasil, o quadro das **principais capitais** (layout `capitais`) e a previsão da sua cidade (até 2, ex.: "Contagem, Belo Horizonte").

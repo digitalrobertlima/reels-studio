@@ -27,9 +27,13 @@ const DIAS_SEM = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "
 const hojeTxt = () => { const d = agora(); return `${d.getDate()}/${String(d.getMonth() + 1).padStart(2, "0")}`; };
 const log = (...a) => console.log("[5 do dia]", ...a);
 
+const APRES = ["social", "jovem", "jornalista"];
 function base(cfg, tema, titulo) {
   const id = `job_${Date.now()}_dia_${tema}`;
-  return { id, title: titulo, theme: cfg.tema_visual || "guru", format: "9:16", voice: cfg.voz || "pt-BR-AntonioNeural", avatar: cfg.apresentador || "auto", quality: cfg.qualidade || "normal",
+  // o jornal do tempo é apresentado pela jornalista Marina (dá para trocar em diario/config.json → "apresentador_tempo")
+  const avatar = tema === "clima" ? cfg.apresentador_tempo || "jornalista" : cfg.apresentador || "auto";
+  const voice = APRES.includes(avatar) && !/Ava|Francisca|Thalita|Emma/.test(cfg.voz || "") ? "en-US-AvaMultilingualNeural" : cfg.voz || "pt-BR-AntonioNeural";
+  return { id, title: titulo, theme: cfg.tema_visual || "guru", format: "9:16", voice, avatar, quality: cfg.qualidade || "normal",
     music: "auto", sfx: "epic", handle: cfg.handle || "", intro: false, created_at: new Date().toISOString(), serie_diaria: tema };
 }
 const fecho = (frase) => ({ layout: "hook-title", title: "Salve e *compartilhe*", text: frase });
@@ -84,7 +88,7 @@ async function mercado(cfg) {
   if (btc && btc.preco_usd) j.scenes.push({ layout: "grafico", serie: "bitcoin", periodo: "30d", title: "Bitcoin em *30 dias*", text: `O Bitcoin vale ${inteiro(btc.preco_usd)} dólares${btc.preco_brl ? `, ou ${inteiro(btc.preco_brl)} reais` : ""}, e ${btc.var24h >= 0 ? "sobe" : "cai"} ${pct(btc.var24h)} em 24 horas.` });
   if (ibov) j.scenes.push({ layout: "big-stat", value: n(Math.abs(ibov.var_dia), 2).replace(".", ""), prefix: ibov.var_dia >= 0 ? "+" : "−", decimals: 2, suffix: "%", label: `Ibovespa ${ibov.var_dia >= 0 ? "*sobe*" : "*cai*"} hoje`,
     text: `A bolsa brasileira, o Ibovespa, ${ibov.var_dia >= 0 ? "sobe" : "cai"} ${pct(ibov.var_dia, 2)}, aos ${inteiro(ibov.pontos)} pontos.${sp ? ` Nos Estados Unidos, o S&P 500 ${sp.var_dia >= 0 ? "sobe" : "cai"} ${pct(sp.var_dia, 2)}.` : ""}` });
-  j.scenes.push(fecho("Isso é informação, não recomendação. Segue o Guru para o resumo do dinheiro todo dia."));
+  j.scenes.push(fecho("Isso é informação, não recomendação. Segue a gente para o resumo do dinheiro todo dia."));
   j.youtube = yt(`Dólar, Bitcoin e bolsa hoje (${hojeTxt()})`, `Resumo do mercado de ${hojeTxt()}: dólar, Bitcoin e Ibovespa com os números do dia e os gráficos de 30 dias.`, "#dolar #bitcoin #ibovespa #mercado #shorts");
   return j;
 }
