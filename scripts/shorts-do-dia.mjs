@@ -103,7 +103,7 @@ async function mercado(cfg) {
   const Q = quando(cfg), per = cfg.periodo_graficos || "30d", perTxt = { "24h": "24 horas", "7d": "7 dias", "30d": "30 dias", ano: "no ano", "1a": "1 ano", "5a": "5 anos", max: "toda a história" }[per] || "30 dias";
   const tit = (nm) => `${nm} ${per === "ano" ? "*no ano*" : `em *${perTxt}*`}`;
   j.scenes = [{ layout: "hook-title", title: "O dinheiro *hoje*", badge: Q.dataDados, text: `${Q.abre}: dólar, Bitcoin e bolsa, em menos de um minuto.` }];
-  if (dol) j.scenes.push({ layout: "grafico", serie: "dolar", periodo: per, title: tit("Dólar"), text: `O dólar está em ${n(dol.valor, 2)} reais e ${sobeCai(dol.var_dia)} ${Math.abs(dol.var_dia) > 0.05 ? pct(dol.var_dia) : ""} hoje.${dol.var_30d != null ? ` Em 30 dias, ${dol.var_30d >= 0 ? "subiu" : "caiu"} ${pct(dol.var_30d)}.` : ""}`.replace(/\s+/g, " ") });
+  if (dol) j.scenes.push({ layout: "grafico", serie: "dolar", periodo: per, title: tit("Dólar"), text: `O dólar está em ${n(dol.valor, 2)} reais e ${sobeCai(dol.var_dia)} ${Math.abs(dol.var_dia) > 0.05 ? pct(dol.var_dia) : ""} hoje.${dol.var_30d != null && per === "30d" ? ` Em 30 dias, ${dol.var_30d >= 0 ? "subiu" : "caiu"} ${pct(dol.var_30d)}.` : ""}`.replace(/\s+/g, " ") });
   if (btc && btc.preco_usd) j.scenes.push({ layout: "grafico", serie: "bitcoin", periodo: per, title: tit("Bitcoin"), text: `O Bitcoin vale ${inteiro(btc.preco_usd)} dólares${btc.preco_brl ? `, ou ${inteiro(btc.preco_brl)} reais` : ""}, e ${btc.var24h >= 0 ? "sobe" : "cai"} ${pct(btc.var24h)} em 24 horas.` });
   if (ibov) j.scenes.push({ layout: "big-stat", value: n(Math.abs(ibov.var_dia), 2).replace(".", ""), prefix: ibov.var_dia >= 0 ? "+" : "−", decimals: 2, suffix: "%", label: `Ibovespa ${ibov.var_dia >= 0 ? "*sobe*" : "*cai*"} hoje`,
     text: `A bolsa brasileira, o Ibovespa, ${ibov.var_dia >= 0 ? "sobe" : "cai"} ${pct(ibov.var_dia, 2)}, aos ${inteiro(ibov.pontos)} pontos.${sp ? ` Nos Estados Unidos, o S&P 500 ${sp.var_dia >= 0 ? "sobe" : "cai"} ${pct(sp.var_dia, 2)}.` : ""}` });
@@ -133,7 +133,7 @@ async function noticias(cfg) {
   const xml = await (await fetch("https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419", { headers: { "user-agent": "Mozilla/5.0 reels-studio" } })).text();
   const itens = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
     const t = limpa((/<title>([\s\S]*?)<\/title>/.exec(m[1]) || [])[1] || ""), f = limpa((/<source[^>]*>([\s\S]*?)<\/source>/.exec(m[1]) || [])[1] || "");
-    return { titulo: t.replace(new RegExp(`\\s+-\\s+${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "").trim(), fonte: f };
+    return { titulo: t.replace(new RegExp(`\\s+-\\s+${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "").replace(/\s+[—–-]\s+[^—–-]{3,40}$/, "").trim(), fonte: f };
   }).filter((x) => x.titulo.length > 25 && x.titulo.length < 140)
     // status é para compartilhar: evita tragédia e violência (fica para o jornal de verdade)
     .filter((x) => !/assassin|morre|morte|mort[oa]s?\b|homic|estupr|tirote|baleado|esfaque|chacina|suic|cad[aá]ver|corpo de|ped[oó]fil|sequestr|feminic|massacre|atentado/i.test(x.titulo));
@@ -158,11 +158,12 @@ async function noticias(cfg) {
       } else {
         // sem IA: o que as matérias dizem (frases com números), em cenas curtas
         const p = await pesquisar(x.titulo, 1);
-        const fatos = (p.fatos || []).map((f) => f.texto).filter((t) => t.length < 220).slice(0, 2);
+        // sem IA: só 1 fato curto e completo da matéria (o resto, a pessoa lê na fonte)
+        const fatos = (p.fatos || []).map((f) => f.texto).filter((t) => t.split(/\s+/).length <= 30 && !/\.\.\.|…/.test(t)).slice(0, 1);
         j.title = x.titulo;
         j.scenes = [
           { layout: "hook-title", title: "Notícia do *dia*", badge: `${i + 1} de 3`, text: `${Q.abre}, a notícia ${["número um", "número dois", "número três"][i]}.` },
-          { layout: "citacao", title: x.titulo.replace(/^(\S+(?:\s+\S+){0,1})/, "*$1*"), label: x.fonte || "manchete do dia", text: `${x.titulo.replace(/[.!]?$/, ".")}${x.fonte ? ` A informação é de ${x.fonte}.` : ""}` },
+          { layout: "citacao", title: x.titulo.replace(/^(\S+(?:\s+\S+){0,1})/, "*$1*"), label: x.fonte || "manchete do dia", text: `${x.titulo.replace(/[.!]?$/, ".")}${x.fonte ? ` Fonte: ${x.fonte}.` : ""}` },
           ...fatos.map((t, k) => ({ layout: "hook-title", title: k ? "E *mais*" : "O que se *sabe*", text: t.replace(/[.!]?$/, ".") })),
           fecho("Manda para quem ainda não viu. Segue para as notícias do dia, todo dia."),
         ];
