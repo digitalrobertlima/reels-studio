@@ -15,13 +15,25 @@ concurrency: { group: shorts-do-dia, cancel-in-progress: false }
 jobs:
   gerar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - name: Gerar os 5 roteiros (dados reais do dia)
-        env: { AGENDADO: "${{ github.event_name == 'schedule' && '1' || '' }}" }
+        env:
+          AGENDADO: "${{ github.event_name == 'schedule' && '1' || '' }}"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          OLLAMA_MODEL: ${{ secrets.OLLAMA_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+          AI_ORDER: ${{ secrets.AI_ORDER }}
         run: |
           req=""
           for f in $(ls -t diario/req_*.json 2>/dev/null); do id="${f#diario/req_}"; id="${id%.json}"; [ -e "diario/res_${id}.json" ] || { req="$f"; break; }; done

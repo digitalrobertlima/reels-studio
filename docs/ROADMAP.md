@@ -40,6 +40,9 @@ Todas as 7 fases entregues e testadas com render real. Próximas ideias: mais ob
 | 6 | **Apresentador (boneco de papel articulado)** | Personagem original 2D, com boca sincronizada pela energia da voz, piscadas, respiração, **gestos de apontar** para o objeto da cena, contar nos dedos, braços abertos no gancho | Ele aponta para o cofre quando a voz fala do cofre |
 | 7 | **IA roteirista 2.0 + verificação** | Prompt com os princípios acima e os novos campos (objeto, ação, gesto); app com os novos campos; renders reais de teste | Roteiro colado → vídeo didático pronto, sem ajuste manual |
 
+## Futuro: Guru Investidor TV (programação semanal)
+Transformar o estúdio numa grade de TV: um programa por dia da semana, cada um com o seu apresentador (Guru, Marina, Bia, Lia), mais os Shorts do dia, gerados sozinhos pela IA da VPS. Plano completo: [PROGRAMACAO.md](PROGRAMACAO.md).
+
 ## Fora do escopo (e por quê)
 - Vozes "clonadas"/ElevenLabs: exigem conta e chave; podem entrar depois como opção.
 - Servidor próprio (Oracle): os 20 jobs paralelos gratuitos do GitHub rendem mais que 2 núcleos ARM e não exigem manutenção.

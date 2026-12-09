@@ -128,9 +128,9 @@ export async function dadosPrevisao(sc) {
     if (!g) throw new Error(`não achei a cidade ${nome}`);
     lat = g.latitude; lon = g.longitude; rot = `${g.name}${g.admin1 ? ` (${g.admin1})` : ""}`;
   }
-  const f = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,precipitation_sum&timezone=America%2FSao_Paulo&forecast_days=5`);
-  const d = f.daily;
-  const dias = d.time.map((t, i) => { const dt = new Date(t + "T12:00:00"); return { nome: i === 0 ? "Hoje" : i === 1 ? "Amanhã" : DIAS_L[dt.getDay()].slice(0, 3), data: dataCurta(dt), max: d.temperature_2m_max[i], min: d.temperature_2m_min[i], cod: d.weather_code[i], prob: d.precipitation_probability_max?.[i], mm: d.precipitation_sum?.[i] }; });
+  const f = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,precipitation_sum&timezone=America%2FSao_Paulo&forecast_days=7`);
+  const d = f.daily, ini = Math.max(0, Math.min(2, +sc.inicio || 0)); // inicio 1 = começa amanhã (vídeo postado à noite / no dia seguinte)
+  const dias = d.time.map((t, i) => { const dt = new Date(t + "T12:00:00"); return { nome: i === 0 ? "Hoje" : i === 1 ? "Amanhã" : DIAS_L[dt.getDay()].slice(0, 3), data: dataCurta(dt), max: d.temperature_2m_max[i], min: d.temperature_2m_min[i], cod: d.weather_code[i], prob: d.precipitation_probability_max?.[i], mm: d.precipitation_sum?.[i] }; }).slice(ini, ini + 5);
   const hoje = agoraSP();
   return { cidade: rot, dias, legenda: `${rot} · próximos ${dias.length} dias`, fonte: `Previsão: Open-Meteo · ${dataCurta(hoje)} ${String(hoje.getHours()).padStart(2, "0")}h` };
 }

@@ -27,6 +27,7 @@
     { id: "jornal", name: "Jornal", bg: "#F2EEE3", fg: "#D7261E", sample: "Extra", serif: true },
     { id: "suico", name: "Suíço", bg: "#F4F4F0", fg: "#E8261C", sample: "grid" },
   ];
+  const numBR = (v) => { if (typeof v === "number") return v; let s = String(v ?? "").replace(/[^\d.,-]/g, ""); if (!s) return NaN; const c = s.lastIndexOf(","), d = s.lastIndexOf("."); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""); else if (c >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", "."); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); };
   const LAYOUTS = {
     "hook-title": "Título",
     "processo": "Diagrama vivo",
@@ -200,7 +201,7 @@
       if (x.variant) sc.variant = str(x.variant, 20);
       if (x.transition) sc.transition = str(x.transition, 20);
       if (x.action_at != null) sc.action_at = Math.max(0, Math.min(1, Number(x.action_at) || 0));
-      if (x.value != null) sc.value = /\{\{[^}]+\}\}/.test(String(x.value)) ? String(x.value).slice(0, 80) : Number(String(x.value).replace(",", ".")) || 0;
+      if (x.value != null) sc.value = /\{\{[^}]+\}\}/.test(String(x.value)) ? String(x.value).slice(0, 80) : numBR(x.value) || 0; // "3.780,70" (pt-BR) e "3,780.70" viram 3780.7
       if (Array.isArray(x.steps)) sc.steps = x.steps.slice(0, 6).map((v) => str(v, 120));
       if (Array.isArray(x.nodes)) sc.nodes = x.nodes.slice(0, 5).map((v) => str(v, 90));
       for (const side of ["left", "right"]) if (x[side]) sc[side] = typeof x[side] === "string" ? { title: str(x[side], 160) } : { label: str(x[side].label, 40), title: str(x[side].title, 160), text: str(x[side].text, 220) };
@@ -248,6 +249,8 @@
   }
 
   function fieldsFor(sc, i) {
+    const PERS = [["24h", "Últimas 24 horas"], ["7d", "7 dias"], ["30d", "30 dias"], ["90d", "3 meses"], ["6m", "6 meses"], ["ano", "Desde o início do ano"], ["1a", "1 ano"], ["2a", "2 anos"], ["5a", "5 anos"], ["10a", "10 anos"], ["max", "Tudo (máximo)"]];
+    const selPer = (v) => `<label class="field"><span>Período do gráfico</span><select data-k="periodo">${PERS.map(([k, l]) => `<option value="${k}"${k === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
     const inp = (k, label, ph = "", attrs = "") => `<label class="field"><span>${label}</span><input data-k="${k}" value="${esc(sc[k] ?? "")}" placeholder="${esc(ph)}" ${attrs}></label>`;
     switch (sc.layout) {
       case "big-stat":
@@ -299,7 +302,7 @@
           <div class="grid2">${inp("par", "Par (BTC-USD ou BTC-BRL)", "BTC-USD")}${inp("periodo", "Período (modo volume: 30d, 90d, 6m, 1a, 2a)", "1a")}</div>`;
       case "grafico":
         return `${inp("title", "Título (use *destaque*)", "Bitcoin em *1 ano*")}
-          <div class="grid2">${inp("serie", "Série (bitcoin, ethereum, selic, ipca, dolar, ibovespa, ouro, petroleo, PETR4…)", "bitcoin")}${inp("periodo", "Período (7d, 30d, 90d, 6m, 1a, 2a, 5a, 10a, max)", "1a")}</div>
+          <div class="grid2">${inp("serie", "Série (bitcoin, ethereum, selic, ipca, dolar, ibovespa, ouro, petroleo, PETR4…)", "bitcoin")}${selPer(sc.periodo || "1a")}</div>
           ${inp("indicador", "Indicador (opcional): media200, media50, medias, media200s, mayer, queda (capitulação), rsi, volatilidade, log", "", 'list="dl-ind"')}
           <datalist id="dl-ind"><option value="media200"><option value="media50"><option value="medias"><option value="media200s"><option value="mayer"><option value="queda"><option value="rsi"><option value="volatilidade"><option value="log"></datalist>
           <p class="muted">Os dados reais são buscados na hora de gerar o vídeo. Na prévia aparece só o título.</p>`;
@@ -1155,7 +1158,7 @@
   }
 
   /* ---------------- 5 SHORTS DO DIA ---------------- */
-  const DIA = { temas: load("rs.diatemas", ["clima", "mercado", "livro", "noticias", "rende"]), cidade: load("rs.diacidade", "Contagem, Belo Horizonte") };
+  const DIA = { temas: load("rs.diatemas", ["clima", "mercado", "livro", "noticias", "rende"]), cidade: load("rs.diacidade", "Contagem, Belo Horizonte"), postar: load("rs.diapostar", "agora"), per: load("rs.diaper", "30d") };
   const diaSt = (m, c = "") => { const e = $("#dia-status"); if (e) { e.textContent = m; e.className = "status " + c; } };
   async function diaConfig() {
     try { const f = await gh(`${repoPath()}/contents/diario/config.json?ref=main&t=${Date.now()}`); return { sha: f.sha, cfg: JSON.parse(fromB64utf8(f.content)) }; }
@@ -1173,9 +1176,9 @@
     if (!(await guardBudget())) return;
     const id = `d${Date.now()}`, b = $("#dia-go"); b.disabled = true;
     try {
-      const req = { id, temas: DIA.temas, cidade: DIA.cidade || "São Paulo", voz: job.voice, tema_visual: job.theme || "guru", handle: job.handle || "", apresentador: job.avatar || "auto" };
+      const req = { id, temas: DIA.temas, cidade: DIA.cidade || "São Paulo", postar: DIA.postar, periodo_graficos: DIA.per, voz: job.voice, tema_visual: job.theme || "guru", handle: job.handle || "", apresentador: job.avatar || "auto" };
       await gh(`${repoPath()}/contents/diario/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: `5 shorts do dia (${DIA.temas.length})`, content: b64utf8(JSON.stringify(req)) }) });
-      diaSt(`⏳ Buscando os números de hoje e escrevendo os ${DIA.temas.length} roteiros (uns 2 minutos)…`);
+      diaSt(`⏳ Buscando os números de hoje e escrevendo os roteiros (${DIA.temas.length + (DIA.temas.includes("noticias") ? 2 : 0)} vídeos, uns 2 a 5 minutos)…`);
       toast("Pedido enviado! Os 5 do dia estão sendo preparados.");
       const t0 = Date.now();
       while (Date.now() - t0 < 900000) {
@@ -1201,11 +1204,13 @@
     $("#dia-cidade").value = DIA.cidade;
     $("#dia-cidade").onchange = (e) => { DIA.cidade = e.target.value.trim(); save("rs.diacidade", DIA.cidade); };
     $("#dia-go").onclick = diaGerar;
+    $("#dia-postar").value = DIA.postar; $("#dia-postar").onchange = (e) => { DIA.postar = e.target.value; save("rs.diapostar", DIA.postar); };
+    $("#dia-per").value = DIA.per; $("#dia-per").onchange = (e) => { DIA.per = e.target.value; save("rs.diaper", DIA.per); };
     const auto = $("#dia-auto");
     if (settings.token) diaConfig().then(({ cfg }) => { auto.checked = !!cfg.auto; }).catch(() => {});
     auto.onchange = async () => {
       try {
-        const c = await diaSalvarConfig({ auto: auto.checked, temas: DIA.temas, cidade: DIA.cidade || "São Paulo", voz: job.voice, tema_visual: job.theme || "guru", handle: job.handle || "" });
+        const c = await diaSalvarConfig({ auto: auto.checked, temas: DIA.temas, cidade: DIA.cidade || "São Paulo", periodo_graficos: DIA.per, voz: job.voice, tema_visual: job.theme || "guru", handle: job.handle || "" });
         diaSt(c.auto ? "✅ Ligado: todo dia às 6h40 os 5 Shorts saem sozinhos (com os temas e a cidade marcados agora)." : "Desligado: só quando você tocar no botão.", "ok");
       } catch (e) { auto.checked = !auto.checked; diaSt("Não deu para salvar: " + e.message, "err"); }
     };

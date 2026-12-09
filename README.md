@@ -237,3 +237,10 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 ## v6.6 — Apresentadoras 3D (Three.js) + quadro das capitais
 - Três apresentadoras 3D feitas 100% em código (`renderer/templates/presenter3d.js`): **Marina** (jornalista morena), **Bia** (social, elegante) e **Lia** (jovem, cachos). Piscam, mexem a boca com a voz, sobem as sobrancelhas, gesticulam enquanto falam, apontam para o conteúdo e acenam. No app: Apresentador → "Marina 3D · jornalista", "Bia 3D · social" ou "Lia 3D · jovem" (a voz vira a **Ava**).
 - O Short do tempo dos "5 do dia" é apresentado pela Marina, com o mapa do Brasil, o quadro das **principais capitais** (layout `capitais`) e a previsão da sua cidade (até 2, ex.: "Contagem, Belo Horizonte").
+
+## v6.7 — Notícias explicadas, período dos gráficos e "quando vai postar"
+- Notícias: **1 vídeo por notícia** (3 vídeos), explicado de forma simples para qualquer pessoa (com IA conectada; sem IA, usa os fatos da matéria).
+- Gráficos com período à escolha: **24 horas, 7 dias, 30 dias, desde o início do ano, 1 ano, 5 anos, máximo** (editor e Shorts do dia).
+- **Quando vai postar**: agora / hoje à noite (o tempo fala de amanhã) / amanhã cedo (tudo com a data de amanhã).
+- Números como "3.780,70" no big-stat não viram mais "0".
+- Plano da programação semanal tipo TV: [docs/PROGRAMACAO.md](docs/PROGRAMACAO.md).

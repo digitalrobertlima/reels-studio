@@ -48,12 +48,14 @@ export function sanitizeJob(raw, fallbackId) {
     const sc = { ...s };
     sc.text = clip(s.text, s.layout === "processo" || s.layout === "aovivo" ? 900 : 600);
     sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
+    // números no jeito brasileiro ("3.780,70") ou americano ("3,780.70") viram número de verdade (antes virava 0)
+    if (s.value != null && typeof s.value === "string" && !/\{\{/.test(s.value)) { const v = ((v) => { if (typeof v === "number") return v; let s = String(v ?? "").replace(/[^\d.,-]/g, ""); if (!s) return NaN; const c = s.lastIndexOf(","), d = s.lastIndexOf("."); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""); else if (c >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", "."); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); })(s.value); if (Number.isFinite(v)) sc.value = v; }
     for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
     if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
     if (Array.isArray(sc.nodes)) sc.nodes = sc.nodes.slice(0, 5).map((x) => clip(x, 90));
     for (const side of ["left", "right"]) if (sc[side]) sc[side] = { label: clip(sc[side].label, 40), title: clip(sc[side].title, 160), text: clip(sc[side].text, 220) };
     if (s.sfx === "none") sc.sfx = "none";
-    if (Array.isArray(s.items)) sc.items = s.items.slice(0, 5).map((x) => (typeof x === "string" ? clip(x, 120) : { t: clip(x.t ?? x.year, 20), label: clip(x.label ?? x.text, 100), value: Number(x.value) || 0 }));
+    if (Array.isArray(s.items)) sc.items = s.items.slice(0, 5).map((x) => (typeof x === "string" ? clip(x, 120) : { t: clip(x.t ?? x.year, 20), label: clip(x.label ?? x.text, 100), value: Number.isFinite(+x.value) ? +x.value : ((v) => { if (typeof v === "number") return v; let s = String(v ?? "").replace(/[^\d.,-]/g, ""); if (!s) return NaN; const c = s.lastIndexOf(","), d = s.lastIndexOf("."); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""); else if (c >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", "."); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); })(x.value) || 0 }));
     if (Array.isArray(s.options)) sc.options = s.options.slice(0, 4).map((x) => clip(x, 80));
     if (s.answer != null) sc.answer = Math.max(0, Math.min(3, Number(s.answer) | 0));
     delete sc.__img; delete sc.__var;
@@ -94,6 +96,7 @@ export function sanitizeJob(raw, fallbackId) {
       if (s.dia) sc.dia = clip(s.dia, 10);
       if (s.modo) sc.modo = clip(s.modo, 12);
       if (s.cidade) sc.cidade = clip(s.cidade, 40);
+      if (s.inicio != null) sc.inicio = Math.max(0, Math.min(2, +s.inicio || 0));
       if (Array.isArray(s.cidades)) sc.cidades = s.cidades.slice(0, 10).map((x) => clip(x, 30));
       if (!s.alerta && s.alerta_estados) s.alerta = { estados: s.alerta_estados, texto: s.alerta_texto || "Alerta" };
       if (s.alerta && typeof s.alerta === "object") sc.alerta = { estados: (Array.isArray(s.alerta.estados) ? s.alerta.estados : String(s.alerta.estados || "").split(/[,\s]+/)).slice(0, 27).map((x) => clip(x, 2).toUpperCase()), texto: clip(s.alerta.texto, 40) };

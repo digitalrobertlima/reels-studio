@@ -13,9 +13,9 @@
   const f = (n) => (+n).toFixed(1);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-  const dt = (ms, spanDias) => { const d = new Date(ms); return spanDias <= 95 ? `${String(d.getUTCDate()).padStart(2, "0")} ${MES[d.getUTCMonth()]}` : spanDias <= 800 ? `${MES[d.getUTCMonth()]}/${String(d.getUTCFullYear()).slice(2)}` : String(d.getUTCFullYear()); };
+  const dt = (ms, spanDias) => { const d = new Date(ms); if (spanDias <= 2.5) return new Date(ms).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).replace(":00", "h").replace(/^0/, ""); return spanDias <= 95 ? `${String(d.getUTCDate()).padStart(2, "0")} ${MES[d.getUTCMonth()]}` : spanDias <= 800 ? `${MES[d.getUTCMonth()]}/${String(d.getUTCFullYear()).slice(2)}` : String(d.getUTCFullYear()); };
   const dtLong = (ms) => { const d = new Date(ms); return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${d.getUTCFullYear()}`; };
-  const PER = { "7d": "7 dias", "30d": "30 dias", "1m": "1 mês", "90d": "3 meses", "3m": "3 meses", "6m": "6 meses", "1a": "1 ano", "12m": "1 ano", "2a": "2 anos", "3a": "3 anos", "5a": "5 anos", "10a": "10 anos", max: "toda a história" };
+  const PER = { "24h": "24 horas", ano: "no ano", "7d": "7 dias", "30d": "30 dias", "1m": "1 mês", "90d": "3 meses", "3m": "3 meses", "6m": "6 meses", "1a": "1 ano", "12m": "1 ano", "2a": "2 anos", "3a": "3 anos", "5a": "5 anos", "10a": "10 anos", max: "toda a história" };
 
   function num(v, D, compact) {
     let x = v, suf = "";
@@ -62,7 +62,7 @@
     const taxa = D.var_pct == null, vv = (taxa ? D.var_pp : D.var_pct) ?? 0, sobe = vv >= 0;
     const tone = D.pill ? D.pill.tone : Math.abs(vv) < (taxa ? 0.05 : 0.5) ? "flat" : sobe ? "up" : "down";
     const per = PER[D.periodo] || D.periodo;
-    const varTxt = D.pill ? D.pill.txt : D.indicador ? "" : taxa ? `${vv > 0 ? "+" : ""}${vv.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} p.p. em ${per}` : `${sobe ? "▲" : "▼"} ${Math.abs(vv).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% em ${per}`;
+    const varTxt = D.pill ? D.pill.txt : D.indicador ? "" : taxa ? `${vv > 0 ? "+" : ""}${vv.toLocaleString("pt-BR", { maximumFractionDigits: 2 })} p.p. ${/^no /.test(per) ? per : "em " + per}` : `${sobe ? "▲" : "▼"} ${Math.abs(vv).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% ${/^no /.test(per) ? per : "em " + per}`;
     const pathOf = (arr) => "M" + arr.map(([t, v]) => `${f(X(t))} ${f(Y(v))}`).join(" L");
     // camadas de indicador: zonas (faixa colorida), linhas de referência, médias sobrepostas, legenda
     const zonasSVG = (D.zonas || []).map((z) => { const ya = Y(Math.min(Math.max(z.ate, lo), hi)), yb = Y(Math.min(Math.max(z.de, lo), hi)); return Math.abs(yb - ya) < 2 ? "" : `<rect class="ch-zone ${z.cls}" x="${X0}" y="${f(Math.min(ya, yb))}" width="${X1 - X0}" height="${f(Math.abs(yb - ya))}"/>`; }).join("");

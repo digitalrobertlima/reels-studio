@@ -1,7 +1,7 @@
 /* Séries históricas REAIS para o layout "grafico" (resolvidas na hora do render, sem chave).
  *   "serie": "bitcoin" | "ethereum" | "solana" | qualquer id da CoinGecko (preço em US$; "bitcoin:brl" em R$)
  *            "selic" | "ipca" | "cdi" | "dolar" | "euro" | "ibovespa" | "ouro" | "petroleo" | "sp500" | "nasdaq" | "PETR4" (ações da B3) | "AAPL"
- *   "periodo": "7d" | "30d" | "90d" | "6m" | "1a" | "2a" | "5a" | "10a" | "max"
+ *   "periodo": "24h" | "7d" | "30d" | "90d" | "6m" | "ano" (desde 1º de janeiro) | "1a" | "2a" | "5a" | "10a" | "max"
  * Fontes: CoinGecko (cripto até 1 ano), Yahoo Finance (cripto longa, ações, índices, câmbio, commodities), Banco Central (SGS).
  *   "indicador" (opcional): "media200" | "media50" | "medias" (50 e 200, com cruzamentos) | "media200s" (200 semanas) | "mayer" | "queda" (capitulação:
  *            distância da máxima histórica) | "rsi" | "volatilidade" | "log" (preço em escala logarítmica). Calculados com dados DIÁRIOS reais.
@@ -20,7 +20,18 @@ async function getJSON(url, tries = 3) {
   }
   throw last;
 }
-const DIAS = { "7d": 7, "30d": 30, "1m": 30, "90d": 90, "3m": 90, "6m": 182, "1a": 365, "12m": 365, "2a": 730, "3a": 1095, "5a": 1826, "10a": 3652, max: 99999 };
+const diasNoAno = () => { const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })); return Math.max(2, Math.ceil((d - new Date(d.getFullYear(), 0, 1)) / 864e5)); };
+// apelidos dos períodos ("24 horas", "hoje", "no ano", "ytd", "desde o início do ano"…)
+export function periodoDe(p) {
+  const x = String(p || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  if (/^(24 ?h|1d|hoje|24 horas|1 dia|dia)$/.test(x)) return "24h";
+  if (/^(ano|ytd|no ano|este ano|desde o inicio do ano|desde janeiro|2026)$/.test(x)) return "ano";
+  if (/^(semana|7 dias|1 semana)$/.test(x)) return "7d";
+  if (/^(mes|30 dias|1 mes)$/.test(x)) return "30d";
+  if (/^(tudo|maximo|historia|toda a historia|max)$/.test(x)) return "max";
+  return x || "1a";
+}
+const DIAS = { "24h": 1, get ano() { return diasNoAno(); }, "7d": 7, "30d": 30, "1m": 30, "90d": 90, "3m": 90, "6m": 182, "1a": 365, "12m": 365, "2a": 730, "3a": 1095, "5a": 1826, "10a": 3652, max: 99999 };
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 
 const YAHOO = { ibovespa: ["^BVSP", "Ibovespa", "", " pts"], ouro: ["GC=F", "Ouro (onça)", "US$ ", ""], petroleo: ["BZ=F", "Petróleo Brent", "US$ ", ""], prata: ["SI=F", "Prata (onça)", "US$ ", ""],
@@ -41,9 +52,17 @@ function reduzir(pts, n = 160) {
   return out.sort((a, b) => a[0] - b[0]);
 }
 
-async function yahoo(sym, dias) {
-  const range = dias <= 7 ? "7d" : dias <= 31 ? "1mo" : dias <= 92 ? "3mo" : dias <= 183 ? "6mo" : dias <= 366 ? "1y" : dias <= 731 ? "2y" : dias <= 1827 ? "5y" : dias <= 3653 ? "10y" : "max";
-  const interval = dias <= 7 ? "1h" : dias <= 366 ? "1d" : dias <= 1827 ? "1wk" : "1mo";
+async function yahoo(sym, dias, per) {
+  if (per === "24h" || per === "ano") {
+    const d = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${per === "24h" ? "1d" : "ytd"}&interval=${per === "24h" ? "5m" : "1d"}`);
+    const r = d?.chart?.result?.[0]; if (!r) throw new Error("sem dados");
+    let pts = (r.timestamp || []).map((t, i) => [t * 1000, r.indicators?.quote?.[0]?.close?.[i]]).filter(([, v]) => Number.isFinite(v));
+    if (per === "24h" && pts.length < 10) return yahoo(sym, 2, "");
+    if (Number.isFinite(r.meta?.regularMarketPrice) && pts.length) pts.push([Math.max(pts.at(-1)[0] + 1, (r.meta.regularMarketTime || 0) * 1000), r.meta.regularMarketPrice]);
+    return { pts, moeda: r.meta?.currency };
+  }
+  const range = dias <= 2 ? "2d" : dias <= 7 ? "7d" : dias <= 31 ? "1mo" : dias <= 92 ? "3mo" : dias <= 183 ? "6mo" : dias <= 366 ? "1y" : dias <= 731 ? "2y" : dias <= 1827 ? "5y" : dias <= 3653 ? "10y" : "max";
+  const interval = dias <= 2 ? "15m" : dias <= 7 ? "1h" : dias <= 366 ? "1d" : dias <= 1827 ? "1wk" : "1mo";
   const d = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=${interval}`);
   const r = d?.chart?.result?.[0]; if (!r) throw new Error("sem dados");
   const pts = (r.timestamp || []).map((t, i) => [t * 1000, r.indicators?.quote?.[0]?.close?.[i]]).filter(([, v]) => Number.isFinite(v));
@@ -179,8 +198,9 @@ export async function buscarIndicador(serie0, periodo0 = "1a", ind) {
 export async function buscarSerie(serie0, periodo0 = "1a", indicador = null) {
   const ind = indicador ? indicadorDe(indicador) : null;
   if (indicador && !ind) throw new Error(`indicador desconhecido: ${indicador}`);
-  if (ind) return buscarIndicador(serie0, periodo0, ind);
-  const dias = DIAS[norm(periodo0)] || 365;
+  periodo0 = periodoDe(periodo0);
+  if (ind) return buscarIndicador(serie0, periodo0 === "24h" ? "30d" : periodo0, ind);
+  const per = periodo0, dias = DIAS[per] || 365;
   const raw = String(serie0 || "").trim(), s = norm(raw).replace(/\s+/g, "");
   let pts, nome, prefixo = "", sufixo = "", fonte, unidade = "";
   if (BCB[s]) {
@@ -190,11 +210,11 @@ export async function buscarSerie(serie0, periodo0 = "1a", indicador = null) {
     nome = n; prefixo = p; sufixo = su; fonte = "Banco Central do Brasil";
   } else if (YAHOO[s]) {
     const [sym, n, p, su] = YAHOO[s];
-    pts = (await yahoo(sym, dias)).pts; nome = n; prefixo = p; sufixo = su; fonte = "Yahoo Finance";
+    pts = (await yahoo(sym, dias, per)).pts; nome = n; prefixo = p; sufixo = su; fonte = "Yahoo Finance";
   } else if (/^[A-Z]{4}\d{1,2}$/.test(raw.toUpperCase()) && /\d$/.test(raw)) {
-    const r = await yahoo(raw.toUpperCase() + ".SA", dias); pts = r.pts; nome = raw.toUpperCase(); prefixo = "R$ "; fonte = "Yahoo Finance";
+    const r = await yahoo(raw.toUpperCase() + ".SA", dias, per); pts = r.pts; nome = raw.toUpperCase(); prefixo = "R$ "; fonte = "Yahoo Finance";
   } else if (/^[A-Z]{1,5}$/.test(raw)) {
-    const r = await yahoo(raw, dias); pts = r.pts; nome = raw; prefixo = r.moeda === "USD" ? "US$ " : ""; fonte = "Yahoo Finance";
+    const r = await yahoo(raw, dias, per); pts = r.pts; nome = raw; prefixo = r.moeda === "USD" ? "US$ " : ""; fonte = "Yahoo Finance";
   } else {
     // cripto: "bitcoin", "bitcoin:brl", "ethereum"…
     const [id, vs0] = s.split(":"), vs = vs0 === "brl" ? "brl" : "usd";
@@ -205,7 +225,7 @@ export async function buscarSerie(serie0, periodo0 = "1a", indicador = null) {
     if (dias <= 365) { try { pts = await coingecko(id, vs, dias); fonte = "CoinGecko"; } catch {} }
     if (!pts || pts.length < 5) {
       if (!simb) throw new Error(`série desconhecida: ${raw}`);
-      pts = (await yahoo(`${simb}-${vs.toUpperCase()}`, dias)).pts; fonte = "Yahoo Finance";
+      pts = (await yahoo(`${simb}-${vs.toUpperCase()}`, dias, per)).pts; fonte = "Yahoo Finance";
     }
   }
   if (!pts || pts.length < 3) throw new Error(`poucos dados para ${raw}`);
@@ -215,7 +235,7 @@ export async function buscarSerie(serie0, periodo0 = "1a", indicador = null) {
   const amp = Math.max(...vals) - Math.min(...vals), ref = Math.max(...vals.map(Math.abs));
   const casas = ref >= 1000 ? 0 : ref >= 10 ? (amp < 5 ? 2 : 1) : 2;
   const taxa = !!BCB[s];
-  return { pts: pts.map(([t, v]) => [Math.round(t), +v.toFixed(4)]), nome, prefixo, sufixo, unidade, casas, fonte, periodo: norm(periodo0) || "1a", ini, fim, max, min, var_pct: taxa ? null : +(((fim[1] / ini[1]) - 1) * 100).toFixed(2), var_pp: taxa ? +(fim[1] - ini[1]).toFixed(2) : null, gerado: Date.now() };
+  return { pts: pts.map(([t, v]) => [Math.round(t), +v.toFixed(4)]), nome, prefixo, sufixo, unidade, casas, fonte, periodo: per || "1a", ini, fim, max, min, var_pct: taxa ? null : +(((fim[1] / ini[1]) - 1) * 100).toFixed(2), var_pp: taxa ? +(fim[1] - ini[1]).toFixed(2) : null, gerado: Date.now() };
 }
 
 /** Preenche scene.dados de todas as cenas "grafico" do job. Cena sem dados vira título (nunca inventa número). */
