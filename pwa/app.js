@@ -1150,7 +1150,7 @@
   }
 
   /* ---------------- 5 SHORTS DO DIA ---------------- */
-  const DIA = { temas: load("rs.diatemas", ["clima", "mercado", "livro", "noticias", "rende"]), cidade: load("rs.diacidade", "São Paulo") };
+  const DIA = { temas: load("rs.diatemas", ["clima", "mercado", "livro", "noticias", "rende"]), cidade: load("rs.diacidade", "Contagem, Belo Horizonte") };
   const diaSt = (m, c = "") => { const e = $("#dia-status"); if (e) { e.textContent = m; e.className = "status " + c; } };
   async function diaConfig() {
     try { const f = await gh(`${repoPath()}/contents/diario/config.json?ref=main&t=${Date.now()}`); return { sha: f.sha, cfg: JSON.parse(fromB64utf8(f.content)) }; }

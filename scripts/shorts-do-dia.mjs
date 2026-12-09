@@ -37,31 +37,37 @@ const yt = (titulo, desc, tags) => ({ titulo: `${titulo} #shorts`, descricao: `$
 
 /* ---------------- 🌦️ TEMPO ---------------- */
 async function clima(cfg) {
-  const cidade = cfg.cidade || "São Paulo";
+  // cidades escolhidas (até 2): "Contagem, Belo Horizonte"
+  const escolhidas = (Array.isArray(cfg.cidades) ? cfg.cidades : String(cfg.cidade || "São Paulo").split(/[,;]/)).map((x) => String(x).trim()).filter(Boolean).slice(0, 2);
   const M = await dadosMapa({ regiao: "brasil", mostrar: "temperatura", dia: "hoje" });
   const C = M.cidades.filter((c) => c.max != null);
   const quente = [...C].sort((a, b) => b.max - a.max)[0], ameno = [...C].sort((a, b) => a.max - b.max)[0];
   const tempestade = C.filter((c) => c.cod >= 95 || (c.rajada >= 65 && c.prob >= 60));
-  const chuvosas = C.filter((c) => c.prob >= 70).sort((a, b) => b.prob - a.prob);
   const ufsAlerta = [...new Set(tempestade.map((c) => c.uf))];
-  const regAlerta = (() => { const r = {}; for (const c of tempestade) { const k = { RS: "sul", SC: "sul", PR: "sul", SP: "sudeste", RJ: "sudeste", MG: "sudeste", ES: "sudeste" }[c.uf] || null; if (k) r[k] = (r[k] || 0) + 1; } return Object.entries(r).sort((a, b) => b[1] - a[1])[0]?.[0] || null; })();
-  const P = await dadosPrevisao({ cidade });
-  const h0 = P.dias[0], h1 = P.dias[1];
+  const regAlerta = (() => { const r = {}; for (const c of tempestade) { const k = { RS: "sul", SC: "sul", PR: "sul", SP: "sudeste", RJ: "sudeste", MG: "sudeste", ES: "sudeste", BA: "nordeste", PE: "nordeste", CE: "nordeste", AM: "norte", PA: "norte", GO: "centro-oeste", MT: "centro-oeste", MS: "centro-oeste", DF: "centro-oeste" }[c.uf]; if (k) r[k] = (r[k] || 0) + 1; } return Object.entries(r).sort((a, b) => b[1] - a[1])[0]?.[0] || null; })();
+  // principais capitais: as 5 mais faladas na narração (o quadro mostra 8)
+  const PR = ["São Paulo", "Rio de Janeiro", "Belo Horizonte", "Brasília", "Salvador", "Recife", "Fortaleza", "Porto Alegre"];
+  const cap = PR.map((nm) => C.find((c) => c.n === nm)).filter(Boolean);
+  const curto = { "Rio de Janeiro": "no Rio", "Belo Horizonte": "em BH", "São Paulo": "em São Paulo", "Brasília": "em Brasília", "Salvador": "em Salvador", "Porto Alegre": "em Porto Alegre", "Recife": "no Recife", "Fortaleza": "em Fortaleza" };
+  const chuva = cap.filter((c) => c.prob >= 70).map((c) => c.n === "Rio de Janeiro" ? "Rio" : c.n === "Belo Horizonte" ? "BH" : c.n);
+  const prevs = [];
+  for (const cid of escolhidas) { try { prevs.push(await dadosPrevisao({ cidade: cid })); } catch (e) { log(`previsão de ${cid}: ${e.message}`); } }
   const j = base(cfg, "clima", `O tempo hoje no Brasil · ${hojeTxt()}`);
   j.thumb_text = "O tempo *hoje*";
   j.scenes = [
-    { layout: "hook-title", title: `O tempo *hoje*`, badge: hojeTxt(), text: `{{hoje}}: o tempo no Brasil em menos de um minuto.` },
-    { layout: "mapa-tempo", regiao: "brasil", mostrar: "temperatura", dia: "hoje", title: "Máximas de *hoje*", ...(ufsAlerta.length ? { alerta: { estados: ufsAlerta, texto: "Risco de temporais" } } : {}),
-      text: `O calor mais forte entre as capitais é em ${quente.n}, com máxima de ${inteiro(quente.max)} graus. A máxima mais baixa é em ${ameno.n}: ${inteiro(ameno.max)} graus.${ufsAlerta.length ? ` E atenção para o que está em vermelho: risco de temporais.` : ""}` },
-    { layout: "satelite", regiao: regAlerta || "brasil", modo: tempestade.length ? "tempestade" : "cor", title: tempestade.length ? "As *tempestades* agora" : "As *nuvens* agora",
-      text: tempestade.length ? `Essa é a imagem real de satélite de agora. As manchas coloridas são nuvens de tempestade, as mais altas e mais frias.` : `Essa é a imagem real de satélite: as nuvens brancas mostram onde o tempo está mais fechado.` },
-    { layout: "mapa-tempo", regiao: "brasil", mostrar: "chuva", dia: "hoje", title: "Chance de *chuva*",
-      text: chuvosas.length ? `Chance alta de chuva em ${chuvosas.length} capitais, como ${chuvosas.slice(0, 3).map((c) => c.n).join(", ")}.` : "Nenhuma capital com chance alta de chuva hoje: dia firme na maior parte do país." },
-    { layout: "previsao", cidade, title: `${cidade}: *5 dias*`,
-      text: `Em ${cidade}, hoje a máxima é de ${inteiro(h0.max)} graus e a mínima de ${inteiro(h0.min)}, com ${Math.round(h0.prob ?? 0)} por cento de chance de chuva. Amanhã, máxima de ${inteiro(h1.max)}.` },
+    { layout: "hook-title", title: `O tempo *hoje*`, badge: hojeTxt(), text: `{{hoje}}: o tempo no Brasil, nas capitais${escolhidas.length ? ` e em ${escolhidas.join(" e ")}` : ""}.` },
+    { layout: "mapa-tempo", regiao: "brasil", mostrar: "temperatura", dia: "hoje", title: "O Brasil *hoje*", ...(ufsAlerta.length ? { alerta: { estados: ufsAlerta, texto: "Risco de temporais" } } : {}),
+      text: `No mapa do Brasil, o calor mais forte é em ${quente.n}, com ${inteiro(quente.max)} graus de máxima, e a máxima mais baixa é em ${ameno.n}, ${inteiro(ameno.max)} graus.${ufsAlerta.length ? " O que pisca em vermelho tem risco de temporais." : ""}` },
+    { layout: "capitais", title: "Nas *capitais*",
+      text: `Nas principais capitais: ${cap.slice(0, 5).map((c) => `${curto[c.n]}, ${inteiro(c.max)}`).join("; ")} graus.${chuva.length ? ` Leva guarda-chuva em ${chuva.slice(0, 3).join(", ")}.` : " Pouca chance de chuva forte nas capitais."}` },
+    ...(tempestade.length ? [{ layout: "satelite", regiao: regAlerta || "brasil", modo: "tempestade", title: "As *tempestades* agora", text: "Na imagem real de satélite, as manchas coloridas são as nuvens de tempestade de agora." }] : []),
+    ...prevs.map((P) => {
+      const h0 = P.dias[0], h1 = P.dias[1], nm = P.cidade.replace(/\s*\(.*\)$/, "");
+      return { layout: "previsao", cidade: nm, title: `${nm}: *5 dias*`, text: `Em ${nm}, hoje a máxima é de ${inteiro(h0.max)} graus e a mínima de ${inteiro(h0.min)}, com ${Math.round(h0.prob ?? 0)} por cento de chance de chuva. Amanhã, máxima de ${inteiro(h1.max)}.` };
+    }),
     fecho("Manda para quem vai sair de casa hoje. Amanhã tem mais."),
   ];
-  j.youtube = yt(`O tempo hoje (${hojeTxt()}): calor, chuva e satélite`, `Previsão do tempo para o Brasil hoje, ${hojeTxt()}: máximas das capitais, imagem real de satélite, chance de chuva e a previsão de ${cidade}. Dados: Open-Meteo e NASA/NOAA.`, "#previsaodotempo #clima #tempo #brasil #shorts");
+  j.youtube = yt(`O tempo hoje (${hojeTxt()}): Brasil, capitais${escolhidas.length ? ` e ${escolhidas[0]}` : ""}`, `Previsão do tempo para hoje, ${hojeTxt()}: o mapa do Brasil, as principais capitais${tempestade.length ? ", a imagem real de satélite" : ""}${escolhidas.length ? ` e a previsão de ${escolhidas.join(" e ")}` : ""}. Dados: Open-Meteo e NASA/NOAA.`, "#previsaodotempo #clima #tempo #brasil #shorts");
   return j;
 }
 

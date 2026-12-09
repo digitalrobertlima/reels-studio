@@ -233,5 +233,38 @@
     };
   }
 
-  window.RS_TEMPO = { mapa: (sc, H) => mapa(sc, H, false), satelite: (sc, H) => mapa(sc, H, true), previsao, tipo, cor, REG };
+  /* ================= tempo nas principais capitais (quadro de TV) ================= */
+  function capitais(sc, H) {
+    const D = sc.dados, L = (D.cidades || []).slice(0, 8), n = L.length || 1;
+    const Y0 = 150, RH = Math.min(96, 760 / n);
+    const rows = L.map((c, i) => {
+      const y = Y0 + i * RH, tp = tipo(c.cod);
+      return `<g class="wx-cap" data-i="${i}"><rect x="24" y="${f(y + 4)}" width="952" height="${f(RH - 10)}" rx="22" class="wx-caprow"/>
+        <g transform="translate(78 ${f(y + RH / 2)}) scale(.9)">${iconeSVG(tp)}</g>
+        <text x="140" y="${f(y + RH / 2 + 12)}" class="wx-capn">${esc(c.n)}</text>
+        <text x="${f(700)}" y="${f(y + RH / 2 + 14)}" text-anchor="end" class="wx-capmax" style="fill:${cor("temperatura", c.max)}">${Math.round(c.max)}°</text>
+        <text x="${f(712)}" y="${f(y + RH / 2 + 14)}" class="wx-capmin">${Math.round(c.min)}°</text>
+        <path d="M0 -15 C6 -7 10 -2 10 4 A10 10 0 0 1 -10 4 C-10 -2 -6 -7 0 -15Z" transform="translate(842 ${f(y + RH / 2 - 2)})" class="wx-drop"/>
+        <text x="958" y="${f(y + RH / 2 + 12)}" text-anchor="end" class="wx-capp">${Math.round(c.prob ?? 0)}%</text></g>`;
+    }).join("");
+    const svg = `<svg class="dg-svg wx-svg" viewBox="0 0 1000 1000">
+      <text x="30" y="62" class="wx-title">${H.richSVG(sc.title || "Tempo nas *capitais*")}</text>
+      <text x="30" y="104" class="wx-sub">${esc(D.legenda || "")}</text>
+      <text x="700" y="136" text-anchor="end" class="wx-capth">máx</text><text x="712" y="136" class="wx-capth">mín</text><text x="958" y="136" text-anchor="end" class="wx-capth">chuva</text>
+      ${rows}<text x="980" y="${f(Math.min(996, Y0 + n * RH + 34))}" text-anchor="end" class="wx-src">${esc(D.fonte || "")}</text></svg>`;
+    const el = H.h(`<section class="scene l-proc l-chart l-wx">${svg}</section>`);
+    const rs = [...el.querySelectorAll(".wx-cap")], icons = rs.map((r, i) => ({ g: r.querySelector(".wx-ic"), tp: tipo(L[i].cod) }));
+    let at = [];
+    return {
+      el, anims: [],
+      layout(ctx) { const span = Math.max(1500, (ctx.ae || ctx.dur || 6000) - (ctx.as || 0)); at = rs.map((_, i) => Math.max(200, (ctx.as || 0) + span * (i / rs.length) * 0.85)); },
+      update(ts) {
+        rs.forEach((r, i) => { const a = clamp((ts - at[i]) / 420); r.setAttribute("opacity", clamp(a * 2.5).toFixed(3)); r.setAttribute("transform", `translate(${f((1 - out3(a)) * 120)} 0)`); });
+        icons.forEach((ic, i) => animarIcone(ic.g, ic.tp, ts, i));
+        this.cues = rs.map((x, i) => ({ at: at[i], el: x }));
+      },
+    };
+  }
+
+  window.RS_TEMPO = { capitais, mapa: (sc, H) => mapa(sc, H, false), satelite: (sc, H) => mapa(sc, H, true), previsao, tipo, cor, REG };
 })();

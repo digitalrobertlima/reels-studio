@@ -648,13 +648,15 @@ export function briefing(r) {
       "Mapa real do Brasil pintado pela temperatura/chuva de cada capital, imagem REAL de satélite e previsão dos próximos dias. Os números entram sozinhos na hora do vídeo (não invente números na cena; na fala, use os da seção CLIMA acima).",
       "```json",
       JSON.stringify({ layout: "mapa-tempo", regiao: reg, mostrar: "temperatura", dia: "hoje", title: "Calor no *Brasil* hoje", text: "…" }),
+      JSON.stringify({ layout: "capitais", title: "Nas *capitais*", text: "…" }),
       JSON.stringify({ layout: "mapa-tempo", regiao: reg === "brasil" ? "sul" : reg, mostrar: "chuva", dia: "hoje", title: "Chance de *chuva*", text: "…" }),
       JSON.stringify({ layout: "satelite", regiao: reg === "brasil" ? "sul" : reg, modo: tempest ? "tempestade" : "cor", title: "As *nuvens* agora", text: "…", ...(tempest ? { alerta: { estados: ["RS", "SC"], texto: "Temporais" } } : {}) }),
       JSON.stringify({ layout: "previsao", cidade: cid, title: `${cid}: *5 dias*`, text: "…" }),
       "```",
       "- mapa-tempo: regiao = brasil | sul | sudeste | nordeste | norte | centro-oeste (ou \"estados\": [\"RS\",\"SC\"]); mostrar = temperatura | chuva | vento; dia = hoje | amanha | agora; \"alerta\": {\"estados\": [siglas], \"texto\": \"até 4 palavras\"} pinta os estados em alerta de vermelho.",
       "- satelite: imagem real (modo \"tempestade\" = infravermelho com as nuvens de tempestade coloridas, atualiza a cada 10 min; \"cor\" = foto em cor real do dia).",
-      "- previsao: \"cidade\" = qualquer cidade do Brasil; mostra 5 dias com máxima, mínima e chance de chuva.", "");
+      "- capitais: quadro com as principais capitais (máxima, mínima, chuva).",
+      "- previsao: \"cidade\" = qualquer cidade do Brasil (ex.: Contagem); mostra 5 dias com máxima, mínima e chance de chuva.", "");
   }
   if (r.wikipedia?.length) { L.push(`## ${s++}. CONTEXTO (Wikipédia)`); r.wikipedia.forEach((w) => L.push(`- ${w.titulo}: ${w.texto}`)); L.push(""); }
   const lim = [...(r.avisos || [])];

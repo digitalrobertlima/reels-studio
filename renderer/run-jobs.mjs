@@ -29,7 +29,7 @@ const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos ar
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
-const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
+const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "capitais", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -86,7 +86,7 @@ export function sanitizeJob(raw, fallbackId) {
       s = { ...s, regiao: s.regiao || reg, modo: "tempestade" };
       delete sc.etapas; delete sc.base;
     }
-    if (["mapa-tempo", "satelite", "previsao"].includes(sc.layout)) {
+    if (["mapa-tempo", "satelite", "previsao", "capitais"].includes(sc.layout)) {
       // jornal do tempo: os números vêm na hora de gerar (Open-Meteo / satélite da NASA)
       if (s.regiao) sc.regiao = clip(s.regiao, 20);
       if (s.estados) sc.estados = (Array.isArray(s.estados) ? s.estados : String(s.estados).split(/[,\s]+/)).slice(0, 27).map((x) => clip(x, 2).toUpperCase());

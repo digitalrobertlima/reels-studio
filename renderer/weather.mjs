@@ -135,11 +135,22 @@ export async function dadosPrevisao(sc) {
   return { cidade: rot, dias, legenda: `${rot} · próximos ${dias.length} dias`, fonte: `Previsão: Open-Meteo · ${dataCurta(hoje)} ${String(hoje.getHours()).padStart(2, "0")}h` };
 }
 
+/* principais capitais: quadro com máxima, mínima e chance de chuva */
+const PRINC = ["São Paulo", "Rio de Janeiro", "Belo Horizonte", "Brasília", "Salvador", "Recife", "Fortaleza", "Porto Alegre", "Curitiba", "Manaus"];
+export async function dadosCapitais(sc) {
+  const M = await dadosMapa({ regiao: "brasil", mostrar: "temperatura", dia: sc.dia || "hoje" });
+  const quer = (Array.isArray(sc.cidades) && sc.cidades.length ? sc.cidades : PRINC).map(norm);
+  const cidades = quer.map((q) => M.cidades.find((c) => norm(c.n) === q)).filter((c) => c && c.max != null).slice(0, 8)
+    .map((c) => ({ n: c.n, uf: c.uf, max: c.max, min: c.min, cod: c.cod, prob: c.prob }));
+  if (!cidades.length) throw new Error("sem capitais");
+  return { cidades, legenda: M.legenda.replace(/^Máxima/, "Principais capitais"), fonte: M.fonte };
+}
+
 export async function resolveTempo(job) {
   for (const sc of job.scenes || []) {
-    if (!["mapa-tempo", "satelite", "previsao"].includes(sc.layout)) continue;
+    if (!["mapa-tempo", "satelite", "previsao", "capitais"].includes(sc.layout)) continue;
     try {
-      sc.dados = sc.layout === "mapa-tempo" ? await dadosMapa(sc) : sc.layout === "satelite" ? await dadosSatelite(sc) : await dadosPrevisao(sc);
+      sc.dados = sc.layout === "mapa-tempo" ? await dadosMapa(sc) : sc.layout === "satelite" ? await dadosSatelite(sc) : sc.layout === "capitais" ? await dadosCapitais(sc) : await dadosPrevisao(sc);
       sc.__live = true;
       console.log(`[tempo] ${sc.layout}: ok (${sc.dados.legenda})`);
     } catch (e) {

@@ -22,7 +22,7 @@ function rng(seed) { let x = seed || 1; return () => { x ^= x << 13; x ^= x >>> 
 function plano(job, timeline, meta) {
   const sc = timeline.scenes || [], js = job.scenes || [], total = timeline.total_ms / 1000;
   const ev = [];
-  const FOCO = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, "big-stat": 1, ranking: 1, processo: 0.6, quiz: 0.6, "comparison-cards": 0.6 };
+  const FOCO = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, capitais: 1, "big-stat": 1, ranking: 1, processo: 0.6, quiz: 0.6, "comparison-cards": 0.6 };
   sc.forEach((s, i) => {
     const t = s.start_ms / 1000, j = js[i] || {};
     if (j.layout === "intro") { ev.push({ t, tipo: "intro", d: (s.end_ms - s.start_ms) / 1000 }); return; }
