@@ -216,3 +216,16 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - Na aba **Pesquisa**, cada atalho/tema entra numa **fila** (pode tocar vários seguidos); o GitHub responde todos.
 - A lista **🗂️ Fila e histórico** mostra o estado (⏫ enviando, ⏳ pesquisando, ✅ pronta, ⚠️ falhou) e permite **Abrir** ou **Copiar briefing** a qualquer hora.
 - As **40 pesquisas mais recentes** ficam guardadas no repositório (`pesquisas/`, com `indice.json`) e aparecem em qualquer aparelho. As antigas são apagadas sozinhas (`scripts/pesquisa-limpar.mjs`, ordenando pela hora de criação).
+
+## v6.4 — Mercado AO VIVO (livro de ordens com bonequinhos) + ⚡ Livro agora + 🌍 24 h + macro + livro
+- **Aba "Ao vivo"** no app: o celular lê o livro de ordens e os negócios **direto da corretora** (Binance BTC/USDT, Binance BTC/BRL ou Kraken BTC/USD — sem servidor) e o mesmo motor dos vídeos desenha tudo, a ~30 quadros por segundo:
+  - escada de faixas de preço: acima, a galera segurando ₿ para **vender**; abaixo, segurando dinheiro para **comprar** (cada bonequinho = uma quantidade fixa de BTC);
+  - ordem nova → chega gente andando; ordem cancelada → vão embora; quando o preço muda de faixa, a escada desliza;
+  - cada segundo de negócios vira um **aperto de mão** na faixa do preço (verde = comprador com pressa, vermelho = vendedor com pressa);
+  - carimbos: 🧱 NOVO PAREDÃO, 💨 SUMIU (paredão cancelado = possível blefe), 💥 ROMPEU, 🐋 BALEIA;
+  - rodapé: quem fechou negócio com pressa nos **últimos 30 minutos** (barras por minuto);
+  - **Guru 3D** comenta em balões (🔊 "Voz do Guru" lê em voz alta).
+- **⚡ Livro agora (60 s)**: grava 60 s do livro de verdade e manda virar Short narrado (texto montado por regras com os números da gravação, sem IA).
+- **🌍 24 h + macro + livro**: grava 45 s do livro; a IA escreve a parte das últimas 24 h e do macro, e o livro gravado entra no fim (Short ou vídeo longo).
+- Também pelo GitHub (sem celular): Actions → **livro-agora** → Run workflow (tipo `livro` ou `macro`).
+- Código: `renderer/templates/live.js` (layout `aovivo`), `pwa/livefeed.js` (corretoras, gravação, narração), `scripts/livro-agora.mjs`.
