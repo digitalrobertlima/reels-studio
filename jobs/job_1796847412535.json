@@ -1,0 +1,102 @@
+{
+  "title": "Calor e ciclone no Brasil",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Calor de 30 graus e risco de ciclone no mesmo dia?",
+      "layout": "hook-title",
+      "title": "Calor e *ciclone* juntos?",
+      "badge": "Clima no Brasil"
+    },
+    {
+      "text": "Segundo a previsão de hoje, {{data}}, às {{hora}}, o calor intenso e a umidade se juntam a sistemas de baixa pressão. Esse ar quente sobe rápido, ganha força com um ciclone no Sul e dispara tempestades com risco de granizo.",
+      "layout": "processo",
+      "title": "O motor dos *temporais*",
+      "base": "domo",
+      "etapas": [
+        {
+          "quando": "calor intenso",
+          "faz": "calor"
+        },
+        {
+          "quando": "umidade",
+          "faz": "rotulo",
+          "texto": "Calor e umidade",
+          "ate": "ciclone"
+        },
+        {
+          "quando": "baixa pressão",
+          "faz": "setas-dentro",
+          "ate": "ciclone"
+        },
+        {
+          "quando": "sobe rápido",
+          "faz": "setas-fora",
+          "ate": "granizo"
+        },
+        {
+          "quando": "ciclone",
+          "faz": "titulo",
+          "texto": "Ciclone no *Sul*"
+        },
+        {
+          "quando": "granizo",
+          "faz": "rachar"
+        }
+      ]
+    },
+    {
+      "text": "No Rio Grande do Sul, o vento chega a 90 quilômetros por hora nesta {{dia_semana}}, com chuva forte nas Missões.",
+      "layout": "big-stat",
+      "value": 90,
+      "suffix": " km/h",
+      "label": "Rajadas de vento no *Rio Grande do Sul*"
+    },
+    {
+      "text": "Enquanto o Sul encara temporais, o calor passa dos 30 graus pelo país, com trovoadas previstas em São Paulo.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Região Sul",
+        "title": "Temporais, granizo e vento de até 90 km/h"
+      },
+      "right": {
+        "label": "Sudeste e Brasil",
+        "title": "Calor de 30 graus e trovoadas em São Paulo"
+      }
+    },
+    {
+      "text": "Em Belo Horizonte e Brasília, o dia mistura garoa e calor perto dos 30 graus. Vale sair de guarda-chuva na mão.",
+      "layout": "ilustracao",
+      "title": "Atenção ao *tempo* hoje",
+      "prop": "guarda-chuva",
+      "action": "tremer",
+      "quando": "guarda-chuva"
+    },
+    {
+      "text": "Manda pra quem vai sair {{hoje}} e enfrenta calor de 30 graus e risco de ciclone no mesmo dia.",
+      "layout": "hook-title",
+      "title": "Salve e *compartilhe*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 4219,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Calor e ciclone no Brasil hoje #Clima #PrevisaoDoTempo #Shorts",
+    "descricao": "Entenda por que o Brasil mistura calor de 30 graus e risco de ciclone nesta quarta-feira, 9 de dezembro de 2026.\nDados meteorológicos de 9 de dezembro de 2026 apontam temporais no Sul e calor intenso em grande parte do país.\n\nSiga o canal para mais atualizações rápidas do dia.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Clima #PrevisaoDoTempo #Shorts #Brasil #Tempo"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1796847412535",
+  "created_at": "2026-12-09T20:16:52.535Z"
+}
