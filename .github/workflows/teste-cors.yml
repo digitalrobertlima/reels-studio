@@ -1,0 +1,28 @@
+# Teste temporário: quais corretoras deixam o navegador (app) ler o livro direto
+name: teste-cors
+on: { workflow_dispatch: {} }
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          O="https://digitalrobertlima.github.io"
+          for u in \
+            "https://api.binance.com/api/v3/depth?symbol=BTCBRL&limit=1000" \
+            "https://data-api.binance.vision/api/v3/depth?symbol=BTCBRL&limit=1000" \
+            "https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=1000" \
+            "https://data-api.binance.vision/api/v3/aggTrades?symbol=BTCUSDT&limit=1000" \
+            "https://data-api.binance.vision/api/v3/klines?symbol=BTCBRL&interval=1m&limit=30" \
+            "https://api.kraken.com/0/public/Depth?pair=XBTUSD&count=500" \
+            "https://api.kraken.com/0/public/Trades?pair=XBTUSD" \
+            "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2" \
+            "https://api.exchange.coinbase.com/products/BTC-USD/trades?limit=1000" \
+            "https://api.mercadobitcoin.net/api/v4/BTC-BRL/orderbook?limit=1000" \
+            "https://api.mercadobitcoin.net/api/v4/BTC-BRL/trades" \
+            "https://www.okx.com/api/v5/market/books?instId=BTC-USDT&sz=400" \
+            "https://api.bybit.com/v5/market/orderbook?category=spot&symbol=BTCUSDT&limit=200" \
+            ; do
+            h=$(curl -s -m 15 -D - -o /tmp/b -H "Origin: $O" "$u" | tr -d '\r')
+            st=$(echo "$h" | head -1); ac=$(echo "$h" | grep -i '^access-control-allow-origin' | head -1)
+            echo "$u"; echo "   $st | ${ac:-SEM CORS} | $(head -c 120 /tmp/b | tr '\n' ' ')"
+          done
