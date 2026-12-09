@@ -122,6 +122,39 @@ function parseJSON(text) {
   return JSON.parse(text.slice(a, b + 1).replace(/,\s*([}\]])/g, "$1"));
 }
 
+/* 24 h + macro SEM IA (quando nenhuma IA está conectada ou todas falharam): roteiro curto montado por regras
+ * com os números reais da pesquisa. O livro ao vivo gravado no app entra depois (req.anexo). */
+const n1 = (v, c = 1) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+const pct = (v) => `${n1(Math.abs(v))} por cento`;
+export function macroPorRegras(p, req) {
+  const longo = req.formato === "16:9";
+  const d = new Date(p.gerado_em || Date.now()), dia = `${d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "numeric" })} de ${d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", month: "long" })}`;
+  const m = p.mercado, cenas = [];
+  if (m && m.preco_usd) {
+    const sobe = m.var24h >= 0;
+    cenas.push({ layout: "hook-title", title: `Bitcoin ${sobe ? "*sobe*" : "*cai*"} ${n1(Math.abs(m.var24h))}% em 24 h`, ...(longo ? { capitulo: "As últimas 24 horas" } : {}),
+      text: `Hoje, ${dia}: o Bitcoin ${sobe ? "subiu" : "caiu"} ${pct(m.var24h)} nas últimas 24 horas e está em ${Math.round(m.preco_usd).toLocaleString("pt-BR")} dólares${m.preco_brl ? `, ou ${Math.round(m.preco_brl).toLocaleString("pt-BR")} reais` : ""}.` });
+    const ind = (p.indicadores || []).find((x) => x.serie === "bitcoin"), q = ind?.queda?.hoje_pct;
+    cenas.push({ layout: "grafico", serie: "bitcoin", periodo: "30d", title: "Bitcoin em *30 dias*",
+      text: `Em 7 dias, a variação é de ${m.var7d >= 0 ? "mais" : "menos"} ${pct(m.var7d)}${m.var30d != null ? `, e em 30 dias, ${m.var30d >= 0 ? "mais" : "menos"} ${pct(m.var30d)}` : ""}.${q != null ? ` Ele está ${pct(q)} abaixo do recorde.` : ""}${p.sentimento ? ` O índice de medo e ganância marca ${p.sentimento.valor}: ${p.sentimento.valor <= 25 ? "medo extremo" : p.sentimento.valor <= 45 ? "medo" : p.sentimento.valor <= 55 ? "neutro" : p.sentimento.valor <= 75 ? "ganância" : "ganância extrema"}.` : ""}` });
+  }
+  const dol = p.cambio?.dolar, selic = p.economia?.selic?.valor;
+  if (dol || selic) cenas.push({ layout: "hook-title", title: [dol ? `Dólar *R$ ${n1(dol.valor, 2)}*` : null, selic ? `Selic ${n1(selic, 2)}%` : null].filter(Boolean).join(" · "), ...(longo ? { capitulo: "O cenário macro" } : {}),
+    text: `No macro: ${dol ? `o dólar está em ${n1(dol.valor, 2)} reais, ${dol.var_dia >= 0 ? "alta" : "queda"} de ${pct(dol.var_dia)} no dia` : ""}${dol && selic ? ", e " : ""}${selic ? `a Selic está em ${n1(selic, 2)} por cento ao ano` : ""}.` });
+  const ix = (p.bolsas?.indices || []).filter((x) => x.var_dia != null);
+  if (ix.length) {
+    const sp = ix.find((x) => /S&P/.test(x.nome)), bv = ix.find((x) => /Ibovespa/i.test(x.nome)), up = ix.filter((x) => x.var_dia > 0).length;
+    cenas.push({ layout: "hook-title", title: `Bolsas: *${up} de ${ix.length}* em alta`,
+      text: `Nas bolsas do mundo, ${up} de ${ix.length} sobem hoje.${sp ? ` O S&P 500 ${sp.var_dia >= 0 ? "sobe" : "cai"} ${pct(sp.var_dia)}` : ""}${bv ? `${sp ? " e o" : " O"} Ibovespa ${bv.var_dia >= 0 ? "sobe" : "cai"} ${pct(bv.var_dia)}` : ""}${sp || bv ? "." : ""}` });
+  }
+  const nt = (p.noticias || [])[0];
+  if (nt && longo) cenas.push({ layout: "hook-title", title: "A *notícia* do dia", text: `A notícia que mais apareceu: ${String(nt.titulo).replace(/\s+-\s+[^-]+$/, "").slice(0, 160)}.` });
+  if (!cenas.length) cenas.push({ layout: "hook-title", title: "Bitcoin *hoje*", text: `Hoje, ${dia}, vamos direto ao que importa.` });
+  cenas[cenas.length - 1].text += " E agora, olha o livro de ordens ao vivo.";
+  return { title: `Bitcoin hoje (${d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" })}): 24 h, macro e o livro AO VIVO`, theme: "guru", scenes: cenas,
+    thumb_text: "Bitcoin *24 h* + livro ao vivo", youtube: { titulo: `Bitcoin hoje: 24 horas, macro e o livro de ordens AO VIVO${longo ? "" : " #shorts"}`, descricao: `Resumo das últimas 24 horas do Bitcoin, o cenário macro (dólar, juros e bolsas) e o livro de ordens gravado ao vivo. Dados de ${dia}.\n\nIsso é registro e educação, não recomendação de investimento.\n\n#bitcoin #cripto #livrodeordens` } };
+}
+
 export async function escrever(req) {
   const longo = req.formato === "16:9";
   const pesq = await pesquisar(req.tema, req.dias || 30, req.id || "");
@@ -133,17 +166,23 @@ export async function escrever(req) {
     req.instrucoes ? `Instruções extras do criador: ${String(req.instrucoes).slice(0, 600)}` : "",
     "Responda APENAS com o objeto JSON do roteiro (sem texto fora dele).",
   ].filter(Boolean).join("\n");
-  let raw = parseJSON(await ia(system, pedido));
+  let raw, escritoPor = "ia";
+  try { raw = parseJSON(await ia(system, pedido)); }
+  catch (e) {
+    if (!Array.isArray(req.anexo) || !req.anexo.length) throw e;
+    console.log(`[roteiro] sem IA (${e.message.slice(0, 80)}): montando o 24 h + macro por regras`);
+    raw = macroPorRegras(pesq, req); escritoPor = "regras";
+  }
   let job = sanitizeJob({ ...raw, format: longo ? "16:9" : "9:16" }, "job_rascunho");
   // vídeo longo curto demais → pede para expandir uma vez
-  if (longo && words(job) < 380) {
+  if (longo && escritoPor === "ia" && !req.anexo && words(job) < 380) {
     console.log(`[roteiro] ficou curto (${words(job)} palavras) — pedindo para expandir`);
     const mais = `${pedido}\n\nATENÇÃO: a versão anterior ficou com só ${words(job)} palavras. Reescreva COMPLETO com 450 a 750 palavras, 30 a 55 cenas e 4 a 6 capítulos.`;
     raw = parseJSON(await ia(system, mais));
     job = sanitizeJob({ ...raw, format: "16:9" }, "job_rascunho");
   }
   const capitulos = job.scenes.filter((s) => s.capitulo).map((s) => s.capitulo);
-  return { raw, job, pesq, capitulos };
+  return { raw, job, pesq, capitulos, escritoPor };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -152,7 +191,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const id = String(req.id || basename(reqFile).replace(/^req_|\.json$/g, "")).replace(/[^\w-]/g, "").slice(0, 40);
   const resFile = join(dirname(reqFile), `res_${id}.json`);
   try {
-    const { raw, job, capitulos } = await escrever({ ...req, id });
+    const { raw, job, capitulos, escritoPor } = await escrever({ ...req, id });
     const jobId = `job_${Date.now()}_ia`;
     // cenas prontas gravadas no app (ex.: livro de ordens ao vivo) entram no FIM, depois da parte escrita pela IA
     const anexo = Array.isArray(req.anexo) ? req.anexo.filter((x) => x && typeof x === "object" && x.text).slice(0, 4) : [];
@@ -178,7 +217,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         console.log(`[roteiro] ✂️ ${cortes.length} Shorts recortados do vídeo longo`);
       } catch (e) { console.log(`[roteiro] cortes: ${e.message}`); }
     }
-    const res = { id, ok: true, job_id: jobId, cortes: cortes.map((c) => c.id), titulo: final.title, formato: final.format, cenas: final.scenes.length, palavras: words(job), capitulos, youtube: final.youtube || null, gerado_em: new Date().toISOString() };
+    const res = { id, ok: true, job_id: jobId, cortes: cortes.map((c) => c.id), titulo: final.title, formato: final.format, cenas: final.scenes.length, palavras: words(job), capitulos, youtube: final.youtube || null, escrito_por: escritoPor, gerado_em: new Date().toISOString() };
     writeFileSync(resFile, JSON.stringify(res, null, 2));
     console.log(`[roteiro] ✓ ${jobId}: "${final.title}" · ${res.cenas} cenas · ${res.palavras} palavras · ${capitulos.length} capítulos`);
   } catch (e) {

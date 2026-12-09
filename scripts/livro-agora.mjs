@@ -23,7 +23,7 @@ const R = window.RS_FEED.recortar(s.D, ini, ini + (+seg) * 1000);
 if (tipo === "macro") {
   const { cenas } = window.RS_FEED.cenasLivro(R, { titulo: "E o livro *agora*", abertura: false });
   const Q = window.RS_FEED.quandoFala(R.t0), id = `i${Date.now()}`;
-  const req = { id, tema: "Bitcoin nas últimas 24 horas: preço, notícias e o cenário macro (dólar, juros e bolsas)", dias: 1, formato, tema_visual: "guru", voz: "pt-BR-AntonioNeural", qualidade: "normal",
+  const req = { id, tema: "Bitcoin nas últimas 24 horas e o cenário macro: dólar, juros e bolsas do mundo", dias: 1, formato, tema_visual: "guru", voz: "pt-BR-AntonioNeural", qualidade: "normal",
     instrucoes: window.RS_FEED.instrucoesMacro(Q, formato), anexo: cenas };
   mkdirSync(join(ROOT, "ideias"), { recursive: true });
   writeFileSync(join(ROOT, "ideias", `req_${id}.json`), JSON.stringify(req));

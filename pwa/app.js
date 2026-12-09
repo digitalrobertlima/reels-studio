@@ -1086,7 +1086,7 @@
       } else {
         const { cenas } = window.RS_FEED.cenasLivro(R, { titulo: "E o livro *agora*", abertura: false });
         const id = `i${Date.now()}`, Q = window.RS_FEED.quandoFala(R.t0);
-        const req = { id, tema: "Bitcoin nas últimas 24 horas: preço, notícias e o cenário macro (dólar, juros e bolsas)", dias: 1, formato: r.fmt, handle: base.handle, tema_visual: base.theme, voz: base.voice, qualidade: "normal",
+        const req = { id, tema: "Bitcoin nas últimas 24 horas e o cenário macro: dólar, juros e bolsas do mundo", dias: 1, formato: r.fmt, handle: base.handle, tema_visual: base.theme, voz: base.voice, qualidade: "normal",
           instrucoes: window.RS_FEED.instrucoesMacro(Q, r.fmt),
           anexo: cenas };
         avSt("Enviando a gravação e pedindo o roteiro do macro para a IA…");
