@@ -1,0 +1,356 @@
+{
+  "title": "Bitcoin: gigantes investem milhões, mas o medo domina",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Gigantes de Wall Street anunciaram quinze milhões de dólares para proteger o Bitcoin. Mesmo assim, o medo no mercado atingiu nível extremo. O que está acontecendo agora?",
+      "layout": "hook-title",
+      "title": "Gigantes contra o *medo*?",
+      "badge": "Mercado Hoje"
+    },
+    {
+      "text": "Hoje você vai entender três pontos: o plano contra a computação quântica, o motivo de tanto pessimismo nos preços e onde estão as ordens de hoje.",
+      "layout": "step-list",
+      "title": "Hoje você vai *entender*",
+      "steps": [
+        "O plano contra o quântico",
+        "Por que o medo domina",
+        "Onde estão os paredões"
+      ]
+    },
+    {
+      "text": "Em 8 de dezembro de 2026, BlackRock, Coinbase, Fidelity e Strategy anunciaram quinze milhões de dólares para reforçar a segurança do Bitcoin em três anos.",
+      "layout": "big-stat",
+      "value": 15,
+      "prefix": "US$",
+      "suffix": " mi",
+      "label": "investidos em *segurança* quântica",
+      "capitulo": "O plano contra o quântico"
+    },
+    {
+      "text": "Hoje, sua chave privada gera uma chave pública com segurança. No futuro, computadores quânticos potentes podem tentar quebrar essa proteção. Por isso, o grupo vai financiar novas defesas criptográficas.",
+      "layout": "processo",
+      "title": "Ameaça da *computação* quântica",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "chave privada",
+          "faz": "destacar",
+          "alvo": 0
+        },
+        {
+          "quando": "segurança",
+          "faz": "criptografar",
+          "ate": "quebrar"
+        },
+        {
+          "quando": "quebrar",
+          "faz": "riscar",
+          "ate": "defesas"
+        },
+        {
+          "quando": "defesas",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Após esse anúncio de 8 de dezembro de 2026, o Bitcoin subiu 16% desde a mínima do ano e bateu 47.406 dólares.",
+      "layout": "ilustracao",
+      "title": "Respiro após a *notícia*",
+      "prop": "bitcoin",
+      "action": "subir",
+      "label": "Alta de 16% desde a mínima",
+      "quando": "subiu"
+    },
+    {
+      "text": "A notícia trouxe alívio imediato e confiança institucional. Mas tem um detalhe que quase ninguém percebe: por que o mercado continua em pânico?",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Notícia",
+        "title": "Apoio de gigantes"
+      },
+      "right": {
+        "label": "Mercado",
+        "title": "Medo extremo continua"
+      }
+    },
+    {
+      "text": "{{hoje}}, o Índice de Medo e Ganância do mercado cripto marca apenas 5 de 100, nível de medo extremo segundo a alternative.me.",
+      "layout": "big-stat",
+      "value": 5,
+      "suffix": " / 100",
+      "label": "Índice de *Medo* e Ganância",
+      "capitulo": "Por que o medo ainda domina"
+    },
+    {
+      "text": "Isso porque, {{hoje}}, o Bitcoin vale cerca de {{bitcoin:preco_usd|47.560}} dólares, ou {{bitcoin:preco_brl|271.618}} reais, acumulando queda de {{bitcoin:var1a_abs|47,2}}% no último ano.",
+      "layout": "big-stat",
+      "value": "{{bitcoin:preco_usd|47560}}",
+      "prefix": "US$",
+      "label": "preço *atual* do Bitcoin"
+    },
+    {
+      "text": "Veja o último ano até {{data}}. Após a máxima de {{bitcoin:maxima_usd|126.080}} dólares em outubro de 2025, o preço caiu {{bitcoin:var30d_abs|36,1}}% só em trinta dias.",
+      "layout": "grafico",
+      "title": "Bitcoin em *1 ano*",
+      "serie": "bitcoin",
+      "periodo": "1a"
+    },
+    {
+      "text": "Segundo dado publicado em 8 de dezembro de 2026, apenas 39,3% dos bitcoins no mercado estão dando lucro, deixando a maioria no prejuízo.",
+      "layout": "ilustracao",
+      "title": "Maioria no *vermelho*",
+      "prop": "carteira",
+      "action": "esvaziar",
+      "label": "Apenas 39,3% no lucro",
+      "quando": "prejuízo"
+    },
+    {
+      "text": "Pense no mercado como um pote de confiança. Com semanas de queda, o lucro esvazia. Sem ganho, muita gente vende no prejuízo e empurra o preço para baixo.",
+      "layout": "processo",
+      "title": "Efeito do *prejuízo* no mercado",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "confiança",
+          "faz": "encher",
+          "valor": 75
+        },
+        {
+          "quando": "esvazia",
+          "faz": "esvaziar"
+        },
+        {
+          "quando": "vende",
+          "faz": "setas-fora",
+          "ate": "baixo"
+        },
+        {
+          "quando": "baixo",
+          "faz": "descer",
+          "texto": "Pressão de venda"
+        }
+      ]
+    },
+    {
+      "text": "Meses de queda explicam esse pessimismo atual. Agora, será que esses sinais técnicos já apareceram antes na história?",
+      "layout": "svg-diagram",
+      "title": "Ciclo do *pessimismo*",
+      "nodes": [
+        "Queda de 1 ano",
+        "Menos lucro",
+        "Medo extremo"
+      ]
+    },
+    {
+      "text": "Pergunta rápida: o RSI de quatorze dias do Bitcoin marcou 26 {{hoje}}. O que isso indica? Pensa aí. Indica mercado sobrevendido no curto prazo.",
+      "layout": "quiz",
+      "title": "O que significa *RSI* em 26?",
+      "options": [
+        "Mercado sobrecomprado",
+        "Mercado sobrevendido",
+        "Preço estável"
+      ],
+      "answer": 1,
+      "capitulo": "O que os indicadores mostram"
+    },
+    {
+      "text": "A média de duzentos dias mostra o preço médio desse período. {{hoje}}, ela passa perto de 70.266 dólares, e o Bitcoin está 32,4% abaixo dela.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "O Múltiplo de Mayer divide o preço pela média de duzentos dias. Acima de 2,4 foi euforia, 1,0 é a média, abaixo de 0,8 mostra pessimismo, e {{hoje}} marca 0,68.",
+      "layout": "processo",
+      "title": "Múltiplo de *Mayer* hoje",
+      "base": "barras",
+      "etapas": [
+        {
+          "quando": "euforia",
+          "faz": "destacar",
+          "ate": "média",
+          "alvo": 0
+        },
+        {
+          "quando": "média",
+          "faz": "destacar",
+          "ate": "pessimismo",
+          "alvo": 1
+        },
+        {
+          "quando": "pessimismo",
+          "faz": "destacar",
+          "ate": "0,68",
+          "alvo": 2
+        },
+        {
+          "quando": "0,68",
+          "faz": "rotulo",
+          "texto": "0,68x hoje"
+        }
+      ],
+      "valores": [
+        240,
+        100,
+        80,
+        68
+      ],
+      "rotulos": [
+        "Euforia",
+        "Média",
+        "Pessimismo",
+        "Hoje"
+      ],
+      "sufixo": "%"
+    },
+    {
+      "text": "Aqui vemos a queda desde cada máxima histórica. {{hoje}}, o Bitcoin está 61,9% abaixo do topo, ainda longe dos fundos de 2018 e 2022.",
+      "layout": "grafico",
+      "title": "Capitulação: *queda da máxima*",
+      "serie": "bitcoin",
+      "periodo": "max",
+      "indicador": "queda"
+    },
+    {
+      "text": "Em dezembro de 2018 a queda chegou a 83% e em novembro de 2022 bateu 77%. Esses números mostram o passado, nunca uma garantia.",
+      "layout": "timeline",
+      "title": "Fundos de *ciclos* anteriores",
+      "items": [
+        "15/12/2018 | Queda de 83%",
+        "21/11/2022 | Queda de 77%",
+        "09/12/2026 | Queda de 61,9%"
+      ]
+    },
+    {
+      "text": "Os indicadores funcionam como uma bússola do passado. E o mais curioso vem agora: onde compradores e vendedores reais estão esperando hoje?",
+      "layout": "ilustracao",
+      "title": "Indicadores leem o *passado*",
+      "prop": "bussola",
+      "action": "girar",
+      "quando": "bússola"
+    },
+    {
+      "text": "Quando comprador e vendedor concordam, o negócio fecha. {{hoje}}, às {{hora}}, há mais gente querendo vender perto de 273 mil reais do que comprar abaixo.",
+      "layout": "livro",
+      "title": "Livro de *ordens* em reais",
+      "par": "BTC-BRL",
+      "faixa": "2",
+      "capitulo": "Onde estão os paredões hoje"
+    },
+    {
+      "text": "Em dólar, até oito por cento do preço {{hoje}}, às {{hora}}, o maior paredão de venda fica em 48.555 dólares e o de compra em 46.508 dólares.",
+      "layout": "liquidez",
+      "title": "Paredões de *ordens* em dólar",
+      "par": "BTC-USD",
+      "faixa": "8"
+    },
+    {
+      "text": "Já o perfil de volume do último ano mostra que a faixa mais negociada ficou bem acima, entre 63.255 e 65.291 dólares.",
+      "layout": "liquidez",
+      "title": "Onde mais se *negociou*",
+      "modo": "volume",
+      "periodo": "1a"
+    },
+    {
+      "text": "O paredão de compra age como um escudo contra quedas, enquanto o de venda trava altas. Mas ordens podem ser canceladas a qualquer instante: é só uma foto do momento.",
+      "layout": "processo",
+      "title": "Como funcionam os *paredões*",
+      "base": "escudo",
+      "etapas": [
+        {
+          "quando": "escudo",
+          "faz": "rotulo",
+          "texto": "Suporte de compra",
+          "ate": "trava"
+        },
+        {
+          "quando": "trava",
+          "faz": "setas-dentro",
+          "ate": "canceladas"
+        },
+        {
+          "quando": "canceladas",
+          "faz": "limpar"
+        },
+        {
+          "quando": "foto",
+          "faz": "destacar"
+        }
+      ]
+    },
+    {
+      "text": "Os paredões revelam disputas imediatas, mas mudam rápido. Vamos resumir agora as três lições principais deste cenário.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Suporte",
+        "title": "Compra segura quedas"
+      },
+      "right": {
+        "label": "Resistência",
+        "title": "Venda trava altas"
+      }
+    },
+    {
+      "text": "Leve três ideias: grandes empresas financiam a defesa quântica do Bitcoin, o medo extremo reflete a queda anual e os paredões mostram barreiras imediatas.",
+      "layout": "step-list",
+      "title": "O que levar *daqui*",
+      "steps": [
+        "Gigantes investem na segurança",
+        "Medo extremo após queda anual",
+        "Paredões guiam o curto prazo"
+      ],
+      "capitulo": "O que levar daqui"
+    },
+    {
+      "text": "Analisar dados com calma evita decisões por impulso em dias de pânico. Este conteúdo é educativo e não representa recomendação de compra.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Pânico",
+        "title": "Reagir ao medo diário"
+      },
+      "right": {
+        "label": "Método",
+        "title": "Analisar dados com calma"
+      }
+    },
+    {
+      "text": "Se este vídeo ajudou você a entender o mercado hoje, assista ao próximo vídeo aqui na tela sobre segurança criptográfica. Aproveite para se inscrever no canal e até a próxima!",
+      "layout": "hook-title",
+      "title": "Continue *aprendendo*",
+      "badge": "Próximo Vídeo"
+    },
+    {
+      "text": "Mande esta análise para aquele amigo que acompanha o Bitcoin todo dia e deixe sua opinião nos comentários. Obrigado pela companhia!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 42,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Bitcoin: gigantes investem milhões, mas o medo domina",
+    "descricao": "Entenda por que o Bitcoin segue em medo extremo mesmo após gigantes anunciarem milhões para proteger a rede.\nNeste vídeo: o plano contra a computação quântica, os dados de preço e pessimismo de 9 de dezembro de 2026, os indicadores técnicos e os paredões de ordens.\n\nInscreva-se no canal para acompanhar o mercado cripto com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Criptomoedas #MercadoFinanceiro #EducaçãoFinanceira #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Medo *extremo*?",
+  "avancado": false,
+  "id": "job_1796798372196",
+  "created_at": "2026-12-09T06:39:32.196Z"
+}
