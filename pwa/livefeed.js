@@ -171,6 +171,8 @@
       : "Um lado agride, o outro segura: o mercado está indeciso neste momento.";
     const cena3 = { layout: "hook-title", title: teto && piso ? `Teto *${teto}* · piso ${piso}` : teto ? `Teto em *${teto}*` : piso ? `Piso em *${piso}*` : "Livro *equilibrado*",
       text: `Resumindo: ${teto || piso ? `${teto ? `barreira em cima, em ${precoFala(R, wv.p)}` : "sem barreira forte em cima"}${piso ? `, e apoio embaixo, em ${precoFala(R, wc.p)}` : ", e sem apoio forte embaixo"}` : "sem paredões fortes perto do preço, o caminho está aberto para os dois lados"}. ${resumo} Isso é a foto do momento, não é recomendação. Segue o Guru para ver o livro todo dia.` };
+    // no "24 h + macro + livro" o vídeo já é longo: a pressa dos últimos 30 min entra na fala do livro (o painel mostra as barras)
+    if (!abertura) { cena1.text += ` Nos últimos 30 minutos, ${pct} por cento dos negócios com pressa foram de ${domC ? "compra" : "venda"}.`; return { cenas: [cena1, cena3], z, Q }; }
     return { cenas: [cena1, cena2, cena3], z, Q };
   }
   function jobLivro(R, base) {
