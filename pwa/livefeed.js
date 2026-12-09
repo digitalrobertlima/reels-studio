@@ -8,7 +8,7 @@
   "use strict";
   const BIN = "https://data-api.binance.vision/api/v3";
   const FONTES = {
-    "binance-usdt": { nome: "Binance", par: "BTC-USDT", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Binance (BTC/USDT)", tipo: "binance", sym: "BTCUSDT", limite: 5000, cada: 3600, perto: { limite: 1000, cada: 1600 } },
+    "binance-usdt": { nome: "Binance", par: "BTC-USDT", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Binance (BTC/USDT)", tipo: "binance", sym: "BTCUSDT", limite: 2500, cada: 3600, perto: { limite: 1000, cada: 1600 }, longe: { limite: 5000, cada: 4000 } },
     "binance-brl": { nome: "Binance", par: "BTC-BRL", moeda: "BRL", prefixo: "R$ ", rotulo: "Reais · Binance (BTC/BRL)", tipo: "binance", sym: "BTCBRL", limite: 1000, cada: 2500 },
     "kraken-usd": { nome: "Kraken", par: "BTC-USD", moeda: "USD", prefixo: "US$ ", rotulo: "Dólar · Kraken (BTC/USD)", tipo: "kraken", cada: 2000 },
   };
