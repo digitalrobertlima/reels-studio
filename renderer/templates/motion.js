@@ -770,7 +770,7 @@
       const words = sceneWords(sc0.text, S.tl.scenes[i], w.as, w.ae);
       const ctx = { dur: w.ve - w.vs, as: w.as, ae: w.ae, motion: m, words, wordAt: (q, after) => wordAt(words, q, after) };
       b.el.dataset.layout = sc.layout || "hook-title";
-      b.live = !!sc0.__live && lay !== "aovivo"; // o livro ao vivo já mostra a própria hora de gravação // cena com dado ao vivo → selo com a data na tela (registro histórico)
+      b.live = !!sc0.__live && !["aovivo", "mapa-tempo", "satelite", "previsao"].includes(lay); // o livro ao vivo já mostra a própria hora de gravação // cena com dado ao vivo → selo com a data na tela (registro histórico)
       // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
       const FOCUS = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
       const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
