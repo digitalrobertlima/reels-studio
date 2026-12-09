@@ -1,0 +1,6 @@
+{
+  "id": "i1796782847571",
+  "ok": false,
+  "erro": "Nenhuma IA conectada. Cadastre no GitHub (Settings → Secrets → Actions) pelo menos uma: GEMINI_API_KEY (grátis), OLLAMA_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY ou LLM_BASE_URL + LLM_MODEL (seu servidor). Passo a passo: docs/IA-PROPRIA.md",
+  "gerado_em": "2026-12-09T02:21:34.374Z"
+}
