@@ -1,0 +1,328 @@
+{
+  "title": "Ibovespa, dólar, Bitcoin, petróleo e ouro: o mercado hoje",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Dólar acima de 5 reais e 70, juros altos, petróleo recuando e Bitcoin em medo extremo. Entenda o que move o mercado financeiro agora.",
+      "layout": "hook-title",
+      "title": "O mercado *financeiro* hoje",
+      "badge": "Panorama Diário"
+    },
+    {
+      "text": "Hoje você vai entender três pontos: bolsa, dólar e juros no Brasil, petróleo e ouro lá fora, e os paredões do Bitcoin.",
+      "layout": "step-list",
+      "title": "Hoje você vai *entender*",
+      "steps": [
+        "Bolsa, dólar e juros no Brasil",
+        "Petróleo e ouro lá fora",
+        "Bitcoin e paredões de ordens"
+      ]
+    },
+    {
+      "text": "Em 8 de dezembro de 2026, o Ibovespa fechou em 167.726 pontos, com queda de 0,7% no dia e 4% em sete dias.",
+      "layout": "big-stat",
+      "value": 167.726,
+      "label": "pontos no *Ibovespa* em 08/12",
+      "capitulo": "Bolsa, dólar e juros no Brasil"
+    },
+    {
+      "text": "Olha a linha de sete dias até 8 de dezembro de 2026. Mesmo com esse recuo, a bolsa sobe 6% em um ano.",
+      "layout": "grafico",
+      "title": "Ibovespa em *7 dias*",
+      "serie": "ibovespa",
+      "periodo": "7d"
+    },
+    {
+      "text": "O dólar oficial fechou a 5,77 reais em 8 de dezembro de 2026, alta de 5,4% em trinta dias, e {{hoje}} vale perto de 5,71 reais.",
+      "layout": "big-stat",
+      "value": 5.71,
+      "prefix": "R$",
+      "label": "cotação do *dólar* hoje"
+    },
+    {
+      "text": "Veja o dólar nos últimos sete dias até {{data}}, enquanto o euro aparece perto de 6,20 reais.",
+      "layout": "grafico",
+      "title": "Dólar em *7 dias*",
+      "serie": "dolar",
+      "periodo": "7d"
+    },
+    {
+      "text": "{{hoje}}, a taxa Selic segue em 13,75% ao ano, com inflação de 4,63% em doze meses até outubro de 2026. Juros altos atraem dinheiro para a renda fixa e pressionam a bolsa.",
+      "layout": "processo",
+      "title": "Peso dos *juros* na bolsa",
+      "base": "pote",
+      "etapas": [
+        {
+          "quando": "Selic",
+          "faz": "encher",
+          "valor": 80
+        },
+        {
+          "quando": "inflação",
+          "faz": "rotulo",
+          "texto": "IPCA 4,63%",
+          "ate": "renda fixa"
+        },
+        {
+          "quando": "renda fixa",
+          "faz": "setas-dentro",
+          "ate": "bolsa"
+        },
+        {
+          "quando": "bolsa",
+          "faz": "descer",
+          "texto": "Pressão na bolsa"
+        }
+      ]
+    },
+    {
+      "text": "Lá fora, o petróleo Brent vale 88,21 dólares o barril {{hoje}}, queda de 2,8% no dia e 7,5% em sete dias, mas alta de 42,4% em um ano.",
+      "layout": "big-stat",
+      "value": 88.21,
+      "prefix": "US$",
+      "label": "barril do petróleo *Brent*",
+      "capitulo": "Petróleo Brent e ouro em alerta"
+    },
+    {
+      "text": "Acompanhe o petróleo Brent em trinta dias até {{data}}. Em 7 de dezembro de 2026, o foco em excedente de oferta derrubou os preços.",
+      "layout": "grafico",
+      "title": "Petróleo Brent em *30 dias*",
+      "serie": "petroleo",
+      "periodo": "30d"
+    },
+    {
+      "text": "O Brent, referência internacional, fechou a 95,44 dólares em 27 de novembro de 2026, acima do petróleo americano, cotado a 83,33 dólares na mesma data.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Brent em 27/11",
+        "title": "US$ 95,44 referência global"
+      },
+      "right": {
+        "label": "WTI em 27/11",
+        "title": "US$ 83,33 petróleo americano"
+      }
+    },
+    {
+      "text": "O ouro marca 3.780,70 dólares por onça {{hoje}}, recuando 0,4% no dia, 8,1% em trinta dias e 10,8% em um ano.",
+      "layout": "big-stat",
+      "value": 0,
+      "prefix": "US$",
+      "label": "onça do *ouro* hoje"
+    },
+    {
+      "text": "Olha o ouro em trinta dias até {{data}}, enquanto investidores aguardam a decisão de juros do banco central americano nesta quarta-feira, 9 de dezembro de 2026.",
+      "layout": "grafico",
+      "title": "Ouro em *30 dias*",
+      "serie": "ouro",
+      "periodo": "30d"
+    },
+    {
+      "text": "O mercado espera alta de 0,25 ponto porcentual nos juros americanos. Isso fortalece o dólar e cria barreira para o ouro perto de 3.800 dólares, com suporte entre 3.400 e 3.500 dólares.",
+      "layout": "processo",
+      "title": "Juros americanos e o *ouro*",
+      "base": "escudo",
+      "etapas": [
+        {
+          "quando": "juros americanos",
+          "faz": "setas-dentro",
+          "ate": "barreira"
+        },
+        {
+          "quando": "dólar",
+          "faz": "crescer",
+          "ate": "suporte"
+        },
+        {
+          "quando": "barreira",
+          "faz": "rotulo",
+          "texto": "Barreira US$ 3.800",
+          "ate": "suporte"
+        },
+        {
+          "quando": "suporte",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Pergunta rápida: {{hoje}}, o Índice de Medo e Ganância do Bitcoin marca 5 de 100. O que isso indica? Pensa aí. Indica medo extremo.",
+      "layout": "quiz",
+      "title": "Índice em *5 de 100* indica o quê?",
+      "options": [
+        "Euforia máxima",
+        "Medo extremo",
+        "Mercado neutro"
+      ],
+      "answer": 1,
+      "capitulo": "Bitcoin em medo extremo"
+    },
+    {
+      "text": "{{hoje}}, o Bitcoin vale cerca de {{bitcoin:preco_usd|47.560}} dólares, ou {{bitcoin:preco_brl|271.612}} reais, com queda de {{bitcoin:var1a_abs|47,2}}% em um ano.",
+      "layout": "big-stat",
+      "value": "{{bitcoin:preco_usd|47560}}",
+      "prefix": "US$",
+      "label": "preço *hoje* do Bitcoin"
+    },
+    {
+      "text": "A média de duzentos dias mede o preço médio desse período. {{hoje}}, ela passa perto de 70.266 dólares, e o Bitcoin está 32,4% abaixo dela.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "Aqui vemos a queda desde cada máxima histórica. {{hoje}}, o Bitcoin está 61,9% abaixo do topo de {{bitcoin:maxima_usd|126.080}} dólares de 6 de outubro de 2025.",
+      "layout": "grafico",
+      "title": "Capitulação: *queda da máxima*",
+      "serie": "bitcoin",
+      "periodo": "max",
+      "indicador": "queda"
+    },
+    {
+      "text": "Nos fundos anteriores, caiu 83% em dezembro de 2018 e 77% em novembro de 2022. Esses dados mostram o passado, nunca uma garantia.",
+      "layout": "timeline",
+      "title": "Fundos de *ciclos* anteriores",
+      "items": [
+        "15/12/2018 | Queda de 83%",
+        "21/11/2022 | Queda de 77%",
+        "09/12/2026 | Queda de 61,9%"
+      ]
+    },
+    {
+      "text": "Mesmo com a queda, a rede descentralizada segue validando transações. Já os indicadores mostram cautela: o Múltiplo de Mayer marca 0,68 e o Índice de Força Relativa está em 26.",
+      "layout": "processo",
+      "title": "Rede ativa e *indicadores*",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "rede",
+          "faz": "enviar",
+          "ate": "cautela"
+        },
+        {
+          "quando": "validando",
+          "faz": "consenso",
+          "ate": "Mayer"
+        },
+        {
+          "quando": "Mayer",
+          "faz": "rotulo",
+          "texto": "Mayer 0,68x",
+          "ate": "26"
+        },
+        {
+          "quando": "26",
+          "faz": "descer",
+          "texto": "Sobrevendido"
+        }
+      ]
+    },
+    {
+      "text": "Quando comprador e vendedor concordam, o negócio fecha. {{hoje}}, às {{hora}}, no livro em reais, há mais gente querendo vender perto de 273.200 reais do que comprar abaixo.",
+      "layout": "livro",
+      "title": "Livro de *ordens* em reais",
+      "par": "BTC-BRL",
+      "faixa": "2",
+      "capitulo": "Onde estão os paredões do Bitcoin"
+    },
+    {
+      "text": "Em dólar, até oito por cento do preço {{hoje}}, às {{hora}}, o maior paredão de venda fica em 48.522 dólares e o de compra em 46.476 dólares.",
+      "layout": "liquidez",
+      "title": "Paredões de *ordens* em dólar",
+      "par": "BTC-USD",
+      "faixa": "8"
+    },
+    {
+      "text": "Já o perfil de volume de um ano mostra que a faixa mais negociada ficou bem acima, entre 63.255 e 65.291 dólares.",
+      "layout": "liquidez",
+      "title": "Onde mais se *negociou*",
+      "modo": "volume",
+      "periodo": "1a"
+    },
+    {
+      "text": "Um paredão de compra funciona como suporte, e o de venda como resistência. Mas ordens podem ser canceladas a qualquer instante: é apenas uma foto de agora.",
+      "layout": "processo",
+      "title": "Como funcionam os *paredões*",
+      "base": "escudo",
+      "etapas": [
+        {
+          "quando": "suporte",
+          "faz": "rotulo",
+          "texto": "Suporte de compra",
+          "ate": "resistência"
+        },
+        {
+          "quando": "resistência",
+          "faz": "setas-dentro",
+          "ate": "canceladas"
+        },
+        {
+          "quando": "canceladas",
+          "faz": "limpar"
+        },
+        {
+          "quando": "foto",
+          "faz": "destacar"
+        }
+      ]
+    },
+    {
+      "text": "Resumindo {{hoje}}: juros altos pressionam bolsa e ouro, o petróleo recua com foco na oferta, e o Bitcoin segue em medo extremo.",
+      "layout": "step-list",
+      "title": "O que levar *daqui*",
+      "steps": [
+        "Juros altos seguram bolsa e ouro",
+        "Petróleo recua com foco na oferta",
+        "Bitcoin vive medo extremo"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Analisar dados com data evita decisões por impulso em dias turbulentos. Este conteúdo é educativo e não é recomendação de compra.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Impulso",
+        "title": "Reagir ao ruído do dia"
+      },
+      "right": {
+        "label": "Clareza",
+        "title": "Ler dados com contexto"
+      }
+    },
+    {
+      "text": "Se este resumo ajudou você hoje, assista ao próximo vídeo aqui na tela sobre como a taxa Selic mexe nos seus investimentos. Se inscreva no canal!",
+      "layout": "hook-title",
+      "title": "Continue *aprendendo*",
+      "badge": "Próximo Vídeo"
+    },
+    {
+      "text": "Mande este vídeo para quem acompanha o mercado financeiro todo dia e comente o que achou. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 77,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Ibovespa, dólar, Bitcoin, petróleo e ouro: o mercado hoje",
+    "descricao": "Confira o resumo completo do mercado financeiro hoje com Ibovespa, dólar, Selic, petróleo Brent, ouro e Bitcoin.\nNeste vídeo: o comportamento da bolsa e do câmbio no Brasil, a pressão no petróleo e no ouro lá fora, os indicadores do Bitcoin e os paredões de ordens. Dados de 9 de dezembro de 2026.\n\nInscreva-se no canal para acompanhar o mercado financeiro com clareza.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #Ibovespa #Dólar #Bitcoin #GuruInvestidor"
+  },
+  "format": "16:9",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1796798476436",
+  "created_at": "2026-12-09T06:41:16.436Z"
+}
