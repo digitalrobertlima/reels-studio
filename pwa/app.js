@@ -1149,6 +1149,63 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden && AV.s && !AV.rec) avFechar(); });
   }
 
+  /* ---------------- 5 SHORTS DO DIA ---------------- */
+  const DIA = { temas: load("rs.diatemas", ["clima", "mercado", "livro", "noticias", "rende"]), cidade: load("rs.diacidade", "São Paulo") };
+  const diaSt = (m, c = "") => { const e = $("#dia-status"); if (e) { e.textContent = m; e.className = "status " + c; } };
+  async function diaConfig() {
+    try { const f = await gh(`${repoPath()}/contents/diario/config.json?ref=main&t=${Date.now()}`); return { sha: f.sha, cfg: JSON.parse(fromB64utf8(f.content)) }; }
+    catch { return { sha: null, cfg: {} }; }
+  }
+  async function diaSalvarConfig(mut) {
+    const { sha, cfg } = await diaConfig();
+    const novo = { ...cfg, ...mut };
+    await gh(`${repoPath()}/contents/diario/config.json`, { method: "PUT", body: JSON.stringify({ message: "5 shorts do dia: configuração", content: b64utf8(JSON.stringify(novo, null, 1)), ...(sha ? { sha } : {}) }) });
+    return novo;
+  }
+  async function diaGerar() {
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    if (!DIA.temas.length) return toast("Escolha pelo menos um tema.", true);
+    if (!(await guardBudget())) return;
+    const id = `d${Date.now()}`, b = $("#dia-go"); b.disabled = true;
+    try {
+      const req = { id, temas: DIA.temas, cidade: DIA.cidade || "São Paulo", voz: job.voice, tema_visual: job.theme || "guru", handle: job.handle || "", apresentador: job.avatar || "auto" };
+      await gh(`${repoPath()}/contents/diario/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: `5 shorts do dia (${DIA.temas.length})`, content: b64utf8(JSON.stringify(req)) }) });
+      diaSt(`⏳ Buscando os números de hoje e escrevendo os ${DIA.temas.length} roteiros (uns 2 minutos)…`);
+      toast("Pedido enviado! Os 5 do dia estão sendo preparados.");
+      const t0 = Date.now();
+      while (Date.now() - t0 < 900000) {
+        await new Promise((r) => setTimeout(r, 10000));
+        try {
+          const f = await gh(`${repoPath()}/contents/diario/res_${id}.json?ref=main&t=${Date.now()}`);
+          const r = JSON.parse(fromB64utf8(f.content));
+          for (const x of r.feitos || []) submitted.unshift({ id: x.job_id, at: new Date().toISOString(), title: x.titulo });
+          submitted = submitted.slice(0, 40); save(LS.submitted, submitted);
+          diaSt(`✅ ${r.feitos.length} roteiros prontos e renderizando (uns 15 a 25 minutos). Acompanhe em Renders.${r.falhas?.length ? ` Não deu: ${r.falhas.map((x) => x.tema).join(", ")}.` : ""}`, "ok");
+          startPolling(true); return;
+        } catch (e) { if (!/^404/.test(e.message)) throw e; }
+      }
+      diaSt("Está demorando mais que o normal: confira a aba Actions do GitHub (shorts-do-dia).", "err");
+    } catch (e) { diaSt("Não deu: " + e.message, "err"); }
+    finally { b.disabled = false; }
+  }
+  function bindDia() {
+    const box = $("#dia-temas"); if (!box) return;
+    const marca = () => $$("#dia-temas [data-t]").forEach((b) => b.classList.toggle("on", DIA.temas.includes(b.dataset.t)));
+    marca();
+    box.onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const t = b.dataset.t; DIA.temas = DIA.temas.includes(t) ? DIA.temas.filter((x) => x !== t) : [...DIA.temas, t]; save("rs.diatemas", DIA.temas); marca(); };
+    $("#dia-cidade").value = DIA.cidade;
+    $("#dia-cidade").onchange = (e) => { DIA.cidade = e.target.value.trim(); save("rs.diacidade", DIA.cidade); };
+    $("#dia-go").onclick = diaGerar;
+    const auto = $("#dia-auto");
+    if (settings.token) diaConfig().then(({ cfg }) => { auto.checked = !!cfg.auto; }).catch(() => {});
+    auto.onchange = async () => {
+      try {
+        const c = await diaSalvarConfig({ auto: auto.checked, temas: DIA.temas, cidade: DIA.cidade || "São Paulo", voz: job.voice, tema_visual: job.theme || "guru", handle: job.handle || "" });
+        diaSt(c.auto ? "✅ Ligado: todo dia às 6h40 os 5 Shorts saem sozinhos (com os temas e a cidade marcados agora)." : "Desligado: só quando você tocar no botão.", "ok");
+      } catch (e) { auto.checked = !auto.checked; diaSt("Não deu para salvar: " + e.message, "err"); }
+    };
+  }
+
   function switchView(id) {
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === id));
     $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === id));
@@ -1239,6 +1296,7 @@
     $("#btn-preview").onclick = openPreview;
     $$(".tab").forEach((t) => (t.onclick = () => switchView(t.dataset.view)));
     if (window.RS_FEED) bindLive();
+    bindDia();
     $("#btn-refresh-runs").onclick = () => startPolling(true);
     $("#btn-refresh-gallery").onclick = refreshGallery;
     $("#gallery").onclick = (e) => { const b = e.target.closest(".thumb[data-i]"); if (b) openPlayer(galleryItems[+b.dataset.i]); };

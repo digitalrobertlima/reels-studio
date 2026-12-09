@@ -1,0 +1,39 @@
+# 5 SHORTS DO DIA: um botão no app (ou todo dia de manhã, se "auto" estiver ligado em diario/config.json)
+# gera 5 vídeos verticais de 30 a 60 s com os números reais do dia e manda renderizar.
+name: shorts-do-dia
+on:
+  push:
+    branches: [main]
+    paths: ["diario/req_*.json"]
+  schedule:
+    - cron: "37 9 * * *"   # 6h37 em Brasília (só roda se "auto": true)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: shorts-do-dia, cancel-in-progress: false }
+jobs:
+  gerar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Gerar os 5 roteiros (dados reais do dia)
+        env: { AGENDADO: "${{ github.event_name == 'schedule' && '1' || '' }}" }
+        run: |
+          req=""
+          for f in $(ls -t diario/req_*.json 2>/dev/null); do id="${f#diario/req_}"; id="${id%.json}"; [ -e "diario/res_${id}.json" ] || { req="$f"; break; }; done
+          node scripts/shorts-do-dia.mjs $req
+      - name: Guardar e mandar renderizar
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          # guarda só os 20 pedidos mais recentes
+          ls -t diario/req_*.json 2>/dev/null | tail -n +21 | while read f; do id="${f#diario/req_}"; rm -f "$f" "diario/res_${id}"; done
+          git add -A jobs diario
+          git diff --cached --quiet && exit 0
+          git commit -qm "5 shorts do dia: roteiros com os números de hoje"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done
+          gh workflow run render-video.yml --ref main

@@ -265,7 +265,7 @@
       const rows = [...el.querySelectorAll(".rk")], t = el.querySelector(".sec-title");
       const anims = t ? [{ el: t, kind: "rise-sm", at: 0, dur: 520 }] : [];
       let at = [];
-      const dec = items.some((x) => !Number.isInteger(x.value)) ? 1 : 0;
+      const dec = sc.decimals != null ? +sc.decimals : items.some((x) => !Number.isInteger(x.value)) ? 1 : 0;
       return {
         el, anims,
         layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = rows.map((_, i) => Math.max(250, ctx.as + span * (i / rows.length) * 0.8)); rows.forEach((r, i) => anims.push({ el: r, kind: m.item, at: at[i], dur: m.dur })); },

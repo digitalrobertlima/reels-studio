@@ -44,7 +44,7 @@ function estadosDe(sc) {
 function regiaoDe(sc) { return REG_ALIAS[norm(sc.regiao)] || "brasil"; }
 
 /* mapa-tempo: capitais da região, com a máxima (ou agora), chance de chuva e rajada */
-async function dadosMapa(sc) {
+export async function dadosMapa(sc) {
   const G = geo(), regiao = regiaoDe(sc), estados = estadosDe(sc);
   const dia = ["amanha", "amanhã"].includes(norm(sc.dia)) ? 1 : norm(sc.dia) === "agora" ? -1 : 0;
   const mostrar = ["chuva", "vento"].includes(norm(sc.mostrar)) ? norm(sc.mostrar) : "temperatura";
@@ -118,7 +118,7 @@ async function dadosSatelite(sc) {
 }
 
 /* previsão de uma cidade: 5 dias */
-async function dadosPrevisao(sc) {
+export async function dadosPrevisao(sc) {
   const nome = String(sc.cidade || "São Paulo").trim();
   const G = geo(), cap = G.capitais.find((c) => norm(c[0]) === norm(nome));
   let lat, lon, rot = nome;
