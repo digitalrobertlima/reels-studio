@@ -1203,3 +1203,4 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 #stage:not(.wide) .l-live .dg-svg { max-height: none; height: 100%; }
 #stage.ao-vivo:not(.wide) .scene.l-live { top: 50px; }
 #stage.lv-cur:not(.wide) .avatar, #stage.lv-cur:not(.wide) canvas.guru3d { translate: 0 130px; transition: translate .5s; }
+#stage.lv-cur:not(.wide) .avatar { translate: 0 270px; }
