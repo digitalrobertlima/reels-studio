@@ -117,20 +117,12 @@ function pose(o) {
   // braços: em repouso (soltos ao lado do corpo, mãos levemente para frente)
   const rest = (sd) => ({ uz: -78 * sd, ux: 0, uy: -10 * sd, lz: 0, ly: -22 * sd, lx: 0, hz: -6 * sd });
   let L = rest(1), Rr = rest(-1); // VRM: "left" fica no +x (à direita de quem assiste)
-  // ênfase forte: a mão esquerda (lado do conteúdo) sobe um pouco e volta (uma vez, não o tempo todo)
-  const enf = sp * clamp((amp - 0.72) / 0.2);
+  // braços SEMPRE soltos: o modelo base entorta o pulso quando o braço sobe (ficava "pé torto").
+  // Apontar/enfatizar agora é só com a cabeça e o olhar.
   const lerp = (a, b, k) => { const r = {}; for (const key in a) r[key] = a[key] + (b[key] - a[key]) * k; return r; };
-  L = lerp(L, { uz: -62, ux: 10, uy: 8, lz: 0, ly: -70, lx: 0, hz: -10 }, enf * 0.8);
-  let aponta = 0;
-  if (aim) {
-    // braço do lado do conteúdo aponta para o alvo
-    const sh = new THREE.Vector3(); H.leftUpperArm.getWorldPosition(sh); const ss = proj(sh);
-    const phi = clamp(Math.atan2(-(aim.y - ss.y), aim.x - ss.x) / D2R, -30, 75); // 0 = para a direita, 90 = para cima
-    L = lerp(L, { uz: phi, ux: 6, uy: 24, lz: 0, ly: -8, lx: 0, hz: 0 }, w); aponta = w;
-  } else if (g === "wave") {
-    L = lerp(L, { uz: 55, ux: 0, uy: 10, lz: 0, ly: -10 - 18 * Math.sin(s * 9), lx: 0, hz: -10 }, w);
-    L.lz = 0; L.ly = -95 * w + L.ly * (1 - w);
-  }
+  const aponta = 0;
+  // respiração leve nos braços, para não parecer estátua
+  L.uz += Math.sin(s * 1.9) * 0.8; Rr.uz -= Math.sin(s * 1.9) * 0.8;
   for (const [lado, A] of [["left", L], ["right", Rr]]) {
     H[lado + "UpperArm"].rotation.set(A.ux * D2R, A.uy * D2R, A.uz * D2R);
     H[lado + "LowerArm"].rotation.set(A.lx * D2R, A.ly * D2R, A.lz * D2R);
