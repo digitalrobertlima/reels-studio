@@ -46,8 +46,8 @@ function quando(cfg) {
 const APRES = ["social", "jovem", "jornalista"];
 function base(cfg, tema, titulo) {
   const id = `job_${Date.now()}_dia_${tema}`;
-  // o jornal do tempo é apresentado pela jornalista Marina (dá para trocar em diario/config.json → "apresentador_tempo")
-  const avatar = tema === "clima" ? cfg.apresentador_tempo || "jornalista" : cfg.apresentador || "auto";
+  // o jornal do tempo é apresentado pelo Guru 3D (ou outro personagem) (dá para trocar em diario/config.json → "apresentador_tempo")
+  const avatar = tema === "clima" ? cfg.apresentador_tempo || "auto" : cfg.apresentador || "auto";
   const voice = APRES.includes(avatar) && !/Ava|Francisca|Thalita|Emma/.test(cfg.voz || "") ? "en-US-AvaMultilingualNeural" : cfg.voz || "pt-BR-AntonioNeural";
   return { id, title: titulo, theme: cfg.tema_visual || "guru", format: "9:16", voice, avatar, quality: cfg.qualidade || "normal",
     music: "auto", sfx: "epic", handle: cfg.handle || "", intro: false, created_at: new Date().toISOString(), serie_diaria: tema };

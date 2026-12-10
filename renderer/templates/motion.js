@@ -722,12 +722,15 @@
     let g3 = false;
     // apresentadoras 3D (Three.js): social (Bia), jovem (Lia), jornalista (Marina) — funcionam em qualquer modo
     const APR = { social: 1, jovem: 1, jornalista: 1, bia: "social", lia: "jovem", marina: "jornalista" };
-    const quem = APR[job.avatar] === 1 ? job.avatar : APR[job.avatar] || null;
+    const BUILTIN = ["auto", "guru", "guru3d", "nino", "nina", "none"];
+    // personagem NOVO: qualquer nome com arquivo models/<nome>.vrm (ver docs/PERSONAGENS.md). Sem o arquivo → cai no Guru 3D.
+    const extra = typeof job.avatar === "string" && !APR[job.avatar] && !BUILTIN.includes(job.avatar) && /^[a-z0-9-]{2,24}$/.test(job.avatar);
+    const quem = APR[job.avatar] === 1 ? job.avatar : APR[job.avatar] || (extra ? job.avatar : null);
     S.a3 = window.__guru3d;
     // primeiro o modelo VRM (bonito, rosto de verdade); se não carregar, a versão feita em código
-    if (quem && window.__vrm3d) { try { g3 = await window.__vrm3d.mount(stage, { wide, quem }); if (g3) S.a3 = window.__vrm3d; } catch (_) { g3 = false; } }
-    if (quem && !g3 && window.__presenter3d) { try { g3 = await window.__presenter3d.mount(stage, { wide, quem }); if (g3) S.a3 = window.__presenter3d; } catch (_) { g3 = false; } }
-    else if (want3d && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
+    if (quem && window.__vrm3d) { try { g3 = await window.__vrm3d.mount(stage, { wide, quem, extra }); if (g3) S.a3 = window.__vrm3d; } catch (_) { g3 = false; } }
+    if (quem && !g3 && !extra && window.__presenter3d) { try { g3 = await window.__presenter3d.mount(stage, { wide, quem }); if (g3) S.a3 = window.__presenter3d; } catch (_) { g3 = false; } }
+    if (!g3 && (want3d || extra) && window.__guru3d) { try { g3 = await window.__guru3d.mount(stage, { wide }); } catch (_) { g3 = false; } }
     const av = g3 ? "guru" : quem ? "nina" : ["nino", "nina", "guru"].includes(job.avatar) ? job.avatar : job.avatar === "guru3d" ? "guru" : job.avatar === "auto" ? "guru" : null;
     if (window.RS_AVATAR) { if (av && !g3) window.RS_AVATAR.mount(stage, av); else window.RS_AVATAR.unmount(stage); }
     if (g3 && !wide) stage.classList.add("has-avatar");

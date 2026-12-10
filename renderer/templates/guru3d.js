@@ -104,6 +104,9 @@ async function build(stage, opts = {}) {
 
 function render(t) { R.render(scene, cam); }
 
+// braços em repouso: valores negativos fecham o braço para perto do quadril (0 = pose original do modelo, mais aberta)
+const BRACO_REPOUSO = { o1: -11, o2: -9 };
+
 function pose(o) {
   const t = o.t, s = t / 1000, amp = clamp(o.amp || 0), sp = clamp(o.speaking || 0), open = sp * amp;
   const g = o.gesture, w = clamp(o.gw || 0);
@@ -121,7 +124,7 @@ function pose(o) {
   // braços em 2 ossos: ombro (até ~58°) + cotovelo (o resto). Ângulos em graus acima da posição de repouso.
   // braços em repouso enquanto fala (sem balançar); só apontam e acenam
   const rb = Math.sin(s * 2.1) * 0.6;
-  let r1 = 4 + rb, r2 = 10 + rb, l1 = 4 - rb, l2 = 10 - rb;
+  let r1 = BRACO_REPOUSO.o1 + rb, r2 = BRACO_REPOUSO.o2 + rb, l1 = BRACO_REPOUSO.o1 - rb, l2 = BRACO_REPOUSO.o2 - rb;
   const split = (tot) => { const a = Math.min(tot * 0.5, 58); return [a, tot - a]; };
   if (g === "point" && aim) {
     const phi = clamp(Math.atan2(-(aim.y - shR.y), aim.x - shR.x) / D2R, -25, 70);

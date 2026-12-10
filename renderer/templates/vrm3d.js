@@ -50,10 +50,11 @@ function tingir(v, P) {
 
 async function build(stage, opts = {}) {
   BOX = { ...(opts.wide ? WIDE : PORTRAIT) };
-  P0 = { ...(PERSONAS[opts.quem] || PERSONAS.jornalista) };
+  P0 = { ...(PERSONAS[opts.quem] || { nome: opts.quem, arquivo: opts.quem + ".vrm" }) };
   const base = new URL("models/", import.meta.url).href;
   let url = base + "apresentadora.vrm";
   if (await existe(base + P0.arquivo)) { url = base + P0.arquivo; P0.proprio = true; }
+  else if (opts.extra) return false; // personagem novo sem arquivo: quem chamou usa o Guru 3D
   vrm = await carregar(url);
   VRMUtils.removeUnnecessaryVertices(vrm.scene);
   VRMUtils.combineSkeletons?.(vrm.scene);
