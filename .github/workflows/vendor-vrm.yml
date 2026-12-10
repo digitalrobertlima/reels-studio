@@ -19,7 +19,7 @@ jobs:
           cp /tmp/p/vrm/package/lib/three-vrm.module.min.js renderer/templates/vendor/three-vrm.module.min.js
           cp /tmp/p/vrm/package/LICENSE renderer/templates/vendor/THREE-VRM-LICENSE
           cp /tmp/p/three/package/examples/jsm/loaders/GLTFLoader.js renderer/templates/vendor/addons/loaders/
-          cp /tmp/p/three/package/examples/jsm/utils/BufferGeometryUtils.js renderer/templates/vendor/addons/utils/
+          cp /tmp/p/three/package/examples/jsm/utils/BufferGeometryUtils.js /tmp/p/three/package/examples/jsm/utils/SkeletonUtils.js renderer/templates/vendor/addons/utils/
           grep -n "^import" renderer/templates/vendor/addons/loaders/GLTFLoader.js renderer/templates/vendor/three-vrm.module.min.js | head
           git config user.name bot; git config user.email b@x
           git add renderer/templates/vendor && git commit -qm "vendor: three-vrm e GLTFLoader (personagens VRM)" && git push -q origin HEAD:main
