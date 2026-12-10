@@ -244,3 +244,8 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - **Quando vai postar**: agora / hoje à noite (o tempo fala de amanhã) / amanhã cedo (tudo com a data de amanhã).
 - Números como "3.780,70" no big-stat não viram mais "0".
 - Plano da programação semanal tipo TV: [docs/PROGRAMACAO.md](docs/PROGRAMACAO.md).
+
+## v6.8 — Apresentadoras em VRM (bonitas, rosto de verdade, gestos calmos)
+- As apresentadoras agora usam modelos **VRM** (o formato dos VTubers), com `@pixiv/three-vrm`: boca com as vogais A-E-I-O-U, piscar, sorriso leve, cabelo e roupa com física, olhar para a câmera. Braços em repouso; a mão só sobe nas ênfases fortes e aponta quando o roteiro pede.
+- Modelo padrão: `renderer/templates/models/apresentadora.vrm` (amostra da pixiv, uso comercial e modificação liberados), com cabelo, pele e roupa trocados para cada uma.
+- Para cada apresentadora ter rosto, cabelo e roupa próprios: crie no **VRoid Studio** (grátis), exporte em VRM e coloque em `renderer/templates/models/` como `marina.vrm`, `bia.vrm` ou `lia.vrm`. O app usa sozinho.
