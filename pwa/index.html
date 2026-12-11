@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.github.io; media-src 'self' blob: https://*.github.io; connect-src 'self' https://api.github.com https://*.github.io https://data-api.binance.vision https://api.kraken.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; font-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.github.io; media-src 'self' blob: https://*.github.io; connect-src 'self' https://api.github.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://*.github.io https://data-api.binance.vision https://api.kraken.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; font-src 'self'">
   <meta name="theme-color" content="#0B0B0F">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -160,6 +160,22 @@
         <div id="rq-list" class="list"></div>
         <p class="muted">Aqui ficam as pesquisas de hoje. As dos dias anteriores vão para <b>Arquivadas</b> e são apagadas sozinhas (guardamos até 40, por 7 dias), em qualquer aparelho. Não precisa apertar ✕.</p>
       </div>
+      <div class="card" id="card-ialocal">
+        <div class="card-h"><h2>📱 IA do celular</h2><span class="hint" id="il-chip">desligada</span></div>
+        <p class="muted">Escreve o roteiro <b>aqui no seu celular</b>, sem internet e sem mandar nada para fora. Escolha o modelo:</p>
+        <div class="seg" id="il-modelo">
+          <button type="button" data-m="e2b" class="on">⚡ E2B <small>rápido · ~2,4 GB</small></button>
+          <button type="button" data-m="e4b">🧠 E4B <small>mais esperto · ~3,4 GB</small></button>
+        </div>
+        <div id="il-estado" class="muted"></div>
+        <div class="row end" id="il-botoes"></div>
+        <div id="il-gerar" hidden>
+          <label class="field"><span>Instruções extras (opcional)</span><textarea id="il-extra" rows="2" maxlength="400" placeholder="Ex.: explique para iniciantes, termine com pergunta"></textarea></label>
+          <div class="row end"><button class="btn primary" id="il-go">📱 Escrever roteiro com a IA do celular</button><button class="btn ghost" id="il-stop" hidden>Parar</button></div>
+          <div id="il-status" class="status"></div>
+          <p class="muted">Usa o tema e a pesquisa de cima (se já tiver feito). O roteiro cai no editor de Roteiro, pronto para revisar e gerar. Leva de 1 a 4 minutos e o celular esquenta.</p>
+        </div>
+      </div>
       <div class="card" id="card-ia">
         <div class="card-h"><h2>✨ Vídeo completo com IA</h2><span class="hint">tema → roteiro → vídeo</span></div>
         <p class="muted" id="ia-off">Escreve o roteiro sozinho a partir do tema acima (com a pesquisa e as regras do canal) e já manda renderizar. É um <b>recurso avançado</b>: ligue ⚙ → Recursos avançados e conecte pelo menos uma IA no GitHub (Settings → Secrets → Actions): <b>Gemini</b> (grátis, <code>GEMINI_API_KEY</code>), <b>Ollama Cloud</b> (<code>OLLAMA_API_KEY</code>), <b>Claude</b> (<code>ANTHROPIC_API_KEY</code>), <b>ChatGPT</b> (<code>OPENAI_API_KEY</code>) ou <b>o seu servidor</b> (<code>LLM_BASE_URL</code> + <code>LLM_MODEL</code>). Se uma falhar, a próxima assume. Passo a passo: docs/IA-PROPRIA.md.</p>
@@ -222,6 +238,15 @@
   </nav>
 
   <!-- configurações -->
+  <dialog id="dlg-ialocal"><div class="sheet">
+        <h3>📱 Abrir a IA do celular?</h3>
+        <p class="muted" id="il-dlg-txt"></p>
+        <div class="row end" style="gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" id="il-dlg-nunca" type="button">Não perguntar mais</button>
+          <button class="btn ghost" id="il-dlg-nao" type="button">Agora não</button>
+          <button class="btn primary" id="il-dlg-sim" type="button">Sim</button>
+        </div>
+      </div></dialog>
   <dialog id="dlg-lib">
     <form method="dialog" class="sheet">
       <h2>🎨 Biblioteca de ilustrações</h2>

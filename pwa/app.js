@@ -687,8 +687,101 @@
     } catch (e) { say("Falhou: " + e.message, "err"); }
     finally { btn.disabled = false; }
   }
+
+  /* ---------------- IA do celular (Gemma 4 E2B/E4B no navegador) ---------------- */
+  const IL_NUNCA = "rs.ia.nuncaPerguntar";
+  let IL = null, ilBusy = false;
+  const ilMod = async () => (IL ||= await import("./ia-local.js"));
+  const ILSYS = `Você é roteirista de Shorts verticais (30 a 60 s) de um canal brasileiro sobre cripto e finanças. Responda SOMENTE com um objeto JSON, sem texto fora dele.
+Formato: {"title":"...","youtube":{"titulo":"... #shorts","descricao":"... #cripto #bitcoin #dinheiro"},"scenes":[{"layout":"hook-title","title":"Título com uma *palavra* destacada","text":"narração falada"}, ...]}
+Layouts permitidos: "hook-title" (title), "big-stat" (value = número, label, prefix, suffix), "step-list" (title, steps = lista de 3 passos curtos), "comparison-cards" (title, left:{title}, right:{title}), "citacao" (title).
+Regras: 5 a 7 cenas; cena 1 é o gancho (até 12 palavras); cada "text" tem 8 a 22 palavras em português do Brasil falado, frases curtas, sem emojis, sem asteriscos, sem parênteses; a última cena fecha com uma chamada curta; fale com "você"; explique qualquer termo técnico numa frase simples.
+NÚMEROS: use SOMENTE números que estão no briefing recebido. Se não houver briefing ou o número não estiver nele, não invente: explique sem número. Nunca prometa ganho e nunca dê recomendação de compra.`;
+  const normT = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  function ilChip(txt, on) { const c = $("#il-chip"); if (c) { c.textContent = txt; c.className = "hint" + (on ? " on" : ""); } }
+  async function ilRender() {
+    const M = await ilMod(), id = M.escolhido(), mo = M.MODELOS[id], st = M.modelStatus(id);
+    $$("#il-modelo button").forEach((b) => b.classList.toggle("on", b.dataset.m === id));
+    const box = $("#il-estado"), btns = $("#il-botoes"), pronto = M.engineReady();
+    const sup = await M.checkSupport(id);
+    let html = "", b = "";
+    if (!sup.ok && !st.done) { html = `<b>Este celular não consegue.</b> ${sup.reasons.map(esc).join(" ")}`; }
+    else if (M.isDownloading()) { const pct = st.total ? Math.min(100, st.loaded / st.total * 100) : 0; html = `<b>Baixando ${esc(mo.nome)}…</b> ${M.fmtBytes(st.loaded)} de ${st.total ? M.fmtBytes(st.total) : "~" + M.fmtBytes(mo.bytes)} (${pct.toFixed(0)}%)<br><small>Deixe o app aberto e a tela ligada. Se cair, continua de onde parou.</small>`; b = `<button class="btn ghost" data-il="pausar">Pausar</button>`; }
+    else if (!st.done) { html = `${esc(mo.nome)} (${esc(mo.resumo)}): baixa ~${M.fmtBytes(mo.bytes)} <b>uma vez</b>. Use o Wi-Fi. ${st.loaded ? `Parou em ${M.fmtBytes(st.loaded)}.` : ""} ${sup.warnings.map((w) => `<br><small>⚠️ ${esc(w)}</small>`).join("")}`; b = `<button class="btn primary" data-il="baixar">⬇️ ${st.loaded ? "Continuar" : "Baixar"} ${esc(mo.nome)}</button>`; }
+    else if (!pronto) { html = `${esc(mo.nome)} está guardado no celular (${M.fmtBytes(st.size)}). Está desligado.`; b = `<button class="btn primary" data-il="ligar">▶️ Ligar a IA</button><button class="btn ghost" data-il="apagar">Apagar (libera ${M.fmtBytes(st.size)})</button>`; }
+    else { html = `<b>● ${esc(mo.nome)} ligado.</b> Tudo roda neste celular.`; b = `<button class="btn ghost" data-il="desligar">Desligar</button>`; }
+    box.innerHTML = html; btns.innerHTML = b;
+    $("#il-gerar").hidden = !pronto;
+    ilChip(pronto ? `● ${mo.nome}` : st.done ? "desligada" : "não baixada", pronto);
+  }
+  async function ilBaixar() {
+    const M = await ilMod();
+    M.downloadModel((e) => { ilRender(); if (e.type === "done") toast("IA baixada! Toque em Ligar."); if (e.type === "error") toast(e.message || "O download falhou. Toque em Continuar.", true); });
+    ilRender();
+  }
+  async function ilLigar() {
+    const M = await ilMod(); const box = $("#il-estado"); box.innerHTML = "<b>Ligando a IA…</b> leva alguns segundos."; $("#il-botoes").innerHTML = "";
+    try { await M.loadEngine(); toast("IA do celular ligada."); }
+    catch (e) {
+      if (/^ISOLAR/.test(e.message)) { try { localStorage.setItem(M.ISOLATE_KEY, "1"); } catch {} return location.replace(`./?isolar=1${location.hash}`); }
+      toast(e.message, true);
+    }
+    ilRender();
+  }
+  async function ilEscrever() {
+    if (ilBusy) return; const M = await ilMod();
+    const tema = $("#r-tema").value.trim();
+    if (tema.length < 3) return toast("Escreva o tema no campo da pesquisa, lá em cima.", true);
+    if (job.scenes.some((x) => x.text) && !confirm("Substituir as cenas atuais pelo roteiro da IA?")) return;
+    ilBusy = true; const st = $("#il-status"), go = $("#il-go"), stop = $("#il-stop"); go.disabled = true; stop.hidden = false;
+    const ctl = new AbortController(); stop.onclick = () => ctl.abort();
+    const say = (m, c = "") => { st.textContent = m; st.className = "status " + c; };
+    try {
+      const tem = research && normT(research.tema) === normT(tema);
+      let brief = tem ? (research.briefing || briefing(research)) : "";
+      if (brief.length > 5500) brief = brief.slice(0, 5500) + "\n[...]";
+      const extra = $("#il-extra").value.trim();
+      const pedido = [brief ? "BRIEFING (use só estes números):\n" + brief : "Sem briefing: não use números.", "", `TEMA: ${tema}`, extra ? `EXTRA: ${extra}` : "", "Responda só com o JSON."].filter((x) => x !== undefined).join("\n");
+      say("A IA está escrevendo… (o celular esquenta, é normal)");
+      const t0 = Date.now();
+      const txt = await M.gerar(ILSYS, pedido, { signal: ctl.signal, maxOut: 2600, onPiece: (o) => say(`A IA está escrevendo… ${Math.round((Date.now() - t0) / 1000)} s · ${o.split(/\s+/).length} palavras`) });
+      let imp = null;
+      try { imp = importJSON(txt); } catch (e) { throw new Error("A IA errou o formato do roteiro. Toque de novo para tentar outra vez."); }
+      if (!imp) throw new Error("A IA não entregou cenas. Toque de novo para tentar outra vez.");
+      Object.assign(job, imp.meta); job.scenes = imp.scenes;
+      renderThemes(); bindJobFields(); renderScenes(); persist(); if (!job.youtube?.manual) genPub(true);
+      say(`Pronto: ${job.scenes.length} cenas${tem ? "" : " (sem pesquisa: confira os fatos)"}. Revise na aba Roteiro.`, "ok");
+      toast("Roteiro escrito pela IA do celular."); switchView("view-editor");
+    } catch (e) { say(ctl.signal.aborted ? "Parado." : "Falhou: " + e.message, ctl.signal.aborted ? "" : "err"); }
+    finally { ilBusy = false; go.disabled = false; stop.hidden = true; }
+  }
+  function bindIALocal() {
+    if (!$("#card-ialocal")) return;
+    $("#il-modelo").onclick = async (e) => { const b = e.target.closest("button[data-m]"); if (!b) return; (await ilMod()).escolher(b.dataset.m); ilRender(); };
+    $("#il-botoes").onclick = async (e) => {
+      const a = e.target.closest("[data-il]")?.dataset.il; if (!a) return; const M = await ilMod();
+      if (a === "baixar") ilBaixar(); if (a === "pausar") { M.pauseDownload(); } if (a === "ligar") ilLigar();
+      if (a === "desligar") { await M.unload(); ilRender(); }
+      if (a === "apagar" && confirm("Apagar o modelo do celular? Dá para baixar de novo depois.")) { await M.deleteModel(); ilRender(); }
+    };
+    $("#il-go").onclick = ilEscrever;
+    ilRender();
+  }
+  /* ao abrir o app: pergunta se quer ligar a IA do celular (uma vez por abertura) */
+  async function ilPerguntarAoAbrir() {
+    if (load(IL_NUNCA, false) || !("storage" in navigator) || !navigator.storage?.getDirectory) return;
+    const M = await ilMod(), id = M.escolhido(), mo = M.MODELOS[id], st = M.modelStatus(id), dlg = $("#dlg-ialocal");
+    if (!dlg || M.engineReady()) return;
+    $("#il-dlg-txt").textContent = st.done ? `Ligar o ${mo.nome} neste celular? Leva alguns segundos, usa memória e esquenta um pouco. Nada sai do aparelho.` : `Quer usar uma IA que roda só neste celular, sem internet? Para isso é preciso baixar o ${mo.nome} uma vez (~${M.fmtBytes(mo.bytes)}, use o Wi-Fi). Você escolhe E2B ou E4B no cartão "IA do celular", na aba Pesquisa.`;
+    $("#il-dlg-sim").textContent = st.done ? "Ligar agora" : "Ver e baixar";
+    $("#il-dlg-sim").onclick = () => { dlg.close(); switchView("view-research"); $("#card-ialocal").scrollIntoView({ behavior: "smooth" }); if (st.done) ilLigar(); };
+    $("#il-dlg-nao").onclick = () => dlg.close();
+    $("#il-dlg-nunca").onclick = () => { save(IL_NUNCA, true); dlg.close(); toast("Combinado. Você ainda liga a IA pelo cartão da aba Pesquisa."); };
+    dlg.showModal();
+  }
+
   function bindResearch() {
-    $("#ia-go").onclick = runIA;
+    $("#ia-go").onclick = runIA; bindIALocal();
     $("#ia-format").onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; iaFormat = b.dataset.f; $$("#ia-format button").forEach((x) => x.classList.toggle("on", x === b)); };
     $("#r-go").onclick = runResearch;
     $("#r-presets").onclick = (e) => { const b = e.target.closest("[data-tema]"); if (!b) return; $("#r-tema").value = b.dataset.tema; $("#r-dias").value = b.dataset.dias; runResearch(); };
@@ -1332,9 +1425,13 @@
     $("#pv-voice").onclick = (e) => { e.currentTarget.classList.toggle("off"); if (e.currentTarget.classList.contains("off")) speechSynthesis?.cancel(); };
     $("#pv-safe-btn").onclick = () => { $("#pv-safe").hidden = !$("#pv-safe").hidden; pv?.fit(); };
 
+    try { // modo protegido da IA (pedido pelo motor): reabre com ?isolar=1 e o service worker coloca os cabeçalhos
+      const q = new URLSearchParams(location.search);
+      if (localStorage.getItem("rs-isolar") === "1" && q.get("isolar") !== "1" && navigator.serviceWorker?.controller) { q.set("isolar", "1"); location.replace(`${location.pathname}?${q}${location.hash}`); return; }
+    } catch {}
     applyAdv();
     if (!settings.token) setTimeout(openSettings, 400);
-    else startPolling();
+    else { startPolling(); setTimeout(() => ilPerguntarAoAbrir().catch(() => {}), 1500); }
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 

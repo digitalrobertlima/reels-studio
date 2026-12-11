@@ -68,3 +68,25 @@ Depois: no app, ⚙ → **Recursos avançados** ligado → aba **Pesquisa** → 
 - Num processador ARM sem placa de vídeo, um modelo de 7B escreve uns 5 a 10 "pedaços de palavra" por segundo: um Short leva uns 2 a 4 minutos, um vídeo longo uns 8 a 15 minutos. O GitHub espera até 45 minutos.
 - A qualidade de um 7B é menor que a do Gemini: confira os roteiros. Os dados continuam vindo da pesquisa (a IA não inventa números: o app usa o briefing e os gráficos buscam a série real).
 - Segurança: nunca deixe a porta 11434 do Ollama aberta para a internet; o acesso passa só pelo Caddy, com a senha.
+
+---
+
+# IA no próprio celular (Gemma 4 E2B ou E4B)
+
+Aba **Pesquisa** → cartão **📱 IA do celular**. A IA roda dentro do navegador do celular (WebGPU), sem servidor e sem chave.
+
+| Modelo | Download (uma vez) | Para quê |
+|---|---|---|
+| **E2B** ⚡ | ~2,4 GB | mais rápido e leve; celulares com 6 GB de memória ou mais |
+| **E4B** 🧠 | ~3,4 GB | mais esperto, porém mais lento e pesado; celulares com 8 GB ou mais |
+
+**Passo a passo**
+1. Use o **Chrome atualizado** (Android 12 ou mais novo) e conecte no **Wi-Fi**.
+2. Ao abrir o app ele pergunta "Abrir a IA do celular?". Toque em **Ver e baixar** (ou abra a aba Pesquisa → 📱 IA do celular).
+3. Escolha **E2B** ou **E4B** e toque em **Baixar**. Deixe o app aberto e a tela ligada. Se cair, toque em **Continuar**.
+4. Quando terminar, toque em **Ligar a IA**.
+5. Escreva o tema na pesquisa (de preferência rode a 🔎 pesquisa antes, para a IA usar números reais) e toque em **📱 Escrever roteiro com a IA do celular**.
+6. O roteiro cai na aba **Roteiro**. Revise e gere o vídeo normalmente.
+
+**Limites:** a IA do celular não pesquisa na internet, então os números vêm só do briefing da pesquisa. Ela é mais fraca que a IA do servidor ou do Gemini; sempre confira o roteiro. O download é feito uma vez e o modelo fica guardado no celular; dá para apagar pelo mesmo cartão.
+Se o celular pedir, o app reabre em "modo protegido" sozinho (é normal). A IA do celular só ajuda a escrever o roteiro; o vídeo continua sendo renderizado no GitHub.
