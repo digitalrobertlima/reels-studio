@@ -244,3 +244,9 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .ch-tool { align-self: flex-start; font-size: 12px; opacity: .7; }
 .ch-prev { align-self: stretch; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
 .ch-prev .row { margin-top: 8px; gap: 8px; }
+
+/* Renders vira um relógio pequeno dentro do Roteiro (a barra de baixo fica com 5 abas) */
+.ed-top { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+.icon-btn { position: relative; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line, rgba(255,255,255,.14)); background: rgba(255,255,255,.04); color: var(--fg); display: grid; place-items: center; cursor: pointer; }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn .badge-dot { top: 5px; left: auto; right: 5px; }

@@ -27,6 +27,7 @@
   <main>
     <!-- ROTEIRO -->
     <section class="view active" id="view-editor" aria-label="Roteiro">
+      <div class="ed-top"><button type="button" class="icon-btn" id="btn-runs" aria-label="Ver renderizações" title="Renderizações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><i class="badge-dot" id="runs-dot" hidden></i></button></div>
       <div class="card">
         <div class="card-h"><h2>Texto corrido</h2><span class="hint">cole e divida em cenas de ~6s</span></div>
         <textarea id="raw-text" rows="5" placeholder="Cole aqui o roteiro: texto corrido OU o roteiro pronto (JSON) da sua IA roteirista. Use *asteriscos* para destacar palavras."></textarea>
@@ -117,7 +118,7 @@
 
     <!-- RENDERS -->
     <section class="view" id="view-runs" aria-label="Renders">
-      <div class="card-h pad"><h2>Renderizações</h2><button class="btn ghost sm" id="btn-refresh-runs">Atualizar</button></div>
+      <div class="card-h pad"><button class="btn ghost sm" id="btn-runs-back" type="button">← Roteiro</button><h2>Renderizações</h2><button class="btn ghost sm" id="btn-refresh-runs">Atualizar</button></div>
       <div class="card" id="storage" hidden></div>
       <div id="runs" class="list"></div>
     </section>
@@ -241,7 +242,6 @@
 
   <nav class="tabs">
     <button class="tab active" data-view="view-editor"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Roteiro</button>
-    <button class="tab" data-view="view-runs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Renders<i class="badge-dot" id="runs-dot" hidden></i></button>
     <button class="tab" data-view="view-chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Conversar</button>
     <button class="tab" data-view="view-research"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Pesquisa</button>
     <button class="tab" data-view="view-live"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Ao vivo<i class="badge-dot rec" id="lv-dot" hidden></i></button>

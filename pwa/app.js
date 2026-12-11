@@ -1447,7 +1447,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
 
   function switchView(id) {
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === id));
-    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === id));
+    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === (id === "view-runs" ? "view-editor" : id))); // Renders mora dentro do Roteiro
     $("#action-bar").classList.toggle("hidden", id !== "view-editor");
     if (id === "view-runs") startPolling();
     if (id === "view-gallery") refreshGallery();
@@ -1537,6 +1537,8 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     if (window.RS_FEED) bindLive();
     bindDia();
     $("#btn-refresh-runs").onclick = () => startPolling(true);
+    $("#btn-runs").onclick = () => switchView("view-runs");
+    $("#btn-runs-back").onclick = () => switchView("view-editor");
     $("#btn-refresh-gallery").onclick = refreshGallery;
     $("#gallery").onclick = (e) => { const b = e.target.closest(".thumb[data-i]"); if (b) openPlayer(galleryItems[+b.dataset.i]); };
     $("#pl-close").onclick = () => { $("#pl-video").pause(); $("#dlg-player").close(); };
