@@ -3,7 +3,7 @@
  * - renders/index.json: sempre da rede (galeria fresca), cache só como reserva offline
  * - vídeos .mp4 e API do GitHub: nunca passam pelo cache (range requests / dados ao vivo)
  */
-const VERSION = "rs-v53";
+const VERSION = "rs-v54";
 // Motor da IA do celular (biblioteca do CDN): cache próprio, que sobrevive às atualizações do app.
 // O modelo em si (2 a 3,5 GB) vem do Hugging Face e vai para o armazenamento privado (OPFS), nunca para cá.
 const AI_LIB_CACHE = "ai-lib-v1";

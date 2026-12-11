@@ -123,6 +123,16 @@
     </section>
 
     <!-- PESQUISA -->
+    <section class="view" id="view-chat" aria-label="Conversar com a IA">
+      <div class="card" id="ch-setup" hidden></div>
+      <div class="card" id="ch-card">
+        <div class="card-h"><h2>💬 Conversar com a IA</h2><button class="btn ghost sm" id="ch-novo">Nova conversa</button></div>
+        <p class="muted">Explique o que você quer, em português, do seu jeito. A IA do celular usa o app por você: pesquisa, escreve o roteiro, ajusta o estilo e manda gerar. <b>Antes de fazer qualquer coisa ela mostra o que vai fazer e espera você tocar em Fazer.</b></p>
+        <div id="ch-log" class="ch-log"></div>
+        <div class="chips" id="ch-sug"><button type="button" class="chip" data-s="Faz um Short sobre o que é o Bitcoin, explicado para iniciante">₿ Short sobre Bitcoin</button><button type="button" class="chip" data-s="Gera os vídeos do dia para postar hoje à noite">📅 Vídeos do dia</button><button type="button" class="chip" data-s="Como está tudo no app agora?">ℹ️ Como está o app?</button></div>
+        <div class="row" style="gap:8px"><textarea id="ch-in" rows="2" maxlength="600" placeholder="Ex.: pesquisa sobre o dólar e faz um Short bem simples" style="flex:1"></textarea><button class="btn primary" id="ch-send">Enviar</button></div>
+      </div>
+    </section>
     <section class="view" id="view-research" aria-label="Pesquisa">
       <div class="card">
         <div class="card-h"><h2>Pesquisar um tema</h2><span class="hint">notícias, contexto e preços reais</span></div>
@@ -232,6 +242,7 @@
   <nav class="tabs">
     <button class="tab active" data-view="view-editor"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Roteiro</button>
     <button class="tab" data-view="view-runs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Renders<i class="badge-dot" id="runs-dot" hidden></i></button>
+    <button class="tab" data-view="view-chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Conversar</button>
     <button class="tab" data-view="view-research"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Pesquisa</button>
     <button class="tab" data-view="view-live"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Ao vivo<i class="badge-dot rec" id="lv-dot" hidden></i></button>
     <button class="tab" data-view="view-gallery"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Galeria</button>

@@ -149,3 +149,28 @@ export async function gerar(systemPrompt, pedido, { onPiece, maxOut = 3000, temp
   try { conv.cancel?.(); } catch { /* ignore */ }
   return out;
 }
+
+/** Conversa de várias mensagens (para a aba Conversar). Recomeça sozinha quando o contexto enche. */
+export async function conversar(systemPrompt) {
+  const L = await loadLib();
+  const eng = await loadEngine();
+  const config = () => {
+    const c = { preface: { messages: [{ role: "system", content: systemPrompt }], extra_context: { enable_thinking: false } }, sessionConfig: { maxOutputTokens: 700 }, prefillPrefaceOnInit: true };
+    if (L.SamplerType?.TOP_P) c.sessionConfig.samplerParams = { type: L.SamplerType.TOP_P, temperature: 0.3, p: 0.9, k: 40 };
+    return c;
+  };
+  let conv = await eng.createConversation(config());
+  const limit = (eng.__tokens || 4096) * 0.7;
+  return {
+    async *send(text) {
+      try { const n = await conv.getTokenCount?.(); if (n && n > limit) { try { conv.cancel?.(); } catch { /* ignore */ } conv = await eng.createConversation(config()); } } catch { /* sem contagem */ }
+      for await (const chunk of conv.sendMessageStreaming(text)) {
+        const piece = typeof chunk === "string" ? chunk
+          : Array.isArray(chunk?.content) ? chunk.content.map((x) => (x && (x.type === "text" || x.text != null) ? x.text || "" : "")).join("") : chunk?.text || "";
+        if (piece) yield piece;
+      }
+    },
+    cancel() { try { conv.cancel?.(); } catch { /* ignore */ } },
+    async reset() { try { conv.cancel?.(); } catch { /* ignore */ } conv = await eng.createConversation(config()); },
+  };
+}

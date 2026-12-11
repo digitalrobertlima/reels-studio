@@ -90,3 +90,10 @@ Aba **Pesquisa** → cartão **📱 IA do celular**. A IA roda dentro do navegad
 
 **Limites:** a IA do celular não pesquisa na internet, então os números vêm só do briefing da pesquisa. Ela é mais fraca que a IA do servidor ou do Gemini; sempre confira o roteiro. O download é feito uma vez e o modelo fica guardado no celular; dá para apagar pelo mesmo cartão.
 Se o celular pedir, o app reabre em "modo protegido" sozinho (é normal). A IA do celular só ajuda a escrever o roteiro; o vídeo continua sendo renderizado no GitHub.
+
+## 💬 Aba Conversar (a IA usa o app por você)
+Com a IA do celular ligada, abra a aba **Conversar** e escreva do seu jeito, por exemplo: "faz um Short sobre inflação", "pesquisa o dólar de hoje", "gera os vídeos do dia para postar à noite".
+- A IA entende o pedido e escolhe a ferramenta do app (pesquisar, escrever roteiro, mudar estilo/qualidade, guardar na fila, gerar vídeo, vídeos do dia, livro de ordens).
+- **Antes de fazer qualquer coisa ela mostra "Vou fazer isto" e espera você tocar em Fazer.** Cancelar não muda nada.
+- Ela só consulta o app (estado, estilos) sem pedir confirmação. Números e fatos vêm sempre da pesquisa do app, nunca da cabeça da IA.
+- É uma opção a mais: tudo continua podendo ser feito manualmente nas outras abas.
