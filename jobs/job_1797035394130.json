@@ -1,0 +1,231 @@
+{
+  "title": "Visão macro do mercado: juros, dólar, bolsa, petróleo e Bitcoin",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Juros pressionando, dólar perto de R$ 5,74, bolsa recuando, petróleo despencando e o Bitcoin em medo extremo. Parece um monte de notícia solta, mas tudo faz parte da mesma engrenagem.",
+      "layout": "hook-title",
+      "title": "Tudo faz parte da *mesma* engrenagem",
+      "badge": "Visão Macro"
+    },
+    {
+      "text": "Quando você olha para os mercados ao mesmo tempo, percebe que o dinheiro global reage em cadeia a juros, risco fiscal e conflitos pelo mundo.",
+      "layout": "ilustracao",
+      "title": "O cenário *global*",
+      "prop": "globo",
+      "action": "girar",
+      "quando": "global"
+    },
+    {
+      "text": "Neste vídeo você vai entender três peças dessa engrenagem: primeiro, o efeito dos juros e do dólar; segundo, por que a bolsa e o petróleo recuaram; e terceiro, o que está segurando o Bitcoin agora.",
+      "layout": "step-list",
+      "title": "Hoje você vai *entender*",
+      "steps": [
+        "O efeito dos juros e do dólar",
+        "Por que a bolsa e o petróleo caíram",
+        "O que segura o Bitcoin agora"
+      ]
+    },
+    {
+      "text": "Tudo começa no custo do dinheiro. Nesta {{dia_semana}}, {{data}}, a taxa Selic no Brasil está em 13,75% ao ano, enquanto nos Estados Unidos o banco central colocou os juros na faixa de 4% a 4,25%.",
+      "layout": "big-stat",
+      "value": 13.75,
+      "suffix": "%",
+      "label": "Taxa *Selic* ao ano hoje",
+      "capitulo": "Juros e a força do dólar"
+    },
+    {
+      "text": "Funciona assim: quando os juros nos Estados Unidos ficam elevados e surgem dúvidas sobre as contas públicas no Brasil, o capital busca proteção. Os investidores reduzem risco e procuram dólar.",
+      "layout": "processo",
+      "title": "A balança do *capital*",
+      "base": "balanca",
+      "etapas": [
+        {
+          "quando": "Estados Unidos",
+          "faz": "rotulo",
+          "texto": "Juros EUA 4,25%"
+        },
+        {
+          "quando": "contas públicas",
+          "faz": "rotulo",
+          "texto": "Risco fiscal",
+          "lado": "direita"
+        },
+        {
+          "quando": "proteção",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "dólar",
+          "faz": "subir",
+          "texto": "Dólar ganha força"
+        }
+      ]
+    },
+    {
+      "text": "Olha o resultado na tela: nesta {{dia_semana}}, {{data}}, o dólar oficial no Banco Central marca R$ 5,74, acumulando alta de 4,4% em trinta dias depois de ter operado abaixo de cinco reais antes do segundo turno.",
+      "layout": "grafico",
+      "title": "Dólar em *30 dias*",
+      "serie": "dolar",
+      "periodo": "30d"
+    },
+    {
+      "text": "Em relatório de dezembro de 2026, o banco britânico Ebury projeta alívio gradual para R$ 5,70 no início de 2027 e R$ 5,50 no fim daquele ano. Mas esse câmbio alto já cobrou um preço na bolsa.",
+      "layout": "timeline",
+      "title": "Projeção Ebury para *2027*",
+      "items": [
+        "Hoje | R$ 5,74 (PTAX)",
+        "1º Tri 2027 | R$ 5,70",
+        "2º Tri 2027 | R$ 5,60",
+        "Fim 2027 | R$ 5,50"
+      ]
+    },
+    {
+      "text": "Com juros altos lá fora e o pacote fiscal perdendo força no Congresso, o Ibovespa fechou esta {{dia_semana}}, {{data}}, aos 165.174 pontos, recuando 3% na semana e 4% em trinta dias.",
+      "layout": "grafico",
+      "title": "IBOVESPA em *30 dias*",
+      "serie": "ibovespa",
+      "periodo": "30d",
+      "capitulo": "Bolsa e commodities"
+    },
+    {
+      "text": "O contraste chama atenção: em 26 de novembro, a bolsa brasileira chegou a ganhar R$ 232 bilhões em valor de mercado em um único pregão, mas devolveu o fôlego com o mau humor externo.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "26 de novembro",
+        "title": "B3 ganha R$ 232 bi em um dia"
+      },
+      "right": {
+        "label": "11 de dezembro",
+        "title": "Queda de 3% na semana com cautela"
+      }
+    },
+    {
+      "text": "E o mais curioso vem agora: nas commodities, o petróleo Brent despencou nesta {{dia_semana}}, {{data}}, caindo para a casa dos 83 a 85 dólares o barril, no menor nível desde agosto.",
+      "layout": "grafico",
+      "title": "Petróleo Brent em *30 dias*",
+      "serie": "petroleo",
+      "periodo": "30d"
+    },
+    {
+      "text": "Dois movimentos derrubaram o petróleo: sinais de redução nas tensões geopolíticas no Oriente Médio e aumento dos estoques nos Estados Unidos. Com menos medo de faltar óleo, o preço recua e puxa ações como a Petrobras.",
+      "layout": "processo",
+      "title": "Por que o *barril* caiu?",
+      "base": "petroleo",
+      "etapas": [
+        {
+          "quando": "tensões geopolíticas",
+          "faz": "rotulo",
+          "texto": "Alívio no Oriente Médio"
+        },
+        {
+          "quando": "estoques",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "preço recua",
+          "faz": "descer",
+          "texto": "Brent recua"
+        },
+        {
+          "quando": "Petrobras",
+          "faz": "rotulo",
+          "texto": "PETR4 cai 3,9%",
+          "lado": "direita"
+        }
+      ]
+    },
+    {
+      "text": "Pergunta rápida para testar sua leitura macro: quando os juros nos Estados Unidos sobem e o dólar dispara, o que costuma acontecer primeiro com ativos mais voláteis como o Bitcoin? Pensa aí. Eles costumam sofrer saída de capital no curto prazo.",
+      "layout": "quiz",
+      "title": "O que acontece com o *risco*?",
+      "options": [
+        "Recebem mais dinheiro",
+        "Sofrem saída no curto prazo",
+        "Ficam totalmente imunes"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "A média de 200 dias mostra o preço médio dos últimos duzentos dias. E {{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|47.226}} dólares, bem abaixo dessa linha após recuar {{bitcoin:var1a_abs|49}}% em um ano.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200",
+      "capitulo": "O impacto no mercado cripto"
+    },
+    {
+      "text": "Esse ambiente de juros altos, somado às dúvidas sobre segurança criptográfica e computação quântica, derrubou o Índice de Medo e Ganância para a faixa de 4 a 7 pontos de 100 nesta {{dia_semana}}, {{data}}.",
+      "layout": "big-stat",
+      "value": 7,
+      "suffix": " de 100",
+      "label": "Índice de *Medo* e Ganância"
+    },
+    {
+      "text": "Enquanto o preço sofre com o cenário macro, as corretoras aceleram a proteção contra ataques quânticos e atualizam carteiras. É um ajuste duplo: macroeconomia apertada e reforço na infraestrutura.",
+      "layout": "processo",
+      "title": "A resposta das *corretoras*",
+      "base": "cadeado",
+      "etapas": [
+        {
+          "quando": "ataques quânticos",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "atualizam carteiras",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "infraestrutura",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Olhando o livro de ordens em dólar {{hoje}}, às {{hora}}, há paredões de compra perto de 45 mil dólares e resistência de venda perto de 48 mil. Lembrando que ordens são apenas uma foto e podem ser canceladas.",
+      "layout": "liquidez",
+      "title": "Paredões de *ordens*",
+      "par": "BTC-USD",
+      "faixa": "8"
+    },
+    {
+      "text": "Resumindo nossa visão macro: juros altos nos Estados Unidos e no Brasil fortalecem o dólar, pressionam a bolsa e o petróleo recua com alívio na oferta, enquanto o Bitcoin atravessa medo extremo.",
+      "layout": "step-list",
+      "title": "O que levar *daqui*",
+      "steps": [
+        "Juros altos fortalecem o dólar",
+        "Bolsa e petróleo sentem o ajuste",
+        "Cripto enfrenta medo extremo"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se essa visão macro te ajudou a conectar os pontos, assiste o próximo vídeo aqui do canal onde eu detalho o livro de ordens do Bitcoin. Se inscreve para acompanhar os próximos resumos. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 9145,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Visão macro do mercado: juros, dólar, bolsa, petróleo e Bitcoin",
+    "descricao": "Entenda como juros, dólar, Ibovespa, petróleo e Bitcoin estão conectados no cenário econômico atual.\nNeste vídeo: o peso dos juros nos Estados Unidos e no Brasil, a disparada do dólar, a pressão sobre a B3 e o petróleo, e o medo extremo no mercado cripto.\n\nInscreva-se no canal para acompanhar análises educativas do mercado financeiro.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #Economia #Bitcoin #Ibovespa #Dólar"
+  },
+  "format": "16:9",
+  "thumb_text": "Tudo *conectado*?",
+  "avancado": false,
+  "id": "job_1797035394130",
+  "created_at": "2026-12-12T00:29:54.130Z"
+}
