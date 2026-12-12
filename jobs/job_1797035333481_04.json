@@ -1,0 +1,80 @@
+{
+  "title": "Petrobras PETR4: queda de quase 4% e dividendos de R$ 1,18",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "As ações da Petrobras caíram quase 4% hoje, mesmo com proventos bilionários.",
+      "layout": "hook-title",
+      "title": "PETR4 cai *4%* no dia",
+      "badge": "Ações hoje"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, PETR4 fechou perto de R$ 39,79, recuando 3,9% no dia e 8,6% em trinta dias, pressionada pela queda do petróleo no mercado internacional.",
+      "layout": "grafico",
+      "title": "PETR4 em *30 dias*",
+      "serie": "PETR4",
+      "periodo": "30d"
+    },
+    {
+      "text": "Ao mesmo tempo, a Petrobras aprovou R$ 1,18 por ação em juros sobre capital próprio e dividendos, divididos em duas parcelas iguais para quem tiver a ação até 21 de dezembro.",
+      "layout": "processo",
+      "title": "Os proventos de *PETR4*",
+      "base": "moedas",
+      "etapas": [
+        {
+          "quando": "R$ 1,18 por ação",
+          "faz": "numero",
+          "texto": "R$ 1,18"
+        },
+        {
+          "quando": "juros sobre capital próprio",
+          "faz": "rotulo",
+          "texto": "JCP e dividendos"
+        },
+        {
+          "quando": "duas parcelas",
+          "faz": "moedas"
+        },
+        {
+          "quando": "21 de dezembro",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Os depósitos caem na conta em duas datas de 2027: a primeira parcela em 22 de fevereiro, em JCP, e a segunda em 22 de março, misturando JCP e dividendos isentos.",
+      "layout": "timeline",
+      "title": "Calendário dos *pagamentos*",
+      "items": [
+        "21/12/2026 | Data-limite na carteira",
+        "22/02/2027 | 1ª parcela (R$ 0,59)",
+        "22/03/2027 | 2ª parcela (R$ 0,59)"
+      ]
+    },
+    {
+      "text": "Salva essas datas e acompanha o canal porque as ações da Petrobras caíram quase 4% hoje, mesmo com proventos bilionários.",
+      "layout": "hook-title",
+      "title": "Salve as *datas*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 8412,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "PETR4 cai quase 4% hoje, mas anuncia R$ 1,18 em proventos #PETR4 #Petrobras #Shorts",
+    "descricao": "Entenda a queda das ações da Petrobras (PETR4) e as datas dos dividendos e JCP.\nDados e cotações de 11 de dezembro de 2026.\n\nSiga o canal para acompanhar os destaques da bolsa.\nConteúdo educativo. Não é recomendação de investimento.\n\n#PETR4 #Petrobras #Shorts #Dividendos #BolsaDeValores"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1797035333481_04",
+  "created_at": "2026-12-12T00:28:53.481Z"
+}

@@ -1,0 +1,86 @@
+{
+  "title": "Ibovespa: por que a bolsa brasileira caiu?",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "A bolsa brasileira recuou 3% na semana. Veja o que puxou o Ibovespa.",
+      "layout": "hook-title",
+      "title": "Ibovespa cai *3%* na semana",
+      "badge": "Bolsa hoje"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o Ibovespa fechou aos 165.174 pontos, com baixa de 0,24% no dia e queda acumulada de 4% em trinta dias, distante da máxima de 209 mil pontos.",
+      "layout": "grafico",
+      "title": "IBOVESPA em *30 dias*",
+      "serie": "ibovespa",
+      "periodo": "30d"
+    },
+    {
+      "text": "Três fatores pressionaram o índice: as bolsas nos Estados Unidos caíram forte, os juros americanos subiram para a faixa de 4% a 4,25% e o pacote fiscal no Congresso perdeu força.",
+      "layout": "processo",
+      "title": "O que pesa na *B3*?",
+      "base": "balanca",
+      "etapas": [
+        {
+          "quando": "Estados Unidos",
+          "faz": "rotulo",
+          "texto": "Bolsas em queda"
+        },
+        {
+          "quando": "juros americanos",
+          "faz": "subir",
+          "texto": "Juros EUA 4,25%"
+        },
+        {
+          "quando": "pacote fiscal",
+          "faz": "rotulo",
+          "texto": "Risco fiscal",
+          "lado": "direita"
+        },
+        {
+          "quando": "perdeu força",
+          "faz": "descer",
+          "texto": "Bolsa recua"
+        }
+      ]
+    },
+    {
+      "text": "O contraste mostra a volatilidade: em 26 de novembro, a bolsa ganhou R$ 232 bilhões em valor de mercado em um dia, mas devolveu parte do otimismo nesta semana.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "26 de novembro",
+        "title": "Ganho de R$ 232 bi em valor na B3"
+      },
+      "right": {
+        "label": "11 de dezembro",
+        "title": "Recuo de 3% na semana com cautela fiscal"
+      }
+    },
+    {
+      "text": "Salva esse resumo e acompanha o canal porque a bolsa brasileira recuou 3% na semana e o mercado segue atento.",
+      "layout": "hook-title",
+      "title": "Salve o *resumo*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 3194,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Ibovespa cai 3% na semana: o que aconteceu? #Ibovespa #BolsaDeValores #Shorts",
+    "descricao": "Entenda os motivos da queda do Ibovespa e o cenário da bolsa brasileira.\nDados e fechamento de 11 de dezembro de 2026.\n\nSiga o canal para acompanhar o resumo do mercado.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Ibovespa #BolsaDeValores #Shorts #B3 #MercadoFinanceiro"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1797035333481_03",
+  "created_at": "2026-12-12T00:28:53.481Z"
+}

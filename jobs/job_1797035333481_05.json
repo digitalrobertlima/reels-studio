@@ -1,0 +1,83 @@
+{
+  "title": "Petróleo Brent cai forte e atinge menor nível desde agosto",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O petróleo Brent despencou e bateu o menor nível desde agosto.",
+      "layout": "hook-title",
+      "title": "Petróleo *despenca* hoje",
+      "badge": "Commodities"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o barril do petróleo Brent recuou forte e passou a ser negociado abaixo de 85 dólares, acumulando queda superior a 10% em trinta dias.",
+      "layout": "grafico",
+      "title": "Petróleo Brent em *30 dias*",
+      "serie": "petroleo",
+      "periodo": "30d"
+    },
+    {
+      "text": "Três fatores derrubaram a cotação: sinais de redução nas tensões geopolíticas no Oriente Médio, aumento dos estoques nos Estados Unidos e expectativa de maior oferta global.",
+      "layout": "processo",
+      "title": "Por que o *preço* caiu?",
+      "base": "petroleo",
+      "etapas": [
+        {
+          "quando": "tensões geopolíticas",
+          "faz": "rotulo",
+          "texto": "Menos tensão"
+        },
+        {
+          "quando": "estoques nos Estados Unidos",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "oferta global",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "oferta global",
+          "faz": "descer",
+          "texto": "Barril recua"
+        }
+      ]
+    },
+    {
+      "text": "A virada foi rápida: no início de dezembro, ataques no Estreito de Ormuz levaram o barril a 95 dólares, mas o alívio recente devolveu os ganhos.",
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "left": {
+        "label": "2 de dezembro",
+        "title": "Brent a US$ 95 com tensão em Ormuz"
+      },
+      "right": {
+        "label": "11 de dezembro",
+        "title": "Abaixo de US$ 85 com alívio na oferta"
+      }
+    },
+    {
+      "text": "Salva esse resumo e acompanha o canal porque o petróleo Brent despencou e bateu o menor nível desde agosto.",
+      "layout": "hook-title",
+      "title": "Salve o *resumo*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 6192,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Petróleo Brent despenca e atinge menor nível desde agosto #Petróleo #Brent #Shorts",
+    "descricao": "Entenda os motivos da forte queda do petróleo Brent e o impacto no mercado.\nDados e cotações de 11 de dezembro de 2026.\n\nSiga o canal para acompanhar o cenário das commodities.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Petróleo #Brent #Shorts #Commodities #Economia"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1797035333481_05",
+  "created_at": "2026-12-12T00:28:53.481Z"
+}

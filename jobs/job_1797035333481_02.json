@@ -1,0 +1,83 @@
+{
+  "title": "Dólar e real: por que o câmbio oscila tanto?",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "De menos de cinco reais para R$ 5,74. Por que o dólar dispara?",
+      "layout": "hook-title",
+      "title": "Por que o dólar *dispara*?",
+      "badge": "Câmbio hoje"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o dólar oficial no Banco Central está em R$ 5,74, acumulando alta de 4,4% em trinta dias após forte disparada desde o segundo turno das eleições.",
+      "layout": "grafico",
+      "title": "Dólar em *30 dias*",
+      "serie": "dolar",
+      "periodo": "30d"
+    },
+    {
+      "text": "O preço do dólar responde a dois lados. De um lado, incertezas fiscais no Brasil e o peso do mercado futuro ampliam a oscilação. Do outro, juros da Selic em 13,75% e leilões do Banco Central ajudam a segurar a moeda.",
+      "layout": "processo",
+      "title": "O cabo de guerra do *câmbio*",
+      "base": "balanca",
+      "etapas": [
+        {
+          "quando": "incertezas fiscais",
+          "faz": "rotulo",
+          "texto": "Risco fiscal"
+        },
+        {
+          "quando": "ampliam a oscilação",
+          "faz": "subir",
+          "texto": "Dólar sobe"
+        },
+        {
+          "quando": "Selic em 13,75%",
+          "faz": "rotulo",
+          "texto": "Selic 13,75%",
+          "lado": "direita"
+        },
+        {
+          "quando": "segurar a moeda",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "Em relatório divulgado em dezembro de 2026, o banco britânico Ebury projeta o dólar recuando aos poucos para R$ 5,70 no início de 2027 e encerrando aquele ano perto de R$ 5,50.",
+      "layout": "timeline",
+      "title": "Projeção Ebury para *2027*",
+      "items": [
+        "Hoje | R$ 5,74 (PTAX)",
+        "1º Tri 2027 | R$ 5,70",
+        "2º Tri 2027 | R$ 5,60",
+        "Fim 2027 | R$ 5,50"
+      ]
+    },
+    {
+      "text": "Salva esse vídeo para acompanhar e entender como o câmbio saiu de menos de cinco reais para R$ 5,74.",
+      "layout": "hook-title",
+      "title": "Salve para *acompanhar*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 5812,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Por que o dólar sobe e cai tanto no Brasil? #Dólar #Câmbio #Shorts",
+    "descricao": "Entenda o que movimenta o dólar frente ao real e as projeções para 2027.\nDados oficiais de 11 de dezembro de 2026.\n\nSiga o canal para acompanhar o cenário econômico.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Dólar #Câmbio #Shorts #Real #Economia"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1797035333481_02",
+  "created_at": "2026-12-12T00:28:53.481Z"
+}

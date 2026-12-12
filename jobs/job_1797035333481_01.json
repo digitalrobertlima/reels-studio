@@ -1,0 +1,84 @@
+{
+  "title": "Mercado de criptomoedas hoje: Bitcoin e medo extremo",
+  "theme": "crypto-epic",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O sentimento cripto caiu para medo extremo. Veja o que derrubou o mercado.",
+      "layout": "hook-title",
+      "title": "Medo *extremo* em cripto",
+      "badge": "Mercado hoje"
+    },
+    {
+      "text": "A média de 200 dias mostra o preço médio dos últimos duzentos dias. E {{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|47.226}} dólares, bem abaixo dessa linha após recuar {{bitcoin:var1a_abs|49}}% em um ano.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o índice de medo e ganância marca apenas 7 de 100 pontos, sinalizando medo extremo entre os investidores.",
+      "layout": "big-stat",
+      "value": 7,
+      "suffix": " de 100",
+      "label": "Índice de *Medo* e Ganância hoje"
+    },
+    {
+      "text": "Dois fatores pesam agora: o ambiente de juros mais altos pressiona ativos de risco, e dúvidas sobre segurança criptográfica e computação quântica fizeram corretoras anunciarem reforços na proteção das carteiras.",
+      "layout": "processo",
+      "title": "Por que a *cautela*?",
+      "base": "cadeado",
+      "etapas": [
+        {
+          "quando": "juros mais altos",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "segurança",
+          "faz": "rotulo",
+          "texto": "Alerta quântico"
+        },
+        {
+          "quando": "reforços",
+          "faz": "criptografar"
+        },
+        {
+          "quando": "carteiras",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "text": "No livro de ordens em dólar {{hoje}}, às {{hora}}, há paredões de compra segurando perto de 45 mil dólares e resistência de venda perto de 48 mil. Lembre que ordens podem ser canceladas.",
+      "layout": "liquidez",
+      "title": "Paredões de *ordens*",
+      "par": "BTC-USD",
+      "faixa": "8"
+    },
+    {
+      "text": "Salva esse resumo para acompanhar os próximos passos agora que o sentimento cripto caiu para medo extremo.",
+      "layout": "hook-title",
+      "title": "Salve o *resumo*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 7384,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Bitcoin e cripto hoje: medo extremo e segurança #Bitcoin #Cripto #Shorts",
+    "descricao": "Entenda o cenário do mercado de criptomoedas com Bitcoin e medo extremo.\nDados e notícias de 11 de dezembro de 2026.\n\nSiga o canal para acompanhar as atualizações do mercado cripto.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Cripto #Shorts #Criptomoedas #MercadoCripto"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1797035333481_01",
+  "created_at": "2026-12-12T00:28:53.481Z"
+}
