@@ -1,0 +1,31 @@
+# TEXTO PARA VOZ: o app (🎙️ no Roteiro) grava voz/req_<id>.json; aqui vira um mp3 com a voz neural escolhida.
+name: texto-voz
+on:
+  push:
+    branches: [main]
+    paths: ["voz/req_*.json"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: texto-voz, cancel-in-progress: false }
+jobs:
+  voz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Instalar edge-tts e ffmpeg
+        run: |
+          python -m pip install --quiet "edge-tts>=7.3.0"
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Gerar as vozes pendentes
+        run: python scripts/texto-voz.py
+      - name: Guardar
+        run: |
+          git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A voz
+          git diff --cached --quiet && exit 0
+          git commit -qm "texto para voz: áudio pronto [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i*3)); done

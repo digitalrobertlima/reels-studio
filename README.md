@@ -249,3 +249,6 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 - As apresentadoras agora usam modelos **VRM** (o formato dos VTubers), com `@pixiv/three-vrm`: boca com as vogais A-E-I-O-U, piscar, sorriso leve, cabelo e roupa com física, olhar para a câmera. Braços em repouso; a mão só sobe nas ênfases fortes e aponta quando o roteiro pede.
 - Modelo padrão: `renderer/templates/models/apresentadora.vrm` (amostra da pixiv, uso comercial e modificação liberados), com cabelo, pele e roupa trocados para cada uma.
 - Para cada apresentadora ter rosto, cabelo e roupa próprios: crie no **VRoid Studio** (grátis), exporte em VRM e coloque em `renderer/templates/models/` como `marina.vrm`, `bia.vrm` ou `lia.vrm`. O app usa sozinho.
+
+## 🎙️ Texto para voz (v6.9)
+No Roteiro, toque no microfone (canto de cima). Cole o texto, escolha a voz e a velocidade, toque em **Gerar voz**. O GitHub gera um mp3 com a voz neural (edge-tts, textos de até 30 mil caracteres, volume nivelado) e o app mostra o player, o botão **Baixar mp3** e **Compartilhar**. Ficam guardadas as 20 vozes mais recentes. Arquivos: `scripts/texto-voz.py`, `.github/workflows/texto-voz.yml`, pasta `voz/`.

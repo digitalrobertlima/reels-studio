@@ -821,7 +821,7 @@ Você: <acao>{"ferramenta": "renderizar", "args": {}}</acao>
 Pessoa: oi
 Você: Oi! Me diga o vídeo que você quer fazer e eu cuido do resto.
 IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, configurar, adicionar_fila, renderizar, videos_do_dia, livro_agora) quando a pessoa PEDIR. Pergunta e cumprimento nunca fazem nada.`;
-  const ABAS = { roteiro: "view-editor", renders: "view-runs", pesquisa: "view-research", "ao vivo": "view-live", galeria: "view-gallery" };
+  const ABAS = { roteiro: "view-editor", renders: "view-runs", voz: "view-voz", "texto para voz": "view-voz", pesquisa: "view-research", "ao vivo": "view-live", galeria: "view-gallery" };
   const CHF = {
     estado: { lê: true, run: () => {
       const f = $("#f-quality")?.selectedOptions?.[0]?.text || job.quality;
@@ -916,8 +916,70 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     chSetup();
   }
 
+
+  /* ---------------- Texto para voz: cola o texto, escolhe a voz, recebe um mp3 ---------------- */
+  const VZ = { hist: load("rs.voz", []), url: null, busy: false };
+  const vzSt = (m, c = "") => { const e = $("#vz-st"); e.textContent = m; e.className = "status " + c; };
+  const vzDur = (n, vel) => { const w = (String(n).match(/\S+/g) || []).length; const s = Math.round(w / (2.6 * (1 + vel / 100))); return s >= 60 ? `~${Math.floor(s / 60)} min ${s % 60} s` : `~${s} s`; };
+  function vzConta() {
+    const t = $("#vz-texto").value, vel = +$("#vz-vel").value;
+    $("#vz-cont").textContent = `${t.length.toLocaleString("pt-BR")} caracteres${t.trim() ? ` · ${vzDur(t, vel)} de áudio` : ""}`;
+    $("#vz-vel-v").textContent = vel === 0 ? "normal" : `${vel > 0 ? "+" : ""}${vel}%`;
+  }
+  function vzHist() {
+    const box = $("#vz-hist"); if (!box) return;
+    box.innerHTML = VZ.hist.length ? VZ.hist.map((h) => `<div class="item"><div style="flex:1"><b>${esc(h.nome || "Sem nome")}</b><br><small class="muted">${esc(h.voz)} · ${h.dur ? Math.round(h.dur) + " s · " : ""}${ago(h.at)}</small></div><button class="btn ghost sm" data-vz="${esc(h.id)}">Abrir</button></div>`).join("") : '<p class="muted">Nenhuma ainda.</p>';
+  }
+  async function vzMostrar(id, nome) {
+    vzSt("Baixando o áudio…");
+    const r = await fetch(`${API}${repoPath()}/contents/voz/out_${id}.mp3?ref=main&t=${Date.now()}`, { headers: { Accept: "application/vnd.github.raw+json", Authorization: `Bearer ${settings.token}`, "X-GitHub-Api-Version": "2022-11-28" } });
+    if (!r.ok) throw new Error(r.status === 404 ? "Esse áudio já foi apagado do GitHub (ficam só os 20 mais recentes)." : `Não consegui baixar (${r.status}).`);
+    const blob = await r.blob(); if (VZ.url) URL.revokeObjectURL(VZ.url); VZ.url = URL.createObjectURL(blob);
+    const arq = `${(nome || "voz").replace(/[^\p{L}\p{N} ._-]/gu, "").trim() || "voz"}.mp3`;
+    $("#vz-res").innerHTML = `<audio controls src="${VZ.url}" style="width:100%;margin-top:10px"></audio><div class="row" style="gap:8px;margin-top:8px"><a class="btn primary sm" href="${VZ.url}" download="${esc(arq)}">⬇️ Baixar mp3</a><button class="btn ghost sm" id="vz-share" type="button">📤 Compartilhar</button></div>`;
+    $("#vz-share").onclick = async () => { try { const f = new File([blob], arq, { type: "audio/mpeg" }); if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: arq }); else toast("Seu navegador não compartilha arquivo. Use Baixar mp3."); } catch {} };
+    vzSt("✅ Pronto.", "ok");
+  }
+  async function vzGerar() {
+    if (VZ.busy) return;
+    const texto = $("#vz-texto").value.trim();
+    if (texto.length < 5) return toast("Cole o texto primeiro.", true);
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    VZ.busy = true; const b = $("#vz-go"); b.disabled = true; $("#vz-res").innerHTML = "";
+    const id = `v${Date.now()}`, voz = $("#vz-voz").value, vel = +$("#vz-vel").value, nome = $("#vz-nome").value.trim();
+    try {
+      vzSt("Enviando o texto…");
+      await gh(`${repoPath()}/contents/voz/req_${id}.json`, { method: "PUT", body: JSON.stringify({ message: "texto para voz", content: b64utf8(JSON.stringify({ id, texto, voz, velocidade: vel, titulo: nome })) }) });
+      const t0 = Date.now(); vzSt(`⏳ Gerando a voz (${vzDur(texto, vel)} de áudio). Costuma levar 1 a 3 minutos…`);
+      while (Date.now() - t0 < 600000) {
+        await new Promise((r) => setTimeout(r, 6000));
+        let res; try { const f = await gh(`${repoPath()}/contents/voz/res_${id}.json?ref=main&t=${Date.now()}`); res = JSON.parse(fromB64utf8(f.content)); } catch (e) { if (/^404/.test(e.message)) { vzSt(`⏳ Gerando a voz… ${Math.round((Date.now() - t0) / 1000)} s`); continue; } throw e; }
+        if (!res.ok) throw new Error(res.erro || "A voz falhou. Tente de novo.");
+        VZ.hist.unshift({ id, nome, voz: (voz || "").replace(/Neural|Multilingual/g, ""), dur: res.duracao_s, at: new Date().toISOString() }); VZ.hist = VZ.hist.slice(0, 20); save("rs.voz", VZ.hist); vzHist();
+        await vzMostrar(id, nome); return;
+      }
+      vzSt("Está demorando mais que o normal: confira a aba Actions do GitHub (texto-voz).", "err");
+    } catch (e) { vzSt("Não deu: " + e.message, "err"); }
+    finally { VZ.busy = false; b.disabled = false; }
+  }
+  function bindVoz() {
+    if (!$("#view-voz")) return;
+    const sel = $("#vz-voz");
+    sel.innerHTML = [...document.querySelectorAll("#f-voice option")].filter((o) => /Neural$/.test(o.value)).map((o) => `<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join("");
+    sel.value = load("rs.voz.voz", job.voice) || sel.value; if (!sel.value) sel.selectedIndex = 0;
+    sel.onchange = () => save("rs.voz.voz", sel.value);
+    $("#vz-texto").oninput = vzConta; $("#vz-vel").oninput = vzConta; vzConta();
+    $("#vz-colar").onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) { $("#vz-texto").value = t.slice(0, 30000); vzConta(); } } catch { toast("Seu navegador não deixou colar sozinho. Toque e segure no campo e escolha Colar.", true); } };
+    $("#vz-limpar").onclick = () => { $("#vz-texto").value = ""; $("#vz-res").innerHTML = ""; vzSt(""); vzConta(); };
+    $("#vz-go").onclick = vzGerar;
+    $("#btn-voz-open").onclick = () => switchView("view-voz");
+    $("#btn-voz-back").onclick = () => switchView("view-editor");
+    $("#vz-hist").onclick = async (e) => { const id = e.target.closest("[data-vz]")?.dataset.vz; if (!id) return; const h = VZ.hist.find((x) => x.id === id); try { await vzMostrar(id, h?.nome); } catch (er) { vzSt(er.message, "err"); } };
+    vzHist();
+  }
+
   function bindResearch() {
-    $("#ia-go").onclick = runIA; bindIALocal(); bindChat();
+    $("#ia-go").onclick = runIA; bindIALocal(); bindChat(); bindVoz();
     $("#ia-format").onclick = (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; iaFormat = b.dataset.f; $$("#ia-format button").forEach((x) => x.classList.toggle("on", x === b)); };
     $("#r-go").onclick = runResearch;
     $("#r-presets").onclick = (e) => { const b = e.target.closest("[data-tema]"); if (!b) return; $("#r-tema").value = b.dataset.tema; $("#r-dias").value = b.dataset.dias; runResearch(); };
@@ -1447,7 +1509,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
 
   function switchView(id) {
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === id));
-    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === (id === "view-runs" ? "view-editor" : id))); // Renders mora dentro do Roteiro
+    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === (["view-runs", "view-voz"].includes(id) ? "view-editor" : id))); // Renders e Texto para voz moram dentro do Roteiro
     $("#action-bar").classList.toggle("hidden", id !== "view-editor");
     if (id === "view-runs") startPolling();
     if (id === "view-gallery") refreshGallery();
