@@ -1,0 +1,86 @@
+{
+  "title": "Resumo do mercado: Ibovespa, dólar e Bitcoin",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Dólar subindo, bolsa caindo e o Bitcoin longe do topo. Veja o resumo.",
+      "layout": "hook-title",
+      "title": "Mercado em *alerta* hoje",
+      "badge": "Resumo do dia"
+    },
+    {
+      "text": "Nesta {{dia_semana}}, {{data}}, o Ibovespa operou pressionado perto de 165 mil pontos, acumulando queda na semana com o mercado atento à inflação e aos juros no Brasil.",
+      "layout": "grafico",
+      "title": "Ibovespa em *queda*",
+      "serie": "ibovespa",
+      "periodo": "7d"
+    },
+    {
+      "text": "Enquanto a bolsa recua, o dólar fechou em alta nesta {{dia_semana}}, {{data}}, cotado a R$ 5,74 na taxa oficial do Banco Central, avançando mais de 4% em 30 dias.",
+      "layout": "grafico",
+      "title": "Dólar a *R$ 5,74*",
+      "serie": "dolar",
+      "periodo": "30d"
+    },
+    {
+      "text": "A média de 200 dias mostra o preço médio dos últimos duzentos dias. E {{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|47.129}} dólares, operando bem abaixo dessa linha após cair {{bitcoin:var1a_abs|49,1}}% em um ano.",
+      "layout": "grafico",
+      "title": "Bitcoin x *média de 200 dias*",
+      "serie": "bitcoin",
+      "periodo": "1a",
+      "indicador": "media200"
+    },
+    {
+      "text": "Quando os juros no Brasil seguem altos, a 13,75% ao ano na Selic, o dinheiro busca segurança. O dólar ganha força e ativos de risco, como ações e criptomoedas, sofrem pressão.",
+      "layout": "processo",
+      "title": "Por que tudo *mexe* junto?",
+      "base": "balanca",
+      "etapas": [
+        {
+          "quando": "juros",
+          "faz": "rotulo",
+          "texto": "Selic 13,75%"
+        },
+        {
+          "quando": "segurança",
+          "faz": "setas-dentro"
+        },
+        {
+          "quando": "dólar",
+          "faz": "subir",
+          "texto": "Dólar forte"
+        },
+        {
+          "quando": "sofrem pressão",
+          "faz": "descer",
+          "texto": "Risco cai"
+        }
+      ]
+    },
+    {
+      "text": "Salva esse resumo e acompanha o canal porque o cenário segue agitado com dólar subindo, bolsa caindo e o Bitcoin longe do topo.",
+      "layout": "hook-title",
+      "title": "Salve o *resumo*"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 4219,
+  "avatar": "auto",
+  "quality": "max",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Mercado hoje: Ibovespa, dólar e Bitcoin #MercadoFinanceiro #Bitcoin #Shorts",
+    "descricao": "Confira o resumo do mercado financeiro com Ibovespa, dólar e Bitcoin.\nDados oficiais e cotações de 11 de dezembro de 2026.\n\nSiga o canal para acompanhar o fechamento dos mercados.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MercadoFinanceiro #Bitcoin #Shorts #Ibovespa #Dólar"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *virando* hoje?",
+  "avancado": false,
+  "id": "job_1797034749116",
+  "created_at": "2026-12-12T00:19:09.116Z"
+}
