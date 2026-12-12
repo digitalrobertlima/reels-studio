@@ -1,0 +1,46 @@
+{
+  "title": "Dólar e Real: O que esperar para 2027?",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "O câmbio está mudando. Você precisa saber o que esperar do dólar e do real.",
+      "layout": "hook-title",
+      "title": "Dólar e Real: A REALidade"
+    },
+    {
+      "text": "A variação do câmbio reflete a força do mercado futuro no Brasil.",
+      "layout": "citacao",
+      "title": "Volatilidade Explicada"
+    },
+    {
+      "text": "Entender esses movimentos ajuda você a tomar decisões financeiras melhores.",
+      "layout": "hook-title",
+      "title": "Seu Próximo Passo"
+    },
+    {
+      "text": "Siga nosso canal para mais insights sobre câmbio e finanças.",
+      "layout": "hook-title",
+      "title": "Acompanhe a Análise"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 9218,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Dólar e Real: O que esperar para 2027? #shorts",
+    "descricao": "Análise rápida sobre a projeção do dólar e real para o próximo ano. #cripto #bitcoin #dinheiro"
+  },
+  "format": "9:16",
+  "thumb_text": "Tudo *conectado*?",
+  "avancado": false,
+  "id": "job_1797040034280",
+  "created_at": "2026-12-12T01:47:14.280Z"
+}
