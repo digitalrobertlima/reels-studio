@@ -1,0 +1,381 @@
+{
+  "id": "p179703507443720",
+  "tema": "Preço do petróleo Brent",
+  "dias": 30,
+  "palavras": [
+    "preco",
+    "petroleo",
+    "brent"
+  ],
+  "gerado_em": "2026-12-12T00:24:52.667Z",
+  "noticias": [
+    {
+      "titulo": "Preço do petróleo Brent cai em meio ao domínio dos vendedores e à baixa volatilidade",
+      "fonte": "Traders Union",
+      "data": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWJWeGJ1MkxQSFp3bVFiVzJMX1J5eXlDZ1lkaHdKMUhlS2hRc1VNbl92a2t4RGhJdEd2eC1GRklPMjBaYWJmMXRhUXpYTFpPc09FNGh3WmdiRWk5RzZMak9uOGZIalVjeFpCTWl2VDhEam1IMkdLZy1iOVlUdkFlY1ZLZDduaVByOTFnR1l0bFNzZ0N6eWdr?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Preço do petróleo em queda: Brent já negoceia abaixo dos 86 dólares",
+      "fonte": "Jornal Económico",
+      "data": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQS1JbERvNTJDdU1mRXoxU2VUc0Z1YWJENXhpQUZCU2Noam1fSm4zSGJjdks5dHFhQXN1SDB1Z2puMlpsRGhmRHZWRWJzOVVPTXBvWUkzR0JIbnFWVXN5aGxZUmFZV003RzhCWkRTMVlKNmtrZ25QRzBZVU9JYVJwZTFMMC1zTTYwenpmS2EtR1BGZ1JjUHFvQksyYTdtNkR2Q2NuU001amlnSFJJ?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Previsão do preço do petróleo: Brent pode cair para a casa dos $70 apesar do conflito com o Irã?",
+      "fonte": "TradingView",
+      "data": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE90Yms4YkZraUFsZnhUVXpJbTBDWXVLV1NwSWRST2JMT0M1ay1UZ1hfQjJ3ZnpRNzM5bEtZOW05NE9hRHdlZTd1bHoycDAzQ0dfX3Y4ZG1JRGVPaDFRRmYxaGlzRDMyUQ?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Previsão do preço do petróleo Brent: expectativa de negociação lateral, com viés de baixa",
+      "fonte": "Traders Union",
+      "data": "2026-12-10",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZU1Va1BnMktieVdtS1RYV1VUYjgyVENyRmN6Rjd2YjZRM0JUVWZKTnBFcldnNmtJQXctRGNSMTlqM3gySFNJaVZ0d2N5VlNMN2RTeDlzbEV5b0ZoUUMyYk9NUUtjOHc2OUN3T29ILVlpX1J2V29rX2phUlJfUndTRkZFY29Gdk1PWnlFS0UtNWVIbkxHaWFZ?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "O preço do petróleo Brent permanece abaixo da resistência de $91,22, apesar do suporte dos compradores",
+      "fonte": "Traders Union",
+      "data": "2026-12-08",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOHNXX19fWVd6Qkpfbm94bENLdko1UjRhWVVzalkxamxhYlh5SHZ1RkFZOXRPbWFMWnA1MG9uTXJPV3dfOHByeHJ4aXBzcHRKRlR6TzhPaGVaclJjSnNJWV9kY0ZIOWpkLVlxU184ZkZmaWRUMkQ4Q1lHU25sMzVLRVZLNU12RlN5cG9wRG95cTJjdGM?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Preço do petróleo cai mais de 2% com alta dos estoques nos EUA; Brent recua para US$ 91",
+      "fonte": "ADVFN",
+      "data": "2026-12-04",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOURpWVBzaGg1b3QtaW9ZMFVqUUp3Q3htRDBLVkJaNTRQZTNDWjlZRF8yR1FzWHJENHdvb1Qwa2N1cHhVZ2I1YXFyaHM4TUtLOXNYUkpZUmJVYThUQzlfM2pfZy1tQkRyZlc0X0prZnJRSjhsa1N6T0M4eEFkQTRUS2psRUdNTnZIZEtuRmZDaVl0WHJZVTNB?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Preço do petróleo hoje: Brent a US$ 95 após ataque em Ormuz | Metrovale",
+      "fonte": "Metrovale Notícias",
+      "data": "2026-12-02",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRjdsNUlhU1ZJNVc0cWhObmlqcEtMOUVMVkZQd3FBblFoNWV5UGt0SkRxYU00SG9FRTV6eFI5dW15Tk12bFVZeWJqMmVQNHpjMHA0N3ZlbkYtMzU1eDNObU14ejB1N1V6SG5nVmRNaWRPVlV0b1RZY3BxYzBSMGU4RktRbmVpTE54OUNMSEhPSGlwNmhPXzhkT0pZM0ZBZk0?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Petróleo: por que o Brent se diferencia do preço do WTI?",
+      "fonte": "InfoMoney",
+      "data": "2026-11-28",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQak42eURkdC11LWs1T1RWTjM1Y1l2TWlFNnF5eHZ1UVhfV21jRlhsajZReW1FOFpfenVfb0JWejZhbmUwRDdkYmxPWUtfVjBlejNHU1dURGhpUm80T0FnVDVOZFRnTFdlZVB0QVpQWjRHWmFIMkNWQlRNUkhqa2tRUkV1cUNZVE51Mm53TVU2cUgyZzFlbExwdtIBngFBVV95cUxOSzFNSTA0YWI0UjlTRVJ4QXBzUnBPUW9Bb1U2VVUwRlJvNWlxLUNnREcwU2R1VGhTN1p5czljUTRWdHRwUER2VlhPRnFucWRQWUI1TURyUGozN3RDUy1aZGVFTDFuXzBYYWhtcDVRTlNSYzFMbEdzSU41Rk5qYmE3azlaUjBMSTFSSEs2WWpWYW1aSWtmUC1TVGl5b24tQQ?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Preços do petróleo hoje, 27 de novembro: o Brent sobe devido a preocupações com os riscos de abastecimento no Oriente Médio.",
+      "fonte": "Vietnam.vn",
+      "data": "2026-11-26",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNXzBBOHR6cFN1S1dNZVgxWFdOdWl4XzVuM2JsWWF1ZV9xVjlEQzBiTW85UjNpN0ZDdVJSdS1TY0F2STc3MkRFMndJdy12dG9qb3E1dG5LZnlqQ3J6OVlISHo0Ym0zR0xZbEdhRU5pQjJqa2w3T2JPTkI4ejZJRTJWT0Zxb0FreVNaWjZ4YjZvUGJJbHdLaUg5WlZkSkVvcm8?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Preço do petróleo hoje: Brent reduz perdas após cair a US$90,06 por tensão no Hormuz",
+      "fonte": "TradingView",
+      "data": "2026-11-20",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9KLWZpTW9KMFhIY0F1dGphS25JS0c2bHN3NXpMOUQ1SEJiOVZzMlZEWXV5aUtnUzRLV1NZV1otMnQyYWxzQlRHY2dOaFJaR1VWejdMV1pUMTdsdkFxeVFVeFJkU2tsdw?oc=5",
+      "relevancia": 3
+    },
+    {
+      "titulo": "Petróleo brent cai 6% e atinge menor valor desde agosto",
+      "fonte": "Tribuna do Paraná",
+      "data": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMTVTN1pWSTJ3NlNyaXpTejZoaFhRdUttQ3J2MU1UZ216TmJvdU94cWdWLVhiQkFjMmozTFZUTHhCTG0zNTFFLUJyZ2FpRVdtckI2VE1TaFNiOVc3ckp2VU1YbWtCVzB4NDFaT0NiMlZsOU9TOUN1eDg4V1JzT05qaHJzU1VJUVJxT3AzYkVEZW1aanlHRFhodzdpTUhvaFk1SkJua9IBqgFBVV95cUxQYU8wczYtUXc1Z21LLTdrWFBnNXlvZ19hYl85anNnRXRaWkVCS21QQ2tKeEJjREtRbmJYeklQaXBmQ1Vid2k4TE5YeU1KN1hWUXlzUFkzaUZPVW5YaDJyaFFGcm4zaTJtTnV1OERqVkFPSEgyQWpYSDN5ZVZPYTFNN29tbE5mT3JkMjlBaDRLXzV1d3J0Z3JuTE12VEpGakhQMXVYLXE2YzlOQQ?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Preço do petróleo cai para o menor nível desde agosto com esperanças de paz no Oriente Médio",
+      "fonte": "bra1.com.br",
+      "data": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNlQ3anRjUWU2YXR1TmM0M3UyZW9OajhDbVFoMW1vNjE3TDN5MFFnUFRjTkE5Nnh3cF9wVm04V2ExMGhaWWVmVlVIMEhUNERHNUk4M1Y4QzFkZ1Q1RjRUZk9qaU9Dd1BERjF6VXhQUmJDMGkxVkdjLXFtTEpiamJ5UmVGM3V2SUdQM1QzNTZLQ3ZuYWxNYWVJYU1STWx5VGQtdmZUb1NkU2FfSkpiMFl3Tm5FcnhtNlh4dDROOVRKRWdYcXJUb2l0aXpseTZ0UDcw?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Ações de companhias aéreas dos EUA disparam após petróleo Brent cair para perto da mínima de quatro meses",
+      "fonte": "TradingKey",
+      "data": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQ1NscHM4VGtJUkE0VFNyTGlyZzBRb01WdjBVNS10NWdvYkxIYkpka0dTZ196UXVVTlNfQXJnc3o0R3M5THlUWmx3dnlXMVZ5VEZkaXRXdlJOQjZiM1JKZWN6aVJ0X0trakpCblZpZVI3anZHNk5BUV9zUWxMN0VvZDZKZVd4dlVsV3NGUW9EU25aMDBSMmMwYThCVzM1b0g1VElHMXJhTnNMQmVlOFhpVlZKSF8?oc=5",
+      "relevancia": 2
+    },
+    {
+      "titulo": "Os preços do petróleo subiram ligeiramente em meio a preocupações com o excesso de oferta e as tensões no Oriente Médio.",
+      "fonte": "Vietnam.vn",
+      "data": "2026-12-11",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNRGN3OEYyc1FtQTMwVGhrTHpzNTJ4QjNLRGkxWkF0OHNfZ2F6SEFHTGJlLTZQc2xUckpNb1lzQjhOQXpoSDMzVmQ2Z2VIa1BKYTBlN3h6U3FqMExlLUw5ZEdmUkFONzlvMHNGMG5PMzR2a0U1RjBvOGhRTVhITF9ldHRoUWFSRWlzeGpWYU04R3piZXM?oc=5",
+      "relevancia": 2
+    }
+  ],
+  "materias": [
+    {
+      "titulo": "Preço do petróleo em queda: Brent já negoceia abaixo dos 86 dólares",
+      "fonte": "Jornal Económico",
+      "data": "2026-12-11",
+      "url": "https://jornaleconomico.sapo.pt/noticias/preco-do-petroleo-em-queda-brent-ja-negoceia-abaixo-dos-86-dolares/",
+      "resumo": "O barril de petróleo está a cair depois do republicano Thomas Massie fazer pressão para que Donald Trump termine com a guerra no Irão.",
+      "fatos": [
+        "Adicione-nos no Google O preço do barril do Brent está a cair esta sexta-feira, 11, estando a ser negociado abaixo dos 86 dólares.",
+        "O texano WTI também está a descer esta manhã, com as negociações abaixo dos 78 dólares.",
+        "Depois de ganharem as eleições midterm, os democratas já declararam que esta será uma das suas prioridades após assumirem o controlo da Câmara e do Senado, a 3 de janeiro."
+      ],
+      "lido": true,
+      "caracteres": 991
+    },
+    {
+      "titulo": "Petróleo brent cai 6% e atinge menor valor desde agosto",
+      "fonte": "Tribuna do Paraná",
+      "data": "2026-12-11",
+      "url": "https://www.tribunapr.com.br/noticias/economia/petroleo-brent-cai-6-e-atinge-menor-valor-desde-agosto/",
+      "resumo": "Barril recua para US$ 84,77 com sinais de redução de tensões no Oriente Médio. Leia mais na Tribuna do Paraná.",
+      "fatos": [
+        "O barril do petróleo brent negociado em Londres recuou para US$ 84,77 na sexta-feira (11), menor patamar desde o fim de agosto.",
+        "A queda de 6% no contrato com vencimento em fevereiro ocorreu em meio a sinais de redução das tensões geopolíticas no Oriente Médio e na Ucrânia.",
+        "Na Intercontinental Exchange (ICE), o brent perdeu US$ 5,41 em relação ao fechamento anterior, quando estava cotado a US$ 90,18."
+      ],
+      "lido": true,
+      "caracteres": 2046
+    },
+    {
+      "titulo": "Preço do petróleo cai para o menor nível desde agosto com esperanças de paz no Oriente Médio",
+      "fonte": "bra1.com.br",
+      "data": "2026-12-11",
+      "url": "https://www.bra1.com.br/economia/id-743549/preco_do_petroleo_cai_para_o_menor_nivel_desde_agosto_com_esperancas_de_paz_no_oriente_medio",
+      "resumo": "O preço do petróleo Brent caiu 6% e chegou a ficar abaixo de US 85 o barril, após a Câmara dos Representantes dos EUA votar uma resolução ...",
+      "fatos": [
+        "O preço do petróleo Brent caiu 6% e chegou a ficar abaixo de US$ 85 o barril, após a Câmara dos Representantes dos EUA votar uma resolução para conter o conflito no Oriente Médio e com a saída de Benjamin Netanyahu do cargo de primeiro-ministro de Israel.",
+        "Despite the queda, o petróleo ainda está acima do valor de US$ 72 que tinha antes do início da guerra.",
+        "O preço do petróleo Brent afundou 6% em um determinado momento na sexta-feira, caindo para abaixo de US$ 85 o barril, após uma votação no Congresso dos Estados Unidos para conter o conflito no Oriente Médio, e a derrubada de Benjamin Netanyahu como primeiro-ministro de Israel.",
+        "Apesar da queda, o petróleo ainda permanece acima do nível de cerca de US$ 72 em que estava antes de a guerra começar."
+      ],
+      "lido": true,
+      "caracteres": 4642
+    },
+    {
+      "titulo": "Previsão do preço do petróleo: Brent pode cair para a casa dos $70 apesar do conflito com o Irã?",
+      "fonte": "TradingView",
+      "data": "2026-12-10",
+      "url": "https://br.tradingview.com/news/invezz:e81626b15bc81:0/",
+      "resumo": "O Brent negociou abaixo de $90 por barril na quinta-feira, à medida que a recuperação do fornecimento de petróleo no Oriente Médio e a crescente expectativa de um excedente global levaram analistas a prever preços substancialmente mais baixos em 2027, apesar do conflito não resolvido com o Irã.Os f…",
+      "fatos": [
+        "UKOIL O Brent negociou abaixo de $90 por barril na quinta-feira, à medida que a recuperação do fornecimento de petróleo no Oriente Médio e a crescente expectativa de um excedente global levaram analistas a prever preços substancialmente mais baixos em 2027, apesar do conflito não resolvido com o Irã.",
+        "Os futuros do Brent avançaram 0.08% para $89.77 o barril às 4:15 (horário do Reino Unido), enquanto o West Texas Intermediate (WTI) dos EUA recuou 0.12% para $81.91.",
+        "Ambos os índices perderam mais de 5% neste mês.",
+        "A mais recente perspectiva de commodities do ING prevê Brent em média $77 no próximo ano, antes de terminar 2027 perto de $70."
+      ],
+      "lido": true,
+      "caracteres": 4695
+    },
+    {
+      "titulo": "Preço do petróleo cai mais de 2% com alta dos estoques nos EUA; Brent recua para US$ 91",
+      "fonte": "ADVFN",
+      "data": "2026-12-04",
+      "url": "https://br.advfn.com/jornal/2026/12/preco-petroleo-cai-alta-estoques-eua-brent-91-04-12-2026",
+      "resumo": "Os preços do petróleo caem pela segunda sessão consecutiva na sexta-feira (4), com o aumento dos estoques de petróleo bruto e combustíveis nos EUA...",
+      "fatos": [
+        "Os preços do petróleo caem pela segunda sessão consecutiva na sexta-feira (4), com o aumento dos estoques de petróleo bruto e combustíveis nos EUA atenuando as preocupações com possíveis interrupções no fornecimento resultantes do conflito entre EUA e Israel com o Irã.",
+        "Os contratos futuros do petróleo Brent caíram US$ 2,07, ou 2,23%, para US$ 91,01 por barril às 08h04 (horário de Brasília), após uma queda de 2,5% na quinta-feira.",
+        "Os contratos futuros do petróleo bruto West Texas Intermediate (WTI) dos EUA caíram US$ 1,69, ou 2,0%, para US$ 82,67 por barril, ampliando as perdas após a queda de 3% na sessão anterior.",
+        "O Brent caminhava para uma queda semanal de 4%, enquanto o WTI permanecia praticamente inalterado, com um ganho semanal de 0,3%."
+      ],
+      "lido": true,
+      "caracteres": 4008
+    },
+    {
+      "titulo": "Preço do petróleo hoje: Brent a US$ 95 após ataque em Ormuz | Metrovale",
+      "fonte": "Metrovale Notícias",
+      "data": "2026-12-02",
+      "url": "https://metrovalenoticias.com.br/noticias/petroleo-brent-95-ormuz-minas-petroleiros-diesel-brasil/",
+      "resumo": "Brent sobe pelo segundo dia seguido depois de incidentes no estreito por onde passa 20% do petróleo do mundo; Brasil importa cerca de 25% do diesel",
+      "fatos": [
+        "Na terça (1º), o Brent já tinha subido mais de US$ 4 e fechado perto de US$ 92, após um ataque anterior a outros dois navios.",
+        "O WTI, referência nos Estados Unidos, era negociado a cerca de US$ 86,50.",
+        "Pelo estreito passam cerca de 20% do petróleo consumido no mundo, entre 17 milhões e 20 milhões de barris por dia.",
+        "Desde maio de 2023 a Petrobras não segue obrigatoriamente a paridade de importação e reajusta preços sem calendário fixo."
+      ],
+      "lido": true,
+      "caracteres": 851
+    },
+    {
+      "titulo": "Petróleo: por que o Brent se diferencia do preço do WTI?",
+      "fonte": "InfoMoney",
+      "data": "2026-11-28",
+      "url": "https://www.infomoney.com.br/mercados/petroleo-por-que-o-brent-se-diferencia-do-preco-do-wti/",
+      "resumo": "No cenário atual, a diferença de preços está relacionada a uma maior restrição da oferta de petróleo transportado por via marítima em razão dos riscos geopolíticos no Oriente Médio",
+      "fatos": [
+        "Em comentário para clientes publicado em outubro, Alex Fusté, economista-chefe do Andbank, ressaltou que o spread entre os dois contratos atingiu cerca de US$ 13 por barril, com o Brent negociado próximo de US$ 105 e o WTI em torno de US$ 92,20.",
+        "A diferença segue, já que o o fechamento desta sexta-feira mostra contratos do WTI a US$ 83,33 e Brent a US$ 95,44."
+      ],
+      "lido": true,
+      "caracteres": 2722
+    },
+    {
+      "titulo": "Preços do petróleo hoje, 27 de novembro: o Brent sobe devido a preocupações com os riscos de abastecimento no Oriente Médio.",
+      "fonte": "Vietnam.vn",
+      "data": "2026-11-26",
+      "url": "https://www.vietnam.vn/pt/gia-dau-hom-nay-27-11-brent-tang-do-lo-ngai-rui-ro-nguon-cung-trung-dong",
+      "resumo": "Os preços do petróleo Brent subiram na sessão de negociação de quinta-feira, depois que as forças Houthi no Iêmen reivindicaram a responsabilidade por um ataque à maior refinaria de petróleo da Arábia Saudita, enquanto o Irã acusou minas navais de atingirem navios no Estreito de Ormuz. Esses acontecimentos aumentaram as preocupações com possíveis interrupções no fornecimento de petróleo do Oriente Médio.",
+      "fatos": [
+        "0 Trancar Os preços do petróleo bruto Brent permaneceram estáveis ​​durante a sessão.",
+        "A US$ 96,57 por barril, o preço aumentou US$ 1,96, ou 1,2%.",
+        "Às 18h21 GMT (1h21 da manhã do dia 27 de novembro, horário do Vietnã), o preço...",
+        "Também Segundo o especialista Johnston, o mercado estava sobrevendido quando os preços do Brent caíram abaixo de US$ 90 por barril, e a oferta poderá voltar a ficar escassa em breve."
+      ],
+      "lido": true,
+      "caracteres": 4448
+    }
+  ],
+  "fatos": [
+    {
+      "texto": "Adicione-nos no Google O preço do barril do Brent está a cair esta sexta-feira, 11, estando a ser negociado abaixo dos 86 dólares.",
+      "fonte": "Jornal Económico",
+      "data": "2026-12-11",
+      "url": "https://jornaleconomico.sapo.pt/noticias/preco-do-petroleo-em-queda-brent-ja-negoceia-abaixo-dos-86-dolares/",
+      "tambem": [
+        "Vietnam.vn"
+      ]
+    },
+    {
+      "texto": "O texano WTI também está a descer esta manhã, com as negociações abaixo dos 78 dólares.",
+      "fonte": "Jornal Económico",
+      "data": "2026-12-11",
+      "url": "https://jornaleconomico.sapo.pt/noticias/preco-do-petroleo-em-queda-brent-ja-negoceia-abaixo-dos-86-dolares/",
+      "tambem": []
+    },
+    {
+      "texto": "Depois de ganharem as eleições midterm, os democratas já declararam que esta será uma das suas prioridades após assumirem o controlo da Câmara e do Senado, a 3 de janeiro.",
+      "fonte": "Jornal Económico",
+      "data": "2026-12-11",
+      "url": "https://jornaleconomico.sapo.pt/noticias/preco-do-petroleo-em-queda-brent-ja-negoceia-abaixo-dos-86-dolares/",
+      "tambem": []
+    },
+    {
+      "texto": "O barril do petróleo brent negociado em Londres recuou para US$ 84,77 na sexta-feira (11), menor patamar desde o fim de agosto.",
+      "fonte": "Tribuna do Paraná",
+      "data": "2026-12-11",
+      "url": "https://www.tribunapr.com.br/noticias/economia/petroleo-brent-cai-6-e-atinge-menor-valor-desde-agosto/",
+      "tambem": []
+    },
+    {
+      "texto": "A queda de 6% no contrato com vencimento em fevereiro ocorreu em meio a sinais de redução das tensões geopolíticas no Oriente Médio e na Ucrânia.",
+      "fonte": "Tribuna do Paraná",
+      "data": "2026-12-11",
+      "url": "https://www.tribunapr.com.br/noticias/economia/petroleo-brent-cai-6-e-atinge-menor-valor-desde-agosto/",
+      "tambem": []
+    },
+    {
+      "texto": "Na Intercontinental Exchange (ICE), o brent perdeu US$ 5,41 em relação ao fechamento anterior, quando estava cotado a US$ 90,18.",
+      "fonte": "Tribuna do Paraná",
+      "data": "2026-12-11",
+      "url": "https://www.tribunapr.com.br/noticias/economia/petroleo-brent-cai-6-e-atinge-menor-valor-desde-agosto/",
+      "tambem": []
+    },
+    {
+      "texto": "O preço do petróleo Brent caiu 6% e chegou a ficar abaixo de US$ 85 o barril, após a Câmara dos Representantes dos EUA votar uma resolução para conter o conflito no Oriente Médio e com a saída de Benjamin Netanyahu do cargo de primeiro-ministro de Israel.",
+      "fonte": "bra1.com.br",
+      "data": "2026-12-11",
+      "url": "https://www.bra1.com.br/economia/id-743549/preco_do_petroleo_cai_para_o_menor_nivel_desde_agosto_com_esperancas_de_paz_no_oriente_medio",
+      "tambem": []
+    },
+    {
+      "texto": "Despite the queda, o petróleo ainda está acima do valor de US$ 72 que tinha antes do início da guerra.",
+      "fonte": "bra1.com.br",
+      "data": "2026-12-11",
+      "url": "https://www.bra1.com.br/economia/id-743549/preco_do_petroleo_cai_para_o_menor_nivel_desde_agosto_com_esperancas_de_paz_no_oriente_medio",
+      "tambem": []
+    },
+    {
+      "texto": "Apesar da queda, o petróleo ainda permanece acima do nível de cerca de US$ 72 em que estava antes de a guerra começar.",
+      "fonte": "bra1.com.br",
+      "data": "2026-12-11",
+      "url": "https://www.bra1.com.br/economia/id-743549/preco_do_petroleo_cai_para_o_menor_nivel_desde_agosto_com_esperancas_de_paz_no_oriente_medio",
+      "tambem": []
+    },
+    {
+      "texto": "UKOIL O Brent negociou abaixo de $90 por barril na quinta-feira, à medida que a recuperação do fornecimento de petróleo no Oriente Médio e a crescente expectativa de um excedente global levaram analistas a prever preços substancialmente mais baixos em 2027, apesar do conflito não resolvido com o Irã.",
+      "fonte": "TradingView",
+      "data": "2026-12-10",
+      "url": "https://br.tradingview.com/news/invezz:e81626b15bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "Os futuros do Brent avançaram 0.08% para $89.77 o barril às 4:15 (horário do Reino Unido), enquanto o West Texas Intermediate (WTI) dos EUA recuou 0.12% para $81.91.",
+      "fonte": "TradingView",
+      "data": "2026-12-10",
+      "url": "https://br.tradingview.com/news/invezz:e81626b15bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "Ambos os índices perderam mais de 5% neste mês.",
+      "fonte": "TradingView",
+      "data": "2026-12-10",
+      "url": "https://br.tradingview.com/news/invezz:e81626b15bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "A mais recente perspectiva de commodities do ING prevê Brent em média $77 no próximo ano, antes de terminar 2027 perto de $70.",
+      "fonte": "TradingView",
+      "data": "2026-12-10",
+      "url": "https://br.tradingview.com/news/invezz:e81626b15bc81:0/",
+      "tambem": []
+    },
+    {
+      "texto": "Os preços do petróleo caem pela segunda sessão consecutiva na sexta-feira (4), com o aumento dos estoques de petróleo bruto e combustíveis nos EUA atenuando as preocupações com possíveis interrupções no fornecimento resultantes do conflito entre EUA e Israel com o Irã.",
+      "fonte": "ADVFN",
+      "data": "2026-12-04",
+      "url": "https://br.advfn.com/jornal/2026/12/preco-petroleo-cai-alta-estoques-eua-brent-91-04-12-2026",
+      "tambem": []
+    }
+  ],
+  "wikipedia": [
+    {
+      "titulo": "Brent (petróleo)",
+      "texto": "O petróleo Brent é a classificação comercial para os tipos de petróleo — petróleo bruto doce e petróleo bruto leve — extraídos pela primeira vez do Campo de petróleo de Brent no Mar do Norte em 1976. O termo *petróleo Brent* também identifica o complexo de poços de petróleo Brent no Mar do Norte, no noroeste da Europa. Nas finanças, o termo refere-se coloquialmente a um contrato de futuros de petróleo bruto Brent comprado e vendido na Intercontinental Exchange (ICE).",
+      "link": "https://pt.wikipedia.org/wiki/Brent_(petr%C3%B3leo)"
+    }
+  ],
+  "mercado": null,
+  "sentimento": null,
+  "economia": null,
+  "cambio": null,
+  "ativos": [
+    {
+      "simbolo": "BZ=F",
+      "nome": "Petróleo Brent (US$ por barril)",
+      "moeda": "USD",
+      "preco": 82.74,
+      "data": "2026-12-11",
+      "var1d": -8.25,
+      "var7d": -9.7,
+      "var30d": -10.8,
+      "var1a": 35.02,
+      "max_52s": 118.35,
+      "min_52s": 58.92,
+      "fonte": "https://finance.yahoo.com/quote/BZ%3DF"
+    },
+    {
+      "simbolo": "BNO",
+      "nome": "United States Brent Oil Fund, LP",
+      "moeda": "USD",
+      "preco": 55.45,
+      "data": "2026-12-11",
+      "var1d": -5.63,
+      "var7d": -7.63,
+      "var30d": -5.62,
+      "var1a": 96.28,
+      "max_52s": 71.39,
+      "min_52s": 27.2,
+      "fonte": "https://finance.yahoo.com/quote/BNO"
+    }
+  ],
+  "avisos": [],
+  "cobertura": {
+    "manchetes": 14,
+    "materias_lidas": 8,
+    "fatos": 14,
+    "veiculos": 10
+  },
+  "ok": true,
+  "briefing": "BRIEFING DE PESQUISA\nTema: Preço do petróleo Brent\nGerado em 11/12/2026, 21:24 (horário de Brasília), notícias dos últimos 30 dias.\nCobertura: 14 manchetes, 8 matérias lidas, 10 veículos diferentes.\n\nREGRAS PARA A IA ROTEIRISTA\n- Use SOMENTE os fatos deste briefing para números, datas, nomes e acontecimentos recentes. Não complete com memória.\n- REGISTRO HISTÓRICO: o vídeo vai ficar no ar por anos. Todo dado ao vivo (preço, cotação, juros, bolsa, clima) vem com a DATA na narração: use {{hoje}} (vira \"hoje, 7 de dezembro de 2026\"), {{data}}, {{dia_semana}} ou {{hora}}. Ex.: \"{{hoje}}, o Bitcoin vale {{bitcoin:preco_usd|...}} dólares.\"\n- Diga quando o fato aconteceu se não for de hoje (\"na última sexta, 5 de dezembro\", \"em novembro de 2026\"); variação sempre com o período (\"em 30 dias\", \"no último ano\").\n- Se dois veículos dão números diferentes, use o mais conservador ou diga \"cerca de\". Fato citado por um único veículo vai no campo \"checar\".\n- Preço e variação de criptomoeda: só por token {{moeda:campo}} (o número sai atualizado na hora do render).\n- Conteúdo educativo: nada de promessa de ganho ou recomendação de compra.\n\n## 1. PRINCIPAIS FATOS (frases tiradas das matérias; \"também em\" = confirmado por mais de um veículo)\n- Adicione-nos no Google O preço do barril do Brent está a cair esta sexta-feira, 11, estando a ser negociado abaixo dos 86 dólares. [Jornal Económico, 11/12/2026; também em: Vietnam.vn]\n- O texano WTI também está a descer esta manhã, com as negociações abaixo dos 78 dólares. [Jornal Económico, 11/12/2026]\n- Depois de ganharem as eleições midterm, os democratas já declararam que esta será uma das suas prioridades após assumirem o controlo da Câmara e do Senado, a 3 de janeiro. [Jornal Económico, 11/12/2026]\n- O barril do petróleo brent negociado em Londres recuou para US$ 84,77 na sexta-feira (11), menor patamar desde o fim de agosto. [Tribuna do Paraná, 11/12/2026]\n- A queda de 6% no contrato com vencimento em fevereiro ocorreu em meio a sinais de redução das tensões geopolíticas no Oriente Médio e na Ucrânia. [Tribuna do Paraná, 11/12/2026]\n- Na Intercontinental Exchange (ICE), o brent perdeu US$ 5,41 em relação ao fechamento anterior, quando estava cotado a US$ 90,18. [Tribuna do Paraná, 11/12/2026]\n- O preço do petróleo Brent caiu 6% e chegou a ficar abaixo de US$ 85 o barril, após a Câmara dos Representantes dos EUA votar uma resolução para conter o conflito no Oriente Médio e com a saída de Benjamin Netanyahu do cargo de primeiro-ministro de Israel. [bra1.com.br, 11/12/2026]\n- Despite the queda, o petróleo ainda está acima do valor de US$ 72 que tinha antes do início da guerra. [bra1.com.br, 11/12/2026]\n- Apesar da queda, o petróleo ainda permanece acima do nível de cerca de US$ 72 em que estava antes de a guerra começar. [bra1.com.br, 11/12/2026]\n- UKOIL O Brent negociou abaixo de $90 por barril na quinta-feira, à medida que a recuperação do fornecimento de petróleo no Oriente Médio e a crescente expectativa de um excedente global levaram analistas a prever preços substancialmente mais baixos em 2027, apesar do conflito não resolvido com o Irã. [TradingView, 10/12/2026]\n- Os futuros do Brent avançaram 0.08% para $89.77 o barril às 4:15 (horário do Reino Unido), enquanto o West Texas Intermediate (WTI) dos EUA recuou 0.12% para $81.91. [TradingView, 10/12/2026]\n- Ambos os índices perderam mais de 5% neste mês. [TradingView, 10/12/2026]\n- A mais recente perspectiva de commodities do ING prevê Brent em média $77 no próximo ano, antes de terminar 2027 perto de $70. [TradingView, 10/12/2026]\n- Os preços do petróleo caem pela segunda sessão consecutiva na sexta-feira (4), com o aumento dos estoques de petróleo bruto e combustíveis nos EUA atenuando as preocupações com possíveis interrupções no fornecimento resultantes do conflito entre EUA e Israel com o Irã. [ADVFN, 04/12/2026]\n\n## 2. O QUE AS MATÉRIAS DIZEM\n- 11/12/2026 · Jornal Económico — Preço do petróleo em queda: Brent já negoceia abaixo dos 86 dólares\n  Resumo: O barril de petróleo está a cair depois do republicano Thomas Massie fazer pressão para que Donald Trump termine com a guerra no Irão.\n  Link: https://jornaleconomico.sapo.pt/noticias/preco-do-petroleo-em-queda-brent-ja-negoceia-abaixo-dos-86-dolares/\n- 11/12/2026 · Tribuna do Paraná — Petróleo brent cai 6% e atinge menor valor desde agosto\n  Resumo: Barril recua para US$ 84,77 com sinais de redução de tensões no Oriente Médio. Leia mais na Tribuna do Paraná.\n  Link: https://www.tribunapr.com.br/noticias/economia/petroleo-brent-cai-6-e-atinge-menor-valor-desde-agosto/\n- 11/12/2026 · bra1.com.br — Preço do petróleo cai para o menor nível desde agosto com esperanças de paz no Oriente Médio\n  Resumo: O preço do petróleo Brent caiu 6% e chegou a ficar abaixo de US 85 o barril, após a Câmara dos Representantes dos EUA votar uma resolução ...\n  Link: https://www.bra1.com.br/economia/id-743549/preco_do_petroleo_cai_para_o_menor_nivel_desde_agosto_com_esperancas_de_paz_no_oriente_medio\n- 10/12/2026 · TradingView — Previsão do preço do petróleo: Brent pode cair para a casa dos $70 apesar do conflito com o Irã?\n  Resumo: O Brent negociou abaixo de $90 por barril na quinta-feira, à medida que a recuperação do fornecimento de petróleo no Oriente Médio e a crescente expectativa de um excedente global levaram analistas a prever preços substancialmente mais baixos em 2027, apesar do conflito não resolvido com o Irã.Os f…\n  Link: https://br.tradingview.com/news/invezz:e81626b15bc81:0/\n- 04/12/2026 · ADVFN — Preço do petróleo cai mais de 2% com alta dos estoques nos EUA; Brent recua para US$ 91\n  Resumo: Os preços do petróleo caem pela segunda sessão consecutiva na sexta-feira (4), com o aumento dos estoques de petróleo bruto e combustíveis nos EUA...\n  Link: https://br.advfn.com/jornal/2026/12/preco-petroleo-cai-alta-estoques-eua-brent-91-04-12-2026\n- 02/12/2026 · Metrovale Notícias — Preço do petróleo hoje: Brent a US$ 95 após ataque em Ormuz | Metrovale\n  Resumo: Brent sobe pelo segundo dia seguido depois de incidentes no estreito por onde passa 20% do petróleo do mundo; Brasil importa cerca de 25% do diesel\n  Link: https://metrovalenoticias.com.br/noticias/petroleo-brent-95-ormuz-minas-petroleiros-diesel-brasil/\n- 28/11/2026 · InfoMoney — Petróleo: por que o Brent se diferencia do preço do WTI?\n  Resumo: No cenário atual, a diferença de preços está relacionada a uma maior restrição da oferta de petróleo transportado por via marítima em razão dos riscos geopolíticos no Oriente Médio\n  Link: https://www.infomoney.com.br/mercados/petroleo-por-que-o-brent-se-diferencia-do-preco-do-wti/\n- 26/11/2026 · Vietnam.vn — Preços do petróleo hoje, 27 de novembro: o Brent sobe devido a preocupações com os riscos de abastecimento no Oriente Médio.\n  Resumo: Os preços do petróleo Brent subiram na sessão de negociação de quinta-feira, depois que as forças Houthi no Iêmen reivindicaram a responsabilidade por um ataque à maior refinaria de petróleo da Arábia Saudita, enquanto o Irã acusou minas navais de atingirem navios no Estreito de Ormuz. Esses acontecimentos aumentaram as preocupações com possíveis interrupções no fornecimento de petróleo do Oriente Médio.\n  Link: https://www.vietnam.vn/pt/gia-dau-hom-nay-27-11-brent-tang-do-lo-ngai-rui-ro-nguon-cung-trung-dong\n\n## 3. OUTRAS MANCHETES (só o título; confirme antes de usar como fato)\n- 11/12/2026 · Traders Union · Preço do petróleo Brent cai em meio ao domínio dos vendedores e à baixa volatilidade\n- 10/12/2026 · Traders Union · Previsão do preço do petróleo Brent: expectativa de negociação lateral, com viés de baixa\n- 08/12/2026 · Traders Union · O preço do petróleo Brent permanece abaixo da resistência de $91,22, apesar do suporte dos compradores\n- 20/11/2026 · TradingView · Preço do petróleo hoje: Brent reduz perdas após cair a US$90,06 por tensão no Hormuz\n- 11/12/2026 · TradingKey · Ações de companhias aéreas dos EUA disparam após petróleo Brent cair para perto da mínima de quatro meses\n- 11/12/2026 · Vietnam.vn · Os preços do petróleo subiram ligeiramente em meio a preocupações com o excesso de oferta e as tensões no Oriente Médio.\n\n## 4. DADOS (ao vivo ou oficiais, com data)\n  GRÁFICO REAL SUGERIDO: {\"layout\": \"grafico\", \"serie\": \"petroleo\", \"periodo\": \"30d\", \"title\": \"Petróleo Brent\"} · com indicador: \"indicador\": \"media200\" (1a), \"queda\" (max), \"rsi\" (6m)\n- Petróleo Brent (US$ por barril) (BZ=F): US$ 82,74 em 11/12/2026; 1 dia -8,3% · 7 dias -9,7% · 30 dias -10,8% · 1 ano +35%; faixa de 52 semanas 58,92 a 118,35 — Yahoo Finance. Número fixo: diga a data no vídeo.\n- United States Brent Oil Fund, LP (BNO): US$ 55,45 em 11/12/2026; 1 dia -5,6% · 7 dias -7,6% · 30 dias -5,6% · 1 ano +96,3%; faixa de 52 semanas 27,2 a 71,39 — Yahoo Finance. Número fixo: diga a data no vídeo.\n\n## 5. CONTEXTO (Wikipédia)\n- Brent (petróleo): O petróleo Brent é a classificação comercial para os tipos de petróleo — petróleo bruto doce e petróleo bruto leve — extraídos pela primeira vez do Campo de petróleo de Brent no Mar do Norte em 1976. O termo *petróleo Brent* também identifica o complexo de poços de petróleo Brent no Mar do Norte, no noroeste da Europa. Nas finanças, o termo refere-se coloquialmente a um contrato de futuros de petróleo bruto Brent comprado e vendido na Intercontinental Exchange (ICE).\n\nCom base nisso, escreva o roteiro no formato JSON combinado, incluindo o campo \"youtube\"."
+}
