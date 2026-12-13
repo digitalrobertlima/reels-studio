@@ -1,0 +1,206 @@
+{
+  "title": "Série DARK explicada: o nó temporal de Winden",
+  "theme": "kinetic-impact",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 250,
+  "music": "auto",
+  "subtitles": false,
+  "handle": "@guruinvestidorbrasil",
+  "scenes": [
+    {
+      "text": "Em Dark, a pergunta não é onde nem como, mas quando. Se você terminou a série com a cabeça explodindo, este vídeo vai desembaraçar todo o nó de Winden.",
+      "layout": "hook-title",
+      "title": "Série *DARK* explicada",
+      "badge": "Análise completa"
+    },
+    {
+      "text": "Tudo começa com o desaparecimento de crianças na pequena cidade alemã de Winden, revelando uma passagem nas cavernas que conecta diferentes épocas.",
+      "layout": "ilustracao",
+      "title": "O ciclo de *33 anos*",
+      "prop": "ampulheta",
+      "action": "girar",
+      "quando": "desaparecimento"
+    },
+    {
+      "text": "Hoje você vai entender três pilares da história: como funciona o ciclo de 33 anos, por que a árvore genealógica é um nó impossível e como a origem de tudo resolve o final.",
+      "layout": "step-list",
+      "title": "O que você vai *entender*",
+      "steps": [
+        "O ciclo de 33 anos e os paradoxos",
+        "A árvore genealógica impossível",
+        "Os dois mundos e o mundo de origem"
+      ]
+    },
+    {
+      "text": "Na primeira temporada, descobrimos que a caverna permite viajar em saltos exatos de 33 anos: de 2019 para 1986, para 1953 e também para o futuro em 2052.",
+      "layout": "timeline",
+      "title": "As datas do *ciclo*",
+      "items": [
+        "1953 | Construção da usina",
+        "1986 | O acidente nuclear",
+        "2019 | O desaparecimento",
+        "2052 | O pós-apocalipse"
+      ],
+      "capitulo": "O ciclo de 33 anos"
+    },
+    {
+      "text": "Dark usa o paradoxo de Bootstrap, onde um objeto ou informação viaja no tempo e se torna a própria causa da sua existência. O livro do relojoeiro Tannhaus, por exemplo, não tem um criador original: ele é copiado de si mesmo num loop infinito.",
+      "layout": "processo",
+      "title": "O *paradoxo* de Bootstrap",
+      "base": "corrente",
+      "etapas": [
+        {
+          "quando": "viaja no tempo",
+          "faz": "enviar"
+        },
+        {
+          "quando": "relojoeiro Tannhaus",
+          "faz": "destacar",
+          "alvo": 1
+        },
+        {
+          "quando": "loop infinito",
+          "faz": "validar"
+        }
+      ]
+    },
+    {
+      "text": "Cada tentativa de voltar ao passado para impedir a tragédia acaba provocando exatamente o evento que os personagens queriam evitar. Esse é o ciclo fechado da primeira temporada.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Passado e Futuro",
+        "title": "O começo é o fim"
+      },
+      "right": {
+        "label": "Determinismo",
+        "title": "O fim é o começo"
+      }
+    },
+    {
+      "text": "Na segunda temporada, o mistério fica pessoal. Jonas descobre que Mikkel Nielsen viajou para 1986 e cresceu para se tornar Michael, seu próprio pai. E mais: o próprio Jonas envelhece e se transforma em Adam, o líder da sociedade Sic Mundus.",
+      "layout": "processo",
+      "title": "Jonas e *Adam*",
+      "base": "relogio",
+      "etapas": [
+        {
+          "quando": "Mikkel Nielsen",
+          "faz": "rotulo",
+          "texto": "Mikkel vira Michael"
+        },
+        {
+          "quando": "próprio pai",
+          "faz": "passar"
+        },
+        {
+          "quando": "Adam",
+          "faz": "rotulo",
+          "texto": "Jonas vira Adam",
+          "lado": "direita"
+        }
+      ],
+      "capitulo": "O nó da árvore genealógica"
+    },
+    {
+      "text": "O exemplo mais extremo desse nó é Charlotte e Elisabeth Doppler: uma é mãe e filha da outra ao mesmo tempo, existindo apenas porque a viagem no tempo existe.",
+      "layout": "svg-diagram",
+      "title": "Um ciclo *impossível*",
+      "nodes": [
+        "Charlotte dá luz a Elisabeth",
+        "Elisabeth viaja ao passado",
+        "Elisabeth dá luz a Charlotte",
+        "Nenhuma tem origem fora do loop"
+      ]
+    },
+    {
+      "text": "Pergunta rápida para ver se você pegou o nó de Winden: na família Nielsen, quem é a avó biológica de Jonas Kahnwald? Pensa aí. A resposta é Hannah Kahnwald, que viajou para 1954 e teve Silja com Egon Tiedemann.",
+      "layout": "quiz",
+      "title": "Quem é a avó de *Jonas*?",
+      "options": [
+        "Claudia Tiedemann",
+        "Hannah Kahnwald",
+        "Katharina Nielsen"
+      ],
+      "answer": 1
+    },
+    {
+      "text": "Na terceira temporada, surge um mundo espelhado onde Jonas nunca nasceu e Martha assume o papel equivalente, tornando-se Eva. Adam quer destruir os dois mundos, enquanto Eva luta para manter o ciclo vivo.",
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "left": {
+        "label": "Mundo de Adam",
+        "title": "Busca destruir o nó apagando tudo"
+      },
+      "right": {
+        "label": "Mundo de Eva",
+        "title": "Quer preservar o ciclo eternamente"
+      },
+      "capitulo": "Dois mundos e a origem"
+    },
+    {
+      "text": "Quem desvenda o segredo final é Claudia Tiedemann. Ela percebe que os mundos de Adam e Eva são apenas falhas criadas por um terceiro mundo real: o mundo de origem, onde o relojoeiro Tannhaus construiu uma máquina do tempo após perder o filho, a nora e a neta em um acidente.",
+      "layout": "processo",
+      "title": "O *mundo* de origem",
+      "base": "atomo",
+      "etapas": [
+        {
+          "quando": "Claudia Tiedemann",
+          "faz": "rotulo",
+          "texto": "Claudia descobre"
+        },
+        {
+          "quando": "mundo de origem",
+          "faz": "destacar"
+        },
+        {
+          "quando": "máquina do tempo",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "acidente",
+          "faz": "rachar"
+        }
+      ]
+    },
+    {
+      "text": "Para encerrar o sofrimento, Jonas e Martha viajam até o mundo de origem antes do acidente e impedem que o filho de Tannhaus siga pela estrada naquela noite chuvosa.",
+      "layout": "ilustracao",
+      "title": "Desfazendo o *nó*",
+      "prop": "carro",
+      "action": "proteger",
+      "quando": "estrada"
+    },
+    {
+      "text": "Resumindo Dark: os dois mundos em loop nasceram do luto de Tannhaus no mundo de origem. Quando Jonas e Martha salvam a família dele, a máquina nunca é criada e todos os personagens nascidos do nó deixam de existir.",
+      "layout": "step-list",
+      "title": "O que levar *daqui*",
+      "steps": [
+        "O luto de Tannhaus criou os dois mundos",
+        "Jonas e Martha impediram o acidente",
+        "O nó foi desfeito na origem"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "text": "Se essa explicação desembaraçou Dark pra você, se inscreve no canal e assiste o próximo vídeo onde analisamos outras séries cheias de mistério e viagem no tempo. Até a próxima!",
+      "layout": "hook-title",
+      "title": "Até a *próxima*",
+      "badge": "Guru Investidor"
+    }
+  ],
+  "sfx": "epic",
+  "seed": 3333,
+  "avatar": "auto",
+  "quality": "normal",
+  "voice_style": "calm, wise storyteller, encouraging and clear, warm smile",
+  "youtube": {
+    "titulo": "Série DARK explicada: linhas do tempo, árvore genealógica e final",
+    "descricao": "Entenda de uma vez por todas a série Dark da Netflix, com as viagens no tempo, os dois mundos e o verdadeiro final.\nNeste vídeo: o ciclo de 33 anos em Winden, o nó da árvore genealógica entre Jonas e Martha, os mundos espelhados de Eva e Adam e o mundo de origem de Tannhaus.\n\nInscreva-se no canal para mais análises detalhadas e explicações passo a passo.\nConteúdo educativo e informativo.\n\n#Dark #DarkNetflix #SeriesExplicadas #ViagemNoTempo #Netflix"
+  },
+  "format": "16:9",
+  "thumb_text": "Tudo *conectado*?",
+  "avancado": false,
+  "id": "job_1797133826218",
+  "created_at": "2026-12-13T03:50:26.218Z"
+}
