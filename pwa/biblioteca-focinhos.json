@@ -1,0 +1,266 @@
+{
+ "sobre": "Biblioteca de pautas do Pet Shop Focinhos Amados. Toda dica de saúde tem fonte veterinária no campo 'fontes'. Sem preço, sem remédio, sem dose, sem escassez falsa.",
+ "pautas": [
+  {
+   "categoria": "☀️ Calor e clima",
+   "rotulo": "🌡️ Calor em BH: 3 cuidados",
+   "job": {
+    "marca": "focinhos-amados",
+    "title": "Calor em BH: 3 cuidados com o seu pet",
+    "oferta": "Vagas de 26/12 em diante",
+    "voice": "pt-BR-FranciscaNeural",
+    "rate": "+4%",
+    "pause_ms": 300,
+    "music": "auto",
+    "subtitles": true,
+    "handle": "@petshopfocinhos",
+    "fontes": [
+     "AVMA: Warm weather pet safety",
+     "ASPCA: Hot weather safety tips",
+     "Cornell University College of Veterinary Medicine: heat stroke in dogs"
+    ],
+    "scenes": [
+     {
+      "text": "Oi, eu sou o Focinho! Calorão em BH, e o seu pet sente muito mais do que você imagina.",
+      "layout": "hook-title",
+      "badge": "Dica do Focinho",
+      "title": "Calor em BH: *3 cuidados* com o seu pet"
+     },
+     {
+      "text": "Um: água fresquinha e sombra o dia todo. Dois: passeio só cedinho ou à noitinha. Três: nunca deixe o pet no carro, nem por pouquinho tempo.",
+      "layout": "step-list",
+      "title": "Nos dias quentes",
+      "steps": [
+       "Água fresca e *sombra*",
+       "Passeio *cedinho* ou à noite",
+       "*Nunca* no carro fechado"
+      ]
+     },
+     {
+      "text": "E antes de sair, encoste a mão no chão. Se o asfalto queima a sua mão, queima a patinha dele também.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+       "label": "Evite",
+       "title": "Passeio no *asfalto quente*"
+      },
+      "right": {
+       "label": "Faça o teste",
+       "title": "Se o chão queima a sua mão, *queima a patinha*"
+      }
+     },
+     {
+      "text": "Cachorro de focinho curto, idoso ou acima do peso sofre mais. Se ele ficar muito ofegante, babando demais ou molinho, leve ao veterinário na hora.",
+      "layout": "hook-title",
+      "badge": "Atenção",
+      "title": "Ofegante demais ou molinho? *Veterinário na hora*"
+     }
+    ],
+    "cartao_fala": "E pra deixar seu pet limpinho e cheiroso, chama a gente no WhatsApp. O número tá aqui na tela!"
+   }
+  },
+  {
+   "categoria": "🛁 Banho e tosa",
+   "rotulo": "🤔 Mito ou fato: banho demais faz mal?",
+   "job": {
+    "marca": "focinhos-amados",
+    "title": "Mito ou fato: dar banho demais faz mal?",
+    "oferta": "Vagas de 26/12 em diante",
+    "voice": "pt-BR-FranciscaNeural",
+    "rate": "+4%",
+    "pause_ms": 300,
+    "music": "auto",
+    "subtitles": true,
+    "handle": "@petshopfocinhos",
+    "fontes": [
+     "American Kennel Club: how often should you bathe your dog",
+     "Washington State University College of Veterinary Medicine: bathing your dog",
+     "PetMD: how often should you bathe a dog"
+    ],
+    "scenes": [
+     {
+      "text": "Dar banho demais no cachorro faz mal? A resposta é: depende. Vem que eu te explico!",
+      "layout": "hook-title",
+      "badge": "Mito ou fato",
+      "title": "Banho demais *faz mal*?"
+     },
+     {
+      "text": "Muita gente acha que quanto mais banho, melhor. Mas banho em excesso, ou com produto errado, tira a oleosidade natural do pelo e pode ressecar a pele.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+       "title": "Quanto mais banho, melhor"
+      },
+      "right": {
+       "title": "Banho em excesso *resseca a pele*"
+      }
+     },
+     {
+      "text": "O que faz diferença é usar xampu próprio para cachorro, secar muito bem o pelo, e respeitar o ritmo do seu pet.",
+      "layout": "step-list",
+      "title": "O segredo do banho certo",
+      "steps": [
+       "Xampu *próprio* para cães",
+       "Secar *muito bem* o pelo",
+       "Respeitar o *ritmo* dele"
+      ]
+     },
+     {
+      "text": "Esse ritmo depende do pelo, da rotina e da pele de cada um. E se a pele tem algum problema, quem decide é o veterinário.",
+      "layout": "hook-title",
+      "badge": "Cada pet é único",
+      "title": "Cada pet tem o *seu ritmo*"
+     }
+    ],
+    "cartao_fala": "Quer um banho no capricho, com produto certinho? Chama a gente no WhatsApp. O número tá aqui na tela!"
+   }
+  },
+  {
+   "categoria": "🛁 Banho e tosa",
+   "rotulo": "📅 De quanto em quanto tempo dar banho?",
+   "job": {
+    "marca": "focinhos-amados",
+    "oferta": "Vagas de 26/12 em diante",
+    "voice": "pt-BR-FranciscaNeural",
+    "rate": "+4%",
+    "pause_ms": 300,
+    "music": "auto",
+    "subtitles": true,
+    "handle": "@petshopfocinhos",
+    "title": "De quanto em quanto tempo o cachorro deve tomar banho?",
+    "fontes": [
+     "American Kennel Club: how often should you bathe your dog",
+     "PetMD: how often should you bathe a dog",
+     "Washington State University College of Veterinary Medicine: bathing your dog"
+    ],
+    "scenes": [
+     {
+      "text": "De quanto em quanto tempo o cachorro deve tomar banho? Não existe um número único, e eu te explico por quê.",
+      "layout": "hook-title",
+      "badge": "Dúvida de tutor",
+      "title": "Banho: de quanto em *quanto tempo*?"
+     },
+     {
+      "text": "Depende do tipo de pelo, da rotina do seu pet, e da saúde da pele dele.",
+      "layout": "step-list",
+      "title": "Depende de três coisas",
+      "steps": [
+       "Tipo de *pelo*",
+       "*Rotina*: passeia muito, brinca na terra?",
+       "Saúde da *pele*"
+      ]
+     },
+     {
+      "text": "Uma boa pista: ficou sujo ou com cheiro forte, tá na hora do banho. E se a pele tem algum problema, quem define o ritmo é o veterinário.",
+      "layout": "hook-title",
+      "badge": "Dica do Focinho",
+      "title": "Sujo ou com cheiro forte? *Tá na hora*"
+     }
+    ],
+    "cartao_fala": "Quer um banho no capricho? Chama a gente no WhatsApp. O número tá aqui na tela!"
+   }
+  },
+  {
+   "categoria": "🎉 Datas",
+   "rotulo": "🎆 Fogos de Réveillon: cão tranquilo",
+   "job": {
+    "marca": "focinhos-amados",
+    "title": "Fogos de Réveillon: como deixar seu cão mais tranquilo",
+    "oferta": "Vagas de 26/12 em diante",
+    "voice": "pt-BR-FranciscaNeural",
+    "rate": "+4%",
+    "pause_ms": 300,
+    "music": "auto",
+    "subtitles": true,
+    "handle": "@petshopfocinhos",
+    "fontes": [
+     "RSPCA: fireworks and pets",
+     "PDSA: keeping pets safe during fireworks",
+     "Cornell University College of Veterinary Medicine: noise anxiety",
+     "The Kennel Club: fireworks advice"
+    ],
+    "scenes": [
+     {
+      "text": "O Réveillon tá chegando, e com ele vêm os fogos. O seu cachorro morre de medo do barulho?",
+      "layout": "hook-title",
+      "badge": "Réveillon",
+      "title": "Fogos: como deixar seu cão *mais tranquilo*"
+     },
+     {
+      "text": "Antes da festa, passeie com ele mais cedo, antes dos fogos. Feche janelas e cortinas. E monte um cantinho seguro, tipo uma toca, com a caminha e o brinquedo dele.",
+      "layout": "step-list",
+      "title": "Antes da virada",
+      "steps": [
+       "Passeio *antes* dos fogos",
+       "Janelas e cortinas *fechadas*",
+       "Um *cantinho seguro* pra ele"
+      ]
+     },
+     {
+      "text": "Na hora do barulho, nunca brigue nem castigue: ele não está fazendo manha, está com medo. E nunca deixe o cachorro preso ou amarrado do lado de fora.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+       "label": "Não faça",
+       "title": "Brigar ou deixar *preso lá fora*"
+      },
+      "right": {
+       "label": "Faça",
+       "title": "Ele está com medo: *fique por perto*"
+      }
+     },
+     {
+      "text": "Deixe a plaquinha com o seu telefone sempre atualizada. E se o medo dele for muito forte, converse com o veterinário antes da virada.",
+      "layout": "hook-title",
+      "badge": "Segurança",
+      "title": "Plaquinha com *telefone* e fale com o vet"
+     }
+    ],
+    "cartao_fala": "Quer seu cão cheirosinho pra virada? Chama a gente no WhatsApp. O número tá aqui na tela!"
+   }
+  },
+  {
+   "categoria": "🚐 Serviços",
+   "rotulo": "🚐 Táxi Dog: busca, banho e leva",
+   "job": {
+    "marca": "focinhos-amados",
+    "oferta": "Vagas de 26/12 em diante",
+    "voice": "pt-BR-FranciscaNeural",
+    "rate": "+4%",
+    "pause_ms": 300,
+    "music": "auto",
+    "subtitles": true,
+    "handle": "@petshopfocinhos",
+    "title": "Táxi Dog: a gente busca, dá banho e leva",
+    "fontes": [
+     "Serviço do próprio pet shop (sem dica de saúde)"
+    ],
+    "scenes": [
+     {
+      "text": "Sem tempo de levar o seu cachorro pro banho? Deixa com a gente!",
+      "layout": "hook-title",
+      "badge": "Táxi Dog",
+      "title": "*Táxi Dog*: a gente busca e leva"
+     },
+     {
+      "text": "Funciona assim: a gente busca o seu pet, dá aquele banho caprichado, e leva de volta pra casa, cheirosinho.",
+      "layout": "step-list",
+      "title": "Como funciona",
+      "steps": [
+       "A gente *busca*",
+       "Banho *caprichado*",
+       "A gente *leva* de volta"
+      ]
+     },
+     {
+      "text": "Pra saber o valor é fácil: manda um vídeo do seu pet no WhatsApp, e a gente te responde.",
+      "layout": "hook-title",
+      "badge": "Sem complicação",
+      "title": "Valor? Manda um *vídeo do pet* no WhatsApp"
+     }
+    ],
+    "cartao_fala": "Chama a gente no WhatsApp e agenda o Táxi Dog. O número tá aqui na tela!"
+   }
+  }
+ ]
+}

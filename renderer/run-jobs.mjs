@@ -29,6 +29,10 @@ const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos ar
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
 const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-AndrewMultilingualNeural", "en-US-AvaMultilingualNeural", "en-US-BrianMultilingualNeural", "en-US-EmmaMultilingualNeural", "fr-FR-VivienneMultilingualNeural", "fr-FR-RemyMultilingualNeural", "de-DE-SeraphinaMultilingualNeural", "de-DE-FlorianMultilingualNeural", "it-IT-GiuseppeMultilingualNeural", "en-AU-WilliamMultilingualNeural"];
+// MARCA Focinhos Amados (pet shop): tudo que é dela só vale com "marca": "focinhos-amados" (sem o campo = Guru, igual a antes)
+export const PET = "focinhos-amados";
+const PET_LAYOUTS = ["foto"];                       // cenas exclusivas do pet shop
+const PET_FOTOS = join(HERE, "assets", "marcas", "focinhos-amados", "fotos");
 const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "capitais", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
@@ -43,11 +47,19 @@ export function sanitizeJob(raw, fallbackId) {
   const clip = (s, n) => String(s ?? "").slice(0, n);
   const id = /^job_[A-Za-z0-9_-]{1,60}$/.test(raw.id || "") ? raw.id : fallbackId;
   if (!/^job_[A-Za-z0-9_-]{1,60}$/.test(id)) throw new Error(`id de job inválido: ${id}`);
-  const wide = raw.format === "16:9";
-  const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).slice(0, wide ? 80 : 14).map((s) => {
+  const pet = raw.marca === PET;
+  const wide = raw.format === "16:9" && !pet; // pet shop: só vertical (o estúdio 16:9 é do Guru)
+  const scenes = (Array.isArray(raw.scenes) ? raw.scenes : []).filter((s) => !(pet && s && s.layout === "cartao")).slice(0, wide ? 80 : 14).map((s) => {
     const sc = { ...s };
     sc.text = clip(s.text, s.layout === "processo" || s.layout === "aovivo" ? 900 : 600);
-    sc.layout = LAYOUTS.includes(s.layout) ? s.layout : "hook-title";
+    sc.layout = LAYOUTS.includes(s.layout) || (pet && PET_LAYOUTS.includes(s.layout)) ? s.layout : "hook-title";
+    if (pet && sc.layout === "foto") {
+      // foto real: só arquivo de renderer/assets/marcas/focinhos-amados/fotos/ (nada de caminho solto ou link de fora)
+      const nome = String(s.imagem || "").replace(/^.*fotos\//, "");
+      if (/^[A-Za-z0-9][\w.-]{0,80}\.(jpe?g|png|webp)$/i.test(nome) && existsSync(join(PET_FOTOS, nome))) sc.foto = nome;
+      else { sc.layout = "hook-title"; sc.title = sc.title || String(s.text || "").split(/(?<=[?.!])\s/)[0].slice(0, 70); }
+      delete sc.imagem;
+    } else delete sc.foto;
     // números no jeito brasileiro ("3.780,70") ou americano ("3,780.70") viram número de verdade (antes virava 0)
     if (s.value != null && typeof s.value === "string" && !/\{\{/.test(s.value)) { const v = ((v) => { if (typeof v === "number") return v; let s = String(v ?? "").replace(/[^\d.,-]/g, ""); if (!s) return NaN; const c = s.lastIndexOf(","), d = s.lastIndexOf("."); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""); else if (c >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", "."); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); })(s.value); if (Number.isFinite(v)) sc.value = v; }
     for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
@@ -119,13 +131,16 @@ export function sanitizeJob(raw, fallbackId) {
   if (!scenes.length) throw new Error("job sem cenas com texto");
   // INTRO ÉPICA do canal: vídeo longo liga por padrão e entra DEPOIS do gancho (cold open → marca → conteúdo);
   // Short só com "intro": true (os 2 primeiros segundos decidem se a pessoa fica) e em versão curta, depois do gancho também
-  const querIntro = raw.intro === true || (raw.intro !== false && wide);
+  const querIntro = !pet && (raw.intro === true || (raw.intro !== false && wide)); // a vinheta é do Guru
+  // pet shop: cartão final (logo, mascote acenando, oferta, WhatsApp, site, endereço) com a fala de chamada
+  if (pet) scenes.push({ layout: "cartao", text: clip(raw.cartao_fala, 140) || "Gostou da dica? Chama a gente no WhatsApp. O número tá aqui na tela!" });
   if (querIntro && scenes.length >= 2) scenes.splice(1, 0, { layout: "intro", text: "", hold_ms: wide ? 4200 : 1900 });
   return {
     id,
     title: clip(raw.title || scenes[0].title || scenes[0].text, 120),
-    theme: THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
-    voice: VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
+    ...(pet ? { marca: PET, oferta: clip(raw.oferta, 48) || undefined, tom: raw.tom === "escuro" ? "escuro" : undefined } : {}),
+    theme: pet ? "focinhos" : THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
+    voice: pet && !VOICES.includes(raw.voice) ? "pt-BR-FranciscaNeural" : VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
     avancado: raw.avancado === true,
     format: wide ? "16:9" : "9:16",
     intro: querIntro,
@@ -137,12 +152,12 @@ export function sanitizeJob(raw, fallbackId) {
     rate: /^[+-]?\d{1,2}%$/.test(raw.rate || "") ? raw.rate : "+0%",
     pause_ms: Math.max(0, Math.min(1500, Number(raw.pause_ms ?? 250) || 0)),
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
-    sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : "epic",
+    sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : pet ? "soft" : "epic",
     quality: ["fast", "max"].includes(raw.quality) ? raw.quality : "normal",
-    avatar: ["nino", "nina", "guru", "guru3d", "auto", "social", "jovem", "jornalista"].includes(raw.avatar) || /^[a-z0-9-]{2,24}$/.test(String(raw.avatar || "")) ? raw.avatar : "none",
+    avatar: pet ? (raw.avatar === "none" ? "none" : "focinho") : ["nino", "nina", "guru", "guru3d", "auto", "social", "jovem", "jornalista"].includes(raw.avatar) || /^[a-z0-9-]{2,24}$/.test(String(raw.avatar || "")) ? raw.avatar : "none",
     seed: Number.isFinite(Number(raw.seed)) ? Number(raw.seed) | 0 : 0,
     subtitles: raw.subtitles !== false,
-    handle: clip(raw.handle, 40),
+    handle: clip(raw.handle, 40) || (pet ? "@petshopfocinhos" : ""),
     _raster: ["gpu", "cpu", "cpu-sw"].includes(raw._raster) ? raw._raster : undefined, // só para testes
     created_at: raw.created_at || new Date().toISOString(),
     scenes,

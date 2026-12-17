@@ -22,6 +22,7 @@ import { chromium } from "playwright";
 import { buildLibrary, mixSfx, planSfx, sfxLevel } from "./sfx.mjs";
 import { synthMusic } from "./music-synth.mjs";
 import { composeScore } from "./score.mjs";
+import { compoePet } from "./marcas/focinhos/trilha-pet.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -153,15 +154,21 @@ function audioInputs(job, timeline, opt, totalS, outDir0, base) {
   // "auto"/"cinema": trilha de cinema composta para ESTE vídeo, seguindo a história (gancho, capítulos, revelações, final)
   const escolha = opt.music ?? job.music ?? "auto";
   let music = null;
-  if (escolha === "auto" || escolha === "cinema") {
+  const pet = job.marca === "focinhos-amados"; // pet shop: trilha alegre própria (nunca a épica do Guru)
+  if (pet && escolha !== "none") {
+    try { const r = compoePet({ job, timeline, out: join(outDir, "trilha_pet.wav") }); music = r.out; console.log(`[trilha] pet shop · ${r.bpm} bpm`); }
+    catch (e) { console.warn("[trilha] trilha do pet falhou, vídeo sai sem música:", e.message); }
+  }
+  else if (escolha === "auto" || escolha === "cinema") {
     try { const t0 = Date.now(); const r = composeScore({ job, timeline, meta: opt.meta || null, out: join(outDir, "trilha_cinema.wav") }); music = r.out; console.log(`[trilha] composta em ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.bpm} bpm · ${r.eventos} momentos da história`); }
     catch (e) { console.warn("[trilha] composição falhou, usando a biblioteca:", e.message); }
   }
-  if (!music) music = pickMusic(escolha === "cinema" ? "auto" : escolha, job.theme, job.id);
+  if (!music && !pet) music = pickMusic(escolha === "cinema" ? "auto" : escolha, job.theme, job.id);
   const extra = [];
   if (music) extra.push("-stream_loop", "-1", "-i", music);
   let sfxPath = null, sfxCount = 0;
-  const level = sfxLevel(opt.sfx ?? job.sfx ?? "epic");
+  const level0 = sfxLevel(opt.sfx ?? job.sfx ?? "epic");
+  const level = pet && level0 !== "none" ? "pet" : level0; // pet: sons fofos (pop, sininho), sem estrondo
   if (level !== "none") {
     const lib = buildLibrary(join(outDir, "sfx"));
     const events = planSfx(job, timeline, level, opt.meta || null, { trilha: /trilha_cinema/.test(music || "") });

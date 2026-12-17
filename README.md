@@ -252,3 +252,17 @@ O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa diss
 
 ## 🎙️ Texto para voz (v6.9)
 No Roteiro, toque no microfone (canto de cima). Cole o texto, escolha a voz e a velocidade, toque em **Gerar voz**. O GitHub gera um mp3 com a voz neural (edge-tts, textos de até 30 mil caracteres, volume nivelado) e o app mostra o player, o botão **Baixar mp3** e **Compartilhar**. Ficam guardadas as 20 vozes mais recentes. Arquivos: `scripts/texto-voz.py`, `.github/workflows/texto-voz.yml`, pasta `voz/`.
+
+## 🐶 v7.0 — Segunda marca: Pet Shop Focinhos Amados (Fase 1)
+Especificação: [`docs/PET-SHOP-FOCINHOS-AMADOS.md`](docs/PET-SHOP-FOCINHOS-AMADOS.md). **O Guru não muda nada**: job sem o campo `marca` renderiza exatamente como antes.
+- **Seletor de marca no topo do app** (📈 Guru | 🐶 Focinhos). Cada marca tem o seu rascunho e o seu preset: tema `focinhos`, mascote **Focinho**, voz Francisca, `@petshopfocinhos`, trilha alegre própria e efeitos fofos. Gráficos, livro de ordens, tempo, Shorts do dia, Ao vivo e vídeo longo ficam só no Guru.
+- **Tema `focinhos`** (cores medidas no logo, fonte Nunito, cartões arredondados com sombra verde, bolhas de sabão, louro do logo e patinhas) em `renderer/templates/themes.css`; o resto do pet em `renderer/templates/marcas/focinhos/`.
+- **Mascote Focinho (2D, SVG)**: pisca, fala (boca na amplitude da voz), abana o rabo, mexe as orelhas, cheira e acena com a patinha. Nome numa constante (`NOME` em `focinhos.js`). `"avatar": "none"` = sem mascote (nunca cai para o Guru).
+- **Cartão final automático** em todo vídeo do pet: logo, Focinho acenando, `"oferta"` (vazio = não aparece), WhatsApp (31) 98233-9672, focinhosamados.com.br, Nova Cintra · BH, seg a sáb 13h30 às 20h. A fala do cartão é editável (`"cartao_fala"`). Zona segura respeitada.
+- **Cena `foto`** (só pet): foto real com Ken Burns lento e véu verde-noite. No app: cena "📷 Foto real do pet" → "Escolher foto da galeria" (comprime para ≤ 300 KB/1080 px e envia para `renderer/assets/marcas/focinhos-amados/fotos/`). Só com autorização do tutor: o repositório é público.
+- **📚 Biblioteca** na aba Pesquisa: uma categoria por vez (revelação progressiva). No pet, cada pauta é um roteiro pronto com fontes veterinárias (`pwa/biblioteca-focinhos.json`).
+- **Teste de regressão do Guru**: `node renderer/scripts/regressao.mjs conferir` compara 15 quadros (demo, Guru 2D, Guru 3D) e o validador de 187 jobs antigos com o gabarito `renderer/regressao-guru.json`. Rode antes de cada merge.
+
+```json
+{ "marca": "focinhos-amados", "oferta": "Vagas de 26/12 em diante", "scenes": [ { "text": "…", "layout": "hook-title", "title": "…" } ] }
+```

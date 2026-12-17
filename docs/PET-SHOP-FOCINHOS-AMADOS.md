@@ -185,13 +185,18 @@ Criar `docs/prompt-focinhos.md` (equivalente ao `prompt-shorts.md`) com:
 ## 8. Ordem de entrega e critérios de pronto
 
 **Fase 1 — urgente (meta: até 19/12/2026, para pegar a semana pós-Natal)**
-- [ ] Seletor de marca + preset Focinhos (seção 1), sem mudar nada do Guru.
-- [ ] Tema `focinhos` (seção 2).
-- [ ] Cartão final com `oferta` (seção 4).
-- [ ] Layout `foto` com upload pela galeria (seção 5).
-- [ ] Mascote 2D básico: aparece, pisca, fala (boca), abana o rabo (seção 3, fase 1).
+- [x] Seletor de marca + preset Focinhos (seção 1), sem mudar nada do Guru.
+- [x] Tema `focinhos` (seção 2).
+- [x] Cartão final com `oferta` (seção 4).
+- [x] Layout `foto` com upload pela galeria (seção 5).
+- [x] Mascote 2D básico: aparece, pisca, fala (boca), abana o rabo (seção 3, fase 1).
 - [ ] 3 primeiros vídeos do lote renderizados e conferidos no celular.
-- [ ] Regressão: job Guru renderiza igual a antes.
+- [x] Regressão: job Guru renderiza igual a antes (`node renderer/scripts/regressao.mjs conferir`).
+
+**Notas da implementação da Fase 1 (17/12/2026)**
+- O vídeo de calor do primeiro lote não mostra a previsão do dia: gravado antes e postado depois, o número ficaria errado. A previsão diária entra nos Shorts do dia pet (Fase 2).
+- O vídeo de banho diz "depende" (pelagem, rotina e pele), sem número fixo: as fontes veterinárias não têm uma regra única.
+- Fontes de cada dica ficam no campo `fontes` de cada pauta em `pwa/biblioteca-focinhos.json` e dos jobs em `examples/focinhos/`.
 
 **Fase 2**
 - [ ] Shorts do dia versão pet + grade semanal.

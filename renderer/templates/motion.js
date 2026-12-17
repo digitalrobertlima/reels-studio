@@ -129,6 +129,7 @@
     "guru":             { word: "pop",   card: "pop",   item: "slide-l", stagger: 70,  dur: 600, zoom: 0.03 },
     "prism-dream":      { word: "blur",  card: "rise",  item: "rise",    stagger: 85,  dur: 820, zoom: 0.03 },
     "caderno":          { word: "rise-sm", card: "rise", item: "rise",   stagger: 80,  dur: 700, zoom: 0.012 },
+    "focinhos":         { word: "rise-sm", card: "rise", item: "pop",    stagger: 75,  dur: 680, zoom: 0.012 }, // pet shop: leve, nunca agressivo
   };
 
   // Aplica uma entrada a um elemento, dado q∈[0,1] (já com easing) e p bruto.
@@ -163,7 +164,7 @@
     "crypto-epic": ["base", "circuit", "clean", "dots"], "prism-dream": ["base"],
     "brutalist-tech": ["base", "dots", "diag", "rings", "bars"], "editorial-luxury": ["base", "frame", "arch", "lines"],
     "cyber-data": ["base", "radar", "scan", "dots"], "kinetic-impact": ["base", "rays", "checker", "diag"],
-    "paper-collage": ["base", "b", "c"], "guru": ["base"], "caderno": ["base"], "synthwave": ["base", "night"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
+    "paper-collage": ["base", "b", "c"], "guru": ["base"], "caderno": ["base"], "synthwave": ["base", "night"], "focinhos": ["base"], "jornal": ["base", "cols", "stamp"], "suico": ["base", "square", "stripes", "left"],
   };
   const TRANS = ["fade-up", "push", "zoom", "wipe", "tilt", "drop"];
   const COMP = {
@@ -700,6 +701,10 @@
     const stage = (S.stage = document.getElementById("stage"));
     const theme = THEME_MOTION[job.theme] ? job.theme : "brutalist-tech";
     stage.dataset.theme = theme;
+    // MARCA Focinhos Amados (pet shop): módulo próprio em marcas/focinhos/. Sem "marca" no job = Guru, exatamente como antes.
+    const PET = (S.pet = job.marca === "focinhos-amados" && window.RS_FOCINHOS ? window.RS_FOCINHOS : null);
+    if (PET) { stage.dataset.marca = job.marca; PET.prepare({ h, esc, richHTML, wordsHTML, fit, titleWords, updateMarks, E, seg, clamp, lerp }); }
+    else if (stage.dataset.marca) { delete stage.dataset.marca; if (window.RS_FOCINHOS) window.RS_FOCINHOS.unmount(stage); }
     stage.classList.toggle("no-subs", job.subtitles === false);
     stage.classList.toggle("ao-vivo", !!job.aoVivo); // aba "Ao vivo" do app: sem legenda/contador, balões do Guru
     stage.querySelector(".lv-balao")?.remove();
@@ -726,6 +731,10 @@
     // personagem NOVO: qualquer nome com arquivo models/<nome>.vrm (ver docs/PERSONAGENS.md). Sem o arquivo → cai no Guru 3D.
     const extra = typeof job.avatar === "string" && !APR[job.avatar] && !BUILTIN.includes(job.avatar) && /^[a-z0-9-]{2,24}$/.test(job.avatar);
     const quem = APR[job.avatar] === 1 ? job.avatar : APR[job.avatar] || (extra ? job.avatar : null);
+    if (PET) { // pet shop: só o mascote Focinho (ou ninguém) — o Guru nunca aparece numa peça do pet
+      if (window.RS_AVATAR) window.RS_AVATAR.unmount(stage);
+      S.avatar = PET.mount(stage, job); S.avatar3d = false; S.a3 = null;
+    } else {
     S.a3 = window.__guru3d;
     // primeiro o modelo VRM (bonito, rosto de verdade); se não carregar, a versão feita em código
     if (quem && window.__vrm3d) { try { g3 = await window.__vrm3d.mount(stage, { wide, quem, extra }); if (g3) S.a3 = window.__vrm3d; } catch (_) { g3 = false; } }
@@ -737,6 +746,7 @@
     if (wide) stage.classList.remove("has-avatar"); // no estúdio o apresentador não divide a área das cenas
     S.avatar = !!((av && window.RS_AVATAR) || g3);
     S.avatar3d = g3;
+    }
     S.pointPlan = null;
     // estilo Guru: 2.800 cenários (fundo × motivo × moldura × posição); cada cena recebe um diferente
     S.guruPlan = null;
@@ -773,7 +783,7 @@
       const calm = theme === "caderno" || lay === "processo";
       if (theme === "caderno") tr = "fade-up";
       const cam = { dir: rnd() < 0.7 ? 1 : -1, px: calm ? 0 : (rnd() - 0.5) * 36, rot: calm ? 0 : (rnd() - 0.5) * 1.4 };
-      const build = BUILDERS[lay] || BUILDERS["default"];
+      const build = BUILDERS[lay] || (PET && PET.builders[lay]) || BUILDERS["default"];
       const b = build(sc, m);
       b.el.dataset.var = sc.__var;
       b.trans = i === 0 ? "fade-up" : (sc0.transition || tr);
@@ -889,6 +899,7 @@
     if (cur && S.guruPlan) { const tone = window.RS_GURU.apply(S.guruPlan[idx]); if (stage.dataset.tone !== tone) stage.dataset.tone = tone; window.RS_GURU.update(t); }
     else if (stage.dataset.tone && !(S.wide && S.job.theme === "guru")) delete stage.dataset.tone;
     if (window.__gl) window.__gl.render(t);
+    if (S.pet) S.pet.frame(t, { idx, lay: cur ? cur.el.dataset.layout : "", lts: cur ? t - cur.w.vs : 0, dur: cur ? cur.ctx.dur : 1, total });
 
     stage.querySelector(".progress i").style.transform = `scaleX(${clamp(t / total).toFixed(5)})`;
     stage.querySelector(".counter").textContent = S.scenes.length ? `${String(idx + 1).padStart(2, "0")}/${String(S.scenes.length).padStart(2, "0")}` : "";
@@ -953,7 +964,8 @@
       // não aponta enquanto anda
       if (S.wide && S.st && S.st.walk > 0.05 && gesture === "point") gw *= 1 - clamp(S.st.walk * 2);
       const pos = S.wide && S.st ? { x: S.st.x, walk: S.st.walk, phase: S.st.phase, yaw: S.st.yaw + (gesture === "point" ? S.st.toward * 24 * gw : 0) } : {};
-      (S.avatar3d ? S.a3 : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos });
+      if (S.pet) S.pet.update({ t, amp, speaking, gesture, gw, target, lay: cur.el.dataset.layout, lts, dur: ctx.dur });
+      else (S.avatar3d ? S.a3 : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos });
     }
 
     // Legendas sincronizadas com a janela de fala
@@ -1007,7 +1019,7 @@
 
   /* capa do Short (vertical 9:16): título gigante em cima, Guru grande embaixo apontando */
   async function thumbV(o) {
-    if (S.wide || !S.ready) return false;
+    if (S.wide || !S.ready || S.pet) return false; // capa com o Guru: nunca no pet shop
     const stage = S.stage;
     let words = String(o.title || S.job.title || "").replace(/#\S+/g, "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean).slice(0, 5);
     while (words.length > 2 && words[words.length - 1].replace(/[^\p{L}\p{N}]/gu, "").length < 4 && !/\*/.test(words[words.length - 1])) words.pop();   // não termina em "na", "de", "o"…

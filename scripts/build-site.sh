@@ -10,6 +10,10 @@ rm -rf "$OUT"
 mkdir -p "$OUT/templates" "$OUT/fonts" "$OUT/renders"
 cp -r pwa/. "$OUT/"
 cp -r renderer/templates/. "$OUT/templates/"
+# marca Focinhos Amados: logo e fotos reais (a prévia do app usa ../assets a partir de templates/)
+mkdir -p "$OUT/assets/marcas/focinhos-amados/fotos"
+cp renderer/assets/marcas/focinhos-amados/logo-1024.png "$OUT/assets/marcas/focinhos-amados/"
+cp renderer/assets/marcas/focinhos-amados/fotos/*.jpg "$OUT/assets/marcas/focinhos-amados/fotos/" 2>/dev/null || true
 mkdir -p "$OUT/prompts" && cp docs/prompt-shorts.md docs/prompt-video-longo.md "$OUT/prompts/" # botões "Copiar prompt" do app
 cp renderer/fonts/fonts.css "$OUT/fonts/"
 cp renderer/fonts/*.woff2 "$OUT/fonts/" 2>/dev/null || echo "aviso: sem .woff2 (rode 'npm install' em renderer/)"

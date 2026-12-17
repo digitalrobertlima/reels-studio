@@ -1260,3 +1260,64 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .wx-capn { font: 900 34px var(--font-body); fill: #F4F7FB; }
 .wx-capmax { font: 900 40px var(--font-body); } .wx-capmin { font: 800 32px var(--font-body); fill: #5AB0FF; }
 .wx-capp { font: 900 30px var(--font-body); fill: #CFE3FF; } .wx-capth { font: 800 20px var(--font-body); fill: #7D8DA3; text-transform: uppercase; letter-spacing: .06em; }
+
+/* =====================================================================================
+ * TEMA "focinhos" — marca Pet Shop Focinhos Amados (exclusivo do pet shop; não muda nada do Guru)
+ * Cores medidas na logomarca oficial (docs/PET-SHOP-FOCINHOS-AMADOS.md, seção 2). Tom claro é o padrão.
+ * Mascote, fundo com bolhas/folhas, cartão final e cena de foto ficam em marcas/focinhos/focinhos.css.
+ * ===================================================================================== */
+[data-theme="focinhos"] {
+  --verde: #039a47;
+  --verde-escuro: #01661f;
+  --verde-noite: #013d14;
+  --folha: #a8be36;
+  --coracao: #c6302c;
+  --tinta: #221e20;
+  --menta: #e9f9ee;
+  --menta-2: #d3f3dd;
+  --fundo: #f6fbf7;
+  --texto: #10261a;
+  --suave: #5b6e63;
+  --sol: #f5b400;
+  --raio: 20px; --raio-g: 28px;
+  /* mapeamento para as variáveis que o renderer já usa */
+  --bg: var(--fundo); --fg: var(--texto); --muted: var(--suave); --accent: var(--verde); --accent2: var(--folha);
+  --card: #FFFFFF; --line: var(--menta-2); --track: var(--menta-2); --grid: transparent; --radius: var(--raio-g);
+  --active-bg: rgba(3,154,71,.09); --stk-c: var(--verde-noite);
+  --font-head: "Nunito", "Plus Jakarta Sans", Arial, sans-serif;
+  --font-body: "Nunito", "Plus Jakarta Sans", Arial, sans-serif;
+  --font-mono: "Nunito", "Plus Jakarta Sans", Arial, sans-serif;
+  --hl-bg: var(--menta-2); --hl-op: 1; --hl-top: .52em; --hl-bottom: .06em; --hl-static: #c9efd6;
+  --veil-c: var(--fundo); --veil-k: .45;
+  --sombra: 0 10px 30px -12px rgba(1,61,20,.28);
+  --dg-good: #039a47; --dg-bad: #c6302c; --dg-paper: #FFFFFF; --dg-labbg: #FFFFFF; --dg-labfg: #10261a; --dg-accent-panel: #039a47;
+}
+[data-theme="focinhos"][data-tone="escuro"] { --bg: var(--verde-noite); --fg: #F2FBF5; --muted: #A9C9B4; --card: #0A4E22; --line: #1C6236; --track: #1C6236; --hl-bg: #1F7A3E; --veil-c: var(--verde-noite); }
+[data-theme="focinhos"] .bg { background: radial-gradient(120% 70% at 50% 0%, var(--menta) 0%, var(--fundo) 60%); }
+[data-theme="focinhos"][data-tone="escuro"] .bg { background: radial-gradient(120% 70% at 50% 0%, #0A5A28 0%, var(--verde-noite) 65%); }
+[data-theme="focinhos"] .bg-grid, [data-theme="focinhos"] .bg-glow, [data-theme="focinhos"] .bg-lines, [data-theme="focinhos"] .bg-grain { display: none; }
+[data-theme="focinhos"] .hud-row { font: 800 28px/1 var(--font-body); letter-spacing: .01em; text-transform: none; color: var(--verde-escuro); }
+[data-theme="focinhos"] .counter { display: none; }
+[data-theme="focinhos"] .progress { height: 10px; border-radius: 99px; background: var(--menta-2); }
+[data-theme="focinhos"] .progress i { background: var(--verde); border-radius: 99px; }
+/* títulos arredondados como a faixa do logo; nada de bordas pretas grossas (isso é do Guru) */
+[data-theme="focinhos"] .title, [data-theme="focinhos"] .sec-title, [data-theme="focinhos"] .quiz-q, [data-theme="focinhos"] .q-text, [data-theme="focinhos"] .ill-title, [data-theme="focinhos"] .card-title, [data-theme="focinhos"] .step-t, [data-theme="focinhos"] .node-t { font-family: var(--font-head); font-weight: 900; letter-spacing: -.015em; color: var(--fg); }
+[data-theme="focinhos"] .title { line-height: 1.04; }
+[data-theme="focinhos"] mark.hl { color: var(--verde-noite); }
+[data-theme="focinhos"][data-tone="escuro"] mark.hl { color: #FFFFFF; }
+[data-theme="focinhos"] mark.hl .w::before { border-radius: .3em; }
+[data-theme="focinhos"] .badge { border: 0; border-radius: 99px; background: var(--verde); color: #FFFFFF; font: 900 32px/1 var(--font-body); letter-spacing: .02em; text-transform: none; padding: 16px 30px; box-shadow: var(--sombra); }
+[data-theme="focinhos"] .badge .dot { background: #FFFFFF; animation: none; }
+[data-theme="focinhos"] .card, [data-theme="focinhos"] .node, [data-theme="focinhos"] .qo, [data-theme="focinhos"] .step { border: 0; background: var(--card); border-radius: var(--raio-g); box-shadow: var(--sombra); }
+[data-theme="focinhos"] .step { border-left: 0; background: color-mix(in srgb, var(--menta) calc(var(--on) * 100%), var(--card)); }
+[data-theme="focinhos"] .card-head { font: 900 32px/1 var(--font-body); letter-spacing: .04em; }
+[data-theme="focinhos"] .bad .card-label, [data-theme="focinhos"] .bad .ico path { color: var(--coracao); stroke: var(--coracao); }
+[data-theme="focinhos"] .vs { background: var(--folha); color: var(--verde-noite); font-weight: 900; }
+[data-theme="focinhos"] .card-text, [data-theme="focinhos"] .label, [data-theme="focinhos"] .lede { font-weight: 700; }
+[data-theme="focinhos"] .step-n b { font: 900 .6em/1 var(--font-body); }
+/* número grande: verde com contorno verde-noite, sem a sombra dura do Guru */
+[data-theme="focinhos"] .stat { color: var(--verde); font-weight: 900; -webkit-text-stroke: 4px var(--verde-noite); paint-order: stroke fill; letter-spacing: -.03em; }
+[data-theme="focinhos"] .rule { height: 8px; border-radius: 99px; background: var(--folha); }
+/* legenda: cartão branco arredondado, letra grande (público acima de 50 anos) */
+[data-theme="focinhos"] .sub-line { background: #FFFFFF; color: var(--verde-noite); font: 900 58px/1.12 var(--font-body); border-radius: 22px; box-shadow: var(--sombra); padding: 14px 30px 16px; }
+[data-theme="focinhos"] .k-floor { opacity: .3; }

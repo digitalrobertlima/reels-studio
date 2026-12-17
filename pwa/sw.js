@@ -3,7 +3,7 @@
  * - renders/index.json: sempre da rede (galeria fresca), cache só como reserva offline
  * - vídeos .mp4 e API do GitHub: nunca passam pelo cache (range requests / dados ao vivo)
  */
-const VERSION = "rs-v56";
+const VERSION = "rs-v57";
 // Motor da IA do celular (biblioteca do CDN): cache próprio, que sobrevive às atualizações do app.
 // O modelo em si (2 a 3,5 GB) vem do Hugging Face e vai para o armazenamento privado (OPFS), nunca para cá.
 const AI_LIB_CACHE = "ai-lib-v1";
@@ -27,6 +27,7 @@ const SHELL = [
   "./", "index.html", "styles.css", "app.js", "publicacao.js", "cortes.js", "preview-engine.js", "manifest.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "templates/master.html", "templates/themes.css", "templates/motion.js", "templates/diagram.js", "templates/live.js", "templates/book.js", "livefeed.js", "ia-local.js", "ia-worker.js", "fonts/fonts.css",
+  "biblioteca-focinhos.json", "templates/marcas/focinhos/focinhos.js", "templates/marcas/focinhos/focinhos.css", "assets/marcas/focinhos-amados/logo-1024.png",
 ];
 
 self.addEventListener("install", (e) => {

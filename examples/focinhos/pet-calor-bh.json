@@ -1,0 +1,55 @@
+{
+  "id": "job_pet_calor_bh",
+  "marca": "focinhos-amados",
+  "title": "Calor em BH: 3 cuidados com o seu pet",
+  "oferta": "Vagas de 26/12 em diante",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": [
+    "AVMA: Warm weather pet safety",
+    "ASPCA: Hot weather safety tips",
+    "Cornell University College of Veterinary Medicine: heat stroke in dogs"
+  ],
+  "scenes": [
+    {
+      "text": "Oi, eu sou o Focinho! Calorão em BH, e o seu pet sente muito mais do que você imagina.",
+      "layout": "hook-title",
+      "badge": "Dica do Focinho",
+      "title": "Calor em BH: *3 cuidados* com o seu pet"
+    },
+    {
+      "text": "Um: água fresquinha e sombra o dia todo. Dois: passeio só cedinho ou à noitinha. Três: nunca deixe o pet no carro, nem por pouquinho tempo.",
+      "layout": "step-list",
+      "title": "Nos dias quentes",
+      "steps": [
+        "Água fresca e *sombra*",
+        "Passeio *cedinho* ou à noite",
+        "*Nunca* no carro fechado"
+      ]
+    },
+    {
+      "text": "E antes de sair, encoste a mão no chão. Se o asfalto queima a sua mão, queima a patinha dele também.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Evite",
+        "title": "Passeio no *asfalto quente*"
+      },
+      "right": {
+        "label": "Faça o teste",
+        "title": "Se o chão queima a sua mão, *queima a patinha*"
+      }
+    },
+    {
+      "text": "Cachorro de focinho curto, idoso ou acima do peso sofre mais. Se ele ficar muito ofegante, babando demais ou molinho, leve ao veterinário na hora.",
+      "layout": "hook-title",
+      "badge": "Atenção",
+      "title": "Ofegante demais ou molinho? *Veterinário na hora*"
+    }
+  ],
+  "cartao_fala": "E pra deixar seu pet limpinho e cheiroso, chama a gente no WhatsApp. O número tá aqui na tela!"
+}

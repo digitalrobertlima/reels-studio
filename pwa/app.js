@@ -26,7 +26,16 @@
     { id: "synthwave", name: "Synthwave", bg: "linear-gradient(180deg,#12002B,#7A0A8F 70%,#FF4F8B)", fg: "#00F0FF", sample: "80s" },
     { id: "jornal", name: "Jornal", bg: "#F2EEE3", fg: "#D7261E", sample: "Extra", serif: true },
     { id: "suico", name: "Suíço", bg: "#F4F4F0", fg: "#E8261C", sample: "grid" },
+    { id: "focinhos", name: "Focinhos", bg: "radial-gradient(circle at 30% 25%,#fff 0 12%,transparent 13%),#e9f9ee", fg: "#039a47", sample: "🐾", pet: true },
   ];
+  /* MARCA: Guru Investidor (padrão, igual a antes) ou Pet Shop Focinhos Amados. Cada marca tem o seu rascunho. */
+  const PET = "focinhos-amados";
+  let marca = (() => { try { return JSON.parse(localStorage.getItem("rs.marca")) === PET ? PET : "guru"; } catch { return "guru"; } })();
+  const isPet = () => marca === PET;
+  const draftKey = () => (isPet() ? "rs.draft.pet" : "rs.draft");
+  // layouts que fazem sentido no pet shop (o resto é do Guru: gráficos, livro de ordens, tempo…)
+  const PET_LAY = ["hook-title", "foto", "step-list", "comparison-cards", "big-stat", "citacao", "quiz", "timeline", "ranking"];
+  const PET_FALA = "Gostou da dica? Chama a gente no WhatsApp. O número tá aqui na tela!";
   const numBR = (v) => { if (typeof v === "number") return v; let s = String(v ?? "").replace(/[^\d.,-]/g, ""); if (!s) return NaN; const c = s.lastIndexOf(","), d = s.lastIndexOf("."); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""); else if (c >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", "."); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); };
   const LAYOUTS = {
     "hook-title": "Título",
@@ -46,6 +55,7 @@
     "ranking": "Ranking",
     "citacao": "Citação",
     "quiz": "Quiz",
+    "foto": "📷 Foto real do pet",
   };
   const HERO_PROPS = ["cofre", "banco", "gerente", "pessoa", "carteira", "cofrinho", "cadeado", "celular", "grafico", "moedas", "casa", "documento", "foguete", "bitcoin", "lampada", "relogio", "escudo", "impressora"];
   const ACTIONS = ["abrir", "trancar", "destrancar", "rachar", "acenar", "apontar", "negar", "esvaziar", "encher", "quebrar", "notificar", "pagar", "subir", "cair", "velas", "crescer", "chover", "construir", "comprar", "carimbar", "assinar", "decolar", "girar", "brilhar", "acender", "passar", "proteger", "imprimir", "pulsar", "tremer"];
@@ -62,7 +72,7 @@
     const v = $("#f-voice"); if (v && !adv() && v.value.startsWith("gemini:")) v.value = "pt-BR-AntonioNeural";
     if ($("#ia-on")) { $("#ia-on").hidden = !adv(); $("#ia-off").hidden = adv(); }
   }
-  let job = load(LS.draft, null) || newJob();
+  let job = load(draftKey(), null) || (isPet() ? newPetJob() : newJob());
   let submitted = load(LS.submitted, []); // [{id, at}]
   let queue = load(LS.queue, []); // roteiros prontos esperando envio (só neste aparelho)
 
@@ -76,7 +86,17 @@
       ],
     };
   }
-  const persist = debounce(() => { save(LS.draft, job); try { autoPub(); } catch {} }, 300);
+  function newPetJob() {
+    return {
+      marca: PET, title: "", theme: "focinhos", voice: "pt-BR-FranciscaNeural", rate: "+4%", pause_ms: 300,
+      music: "auto", sfx: "soft", avatar: "focinho", seed: 0, quality: "normal", subtitles: true, handle: "@petshopfocinhos", oferta: "",
+      scenes: [{ text: "Oi, eu sou o Focinho! Hoje eu vou te dar uma dica para cuidar melhor do seu pet.", layout: "hook-title", title: "Dica do *Focinho*", badge: "Pet Shop Focinhos Amados" }],
+    };
+  }
+  // job do pet sempre com o preset da marca (vertical, tema e mascote próprios)
+  function petFix(j) { if (!j || !isPet()) return j; j.marca = PET; j.theme = "focinhos"; j.format = "9:16"; if (!["focinho", "none"].includes(j.avatar)) j.avatar = "focinho"; delete j.intro; return j; }
+  petFix(job);
+  const persist = debounce(() => { save(draftKey(), job); try { if (!isPet()) autoPub(); } catch {} }, 300);
 
   /* ---------------- utilidades ---------------- */
   function debounce(fn, ms) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
@@ -183,14 +203,14 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao"];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao", ...(o.marca === PET ? ["foto"] : [])];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
     const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
       for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo", "serie", "periodo", "destaque", "indicador", "par", "faixa", "modo"]) if (x[k] != null) sc[k] = str(x[k], 60);
       if (Array.isArray(x.marcos)) sc.marcos = x.marcos.slice(0, 4).filter((m) => m && m.data).map((m) => ({ data: str(m.data, 10), texto: str(m.texto, 30), ...(m.quando ? { quando: str(m.quando, 60) } : {}) }));
-      if (x.imagem && adv()) sc.imagem = str(x.imagem, 400);
+      if (x.imagem && (adv() || (o.marca === PET && x.layout === "foto"))) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
       if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
       if (Array.isArray(x.etapas)) sc.etapas = x.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => { const o = {}; for (const k of ["quando", "faz", "texto", "objeto", "lado", "nome", "ate"]) if (e[k] != null) o[k] = str(e[k], 60); for (const k of ["valor", "em", "alvo"]) if (e[k] != null) o[k] = Number(String(e[k]).replace(",", ".")) || 0; return o; });
@@ -217,6 +237,7 @@
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
     if (["auto", "nino", "nina", "guru", "guru3d", "none"].includes(o.avatar)) meta.avatar = o.avatar;
+    if (o.marca === PET) { meta.marca = PET; meta.avatar = o.avatar === "none" ? "none" : "focinho"; for (const k of ["oferta", "cartao_fala", "tom"]) if (o[k] != null) meta[k] = str(o[k], 140); }
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
     meta.format = wideImp ? "16:9" : "9:16";
     if (o.thumb_text || o.miniatura) meta.thumb_text = str(o.thumb_text || o.miniatura, 60);
@@ -244,7 +265,7 @@
 
   /* ---------------- editor ---------------- */
   function renderThemes() {
-    $("#themes").innerHTML = THEMES.map((t) => `<button type="button" class="theme-chip ${job.theme === t.id ? "on" : ""}" data-theme="${t.id}">
+    $("#themes").innerHTML = THEMES.filter((t) => !!t.pet === isPet()).map((t) => `<button type="button" class="theme-chip ${job.theme === t.id ? "on" : ""}" data-theme="${t.id}">
       <div class="sw" style="background:${t.bg};color:${t.fg};${t.serif ? "font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic" : ""}">${t.sample}</div><small>${t.name}</small></button>`).join("");
   }
 
@@ -306,6 +327,12 @@
           ${inp("indicador", "Indicador (opcional): media200, media50, medias, media200s, mayer, queda (capitulação), rsi, volatilidade, log", "", 'list="dl-ind"')}
           <datalist id="dl-ind"><option value="media200"><option value="media50"><option value="medias"><option value="media200s"><option value="mayer"><option value="queda"><option value="rsi"><option value="volatilidade"><option value="log"></datalist>
           <p class="muted">Os dados reais são buscados na hora de gerar o vídeo. Na prévia aparece só o título.</p>`;
+      case "foto":
+        return `${inp("title", "Frase em cima da foto (opcional, use *destaque*)", "Olha como a *Cristal* ficou!")}
+          ${inp("label", "Nome do pet (opcional)", "Cristal")}
+          <div class="foto-box">${sc.imagem ? `<span>📷 <b>${esc(sc.imagem)}</b></span>` : `<span class="muted">Nenhuma foto ainda.</span>`}
+            <button type="button" class="btn ghost sm" data-foto="${i}">📷 ${sc.imagem ? "Trocar foto" : "Escolher foto da galeria"}</button></div>
+          <p class="muted">Só use foto de pet de cliente com autorização do tutor. A foto fica pública no GitHub.</p>`;
       case "svg-diagram":
         return `${inp("title", "Título", "O que acontece")}<label class="field"><span>Etapas do fluxo (uma por linha, até 5)</span><textarea data-k="nodes" rows="3">${esc((sc.nodes || []).join("\n"))}</textarea></label>`;
       default:
@@ -320,7 +347,7 @@
     box.innerHTML = job.scenes.map((sc, i) => `<div class="scene" data-i="${i}">
       <div class="scene-top">
         <span class="scene-n">${String(i + 1).padStart(2, "0")}</span>
-        <select data-k="layout" aria-label="Layout">${Object.entries(LAYOUTS).map(([v, l]) => `<option value="${v}" ${sc.layout === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <select data-k="layout" aria-label="Layout">${Object.entries(LAYOUTS).filter(([v]) => (isPet() ? PET_LAY.includes(v) || v === sc.layout : v !== "foto")).map(([v, l]) => `<option value="${v}" ${sc.layout === v ? "selected" : ""}>${l}</option>`).join("")}</select>
         <span class="scene-est">${(estMs(sc.text) / 1000).toFixed(1)}s</span>
         <div class="scene-tools">
           <button type="button" data-act="up" aria-label="Subir">↑</button>
@@ -427,7 +454,15 @@
     };
     $("#f-quality").value = job.quality || "normal";
     $("#f-quality").onchange = (e) => { job.quality = e.target.value; persist(); toast(e.target.value === "fast" ? "⚡ Ultra rápido: 2D em meia resolução — pronto em ~1–2 min." : e.target.value === "max" ? "💎 Qualidade máxima: 3D em resolução cheia — demora mais (10–20 min)." : "Padrão: equilíbrio entre qualidade e tempo."); };
-    $("#f-avatar").value = job.avatar || "auto";
+    const avSel = $("#f-avatar");
+    if (!avSel.dataset.guru) avSel.dataset.guru = avSel.innerHTML;
+    avSel.innerHTML = isPet() ? `<option value="focinho">🐶 Focinho (mascote)</option><option value="none">Sem apresentador</option>` : avSel.dataset.guru;
+    if (isPet()) {
+      $("#f-oferta").value = job.oferta || ""; $("#f-oferta").oninput = (e) => { job.oferta = e.target.value; persist(); };
+      $("#f-cfala").value = job.cartao_fala || ""; $("#f-cfala").oninput = (e) => { job.cartao_fala = e.target.value; persist(); };
+      $("#f-tom").value = job.tom || ""; $("#f-tom").onchange = (e) => { job.tom = e.target.value || undefined; persist(); };
+    }
+    $("#f-avatar").value = job.avatar || (isPet() ? "focinho" : "auto");
     $("#f-avatar").onchange = (e) => {
       job.avatar = e.target.value;
       // apresentadoras 3D falam com a voz da Ava
@@ -448,7 +483,7 @@
         "comparison-cards": ["mode", "title", "left", "right"], "step-list": ["title", "steps"], "svg-diagram": ["title", "nodes"],
         "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
-        "quiz": ["title", "options", "answer", "badge", "action_at"],
+        "quiz": ["title", "options", "answer", "badge", "action_at"], "foto": ["title", "label", "imagem"],
         "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "indicador", "marcos", "destaque"], "livro": ["title", "par", "faixa"], "liquidez": ["title", "par", "faixa", "modo", "periodo"],
         "mapa-tempo": ["title", "regiao", "estados", "mostrar", "dia", "cidades", "alerta", "alerta_estados", "alerta_texto"], "satelite": ["title", "regiao", "estados", "modo", "alerta", "alerta_estados", "alerta_texto"], "previsao": ["title", "cidade"] }[s.layout] || [];
       for (const k of [...keep, "variant", "transition", "sfx", "foco", "quando", ...(j.format === "16:9" ? ["capitulo"] : []), ...(adv() ? ["imagem"] : [])]) if (s[k] !== undefined && s[k] !== "" && s[k] !== null) o[k] = s[k];
@@ -458,6 +493,7 @@
     j.avancado = adv();
     if (!(j.youtube && j.youtube.titulo)) { try { j.youtube = window.RSPub.gerar(j); } catch {} }
     if (j.youtube) j.youtube = { titulo: String(j.youtube.titulo || "").slice(0, 100), descricao: String(j.youtube.descricao || "").slice(0, 5000) };
+    if (isPet()) { petFix(j); delete j.youtube; } else delete j.marca; // o pet não vai para o YouTube do Guru; o Guru nunca leva a marca do pet
     if (!adv() && String(j.voice || "").startsWith("gemini:")) j.voice = "pt-BR-AntonioNeural";
     j.title = (j.title || "").trim() || String(j.scenes[0]?.title || j.scenes[0]?.text || "Vídeo").replace(/\*/g, "").slice(0, 80);
     return j;
@@ -479,7 +515,7 @@
   }
   function genPub(silent) {
     job.youtube = { ...window.RSPub.gerar(job), manual: false };
-    renderPub(); save(LS.draft, job);
+    renderPub(); save(draftKey(), job);
     if (!silent) toast("Sugestão gerada a partir do roteiro. Ajuste se quiser.");
   }
   const autoPub = debounce(() => { if (!job.youtube?.manual && job.scenes.some((x) => String(x.text || "").trim())) genPub(true); else checkPub(); }, 700);
@@ -803,7 +839,8 @@ FERRAMENTAS
 - estilos: lista os estilos visuais e vozes disponíveis. args: {}
 - pesquisar: pesquisa um tema na internet pelo GitHub e guarda o briefing. args: {"tema": "texto", "dias": 7}
 - escrever_roteiro: escreve o roteiro de um Short sobre o tema e coloca no editor. args: {"tema": "texto", "extra": "instruções opcionais"}
-- configurar: muda o jeito do vídeo. args (todos opcionais): {"estilo": "id do estilo", "qualidade": "fast|normal|max", "apresentador": "auto|guru|nino|nina|none", "titulo": "texto"}
+- configurar: muda o jeito do vídeo. args (todos opcionais): {"marca": "guru|focinhos-amados", "estilo": "id do estilo", "qualidade": "fast|normal|max", "apresentador": "auto|guru|nino|nina|focinho|none", "titulo": "texto", "oferta": "texto do cartão final (só pet shop)"}
+  Marcas: "guru" = canal Guru Investidor (finanças). "focinhos-amados" = Pet Shop Focinhos Amados (banho e tosa em BH, mascote Focinho, tema verde). Nunca misture as duas.
 - adicionar_fila: guarda o vídeo montado na fila de produção. args: {}
 - renderizar: manda o vídeo montado para ser gerado. args: {}
 - videos_do_dia: gera os Shorts do dia (tempo, mercado, notícias…). args: {"postar": "agora|noite|amanha", "periodo": "24h|7d|30d|ano|1a|5a|max"}
@@ -825,13 +862,23 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
   const CHF = {
     estado: { lê: true, run: () => {
       const f = $("#f-quality")?.selectedOptions?.[0]?.text || job.quality;
-      return `Título: ${job.title || "(sem título)"}. Estilo: ${job.theme}. Voz: ${job.voice}. Qualidade: ${f}. Apresentador: ${job.avatar || "auto"}. Cenas montadas: ${job.scenes.filter((x) => x.text).length}. Vídeos na fila: ${pesoFila(queue)}. GitHub: ${settings.token ? "conectado" : "NÃO conectado"}. Pesquisa guardada: ${research?.tema || "nenhuma"}.`; } },
-    estilos: { lê: true, run: () => `Estilos (id = nome): ${THEMES.map((t) => `${t.id} = ${t.name}`).join("; ")}. Vozes: ${[...document.querySelectorAll("#f-voice option")].filter((o) => !o.disabled).map((o) => o.textContent.split("(")[0].trim()).slice(0, 8).join(", ")}.` },
+      return `Marca: ${isPet() ? "Pet Shop Focinhos Amados" : "Guru Investidor"}${isPet() ? `. Oferta do cartão final: ${job.oferta || "(nenhuma)"}` : ""}. Título: ${job.title || "(sem título)"}. Estilo: ${job.theme}. Voz: ${job.voice}. Qualidade: ${f}. Apresentador: ${job.avatar || "auto"}. Cenas montadas: ${job.scenes.filter((x) => x.text).length}. Vídeos na fila: ${pesoFila(queue)}. GitHub: ${settings.token ? "conectado" : "NÃO conectado"}. Pesquisa guardada: ${research?.tema || "nenhuma"}.`; } },
+    estilos: { lê: true, run: () => `Marca ativa: ${isPet() ? "Pet Shop Focinhos Amados (focinhos-amados)" : "Guru Investidor (guru)"}. Estilos (id = nome): ${THEMES.filter((t) => !!t.pet === isPet()).map((t) => `${t.id} = ${t.name}`).join("; ")}. Vozes: ${[...document.querySelectorAll("#f-voice option")].filter((o) => !o.disabled).map((o) => o.textContent.split("(")[0].trim()).slice(0, 8).join(", ")}.` },
     pesquisar: { prev: (a) => `Pesquisar "${a.tema}" nos últimos ${[1, 7, 30, 90].includes(+a.dias) ? +a.dias : 7} dias.`, ok: (a) => !!String(a.tema || "").trim(), run: async (a) => { if (!settings.token) throw new Error("Conecte ao GitHub primeiro (engrenagem no topo)."); $("#r-tema").value = String(a.tema).slice(0, 120); enfileirar(String(a.tema).slice(0, 120), [1, 7, 30, 90].includes(+a.dias) ? +a.dias : 7); return "Pesquisa enviada. Em 1 a 2 minutos ela aparece na aba Pesquisa; depois peça o roteiro."; } },
     escrever_roteiro: { prev: (a) => `Escrever o roteiro de um Short sobre "${a.tema}"${a.extra ? ` (${a.extra})` : ""} e colocar no editor${job.scenes.some((x) => x.text) ? ", SUBSTITUINDO as cenas atuais" : ""}.`, ok: (a) => !!String(a.tema || "").trim(), run: async (a, say) => { const r = await ilRoteiro(String(a.tema).slice(0, 120), String(a.extra || "").slice(0, 300), { signal: CH.ctl.signal, onProg: (sg, pl) => say(`Escrevendo o roteiro… ${sg} s · ${pl} palavras`) }); return `Roteiro pronto com ${r.cenas} cenas${r.comPesquisa ? "" : " (sem pesquisa: confira os fatos)"}. Está na aba Roteiro.`; } },
-    configurar: { prev: (a) => `Mudar: ${["estilo", "qualidade", "apresentador", "titulo"].filter((k) => a[k]).map((k) => `${k} = ${a[k]}`).join(", ") || "nada"}.`, ok: (a) => ["estilo", "qualidade", "apresentador", "titulo"].some((k) => a[k]), run: (a) => {
+    configurar: { prev: (a) => `Mudar: ${["marca", "estilo", "qualidade", "apresentador", "titulo", "oferta"].filter((k) => a[k]).map((k) => `${k} = ${a[k]}`).join(", ") || "nada"}.`, ok: (a) => ["marca", "estilo", "qualidade", "apresentador", "titulo", "oferta"].some((k) => a[k]), run: (a) => {
       const msg = [];
-      if (a.estilo && THEMES.some((t) => t.id === a.estilo)) { job.theme = a.estilo; msg.push("estilo"); }
+      const mq = normT(a.marca || "");
+      if (mq) { const m = /focinh|pet/.test(mq) ? PET : /guru/.test(mq) ? "guru" : ""; if (m) { setMarca(m); msg.push("marca"); } }
+      if (isPet()) {
+        if (a.oferta) { job.oferta = String(a.oferta).slice(0, 48); msg.push("oferta"); }
+        if (["focinho", "none"].includes(a.apresentador)) { job.avatar = a.apresentador; msg.push("apresentador"); }
+        if (a.titulo) { job.title = String(a.titulo).slice(0, 120); msg.push("título"); }
+        if (["fast", "normal", "max"].includes(a.qualidade)) { job.quality = a.qualidade; msg.push("qualidade"); }
+        if (!msg.length) throw new Error("Na marca do pet shop dá para mudar: oferta, apresentador (focinho ou none), título e qualidade.");
+        renderThemes(); bindJobFields(); persist(); return `Mudei: ${msg.join(", ")}.`;
+      }
+      if (a.estilo && THEMES.some((t) => t.id === a.estilo && !t.pet)) { job.theme = a.estilo; msg.push("estilo"); }
       if (["fast", "normal", "max"].includes(a.qualidade)) { job.quality = a.qualidade; msg.push("qualidade"); }
       if (["auto", "guru", "guru3d", "nino", "nina", "none"].includes(a.apresentador)) { job.avatar = a.apresentador === "guru" ? "guru" : a.apresentador; msg.push("apresentador"); }
       if (a.titulo) { job.title = String(a.titulo).slice(0, 120); msg.push("título"); }
@@ -1020,7 +1067,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     queue.push(j); save(LS.queue, queue);
     // limpa o editor para o próximo roteiro, mantendo estilo, voz e qualidade
     job.scenes = []; job.title = ""; job.youtube = null;
-    $("#raw-text").value = ""; bindJobFields(); renderScenes(); save(LS.draft, job);
+    $("#raw-text").value = ""; bindJobFields(); renderScenes(); save(draftKey(), job);
     renderQueue();
     const auto = +load(LS.qauto, 0);
     if (auto && queue.length >= auto) { toast(`Fila cheia (${queue.length}). Enviando todos…`); return sendQueue(); }
@@ -1522,6 +1569,11 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
   let pv = null;
   async function openPreview() {
     const j = cleanJob();
+    if (isPet() && j.scenes.length) {
+      j.scenes = j.scenes.map((x) => (x.layout === "foto" ? (x.imagem ? { ...x, foto: x.imagem } : { ...x, layout: "hook-title" }) : x));
+      j.scenes.push({ layout: "cartao", text: j.cartao_fala || PET_FALA });
+      j.handle = j.handle || "@petshopfocinhos";
+    }
     if (!j.scenes.length) return toast("Adicione uma cena primeiro.", true);
     $("#preview").hidden = false;
     pv = pv || new window.PreviewEngine({
@@ -1532,13 +1584,103 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     catch (e) { toast("Preview indisponível: " + e.message, true); }
   }
 
+  /* ---------------- MARCA (Guru | Focinhos Amados) ---------------- */
+  function aplicarMarca() {
+    document.body.classList.toggle("marca-pet", isPet());
+    $$("#marca-sel [data-m]").forEach((b) => { b.classList.toggle("on", b.dataset.m === marca); b.setAttribute("aria-selected", b.dataset.m === marca); });
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = isPet() ? "#013d14" : "#0B0B0F";
+    const tb = $('.tab[data-view="view-research"]'); if (tb) { const tx = [...tb.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent.trim()); if (tx) tx.textContent = isPet() ? "Biblioteca" : "Pesquisa"; }
+    if (isPet() && $(".view.active")?.id === "view-live") switchView("view-editor");
+  }
+  function setMarca(m) {
+    m = m === PET ? PET : "guru";
+    if (m === marca) return;
+    save(draftKey(), job);                      // guarda o rascunho da marca atual
+    marca = m; save("rs.marca", m);
+    job = petFix(load(draftKey(), null) || (isPet() ? newPetJob() : newJob()));
+    aplicarMarca();
+    renderThemes(); bindJobFields(); renderScenes(); renderPub(); renderBiblioPet();
+    toast(isPet() ? "🐶 Focinhos Amados: tema verde, mascote Focinho, voz Francisca e cartão final do pet shop." : "📈 Guru Investidor: tudo como antes.");
+  }
+
+  /* ---------------- BIBLIOTECA (uma categoria por vez) ---------------- */
+  function bindBiblioGuru() {
+    const box = $("#r-atalhos"); if (!box) return;
+    const grupos = $$(".chip-grp", box);
+    const tabs = $("#bib-tabs-guru");
+    let atual = Math.min(grupos.length - 1, Math.max(0, load("rs.bib.guru", 1)));
+    tabs.innerHTML = grupos.map((g, i) => `<button type="button" data-i="${i}">${esc(g.querySelector("small")?.textContent || "Pautas")}</button>`).join("");
+    const mostra = () => { grupos.forEach((g, i) => g.classList.toggle("bib-off", i !== atual)); $$("button", tabs).forEach((b) => b.classList.toggle("on", +b.dataset.i === atual)); };
+    tabs.onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; atual = +b.dataset.i; save("rs.bib.guru", atual); mostra(); };
+    mostra();
+  }
+  let BIB_PET = null;
+  async function renderBiblioPet() {
+    if (!isPet()) return;
+    const tabs = $("#bib-tabs-pet"), box = $("#bib-pet");
+    if (!BIB_PET) {
+      try { const r = await fetch("biblioteca-focinhos.json", { cache: "no-cache" }); BIB_PET = (await r.json()).pautas || []; }
+      catch { box.innerHTML = `<p class="muted">Não consegui abrir a biblioteca (sem internet?).</p>`; return; }
+    }
+    const cats = [...new Set(BIB_PET.map((p) => p.categoria))];
+    let atual = load("rs.bib.pet", cats[0]); if (!cats.includes(atual)) atual = cats[0];
+    tabs.innerHTML = cats.map((c) => `<button type="button" data-c="${esc(c)}" class="${c === atual ? "on" : ""}">${esc(c)}</button>`).join("");
+    box.innerHTML = BIB_PET.map((p, i) => p.categoria === atual ? `<button type="button" class="chip" data-p="${i}">${esc(p.rotulo)}</button>` : "").join("");
+    tabs.onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; save("rs.bib.pet", b.dataset.c); renderBiblioPet(); };
+    box.onclick = (e) => {
+      const b = e.target.closest("[data-p]"); if (!b) return;
+      const p = BIB_PET[+b.dataset.p];
+      if (job.scenes.some((x) => String(x.text || "").trim()) && !confirm(`Trocar o roteiro atual pela pauta "${p.rotulo}"?`)) return;
+      const imp = importJSON(JSON.stringify({ ...p.job, marca: PET }));
+      if (!imp) return toast("Essa pauta veio vazia.", true);
+      Object.assign(job, imp.meta); job.scenes = imp.scenes; job.title = p.job.title || p.rotulo; petFix(job);
+      renderThemes(); bindJobFields(); renderScenes(); persist(); switchView("view-editor");
+      toast(`Roteiro "${p.rotulo}" pronto: revise a oferta e toque em Renderizar.`);
+    };
+  }
+
+  /* ---------------- FOTO REAL (pet shop): galeria → comprime → GitHub ---------------- */
+  async function comprimirFoto(file) {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const k = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    let q = 0.86, blob;
+    do { blob = await new Promise((r) => c.toBlob(r, "image/jpeg", q)); q -= 0.08; } while (blob && blob.size > 300 * 1024 && q > 0.4);
+    return blob;
+  }
+  function enviarFoto(i) {
+    if (!settings.token) { openSettings(); return toast("Conecte ao GitHub primeiro.", true); }
+    if (!confirm("Antes de enviar: o tutor deste pet AUTORIZOU usar a foto no Instagram e no Status?\n\nA foto fica pública no GitHub.")) return;
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = async () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      try {
+        toast("Comprimindo a foto…");
+        const blob = await comprimirFoto(f);
+        const b64 = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+        const base = String(job.scenes[i].label || "pet").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "pet";
+        const nome = `${base}-${Date.now()}.jpg`;
+        toast(`Enviando (${Math.round(blob.size / 1024)} KB)…`);
+        await gh(`${repoPath()}/contents/renderer/assets/marcas/focinhos-amados/fotos/${nome}`, { method: "PUT", body: JSON.stringify({ message: `foto do pet shop: ${nome}`, content: b64 }) });
+        job.scenes[i].imagem = nome; renderScenes(); persist();
+        toast("📷 Foto enviada! Já pode renderizar.");
+      } catch (e) { toast("Não consegui enviar a foto: " + e.message, true); }
+    };
+    inp.click();
+  }
+
   /* ---------------- init ---------------- */
   function init() {
     document.body.insertAdjacentHTML("beforeend", `<datalist id="dl-props">${propNames().map((n) => `<option value="${n}">`).join("")}</datalist><datalist id="dl-acts">${ACTIONS.map((n) => `<option value="${n}">`).join("")}</datalist>`);
+    aplicarMarca();
+    $("#marca-sel").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) setMarca(b.dataset.m); };
     renderThemes(); bindJobFields(); renderScenes(); updateConn(); bindPub(); bindResearch(); bindQueue();
+    bindBiblioGuru(); renderBiblioPet();
     $("#scenes").addEventListener("input", onSceneInput);
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
     $("#scenes").addEventListener("click", onSceneTool);
+    $("#scenes").addEventListener("click", (e) => { const b = e.target.closest("[data-foto]"); if (b) enviarFoto(+b.dataset.foto); });
     $("#btn-add").onclick = () => { job.scenes.push({ text: "", layout: "hook-title", title: "" }); renderScenes(); persist(); $$(".scene textarea.narr").pop()?.focus(); };
     // prompts das IAs roteiristas: baixa ao abrir (o celular só deixa copiar logo após o toque)
     const promptTxt = {};

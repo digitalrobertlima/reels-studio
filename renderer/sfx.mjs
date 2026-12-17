@@ -82,6 +82,7 @@ const RECIPES = {
 // volume por som em cada nível
 const LEVELS = {
   epic: { boom: 0.7, whoosh: 0.5, riser: 0.45, tick: 0.35, step: 0.26, pop: 0.32, chime: 0.42, ding: 0.4, thud: 0.5, coins: 0.32, slide: 0.32 },
+  pet: { boom: 0, whoosh: 0.14, riser: 0, tick: 0.16, step: 0, pop: 0.26, chime: 0.34, ding: 0.28, thud: 0, coins: 0, slide: 0.14 }, // marca Focinhos Amados
   soft: { boom: 0.35, whoosh: 0.28, riser: 0.0, tick: 0.2, step: 0.18, pop: 0.2, chime: 0.3, ding: 0.26, thud: 0.3, coins: 0.2, slide: 0.2 },
 };
 

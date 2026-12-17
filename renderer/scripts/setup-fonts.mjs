@@ -22,6 +22,10 @@ const wanted = [
   ["fraunces", 900, "italic"],
   ["caveat", 700, "normal"],
   ["dancing-script", 700, "normal"],
+  // marca Focinhos Amados (pet shop): títulos arredondados como a faixa do logo
+  ["nunito", 700, "normal"],
+  ["nunito", 800, "normal"],
+  ["nunito", 900, "normal"],
 ];
 
 let missing = 0;

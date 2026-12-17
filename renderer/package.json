@@ -19,6 +19,7 @@
     "@fontsource/jetbrains-mono": "^5.2.0",
     "@fontsource/fraunces": "^5.2.0",
     "@fontsource/caveat": "^5.2.0",
-    "@fontsource/dancing-script": "^5.2.0"
+    "@fontsource/dancing-script": "^5.2.0",
+    "@fontsource/nunito": "^5.2.0"
   }
 }
