@@ -48,6 +48,9 @@ Transformar o estúdio numa grade de TV: um programa por dia da semana, cada um 
 - Servidor próprio (Oracle): os 20 jobs paralelos gratuitos do GitHub rendem mais que 2 núcleos ARM e não exigem manutenção.
 - Avatares realistas (deepfake/vídeo humano): pesados, sem modelo livre que rode sem GPU; o personagem estilizado cumpre o papel pedagógico (gesto + olhar) que a pesquisa aponta.
 
+## Marcas
+- **Pet Shop Focinhos Amados** (exclusivo do pet shop, isolado do Guru): [PET-SHOP-FOCINHOS-AMADOS.md](PET-SHOP-FOCINHOS-AMADOS.md)
+
 ## Links
 - https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
 - https://medicine.nus.edu.sg/medixperience/scholarly-article/mayers-12-principles-of-multimedia-instruction/
