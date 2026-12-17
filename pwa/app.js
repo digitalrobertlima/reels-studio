@@ -1300,7 +1300,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
       const r = await fetch(base + "index.json?ts=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status === 404 ? "Ainda não há vídeos publicados." : "HTTP " + r.status);
       const idx = await r.json();
-      galleryItems = (idx.items || []).map((it) => ({ ...it, full: it.url || null, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null }));
+      galleryItems = (idx.items || []).filter((it) => (it.theme === "focinhos" || /^job_pet_/.test(it.id || "")) === isPet()).map((it) => ({ ...it, full: it.url || null, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null }));
       const dur = (x) => (x >= 90 ? `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, "0")}` : `${Math.round(x)}s`);
       box.innerHTML = galleryItems.map((it, i) => it.status === "done"
         ? `<button class="thumb${it.format === "16:9" ? " wide" : ""}" data-i="${i}"><img loading="lazy" src="${esc(it.thumbUrl)}" alt=""><span class="dur">${it.format === "16:9" ? "16:9 · " : ""}${dur(it.duration_s)}</span><span class="cap">${esc(it.title)}</span></button>`
@@ -1651,6 +1651,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     job = petFix(load(draftKey(), null) || (isPet() ? newPetJob() : newJob()));
     aplicarMarca();
     renderThemes(); bindJobFields(); renderScenes(); renderPub(); renderBiblioPet();
+    if ($(".view.active")?.id === "view-gallery") refreshGallery();
     toast(isPet() ? "🐶 Focinhos Amados: tema verde, mascote Focinho, voz Francisca e cartão final do pet shop." : "📈 Guru Investidor: tudo como antes.");
   }
 
