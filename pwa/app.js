@@ -1327,7 +1327,18 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     const yt = it.youtube && it.youtube.titulo ? it.youtube : null;
     $("#pl-yt").hidden = !yt;
     if (yt) { $("#pl-yt-t").value = yt.titulo; $("#pl-yt-d").value = yt.descricao || ""; }
+    const daPet = it.theme === "focinhos" || /^job_pet_/.test(it.id || "");
+    $("#pl-pub").hidden = !daPet; $("#pl-pub-msg").hidden = true;
     $("#dlg-player").showModal();
+  }
+  /* legenda do Instagram / texto do Status guardados no roteiro do vídeo */
+  async function copiarPubDe(it, campo) {
+    try {
+      const j = await roteiroDe(it);
+      const txt = String(j[campo] || "").trim();
+      if (!txt) { const m = $("#pl-pub-msg"); m.textContent = "Este vídeo não tem " + (campo === "instagram" ? "legenda" : "texto de Status") + " guardado. Toque em 📝 Editar este roteiro, vá em Publicar e toque em Gerar sugestão."; m.hidden = false; return; }
+      await copyText(txt, campo === "instagram" ? "Legenda copiada! Cole no Instagram." : "Texto do Status copiado!");
+    } catch (e) { toast(e.message, true); }
   }
   /* roteiro original do vídeo (fica guardado em jobs/done/<id>.json no GitHub) */
   async function roteiroDe(it) {
@@ -1836,6 +1847,8 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     $("#pl-close").onclick = () => { $("#pl-video").pause(); $("#dlg-player").close(); };
     $("#dlg-player").addEventListener("close", () => $("#pl-video").pause());
     $("#pl-share").onclick = share;
+    $("#pl-copy-insta").onclick = () => current && copiarPubDe(current, "instagram");
+    $("#pl-copy-status").onclick = () => current && copiarPubDe(current, "status");
     $("#pl-rot-edit").onclick = () => current && editarRoteiroDe(current);
     $("#pl-rot-copy").onclick = () => current && copiarRoteiroDe(current);
     $("#pl-download").onclick = download;
