@@ -200,7 +200,7 @@ Criar `docs/prompt-focinhos.md` (equivalente ao `prompt-shorts.md`) com:
 
 **Fase 2**
 - [ ] Shorts do dia versão pet + grade semanal.
-- [ ] `docs/prompt-focinhos.md`.
+- [x] `docs/prompt-focinhos.md` (botão "🐶 Copiar: roteirista do pet shop" no Roteiro, na marca Focinhos).
 - [ ] Variações `antes-depois` e `cliente-do-dia`.
 - [ ] Mascote com todas as expressões.
 

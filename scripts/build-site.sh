@@ -14,7 +14,7 @@ cp -r renderer/templates/. "$OUT/templates/"
 mkdir -p "$OUT/assets/marcas/focinhos-amados/fotos"
 cp renderer/assets/marcas/focinhos-amados/logo-1024.png "$OUT/assets/marcas/focinhos-amados/"
 cp renderer/assets/marcas/focinhos-amados/fotos/*.jpg "$OUT/assets/marcas/focinhos-amados/fotos/" 2>/dev/null || true
-mkdir -p "$OUT/prompts" && cp docs/prompt-shorts.md docs/prompt-video-longo.md "$OUT/prompts/" # botões "Copiar prompt" do app
+mkdir -p "$OUT/prompts" && cp docs/prompt-shorts.md docs/prompt-video-longo.md docs/prompt-focinhos.md "$OUT/prompts/" # botões "Copiar prompt" do app
 cp renderer/fonts/fonts.css "$OUT/fonts/"
 cp renderer/fonts/*.woff2 "$OUT/fonts/" 2>/dev/null || echo "aviso: sem .woff2 (rode 'npm install' em renderer/)"
 if [ -n "$RENDERS" ] && [ -d "$RENDERS" ]; then

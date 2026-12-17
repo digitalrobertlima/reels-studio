@@ -261,6 +261,7 @@ Especificação: [`docs/PET-SHOP-FOCINHOS-AMADOS.md`](docs/PET-SHOP-FOCINHOS-AMA
 - **Cartão final automático** em todo vídeo do pet: logo, Focinho acenando, `"oferta"` (vazio = não aparece), WhatsApp (31) 98233-9672, focinhosamados.com.br, Nova Cintra · BH, seg a sáb 13h30 às 20h. A fala do cartão é editável (`"cartao_fala"`). Zona segura respeitada.
 - **Cena `foto`** (só pet): foto real com Ken Burns lento e véu verde-noite. No app: cena "📷 Foto real do pet" → "Escolher foto da galeria" (comprime para ≤ 300 KB/1080 px e envia para `renderer/assets/marcas/focinhos-amados/fotos/`). Só com autorização do tutor: o repositório é público.
 - **📚 Biblioteca** na aba Pesquisa: uma categoria por vez (revelação progressiva). No pet, cada pauta é um roteiro pronto com fontes veterinárias (`pwa/biblioteca-focinhos.json`).
+- **IA roteirista do pet shop** (`docs/prompt-focinhos.md`): na marca Focinhos, Roteiro → "🤖 Instruções da IA roteirista" → "🐶 Copiar: roteirista do pet shop". Cole nas instruções de uma IA só do pet (Projeto no Claude, GPT ou Gem). O roteiro que ela devolve já traz a legenda do Instagram (até 5 hashtags, o limite do Instagram) e o texto do Status, que aparecem no cartão "Publicação (Instagram e Status)". Colar um roteiro do pet na marca Guru troca a marca sozinho (e o contrário pergunta antes).
 - **Teste de regressão do Guru**: `node renderer/scripts/regressao.mjs conferir` compara 15 quadros (demo, Guru 2D, Guru 3D) e o validador de 187 jobs antigos com o gabarito `renderer/regressao-guru.json`. Rode antes de cada merge.
 
 ```json

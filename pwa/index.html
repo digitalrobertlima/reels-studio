@@ -33,8 +33,9 @@
         <div class="card-h"><h2>Texto corrido</h2><span class="hint">cole e divida em cenas de ~6s</span></div>
         <textarea id="raw-text" rows="5" placeholder="Cole aqui o roteiro: texto corrido OU o roteiro pronto (JSON) da sua IA roteirista. Use *asteriscos* para destacar palavras."></textarea>
         <details class="help" id="ia-prompts"><summary>🤖 Instruções da IA roteirista · 🎨 biblioteca</summary>
-          <p class="muted">Copie e cole nas instruções da sua IA (Projeto no Claude, GPT ou Gem). Use uma IA para cada formato: cada uma é especialista no seu.</p>
-          <div class="row"><button class="btn ghost sm" data-prompt="prompt-shorts.md">📱 Copiar: Shorts</button><button class="btn ghost sm" data-prompt="prompt-video-longo.md">🖥️ Copiar: vídeo longo</button><button type="button" class="btn ghost sm" id="btn-lib">🎨 Ver ilustrações</button></div>
+          <p class="muted" data-so="guru">Copie e cole nas instruções da sua IA (Projeto no Claude, GPT ou Gem). Use uma IA para cada formato: cada uma é especialista no seu.</p>
+          <p class="muted" data-so="pet">Crie uma IA <b>só para o pet shop</b> (um Projeto no Claude, um GPT ou um Gem novo, separado do Guru). Copie o texto abaixo e cole nas <b>instruções</b> dela. Depois é só pedir o tema (ex.: "faz um vídeo sobre tosa no calor") e colar a resposta aqui em cima, em <b>Dividir em cenas</b>.</p>
+          <div class="row"><button class="btn ghost sm" data-prompt="prompt-shorts.md" data-so="guru">📱 Copiar: Shorts</button><button class="btn ghost sm" data-prompt="prompt-video-longo.md" data-so="guru">🖥️ Copiar: vídeo longo</button><button type="button" class="btn ghost sm" id="btn-lib" data-so="guru">🎨 Ver ilustrações</button><button class="btn ghost sm" data-prompt="prompt-focinhos.md" data-so="pet">🐶 Copiar: roteirista do pet shop</button></div>
         </details>
         <div class="row between"><div class="row"><button class="btn ghost sm" id="btn-paste">📋 Colar</button><button class="btn ghost sm" id="btn-clear">✕ Limpar</button></div><button class="btn ghost" id="btn-split">Dividir em cenas</button></div>
       </div>
@@ -104,6 +105,18 @@
           <label class="field"><span>Visual único <output id="o-seed">#0</output></span><button type="button" class="btn ghost" id="b-seed">🎲 Sortear outro visual</button></label>
         </div>
         <label class="toggle"><input type="checkbox" id="f-subs" checked><span>Legendas sincronizadas</span></label>
+      </div>
+
+      <div class="card" id="card-pub-pet" data-so="pet">
+        <div class="card-h"><h2>Publicação (Instagram e Status)</h2><span class="hint">prontos para colar</span></div>
+        <label class="field"><span>Legenda do Instagram <output id="o-pins">0 hashtags</output></span><textarea id="p-insta" rows="6" maxlength="2200" placeholder="1ª linha = gancho · a dica · Agende no WhatsApp (31) 98233-9672 · até 5 hashtags"></textarea></label>
+        <label class="field"><span>Texto do Status do WhatsApp <output id="o-pst">0/90</output></span><input id="p-status" maxlength="140" placeholder="Ex.: Dica do Focinho 🐶 Chama no WhatsApp!"></label>
+        <div id="p-warn" class="yt-warn" aria-live="polite"></div>
+        <div class="row wrap">
+          <button type="button" class="btn ghost" id="p-gen">✨ Gerar sugestão</button>
+          <button type="button" class="btn ghost" id="p-copy-i">Copiar legenda</button>
+          <button type="button" class="btn ghost" id="p-copy-s">Copiar Status</button>
+        </div>
       </div>
 
       <div class="card" id="card-pub" data-so="guru">

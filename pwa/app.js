@@ -203,14 +203,17 @@
     try { o = JSON.parse(raw); }
     catch (e) { throw new Error("O roteiro em JSON veio com erro de formatação. Peça para a IA: “reenvie o JSON completo e válido”."); }
     if (!o || !Array.isArray(o.scenes) || !o.scenes.length) throw new Error("O JSON não tem a lista “scenes”. Peça para a IA reenviar o roteiro completo.");
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao", ...(o.marca === PET ? ["foto"] : [])];
+    // é do Guru? (estilo do Guru, YouTube ou cena de finanças/tempo) · é do pet? (marca no JSON, ou colado na marca Focinhos)
+    const guruLike = o.marca !== PET && ((o.theme && o.theme !== "focinhos") || !!o.youtube || o.scenes.some((x) => x && ["grafico", "livro", "liquidez", "processo", "mapa-tempo", "satelite", "previsao", "capitais", "aovivo"].includes(x.layout)));
+    const petImp = o.marca === PET || (isPet() && !guruLike);
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao", ...(petImp ? ["foto"] : [])];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
     const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
       const sc = { text: str(x.text || x.narracao || "", x.layout === "processo" ? 900 : 600), layout: LAY.includes(x.layout) ? x.layout : "hook-title" };
       for (const k of ["base", "tendencia", "sufixo", "quando", "foco", "capitulo", "serie", "periodo", "destaque", "indicador", "par", "faixa", "modo"]) if (x[k] != null) sc[k] = str(x[k], 60);
       if (Array.isArray(x.marcos)) sc.marcos = x.marcos.slice(0, 4).filter((m) => m && m.data).map((m) => ({ data: str(m.data, 10), texto: str(m.texto, 30), ...(m.quando ? { quando: str(m.quando, 60) } : {}) }));
-      if (x.imagem && (adv() || (o.marca === PET && x.layout === "foto"))) sc.imagem = str(x.imagem, 400);
+      if (x.imagem && (adv() || (petImp && x.layout === "foto"))) sc.imagem = str(x.imagem, 400);
       if (Array.isArray(x.valores)) sc.valores = x.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
       if (Array.isArray(x.rotulos)) sc.rotulos = x.rotulos.slice(0, 4).map((v) => str(v, 24));
       if (Array.isArray(x.etapas)) sc.etapas = x.etapas.slice(0, 10).filter((e) => e && typeof e === "object").map((e) => { const o = {}; for (const k of ["quando", "faz", "texto", "objeto", "lado", "nome", "ate"]) if (e[k] != null) o[k] = str(e[k], 60); for (const k of ["valor", "em", "alvo"]) if (e[k] != null) o[k] = Number(String(e[k]).replace(",", ".")) || 0; return o; });
@@ -237,7 +240,12 @@
     if (["epic", "soft", "none"].includes(o.sfx)) meta.sfx = o.sfx;
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
     if (["auto", "nino", "nina", "guru", "guru3d", "none"].includes(o.avatar)) meta.avatar = o.avatar;
-    if (o.marca === PET) { meta.marca = PET; meta.avatar = o.avatar === "none" ? "none" : "focinho"; for (const k of ["oferta", "cartao_fala", "tom"]) if (o[k] != null) meta[k] = str(o[k], 140); }
+    if (petImp) {
+      meta.marca = PET; meta.avatar = o.avatar === "none" ? "none" : "focinho";
+      for (const [k, n] of [["oferta", 48], ["cartao_fala", 140], ["tom", 10], ["instagram", 2200], ["status", 140]]) if (o[k] != null) meta[k] = str(o[k], n);
+      if (Array.isArray(o.fontes)) meta.fontes = o.fontes.slice(0, 8).map((v) => str(v, 160));
+      if (Array.isArray(o.checar)) meta.checar = o.checar.slice(0, 8).map((v) => str(v, 160));
+    } else if (guruLike) meta.__guru = true;
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
     meta.format = wideImp ? "16:9" : "9:16";
     if (o.thumb_text || o.miniatura) meta.thumb_text = str(o.thumb_text || o.miniatura, 60);
@@ -458,6 +466,7 @@
     if (!avSel.dataset.guru) avSel.dataset.guru = avSel.innerHTML;
     avSel.innerHTML = isPet() ? `<option value="focinho">🐶 Focinho (mascote)</option><option value="none">Sem apresentador</option>` : avSel.dataset.guru;
     if (isPet()) {
+      renderPubPet();
       $("#f-oferta").value = job.oferta || ""; $("#f-oferta").oninput = (e) => { job.oferta = e.target.value; persist(); };
       $("#f-cfala").value = job.cartao_fala || ""; $("#f-cfala").oninput = (e) => { job.cartao_fala = e.target.value; persist(); };
       $("#f-tom").value = job.tom || ""; $("#f-tom").onchange = (e) => { job.tom = e.target.value || undefined; persist(); };
@@ -497,6 +506,42 @@
     if (!adv() && String(j.voice || "").startsWith("gemini:")) j.voice = "pt-BR-AntonioNeural";
     j.title = (j.title || "").trim() || String(j.scenes[0]?.title || j.scenes[0]?.text || "Vídeo").replace(/\*/g, "").slice(0, 80);
     return j;
+  }
+
+  /* ---------------- publicação do PET SHOP (legenda do Instagram + Status do WhatsApp) ---------------- */
+  const ZAP = "(31) 98233-9672";
+  function renderPubPet() {
+    $("#p-insta").value = job.instagram || ""; $("#p-status").value = job.status || "";
+    checkPubPet();
+  }
+  function checkPubPet() {
+    const t = $("#p-insta").value, st = $("#p-status").value;
+    const nh = (t.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+    $("#o-pins").textContent = `${nh} hashtag${nh === 1 ? "" : "s"}`; $("#o-pst").textContent = `${st.length}/90`;
+    const w = [];
+    if (nh > 5) w.push(["erro", "O Instagram aceita no máximo 5 hashtags por post (regra desde dez/2025): apague " + (nh - 5) + "."]);
+    if (t && !t.includes("98233-9672")) w.push(["aviso", "A legenda está sem o WhatsApp (31) 98233-9672."]);
+    if (/R\$\s?\d/.test(t + st)) w.push(["erro", "Tem preço no texto: o pet shop não divulga preço (o valor sai pelo vídeo do pet no WhatsApp)."]);
+    if (st.length > 90) w.push(["aviso", "O texto do Status passou de 90 caracteres: fica cortado na tela."]);
+    if (t && nh >= 1 && nh <= 5 && t.includes("98233-9672")) w.push(["ok", "Legenda pronta para colar."]);
+    $("#p-warn").innerHTML = w.map(([n, m]) => `<div class="${n}">${n === "erro" ? "⛔ " : n === "ok" ? "✅ " : "⚠️ "}${esc(m)}</div>`).join("");
+  }
+  function genPubPet() {
+    const limpa = (x) => String(x || "").replace(/\*/g, "").replace(/\s+/g, " ").trim();
+    const gancho = limpa(job.scenes[0]?.text || job.title);
+    const passos = job.scenes.find((x) => x.layout === "step-list" && (x.steps || []).length);
+    const dica = passos ? `${limpa(passos.title) || "A dica"}: ${passos.steps.map(limpa).join(", ")}.` : limpa(job.scenes[1]?.text || "");
+    const alerta = job.scenes.some((x) => /veterin/i.test(x.text || "")) ? "\nQualquer sinal estranho, leve ao veterinário." : "";
+    job.instagram = `${gancho} 🐶\n${dica}${alerta}\nAgende no WhatsApp ${ZAP}${job.oferta ? " · " + limpa(job.oferta) : ""}\n#PetShopBH #BanhoETosaBH #NovaCintra #DicaPet #FocinhosAmados`;
+    job.status = `Dica do Focinho 🐶 ${job.oferta ? limpa(job.oferta) + ". " : ""}Chama no WhatsApp!`.slice(0, 90);
+    renderPubPet(); persist(); toast("Sugestão pronta: revise e ajuste as hashtags ao assunto.");
+  }
+  function bindPubPet() {
+    $("#p-insta").oninput = (e) => { job.instagram = e.target.value; checkPubPet(); persist(); };
+    $("#p-status").oninput = (e) => { job.status = e.target.value; checkPubPet(); persist(); };
+    $("#p-gen").onclick = () => { if ((job.instagram || job.status) && !confirm("Trocar a legenda e o Status atuais pela sugestão?")) return; genPubPet(); };
+    $("#p-copy-i").onclick = () => copyText($("#p-insta").value, "Legenda copiada! Cole no Instagram.");
+    $("#p-copy-s").onclick = () => copyText($("#p-status").value, "Texto do Status copiado!");
   }
 
   /* ---------------- publicação (título + descrição + hashtags) ---------------- */
@@ -733,6 +778,11 @@ Formato: {"title":"...","youtube":{"titulo":"... #shorts","descricao":"... #crip
 Layouts permitidos: "hook-title" (title), "big-stat" (value = número, label, prefix, suffix), "step-list" (title, steps = lista de 3 passos curtos), "comparison-cards" (title, left:{title}, right:{title}), "citacao" (title).
 Regras: 5 a 7 cenas; cena 1 é o gancho (até 12 palavras); cada "text" tem 8 a 22 palavras em português do Brasil falado, frases curtas, sem emojis, sem asteriscos, sem parênteses; a última cena fecha com uma chamada curta; fale com "você"; explique qualquer termo técnico numa frase simples.
 NÚMEROS: use SOMENTE números que estão no briefing recebido. Se não houver briefing ou o número não estiver nele, não invente: explique sem número. Nunca prometa ganho e nunca dê recomendação de compra.`;
+  const ILSYS_PET = `Você é o roteirista do Pet Shop Focinhos Amados (banho e tosa em Belo Horizonte). Quem fala é o mascote Focinho, um cachorrinho, em primeira pessoa, com carinho, para tutores (muitos acima de 50 anos). Responda SOMENTE com um objeto JSON, sem texto fora dele.
+Formato: {"marca":"focinhos-amados","title":"...","cartao_fala":"frase curta que termina com: chama a gente no WhatsApp, o número tá aqui na tela","instagram":"legenda: gancho, a dica, Agende no WhatsApp (31) 98233-9672, e no máximo 5 hashtags","status":"texto curto com convite para o WhatsApp","scenes":[{"layout":"hook-title","badge":"Dica do Focinho","title":"Título com uma *palavra* destacada","text":"narração falada"}, ...]}
+Layouts permitidos: "hook-title" (title, badge), "step-list" (title, steps = 3 passos curtos), "comparison-cards" (left:{"label":"Evite","title":"..."}, right:{"label":"Faça","title":"..."}).
+Regras: 3 a 5 cenas; cena 1 é o gancho (pergunta do dia a dia, até 12 palavras, sem se apresentar); cada "text" tem 8 a 25 palavras em português do Brasil falado, frases curtas, sem emojis, sem asteriscos, sem parênteses; não escreva cena final com WhatsApp (o app coloca o cartão final sozinho).
+SAÚDE: só dicas gerais e seguras; nunca remédio, dose ou diagnóstico; sinal de alerta = "leve ao veterinário". Nunca cite preço, promoção, números inventados ou depoimentos.`;
   const normT = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
   function ilChip(txt, on) { const c = $("#il-chip"); if (c) { c.textContent = txt; c.className = "hint" + (on ? " on" : ""); } }
   async function ilRender() {
@@ -772,12 +822,13 @@ NÚMEROS: use SOMENTE números que estão no briefing recebido. Se não houver b
     if (brief.length > 5500) brief = brief.slice(0, 5500) + "\n[...]";
     const pedido = [brief ? "BRIEFING (use só estes números):\n" + brief : "Sem briefing: não use números.", "", `TEMA: ${tema}`, extra ? `EXTRA: ${extra}` : "", "Responda só com o JSON."].filter((x) => x !== undefined).join("\n");
     const t0 = Date.now();
-    const txt = await M.gerar(ILSYS, pedido, { signal, maxOut: 2600, onPiece: (o) => onProg?.(Math.round((Date.now() - t0) / 1000), o.split(/\s+/).length) });
+    const txt = await M.gerar(isPet() ? ILSYS_PET : ILSYS, pedido, { signal, maxOut: 2600, onPiece: (o) => onProg?.(Math.round((Date.now() - t0) / 1000), o.split(/\s+/).length) });
     let imp = null;
     try { imp = importJSON(txt); } catch (e) { throw new Error("A IA errou o formato do roteiro. Tente de novo."); }
     if (!imp) throw new Error("A IA não entregou cenas. Tente de novo.");
-    Object.assign(job, imp.meta); job.scenes = imp.scenes;
-    renderThemes(); bindJobFields(); renderScenes(); persist(); if (!job.youtube?.manual) genPub(true);
+    delete imp.meta.__guru;
+    Object.assign(job, imp.meta); job.scenes = imp.scenes; petFix(job);
+    renderThemes(); bindJobFields(); renderScenes(); persist(); if (!isPet() && !job.youtube?.manual) genPub(true);
     return { cenas: job.scenes.length, comPesquisa: !!tem };
   }
   async function ilEscrever() {
@@ -825,7 +876,7 @@ NÚMEROS: use SOMENTE números que estão no briefing recebido. Se não houver b
   /* ---------------- aba Conversar: a IA do celular usa o app por você ---------------- */
   const CH = { conv: null, busy: false, ctl: null, nota: "" };
   const chEsc = (t) => esc(String(t ?? ""));
-  const chSys = () => `Você é o assistente do Reels Studio, um app que faz vídeos narrados em português para o canal Guru Investidor (cripto e finanças). Você roda dentro do celular. Fale em português do Brasil simples, em no máximo 3 frases.
+  const chSys = () => `Você é o assistente do Reels Studio, um app que faz vídeos narrados em português para ${isPet() ? "o Pet Shop Focinhos Amados (banho e tosa em Belo Horizonte; o mascote Focinho apresenta; dicas de cuidado com pets, sem preço, sem remédio e sem dose). A marca ativa agora é o PET SHOP: os vídeos do dia, o livro de ordens e a pesquisa de mercado são do Guru e não valem aqui" : "o canal Guru Investidor (cripto e finanças)"}. Você roda dentro do celular. Fale em português do Brasil simples, em no máximo 3 frases.
 REGRAS
 1. Para saber algo do app ou para FAZER algo, use uma ferramenta. Nunca invente números, datas ou resultados.
 2. Para usar uma ferramenta, responda SOMENTE com uma linha neste formato, sem mais nada:
@@ -886,8 +937,8 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
       renderThemes(); bindJobFields(); persist(); return `Mudei: ${msg.join(", ")}.`; } },
     adicionar_fila: { prev: () => "Guardar o vídeo montado na fila de produção.", ok: () => job.scenes.some((x) => x.text), run: () => { addToQueue(); return "Guardado na fila."; } },
     renderizar: { prev: () => `Mandar gerar o vídeo "${job.title || "sem título"}" (${job.scenes.filter((x) => x.text).length} cenas). Ele leva alguns minutos para ficar pronto em Renders.`, ok: () => job.scenes.some((x) => x.text), run: async () => { await submit(); return "Enviado para gerar. Acompanhe em Renders."; } },
-    videos_do_dia: { prev: (a) => `Gerar os Shorts do dia${a.postar ? ` (postar: ${a.postar})` : ""}${a.periodo ? `, gráficos em ${a.periodo}` : ""}.`, ok: () => true, run: async (a) => { if (!settings.token) throw new Error("Conecte ao GitHub primeiro."); if (["agora", "noite", "amanha"].includes(a.postar) && $("#dia-postar")) $("#dia-postar").value = a.postar; if (a.periodo && $("#dia-per") && [...$("#dia-per").options].some((o) => o.value === a.periodo)) $("#dia-per").value = a.periodo; $("#dia-go").click(); return "Pedido enviado. Leva uns 2 a 5 minutos para escrever e depois renderiza (veja em Renders)."; } },
-    livro_agora: { prev: () => "Gravar 60 s do livro de ordens do Bitcoin e gerar o vídeo.", ok: () => !!$("#lv-rec"), run: async () => { if (!settings.token) throw new Error("Conecte ao GitHub primeiro."); switchView("view-live"); $("#lv-rec").click(); return "Gravando o livro de ordens ao vivo. Fique na aba Ao vivo até terminar."; } },
+    videos_do_dia: { prev: (a) => `Gerar os Shorts do dia${a.postar ? ` (postar: ${a.postar})` : ""}${a.periodo ? `, gráficos em ${a.periodo}` : ""}.`, ok: () => true, run: async (a) => { if (isPet()) throw new Error("Os Shorts do dia são do Guru. Troque a marca no topo para 📈 Guru."); if (!settings.token) throw new Error("Conecte ao GitHub primeiro."); if (["agora", "noite", "amanha"].includes(a.postar) && $("#dia-postar")) $("#dia-postar").value = a.postar; if (a.periodo && $("#dia-per") && [...$("#dia-per").options].some((o) => o.value === a.periodo)) $("#dia-per").value = a.periodo; $("#dia-go").click(); return "Pedido enviado. Leva uns 2 a 5 minutos para escrever e depois renderiza (veja em Renders)."; } },
+    livro_agora: { prev: () => "Gravar 60 s do livro de ordens do Bitcoin e gerar o vídeo.", ok: () => !!$("#lv-rec"), run: async () => { if (isPet()) throw new Error("O livro de ordens é do Guru. Troque a marca no topo para 📈 Guru."); if (!settings.token) throw new Error("Conecte ao GitHub primeiro."); switchView("view-live"); $("#lv-rec").click(); return "Gravando o livro de ordens ao vivo. Fique na aba Ao vivo até terminar."; } },
     abrir_aba: { lê: true, run: (a) => { const id = ABAS[normT(a.aba)]; if (!id) return "Essa aba não existe."; switchView(id); return `Abri a aba ${a.aba}.`; } },
   };
   function chParse(txt) { // tolera variações pequenas do modelo
@@ -1676,7 +1727,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     aplicarMarca();
     $("#marca-sel").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) setMarca(b.dataset.m); };
     renderThemes(); bindJobFields(); renderScenes(); updateConn(); bindPub(); bindResearch(); bindQueue();
-    bindBiblioGuru(); renderBiblioPet();
+    bindBiblioGuru(); renderBiblioPet(); bindPubPet();
     $("#scenes").addEventListener("input", onSceneInput);
     $("#scenes").addEventListener("change", (e) => { if (e.target.tagName === "SELECT") onSceneInput(e); });
     $("#scenes").addEventListener("click", onSceneTool);
@@ -1692,7 +1743,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     };
     $("#ia-prompts").addEventListener("toggle", (e) => { if (e.target.open) $$("#ia-prompts [data-prompt]").forEach((b) => loadPrompt(b.dataset.prompt).catch(() => {})); });
     $$("#ia-prompts [data-prompt]").forEach((b) => b.onclick = async () => {
-      const f = b.dataset.prompt, nome = /longo/.test(f) ? "vídeo longo" : "Shorts";
+      const f = b.dataset.prompt, nome = /longo/.test(f) ? "vídeo longo" : /focinhos/.test(f) ? "roteirista do pet shop" : "Shorts";
       try { await navigator.clipboard.writeText(promptTxt[f] || await loadPrompt(f)); toast(`Prompt de ${nome} copiado! Cole nas instruções da sua IA.`); }
       catch { window.open(`prompts/${f}`, "_blank"); toast("Não deu para copiar sozinho: abri o texto, selecione tudo e copie.", true); }
     });
@@ -1727,7 +1778,13 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
         try { imp = importJSON(txt); } catch (err) { return toast(err.message, true); }
       }
       if (imp) {
-        Object.assign(job, imp.meta); job.scenes = imp.scenes;
+        if (imp.meta.marca === PET && !isPet()) setMarca(PET);
+        else if (imp.meta.__guru && isPet()) {
+          if (!confirm("Esse roteiro é do Guru Investidor (finanças). Trocar para a marca Guru e usar ele lá?")) return;
+          setMarca("guru");
+        }
+        delete imp.meta.__guru;
+        Object.assign(job, imp.meta); job.scenes = imp.scenes; petFix(job);
         renderThemes(); bindJobFields(); renderScenes(); persist();
         if (!job.youtube?.manual) genPub(true);
         return toast(`Roteiro importado: ${job.scenes.length} cenas prontas.`);
