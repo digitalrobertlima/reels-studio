@@ -20,11 +20,11 @@
 /* ---------- mascote (mesmo lugar do apresentador; no cartão final vai para o centro) ---------- */
 .pt-mascote { position: absolute; left: 6px; top: 960px; width: 500px; height: 523px; z-index: 5; pointer-events: none; transform-origin: 50% 100%; }
 .pt-mascote svg { overflow: visible; display: block; }
-.pt-pelo { fill: #FFFBF3; stroke: #221e20; stroke-width: 6; stroke-linejoin: round; }
+.pt-pelo { fill: var(--pt-pelo, #FFFBF3); stroke: #221e20; stroke-width: 6; stroke-linejoin: round; }
 .pt-traco { stroke: #221e20; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
 .pt-traco.fino { stroke-width: 4.5; }
 .pt-rabo-c { fill: none; stroke: #221e20; stroke-width: 46; stroke-linecap: round; }
-.pt-rabo { fill: none; stroke: #FFFBF3; stroke-width: 34; stroke-linecap: round; }
+.pt-rabo { fill: none; stroke: var(--pt-pelo, #FFFBF3); stroke-width: 34; stroke-linecap: round; }
 .pt-cor { fill: #c6302c; stroke: #221e20; stroke-width: 3; stroke-linejoin: round; }
 #stage:not(.wide) .pt-mascote { scale: calc(1 - .12 * var(--focus, 0)); }
 

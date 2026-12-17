@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.github.io; media-src 'self' blob: https://*.github.io; connect-src 'self' https://api.github.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://*.github.io https://data-api.binance.vision https://api.kraken.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; font-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.github.io; media-src 'self' blob: https://*.github.io; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://*.github.io https://data-api.binance.vision https://api.kraken.com; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; font-src 'self'">
   <meta name="theme-color" content="#0B0B0F">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -381,6 +381,8 @@
         <button class="btn primary" id="pl-share">Compartilhar</button>
         <button class="btn ghost" id="pl-download">Baixar</button>
         <button class="btn ghost" id="pl-copy">Copiar link</button>
+        <button class="btn ghost" id="pl-rot-edit">📝 Editar este roteiro</button>
+        <button class="btn ghost" id="pl-rot-copy">📋 Copiar roteiro</button>
         <a class="btn ghost" id="pl-thumb" hidden target="_blank" rel="noopener">Miniatura do YouTube</a>
         <button class="btn ghost" id="pl-close">Fechar</button>
       </div>

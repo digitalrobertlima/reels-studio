@@ -15,7 +15,14 @@
  */
 (function () {
   "use strict";
-  const NOME = "Focinho"; // nome do mascote (decisão do Robert): trocar só aqui
+  // PERSONAGENS do pet shop (decisão do Robert): Focinho (macho, voz Antonio) e Lessie (fêmea, voz Ava).
+  // Mesmo desenho-base; muda pelagem, orelhas, topete com lacinho e cílios. "avatar": "focinho" | "lessie".
+  const PERSONAGENS = {
+    focinho: { nome: "Focinho", pelo: "#FFFBF3", pelo2: "#F4E9D8", orelha: "#E9B676", orelhaRisco: "#C98F4E", mancha: "#F3D2A2", femea: false },
+    lessie: { nome: "Lessie", pelo: "#FFF4E6", pelo2: "#F6E0C4", orelha: "#F1C99A", orelhaRisco: "#D9A56C", mancha: null, femea: true },
+  };
+  let P = PERSONAGENS.focinho;
+  const NOME = P.nome;
   const LOGO = "../assets/marcas/focinhos-amados/logo-1024.png";
   const FOTOS = "../assets/marcas/focinhos-amados/fotos/";
   const CONTATO = { whats: "(31) 98233-9672", site: "focinhosamados.com.br", bairro: "Nova Cintra · BH", horario: "Seg a sáb · 13h30 às 20h" };
@@ -34,10 +41,22 @@
   const seg = (t, a, b) => clamp((t - a) / Math.max(1, b - a));
 
   /* ---------------- desenhos ---------------- */
-  const PELO = "#FFFBF3", PELO2 = "#F4E9D8", CARAMELO = "#E9B676", CARAMELO2 = "#F3D2A2", TINTA = "#221e20";
+  const TINTA = "#221e20";
   const CORACAO = (x, y, s, cls = "") => `<path class="${cls}" transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-2 -4 -16 -6 -16 6 C-16 14 -6 20 0 26 C6 20 16 14 16 6 C16 -6 2 -4 0 6Z"/>`;
 
   function svgMascote() {
+    const PELO = P.pelo, PELO2 = P.pelo2, CARAMELO = P.orelha, CARAMELO2 = P.mancha;
+    // Lessie: orelhas fofas (pelo encaracolado), topete preso com lacinho e cílios
+    const cachos = (x, dir) => P.femea ? [0, 1, 2, 3].map((i) => `<path d="M${x + dir * (i % 2 ? 6 : -4)} ${150 + i * 26} q${dir * 10} 8 0 16" fill="none" stroke="${P.orelhaRisco}" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>`).join("") : "";
+    const cilios = (cx, dir) => P.femea ? `<path d="M${cx + dir * 16} 142 l${dir * 9} -9 M${cx + dir * 20} 150 l${dir * 11} -5 M${cx + dir * 21} 159 l${dir * 11} -1" fill="none" class="pt-traco fino"/>` : "";
+    const topo = P.femea
+      ? `<path d="M178 80 Q186 40 214 52 Q222 22 246 42 Q268 38 264 70 Q246 60 220 66 Q198 68 178 80 Z" class="pt-pelo pt-traco"/>
+         <g data-p="laco" transform="translate(232 44) rotate(-12)">
+           <path d="M0 0 C-14 -22 -46 -18 -40 4 C-36 22 -12 16 0 0 Z" fill="#EF6A8A" class="pt-traco fino"/>
+           <path d="M0 0 C14 -22 46 -18 40 4 C36 22 12 16 0 0 Z" fill="#EF6A8A" class="pt-traco fino"/>
+           <circle cx="-22" cy="-3" r="3.2" fill="#fff" opacity=".9"/><circle cx="24" cy="-5" r="3.2" fill="#fff" opacity=".9"/><circle cx="-30" cy="6" r="2.4" fill="#fff" opacity=".9"/><circle cx="30" cy="5" r="2.4" fill="#fff" opacity=".9"/>
+           <ellipse cx="0" cy="1" rx="9" ry="10" fill="#D94A6E" class="pt-traco fino"/></g>`
+      : `<path d="M188 76 Q196 52 214 66 Q224 44 240 64 Q254 56 256 74" class="pt-pelo pt-traco" />`;
     const pata = (cx) => `<ellipse cx="${cx}" cy="424" rx="31" ry="14" class="pt-pelo"/><path d="M${cx - 9} 416 v12 M${cx + 9} 416 v12" fill="none" class="pt-traco fino"/>`;
     return `<svg viewBox="0 0 440 460" width="500" height="523" aria-hidden="true">
       <defs>
@@ -65,14 +84,14 @@
         ${CORACAO(222, 300, 0.9, "pt-cor")}
       </g>
       <g data-p="cabeca">
-        <g data-p="orelha-e"><path d="M146 104 C106 112 84 188 98 246 C104 272 142 272 150 246 C158 214 162 158 162 124 Z" fill="${CARAMELO}" class="pt-traco"/><path d="M134 140 C120 176 116 214 122 240" fill="none" stroke="#C98F4E" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
-        <g data-p="orelha-d"><path d="M294 104 C334 112 356 188 342 246 C336 272 298 272 290 246 C282 214 278 158 278 124 Z" fill="${CARAMELO}" class="pt-traco"/><path d="M306 140 C320 176 324 214 318 240" fill="none" stroke="#C98F4E" stroke-width="4" stroke-linecap="round" opacity=".6"/></g>
+        <g data-p="orelha-e"><path d="M146 104 C106 112 84 188 98 246 C104 272 142 272 150 246 C158 214 162 158 162 124 Z" fill="${CARAMELO}" class="pt-traco"/><path d="M134 140 C120 176 116 214 122 240" fill="none" stroke="${P.orelhaRisco}" stroke-width="4" stroke-linecap="round" opacity=".6"/>${cachos(116, -1)}</g>
+        <g data-p="orelha-d"><path d="M294 104 C334 112 356 188 342 246 C336 272 298 272 290 246 C282 214 278 158 278 124 Z" fill="${CARAMELO}" class="pt-traco"/><path d="M306 140 C320 176 324 214 318 240" fill="none" stroke="${P.orelhaRisco}" stroke-width="4" stroke-linecap="round" opacity=".6"/>${cachos(324, 1)}</g>
         <ellipse cx="220" cy="160" rx="104" ry="94" class="pt-pelo" fill="url(#pt-brilho)"/>
-        <ellipse cx="264" cy="150" rx="38" ry="34" fill="${CARAMELO2}" opacity=".9"/>
-        <path d="M188 76 Q196 52 214 66 Q224 44 240 64 Q254 56 256 74" class="pt-pelo pt-traco" />
+        ${CARAMELO2 ? `<ellipse cx="264" cy="150" rx="38" ry="34" fill="${CARAMELO2}" opacity=".9"/>` : ""}
+        ${topo}
         <g data-p="sobr"><path d="M164 122 Q182 112 198 120" fill="none" class="pt-traco fino"/><path d="M242 120 Q258 112 276 122" fill="none" class="pt-traco fino"/></g>
-        <g data-p="olho-e"><ellipse cx="182" cy="160" rx="19" ry="23" fill="${TINTA}"/><circle cx="189" cy="151" r="7.5" fill="#fff"/><circle cx="176" cy="169" r="3" fill="#fff" opacity=".85"/></g>
-        <g data-p="olho-d"><ellipse cx="258" cy="160" rx="19" ry="23" fill="${TINTA}"/><circle cx="265" cy="151" r="7.5" fill="#fff"/><circle cx="252" cy="169" r="3" fill="#fff" opacity=".85"/></g>
+        <g data-p="olho-e"><ellipse cx="182" cy="160" rx="19" ry="23" fill="${TINTA}"/><circle cx="189" cy="151" r="7.5" fill="#fff"/><circle cx="176" cy="169" r="3" fill="#fff" opacity=".85"/>${cilios(182, -1)}</g>
+        <g data-p="olho-d"><ellipse cx="258" cy="160" rx="19" ry="23" fill="${TINTA}"/><circle cx="265" cy="151" r="7.5" fill="#fff"/><circle cx="252" cy="169" r="3" fill="#fff" opacity=".85"/>${cilios(258, 1)}</g>
         <ellipse cx="156" cy="200" rx="17" ry="10" fill="#F49A9A" opacity=".45"/><ellipse cx="284" cy="200" rx="17" ry="10" fill="#F49A9A" opacity=".45"/>
         <ellipse cx="220" cy="210" rx="48" ry="36" fill="#FFFFFF"/>
         <g data-p="boca"><path data-p="boca-a" d="" fill="#7A1F2B" class="pt-traco fino"/><path data-p="lingua" d="" fill="#F28C9B"/><path data-p="sorriso" d="M220 214 v6 M220 220 Q209 232 197 223 M220 220 Q231 232 243 223" fill="none" class="pt-traco fino"/></g>
@@ -120,7 +139,10 @@
     if (j.avatar === "none") return false;
     const m = document.createElement("div");
     m.className = "pt-mascote";
-    m.setAttribute("data-nome", NOME);
+    P = PERSONAGENS[j.avatar] || PERSONAGENS.focinho;
+    m.setAttribute("data-nome", P.nome);
+    m.style.setProperty("--pt-pelo", P.pelo);
+    P = PERSONAGENS[j.avatar] || PERSONAGENS.focinho;
     m.innerHTML = svgMascote();
     st.appendChild(m);
     mascote = m;
@@ -175,6 +197,7 @@
     setT(el["olho-e"], `translate(182 160) scale(1 ${f2(pk)}) translate(-182 -160)`);
     setT(el["olho-d"], `translate(258 160) scale(1 ${f2(pk)}) translate(-258 -160)`);
     setT(el.sobr, `translate(0 ${f2(-amp * 6 - aceno * 3)})`);
+    if (el.laco) setT(el.laco, `translate(232 44) rotate(${f2(-12 + Math.sin(t * 0.006) * 4 * (fala || aceno ? 1 : 0.3))})`); // lacinho balança
     // boca sincronizada com a amplitude da voz
     const ab = clamp(amp * 1.25) * fala;
     if (ab > 0.06) {
@@ -275,5 +298,5 @@
     },
   };
 
-  window.RS_FOCINHOS = { NOME, CONTATO, prepare(helpers) { U = helpers; }, mount, unmount, update, frame, builders };
+  window.RS_FOCINHOS = { NOME, PERSONAGENS, CONTATO, prepare(helpers) { U = helpers; }, mount, unmount, update, frame, builders };
 })();

@@ -88,13 +88,14 @@
   }
   function newPetJob() {
     return {
-      marca: PET, title: "", theme: "focinhos", voice: "pt-BR-FranciscaNeural", rate: "+4%", pause_ms: 300,
+      marca: PET, title: "", theme: "focinhos", voice: "pt-BR-AntonioNeural", rate: "+4%", pause_ms: 300,
       music: "auto", sfx: "soft", avatar: "focinho", seed: 0, quality: "normal", subtitles: true, handle: "@petshopfocinhos", oferta: "",
       scenes: [{ text: "Oi, eu sou o Focinho! Hoje eu vou te dar uma dica para cuidar melhor do seu pet.", layout: "hook-title", title: "Dica do *Focinho*", badge: "Pet Shop Focinhos Amados" }],
     };
   }
   // job do pet sempre com o preset da marca (vertical, tema e mascote próprios)
-  function petFix(j) { if (!j || !isPet()) return j; j.marca = PET; j.theme = "focinhos"; j.format = "9:16"; if (!["focinho", "none"].includes(j.avatar)) j.avatar = "focinho"; delete j.intro; return j; }
+  const VOZ_PET = { focinho: "pt-BR-AntonioNeural", lessie: "en-US-AvaMultilingualNeural" }; // a voz de cada personagem
+  function petFix(j) { if (!j || !isPet()) return j; j.marca = PET; j.theme = "focinhos"; j.format = "9:16"; if (!["focinho", "lessie", "none"].includes(j.avatar)) j.avatar = "focinho"; delete j.intro; return j; }
   petFix(job);
   const persist = debounce(() => { save(draftKey(), job); try { if (!isPet()) autoPub(); } catch {} }, 300);
 
@@ -241,7 +242,7 @@
     if (o.seed != null) meta.seed = Number(o.seed) | 0;
     if (["auto", "nino", "nina", "guru", "guru3d", "none"].includes(o.avatar)) meta.avatar = o.avatar;
     if (petImp) {
-      meta.marca = PET; meta.avatar = o.avatar === "none" ? "none" : "focinho";
+      meta.marca = PET; meta.avatar = ["none", "lessie"].includes(o.avatar) ? o.avatar : "focinho";
       for (const [k, n] of [["oferta", 48], ["cartao_fala", 140], ["tom", 10], ["instagram", 2200], ["status", 140]]) if (o[k] != null) meta[k] = str(o[k], n);
       if (Array.isArray(o.fontes)) meta.fontes = o.fontes.slice(0, 8).map((v) => str(v, 160));
       if (Array.isArray(o.checar)) meta.checar = o.checar.slice(0, 8).map((v) => str(v, 160));
@@ -464,7 +465,7 @@
     $("#f-quality").onchange = (e) => { job.quality = e.target.value; persist(); toast(e.target.value === "fast" ? "⚡ Ultra rápido: 2D em meia resolução — pronto em ~1–2 min." : e.target.value === "max" ? "💎 Qualidade máxima: 3D em resolução cheia — demora mais (10–20 min)." : "Padrão: equilíbrio entre qualidade e tempo."); };
     const avSel = $("#f-avatar");
     if (!avSel.dataset.guru) avSel.dataset.guru = avSel.innerHTML;
-    avSel.innerHTML = isPet() ? `<option value="focinho">🐶 Focinho (mascote)</option><option value="none">Sem apresentador</option>` : avSel.dataset.guru;
+    avSel.innerHTML = isPet() ? `<option value="focinho">🐶 Focinho (ele · voz Antonio)</option><option value="lessie">🎀 Lessie (ela · voz Ava)</option><option value="none">Sem apresentador</option>` : avSel.dataset.guru;
     if (isPet()) {
       renderPubPet();
       $("#f-oferta").value = job.oferta || ""; $("#f-oferta").oninput = (e) => { job.oferta = e.target.value; persist(); };
@@ -474,6 +475,8 @@
     $("#f-avatar").value = job.avatar || (isPet() ? "focinho" : "auto");
     $("#f-avatar").onchange = (e) => {
       job.avatar = e.target.value;
+      // pet: cada personagem com a sua voz (Focinho = Antonio, Lessie = Ava)
+      if (isPet() && VOZ_PET[job.avatar] && job.voice !== VOZ_PET[job.avatar]) { job.voice = VOZ_PET[job.avatar]; const v = $("#f-voice"); if (v) v.value = job.voice; toast(job.avatar === "lessie" ? "🎀 Lessie fala com a voz da Ava." : "🐶 Focinho fala com a voz do Antonio."); }
       // apresentadoras 3D falam com a voz da Ava
       if (["social", "jovem", "jornalista"].includes(job.avatar) && !/Ava|Francisca|Thalita|Emma/.test(job.voice || "")) { job.voice = "en-US-AvaMultilingualNeural"; const v = $("#f-voice"); if (v) v.value = job.voice; toast("Voz trocada para a Ava (a voz das apresentadoras)."); }
       persist();
@@ -778,7 +781,7 @@ Formato: {"title":"...","youtube":{"titulo":"... #shorts","descricao":"... #crip
 Layouts permitidos: "hook-title" (title), "big-stat" (value = número, label, prefix, suffix), "step-list" (title, steps = lista de 3 passos curtos), "comparison-cards" (title, left:{title}, right:{title}), "citacao" (title).
 Regras: 5 a 7 cenas; cena 1 é o gancho (até 12 palavras); cada "text" tem 8 a 22 palavras em português do Brasil falado, frases curtas, sem emojis, sem asteriscos, sem parênteses; a última cena fecha com uma chamada curta; fale com "você"; explique qualquer termo técnico numa frase simples.
 NÚMEROS: use SOMENTE números que estão no briefing recebido. Se não houver briefing ou o número não estiver nele, não invente: explique sem número. Nunca prometa ganho e nunca dê recomendação de compra.`;
-  const ILSYS_PET = `Você é o roteirista do Pet Shop Focinhos Amados (banho e tosa em Belo Horizonte). Quem fala é o mascote Focinho, um cachorrinho, em primeira pessoa, com carinho, para tutores (muitos acima de 50 anos). Responda SOMENTE com um objeto JSON, sem texto fora dele.
+  const ILSYS_PET = `Você é o roteirista do Pet Shop Focinhos Amados (banho e tosa em Belo Horizonte). Quem fala é um dos mascotes, em primeira pessoa: Focinho (um cachorrinho) ou Lessie (uma cachorrinha de lacinho), com carinho, para tutores (muitos acima de 50 anos). Responda SOMENTE com um objeto JSON, sem texto fora dele.
 Formato: {"marca":"focinhos-amados","title":"...","cartao_fala":"frase curta que termina com: chama a gente no WhatsApp, o número tá aqui na tela","instagram":"legenda: gancho, a dica, Agende no WhatsApp (31) 98233-9672, e no máximo 5 hashtags","status":"texto curto com convite para o WhatsApp","scenes":[{"layout":"hook-title","badge":"Dica do Focinho","title":"Título com uma *palavra* destacada","text":"narração falada"}, ...]}
 Layouts permitidos: "hook-title" (title, badge), "step-list" (title, steps = 3 passos curtos), "comparison-cards" (left:{"label":"Evite","title":"..."}, right:{"label":"Faça","title":"..."}).
 Regras: 3 a 5 cenas; cena 1 é o gancho (pergunta do dia a dia, até 12 palavras, sem se apresentar); cada "text" tem 8 a 25 palavras em português do Brasil falado, frases curtas, sem emojis, sem asteriscos, sem parênteses; não escreva cena final com WhatsApp (o app coloca o cartão final sozinho).
@@ -876,7 +879,7 @@ SAÚDE: só dicas gerais e seguras; nunca remédio, dose ou diagnóstico; sinal 
   /* ---------------- aba Conversar: a IA do celular usa o app por você ---------------- */
   const CH = { conv: null, busy: false, ctl: null, nota: "" };
   const chEsc = (t) => esc(String(t ?? ""));
-  const chSys = () => `Você é o assistente do Reels Studio, um app que faz vídeos narrados em português para ${isPet() ? "o Pet Shop Focinhos Amados (banho e tosa em Belo Horizonte; o mascote Focinho apresenta; dicas de cuidado com pets, sem preço, sem remédio e sem dose). A marca ativa agora é o PET SHOP: os vídeos do dia, o livro de ordens e a pesquisa de mercado são do Guru e não valem aqui" : "o canal Guru Investidor (cripto e finanças)"}. Você roda dentro do celular. Fale em português do Brasil simples, em no máximo 3 frases.
+  const chSys = () => `Você é o assistente do Reels Studio, um app que faz vídeos narrados em português para ${isPet() ? "o Pet Shop Focinhos Amados (banho e tosa em Belo Horizonte; o mascote Focinho apresenta; dicas de cuidado com pets, sem preço, sem remédio e sem dose). os mascotes Focinho e Lessie apresentam. A marca ativa agora é o PET SHOP: os vídeos do dia, o livro de ordens e a pesquisa de mercado são do Guru e não valem aqui" : "o canal Guru Investidor (cripto e finanças)"}. Você roda dentro do celular. Fale em português do Brasil simples, em no máximo 3 frases.
 REGRAS
 1. Para saber algo do app ou para FAZER algo, use uma ferramenta. Nunca invente números, datas ou resultados.
 2. Para usar uma ferramenta, responda SOMENTE com uma linha neste formato, sem mais nada:
@@ -890,7 +893,7 @@ FERRAMENTAS
 - estilos: lista os estilos visuais e vozes disponíveis. args: {}
 - pesquisar: pesquisa um tema na internet pelo GitHub e guarda o briefing. args: {"tema": "texto", "dias": 7}
 - escrever_roteiro: escreve o roteiro de um Short sobre o tema e coloca no editor. args: {"tema": "texto", "extra": "instruções opcionais"}
-- configurar: muda o jeito do vídeo. args (todos opcionais): {"marca": "guru|focinhos-amados", "estilo": "id do estilo", "qualidade": "fast|normal|max", "apresentador": "auto|guru|nino|nina|focinho|none", "titulo": "texto", "oferta": "texto do cartão final (só pet shop)"}
+- configurar: muda o jeito do vídeo. args (todos opcionais): {"marca": "guru|focinhos-amados", "estilo": "id do estilo", "qualidade": "fast|normal|max", "apresentador": "auto|guru|nino|nina|focinho|lessie|none", "titulo": "texto", "oferta": "texto do cartão final (só pet shop)"}
   Marcas: "guru" = canal Guru Investidor (finanças). "focinhos-amados" = Pet Shop Focinhos Amados (banho e tosa em BH, mascote Focinho, tema verde). Nunca misture as duas.
 - adicionar_fila: guarda o vídeo montado na fila de produção. args: {}
 - renderizar: manda o vídeo montado para ser gerado. args: {}
@@ -923,7 +926,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
       if (mq) { const m = /focinh|pet/.test(mq) ? PET : /guru/.test(mq) ? "guru" : ""; if (m) { setMarca(m); msg.push("marca"); } }
       if (isPet()) {
         if (a.oferta) { job.oferta = String(a.oferta).slice(0, 48); msg.push("oferta"); }
-        if (["focinho", "none"].includes(a.apresentador)) { job.avatar = a.apresentador; msg.push("apresentador"); }
+        if (["focinho", "lessie", "none"].includes(a.apresentador)) { job.avatar = a.apresentador; if (VOZ_PET[a.apresentador]) job.voice = VOZ_PET[a.apresentador]; msg.push("apresentador"); }
         if (a.titulo) { job.title = String(a.titulo).slice(0, 120); msg.push("título"); }
         if (["fast", "normal", "max"].includes(a.qualidade)) { job.quality = a.qualidade; msg.push("qualidade"); }
         if (!msg.length) throw new Error("Na marca do pet shop dá para mudar: oferta, apresentador (focinho ou none), título e qualidade.");
@@ -1325,6 +1328,33 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     $("#pl-yt").hidden = !yt;
     if (yt) { $("#pl-yt-t").value = yt.titulo; $("#pl-yt-d").value = yt.descricao || ""; }
     $("#dlg-player").showModal();
+  }
+  /* roteiro original do vídeo (fica guardado em jobs/done/<id>.json no GitHub) */
+  async function roteiroDe(it) {
+    const repo = settings.repo || "digitalrobertlima/reels-studio";
+    for (const pasta of ["jobs/done", "jobs"]) {
+      try { const r = await fetch(`https://raw.githubusercontent.com/${repo}/main/${pasta}/${it.id}.json?ts=${Date.now()}`, { cache: "no-store" }); if (r.ok) return await r.json(); } catch {}
+      if (settings.token) { try { const r = await gh(`${repoPath()}/contents/${pasta}/${it.id}.json`); if (r && r.content) return JSON.parse(fromB64utf8(r.content)); } catch {} }
+    }
+    throw new Error("Não achei o roteiro deste vídeo (vídeos muito antigos podem não ter).");
+  }
+  function roteiroLimpo(j) { const o = { ...j }; for (const k of ["id", "created_at", "quality_auto", "fila"]) delete o[k]; return o; }
+  async function editarRoteiroDe(it) {
+    try {
+      const j = roteiroLimpo(await roteiroDe(it));
+      const daPet = j.marca === PET;
+      if (job.scenes.some((x) => String(x.text || "").trim()) && !confirm(`Abrir o roteiro de "${it.title}" no editor? As cenas que estão no Roteiro agora serão trocadas.`)) return;
+      if (daPet !== isPet()) setMarca(daPet ? PET : "guru");
+      const imp = importJSON(JSON.stringify(j)); if (!imp) throw new Error("O roteiro veio vazio.");
+      delete imp.meta.__guru; Object.assign(job, imp.meta); job.scenes = imp.scenes; job.title = j.title || job.title; petFix(job);
+      renderThemes(); bindJobFields(); renderScenes(); persist();
+      $("#dlg-player").close(); switchView("view-editor");
+      toast("📝 Roteiro aberto: edite e toque em Renderizar para gerar de novo.");
+    } catch (e) { toast(e.message, true); }
+  }
+  async function copiarRoteiroDe(it) {
+    try { await copyText(JSON.stringify(roteiroLimpo(await roteiroDe(it)), null, 2), "Roteiro copiado! Pode colar em Texto corrido → Dividir em cenas."); }
+    catch (e) { toast(e.message, true); }
   }
   async function fileOf(it) {
     const r = await fetch(it.url); if (!r.ok) throw new Error("HTTP " + r.status);
@@ -1806,6 +1836,8 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     $("#pl-close").onclick = () => { $("#pl-video").pause(); $("#dlg-player").close(); };
     $("#dlg-player").addEventListener("close", () => $("#pl-video").pause());
     $("#pl-share").onclick = share;
+    $("#pl-rot-edit").onclick = () => current && editarRoteiroDe(current);
+    $("#pl-rot-copy").onclick = () => current && copiarRoteiroDe(current);
     $("#pl-download").onclick = download;
     $("#pl-copy").onclick = async () => { try { await navigator.clipboard.writeText(current.url); toast("Link copiado."); } catch { toast(current.url); } };
 

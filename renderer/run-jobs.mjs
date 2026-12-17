@@ -140,7 +140,8 @@ export function sanitizeJob(raw, fallbackId) {
     title: clip(raw.title || scenes[0].title || scenes[0].text, 120),
     ...(pet ? { marca: PET, oferta: clip(raw.oferta, 48) || undefined, tom: raw.tom === "escuro" ? "escuro" : undefined } : {}),
     theme: pet ? "focinhos" : THEMES.includes(raw.theme) ? raw.theme : "brutalist-tech",
-    voice: pet && !VOICES.includes(raw.voice) ? "pt-BR-FranciscaNeural" : VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
+    // pet: cada personagem tem a sua voz padrão (Focinho = Antonio, Lessie = Ava)
+    voice: pet && !VOICES.includes(raw.voice) ? (raw.avatar === "lessie" ? "en-US-AvaMultilingualNeural" : "pt-BR-AntonioNeural") : VOICES.includes(raw.voice) || (raw.avancado === true && /^gemini:[A-Z][a-z]{2,20}$/.test(raw.voice || "")) ? raw.voice : "pt-BR-AntonioNeural",
     avancado: raw.avancado === true,
     format: wide ? "16:9" : "9:16",
     intro: querIntro,
@@ -154,7 +155,7 @@ export function sanitizeJob(raw, fallbackId) {
     music: raw.music === "none" ? "none" : clip(raw.music || "auto", 80),
     sfx: ["none", "soft"].includes(raw.sfx) ? raw.sfx : pet ? "soft" : "epic",
     quality: ["fast", "max"].includes(raw.quality) ? raw.quality : "normal",
-    avatar: pet ? (raw.avatar === "none" ? "none" : "focinho") : ["nino", "nina", "guru", "guru3d", "auto", "social", "jovem", "jornalista"].includes(raw.avatar) || /^[a-z0-9-]{2,24}$/.test(String(raw.avatar || "")) ? raw.avatar : "none",
+    avatar: pet ? (["none", "lessie"].includes(raw.avatar) ? raw.avatar : "focinho") : ["nino", "nina", "guru", "guru3d", "auto", "social", "jovem", "jornalista"].includes(raw.avatar) || /^[a-z0-9-]{2,24}$/.test(String(raw.avatar || "")) ? raw.avatar : "none",
     seed: Number.isFinite(Number(raw.seed)) ? Number(raw.seed) | 0 : 0,
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40) || (pet ? "@petshopfocinhos" : ""),

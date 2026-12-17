@@ -198,6 +198,8 @@ Criar `docs/prompt-focinhos.md` (equivalente ao `prompt-shorts.md`) com:
 - O vídeo de banho diz "depende" (pelagem, rotina e pele), sem número fixo: as fontes veterinárias não têm uma regra única.
 - Fontes de cada dica ficam no campo `fontes` de cada pauta em `pwa/biblioteca-focinhos.json` e dos jobs em `examples/focinhos/`.
 
+**17/12/2026 (tarde):** segunda mascote, a **Lessie** (cachorrinha creme de lacinho rosa, voz Ava); o Focinho passou a falar com a voz do Antonio. `"avatar": "focinho" | "lessie"`. Na Galeria, cada vídeo tem "📝 Editar este roteiro" e "📋 Copiar roteiro". Estratégia de Natal: oferta "Ainda tem horário antes do Natal" (verdade: agenda com espaço todos os dias).
+
 **Fase 2**
 - [ ] Shorts do dia versão pet + grade semanal.
 - [x] `docs/prompt-focinhos.md` (botão "🐶 Copiar: roteirista do pet shop" no Roteiro, na marca Focinhos).

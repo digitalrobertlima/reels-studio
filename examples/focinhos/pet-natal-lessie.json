@@ -1,0 +1,24 @@
+{
+  "id": "job_pet_natal_lessie",
+  "marca": "focinhos-amados",
+  "title": "Natal cheirosinho: ainda tem horário",
+  "avatar": "lessie",
+  "voice": "en-US-AvaMultilingualNeural",
+  "oferta": "Ainda tem horário antes do Natal",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": ["Serviço do próprio pet shop (sem dica de saúde)"],
+  "scenes": [
+    {"layout": "hook-title", "text": "Seu cachorro vai passar o Natal cheirosinho, no colo da família toda?", "title": "Natal *cheirosinho*", "badge": "Natal"},
+    {"layout": "step-list", "text": "Agendar é rapidinho. Um: chama a gente no WhatsApp. Dois: manda um vídeo do seu pet pra saber o valor. Três: escolhe o dia.", "title": "Como agendar", "steps": ["Chama no *WhatsApp*", "Manda um *vídeo* do pet", "Escolhe o *dia*"]},
+    {"layout": "hook-title", "text": "Sem tempo nessa correria de fim de ano? A gente busca, dá o banho e leva de volta pra você.", "title": "Sem tempo? *Táxi Dog*", "badge": "Táxi Dog"},
+    {"layout": "hook-title", "text": "Aqui a tia Ju cuida de cada um com muito carinho. E ainda tem horário antes do Natal!", "title": "Ainda tem horário *antes do Natal*", "badge": "Agenda aberta"}
+  ],
+  "cartao_fala": "Bora deixar seu pet lindo pro Natal? Chama a gente no WhatsApp, o número tá aqui na tela!",
+  "instagram": "Seu pet vai passar o Natal cheirosinho? 🎄🐶\nAgendar é rapidinho: chama no WhatsApp, manda um vídeo do seu pet pra saber o valor e escolhe o dia. Sem tempo? O Táxi Dog busca e leva!\nAgende no WhatsApp (31) 98233-9672 · Ainda tem horário antes do Natal\n#PetShopBH #BanhoETosaBH #NovaCintra #TaxiDog #Natal",
+  "status": "Seu pet cheirosinho pro Natal 🎄 Ainda tem horário! Chama no WhatsApp 🐶"
+}
