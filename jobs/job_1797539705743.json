@@ -1,0 +1,91 @@
+{
+  "title": "O teste de 5 minutos do seu backup",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "seed": 1714,
+  "checar": [
+    "Chainalysis, junho de 2020: cerca de 20% dos BTC parados há 5 anos ou mais, considerados perdidos"
+  ],
+  "youtube": {
+    "titulo": "Seu backup de cripto funciona? #Bitcoin #SeedPhrase #Shorts",
+    "descricao": "O teste de 5 minutos para saber se o backup das suas palavras funciona de verdade.\nVocê restaura pelo papel e compara o endereço com o de sempre.\n\nSiga o canal para aprender cripto do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #SeedPhrase #Shorts #Autocustódia #Criptomoedas"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Seu backup de 24 palavras funciona? Você só descobre quando precisa.",
+      "title": "Seu backup *funciona*?"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Em 2020, a Chainalysis estimou que cerca de 20% dos bitcoins estavam parados há mais de 5 anos, provavelmente perdidos.",
+      "value": 20,
+      "prefix": "",
+      "suffix": "%",
+      "label": "dos bitcoins provavelmente *perdidos*"
+    },
+    {
+      "layout": "processo",
+      "title": "Teste de *5 minutos*",
+      "base": "celular",
+      "text": "Faça assim. Num aplicativo de carteira confiável, restaure usando só o papel, sem copiar e colar. Se usa senha extra, digite também. Compare o endereço com o de sempre. Igual do começo ao fim? Backup aprovado.",
+      "etapas": [
+        {
+          "quando": "restaure",
+          "faz": "rotulo",
+          "texto": "Só o papel"
+        },
+        {
+          "quando": "também",
+          "faz": "adicionar",
+          "objeto": "cadeado",
+          "texto": "Senha extra"
+        },
+        {
+          "quando": "Compare",
+          "faz": "destacar"
+        },
+        {
+          "quando": "aprovado",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "text": "Antes do teste, você acha que tem backup. Depois, você sabe.",
+      "left": {
+        "label": "Antes",
+        "title": "Acho que tenho backup"
+      },
+      "right": {
+        "label": "Depois",
+        "title": "Sei que funciona"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E nunca digite suas palavras num site ou numa conversa que pediu. Quem pede é golpista.",
+      "prop": "peixe",
+      "action": "tremer",
+      "quando": "golpista",
+      "title": "Quem pede é *golpe*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Salva e faz o teste hoje. Porque ninguém sabe se o backup de 24 palavras funciona antes de testar.",
+      "title": "Testa *hoje*"
+    }
+  ],
+  "handle": "@guruinvestidorbrasil",
+  "music": "auto",
+  "avancado": false,
+  "quality": "max",
+  "id": "job_1797539705743",
+  "created_at": "2026-12-17T20:35:05.742Z"
+}

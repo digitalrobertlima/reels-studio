@@ -1,0 +1,77 @@
+{
+  "title": "Chave privada não vira 24 palavras",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "seed": 1713,
+  "checar": [
+    "A chave privada é derivada das palavras (BIP39/BIP32) e não dá para voltar dela para as palavras"
+  ],
+  "youtube": {
+    "titulo": "Chave privada não vira 24 palavras #Bitcoin #Autocustódia #Shorts",
+    "descricao": "Por que ter só a chave privada é um backup pela metade.\nAs palavras geram a chave, mas a chave nunca volta a ser as palavras.\n\nSiga o canal para aprender cripto do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Autocustódia #Shorts #SeedPhrase #Criptomoedas"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Eu tinha a chave privada, mas não tinha mais as 24 palavras.",
+      "title": "Cadê as *palavras*?"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Por preguiça, eu sempre restaurava a carteira só com a chave privada, aquele código de 64 letras e números.",
+      "prop": "chave",
+      "action": "girar",
+      "quando": "chave privada",
+      "title": "O atalho *perigoso*"
+    },
+    {
+      "layout": "processo",
+      "title": "Só de *ida*",
+      "base": "chaves",
+      "text": "Só que o caminho é de mão única. As palavras geram a chave privada, que gera o endereço. Da chave, não tem como voltar para as palavras.",
+      "etapas": [
+        {
+          "quando": "palavras geram",
+          "faz": "rotulo",
+          "texto": "24 palavras"
+        },
+        {
+          "quando": "endereço",
+          "faz": "destacar"
+        },
+        {
+          "quando": "voltar",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "text": "E a chave abre uma conta só. As palavras abrem todas, e são muito mais fáceis de anotar sem erro.",
+      "left": {
+        "label": "Chave privada",
+        "title": "Abre uma conta só"
+      },
+      "right": {
+        "label": "24 palavras",
+        "title": "Abrem todas as contas"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Salvei as minhas porque ainda estavam num navegador antigo. Confere hoje, antes que você também tenha a chave privada, mas não tenha mais as 24 palavras.",
+      "title": "Confere *hoje*"
+    }
+  ],
+  "handle": "@guruinvestidorbrasil",
+  "music": "auto",
+  "avancado": false,
+  "quality": "max",
+  "id": "job_1797539705742",
+  "created_at": "2026-12-17T20:35:05.742Z"
+}

@@ -1,0 +1,322 @@
+{
+  "title": "Quase perdi minha carteira: o perigo da senha extra",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "quality": "max",
+  "avatar": "guru3d",
+  "music": "auto",
+  "sfx": "epic",
+  "seed": 2512,
+  "thumb_text": "Quase *perdi* tudo",
+  "checar": [
+    "Chainalysis, junho de 2020: cerca de 3,7 milhões de BTC (perto de 20%) parados há 5 anos ou mais, considerados perdidos",
+    "James Howells: disco com a chave de 8.000 BTC jogado fora em 2013; Justiça britânica negou a escavação em 2025",
+    "Senha extra (passphrase BIP39) errada não dá erro: abre outra carteira válida e vazia (Trezor, Blockstream)"
+  ],
+  "youtube": {
+    "titulo": "Quase perdi minha carteira: o perigo da senha extra (passphrase)",
+    "descricao": "A história real de quando minhas 24 palavras abriram uma carteira vazia, e o teste de 5 minutos que evita esse susto.\nNeste vídeo: por que a chave privada não volta a ser as 24 palavras, o que é a senha extra (passphrase) e por que ela não avisa quando está errada, casos reais de bitcoins perdidos e como testar o seu backup.\n\nInscreva-se no canal para aprender cripto do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Autocustódia #Passphrase #SeedPhrase #GuruInvestidor"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Eu digitei as minhas 24 palavras, uma por uma, e abriu uma carteira vazia. Justo a carteira mais importante que eu tenho.",
+      "title": "Quase *perdi* tudo",
+      "badge": "História real"
+    },
+    {
+      "layout": "step-list",
+      "text": "Hoje eu te conto o que aconteceu, por que a carteira abriu vazia e o teste de 5 minutos que teria me poupado esse susto.",
+      "title": "Neste vídeo",
+      "steps": [
+        "O que aconteceu",
+        "Por que abriu vazia",
+        "O teste de 5 minutos"
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "capitulo": "Como eu cheguei aqui",
+      "text": "Quando criei essa carteira, anotei 24 palavras e coloquei uma senha extra, diferente de todas as senhas que eu uso no dia a dia.",
+      "prop": "documento",
+      "action": "assinar",
+      "quando": "senha extra",
+      "title": "O começo de *tudo*"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Depois troquei de aparelho várias vezes. E, por preguiça, sempre restaurava usando só a chave privada, um código de 64 letras e números.",
+      "prop": "celular",
+      "action": "notificar",
+      "prop2": "chave",
+      "action2": "girar",
+      "quando": "chave privada",
+      "title": "O atalho *perigoso*"
+    },
+    {
+      "layout": "processo",
+      "title": "Só de *ida*",
+      "base": "chaves",
+      "text": "Só que olha o caminho. As palavras geram a chave privada, e a chave gera o endereço. Esse caminho tem mão única. Da chave privada não tem como voltar para as palavras.",
+      "etapas": [
+        {
+          "quando": "palavras geram",
+          "faz": "rotulo",
+          "texto": "24 palavras"
+        },
+        {
+          "quando": "endereço",
+          "faz": "destacar"
+        },
+        {
+          "quando": "mão única",
+          "faz": "titulo",
+          "texto": "Mão *única*"
+        },
+        {
+          "quando": "voltar",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "mode": "vs",
+      "text": "E tem mais. A chave privada abre uma conta só. As palavras abrem todas as contas daquela carteira, e são bem mais fáceis de anotar sem erro.",
+      "left": {
+        "label": "Chave privada",
+        "title": "Abre uma conta só"
+      },
+      "right": {
+        "label": "24 palavras",
+        "title": "Abrem todas as contas"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Hoje fui fazer backup e o aplicativo só me mostrava a chave privada. Aí lembrei que as palavras ainda estavam salvas num navegador antigo. Ufa. Mas o susto ainda nem tinha começado.",
+      "title": "Cadê as *palavras*?"
+    },
+    {
+      "layout": "ilustracao",
+      "capitulo": "A 25ª palavra",
+      "text": "Antes do susto, você precisa entender a senha extra. No padrão das carteiras, ela se chama passphrase, ou a 25ª palavra.",
+      "prop": "senha",
+      "action": "pulsar",
+      "quando": "passphrase",
+      "title": "A *25ª* palavra"
+    },
+    {
+      "layout": "processo",
+      "title": "Palavras e *senha*",
+      "base": "cofre",
+      "text": "Funciona assim. As palavras sozinhas abrem uma carteira. Junte as mesmas palavras com a senha extra, e sai uma carteira totalmente diferente. Quem achar só o papel com as palavras abre a carteira errada.",
+      "etapas": [
+        {
+          "quando": "sozinhas",
+          "faz": "rotulo",
+          "texto": "Só palavras"
+        },
+        {
+          "quando": "Junte",
+          "faz": "adicionar",
+          "objeto": "cadeado",
+          "texto": "Senha extra"
+        },
+        {
+          "quando": "totalmente diferente",
+          "faz": "titulo",
+          "texto": "Outra *carteira*"
+        },
+        {
+          "quando": "papel",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "text": "E aqui mora o perigo. Senha extra errada não dá mensagem de erro. Cada senha diferente abre uma carteira válida, só que vazia.",
+      "left": {
+        "label": "Mito",
+        "title": "Senha errada dá erro"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Abre outra carteira, vazia"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Uma letra maiúscula no lugar errado já leva você para outro endereço. A carteira não tem como saber qual senha é a certa.",
+      "prop": "carteira",
+      "action": "esvaziar",
+      "quando": "outro endereço",
+      "title": "Uma letra *muda* tudo"
+    },
+    {
+      "layout": "hook-title",
+      "capitulo": "Os minutos de pânico",
+      "text": "Então fui testar. Digitei as 24 palavras em outro aplicativo, sem a senha extra. O endereço que apareceu era outro.",
+      "title": "Endereço *diferente*"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Aí lembrei da senha extra. Digitei a que eu achava que era, e abriu mais uma carteira vazia. O coração foi lá em cima.",
+      "prop": "coracao",
+      "action": "pulsar",
+      "quando": "coração",
+      "title": "Mais uma *vazia*"
+    },
+    {
+      "layout": "quiz",
+      "text": "Pausa pra você pensar. O que estava errado? As 24 palavras, a senha extra, ou a carteira tinha sumido de vez? A resposta: a senha extra.",
+      "title": "O que estava *errado*?",
+      "options": [
+        "As 24 palavras",
+        "A senha extra",
+        "A carteira sumiu"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "processo",
+      "title": "Endereço *bateu*",
+      "base": "carteira",
+      "text": "Respirei fundo e lembrei a senha certa, com cada letra igual ao dia em que criei. Digitei de novo, e o endereço bateu, do primeiro ao último caractere.",
+      "etapas": [
+        {
+          "quando": "lembrei",
+          "faz": "rotulo",
+          "texto": "Senha certa"
+        },
+        {
+          "quando": "Digitei",
+          "faz": "validar"
+        },
+        {
+          "quando": "bateu",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "O dinheiro nunca saiu do lugar. O perigo era eu não saber mais abrir a porta. E isso não acontece só comigo.",
+      "title": "A porta *certa*"
+    },
+    {
+      "layout": "big-stat",
+      "capitulo": "Acontece com muita gente",
+      "text": "Em 2020, a Chainalysis estimou que cerca de 20% dos bitcoins já minerados estavam parados há mais de 5 anos, provavelmente perdidos.",
+      "value": 20,
+      "prefix": "",
+      "suffix": "%",
+      "label": "dos bitcoins provavelmente *perdidos*"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Um dos casos mais famosos é o de James Howells, no País de Gales. Em 2013, ele jogou fora um disco rígido com a chave de 8.000 bitcoins.",
+      "prop": "disco",
+      "action": "cair",
+      "quando": "disco rígido",
+      "title": "Bitcoins no *lixo*"
+    },
+    {
+      "layout": "timeline",
+      "text": "Ele passou mais de 10 anos tentando escavar o aterro. Em 2025, a Justiça britânica negou o pedido. E os bitcoins continuam lá.",
+      "title": "O caso *Howells*",
+      "items": [
+        "2013 | Disco vai pro lixo",
+        "2025 | Justiça nega escavação",
+        "Hoje | Bitcoins seguem parados"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "A lição é dura. Na autocustódia, ninguém reseta a sua senha. Não tem gerente, não tem esqueci minha senha. Então, como se proteger?",
+      "title": "Ninguém *reseta*"
+    },
+    {
+      "layout": "step-list",
+      "capitulo": "Como não passar por isso",
+      "text": "Primeiro, anote as palavras numeradas, de 1 a 24. Segundo, anote a senha extra exatamente como digitou, com maiúsculas e espaços. Terceiro, guarde a senha extra longe do papel das palavras.",
+      "title": "Anote do jeito certo",
+      "steps": [
+        "Anote as palavras numeradas",
+        "Anote a senha extra",
+        "Guarde em lugares separados"
+      ]
+    },
+    {
+      "layout": "processo",
+      "title": "Teste de *5 minutos*",
+      "base": "celular",
+      "text": "Agora o teste de 5 minutos. Num aplicativo de carteira confiável, restaure usando só o papel, sem copiar e colar. Compare o endereço que apareceu com o endereço de sempre. Igual do começo ao fim? Backup aprovado.",
+      "etapas": [
+        {
+          "quando": "restaure",
+          "faz": "rotulo",
+          "texto": "Só o papel"
+        },
+        {
+          "quando": "Compare",
+          "faz": "adicionar",
+          "objeto": "carteira",
+          "texto": "Endereço de sempre"
+        },
+        {
+          "quando": "aprovado",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "mode": "antes-depois",
+      "text": "Antes desse teste, você acha que tem backup. Depois dele, você sabe. E repita de tempos em tempos, porque a memória falha.",
+      "left": {
+        "label": "Antes",
+        "title": "Acho que tenho backup"
+      },
+      "right": {
+        "label": "Depois",
+        "title": "Sei que funciona"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E um aviso. Nunca tire foto das palavras, nunca mande por mensagem e nunca digite num site que pediu. Quem pede as suas palavras é golpista.",
+      "prop": "peixe",
+      "action": "tremer",
+      "quando": "golpista",
+      "title": "Quem pede é *golpe*"
+    },
+    {
+      "layout": "step-list",
+      "capitulo": "Resumo",
+      "text": "Resumindo. Da chave privada não dá pra voltar às palavras. Senha extra errada não avisa, abre outra carteira. E teste o seu backup antes de precisar dele.",
+      "title": "O que levar daqui",
+      "steps": [
+        "Chave privada não volta",
+        "Senha errada não avisa",
+        "Teste antes de precisar"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Se esse susto te serviu de aviso, faz o teste hoje mesmo. E assiste o próximo vídeo aqui do canal pra continuar cuidando do seu dinheiro com as próprias mãos. Se inscreve pra não perder.",
+      "title": "Faz o teste *hoje*"
+    }
+  ],
+  "handle": "@guruinvestidorbrasil",
+  "avancado": false,
+  "subtitles": true,
+  "pause_ms": 250,
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "id": "job_1797539705740",
+  "created_at": "2026-12-17T20:35:05.742Z"
+}

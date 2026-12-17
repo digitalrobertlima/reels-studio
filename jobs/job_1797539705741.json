@@ -1,0 +1,94 @@
+{
+  "title": "Senha extra errada não dá erro",
+  "format": "9:16",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+6%",
+  "sfx": "epic",
+  "avatar": "auto",
+  "seed": 1712,
+  "checar": [
+    "Senha extra (passphrase BIP39) errada não dá erro: abre outra carteira válida e vazia (Trezor, Blockstream)"
+  ],
+  "youtube": {
+    "titulo": "Senha extra errada não avisa #Bitcoin #Passphrase #Shorts",
+    "descricao": "Por que as suas 24 palavras certinhas podem abrir uma carteira vazia.\nA senha extra (passphrase) muda a carteira inteira e não dá erro quando está errada.\n\nSiga o canal para aprender cripto do jeito certo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Passphrase #Shorts #Autocustódia #SeedPhrase"
+  },
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Digitei minhas 24 palavras certinhas e abriu uma carteira vazia.",
+      "title": "Abriu *vazia*",
+      "badge": "História real"
+    },
+    {
+      "layout": "processo",
+      "title": "A senha *extra*",
+      "base": "cofre",
+      "text": "O motivo é a senha extra, a passphrase. As palavras sozinhas abrem uma carteira. Palavras mais senha abrem outra. E cada senha diferente abre mais uma, válida e vazia.",
+      "etapas": [
+        {
+          "quando": "sozinhas",
+          "faz": "rotulo",
+          "texto": "Só palavras"
+        },
+        {
+          "quando": "mais senha",
+          "faz": "adicionar",
+          "objeto": "cadeado",
+          "texto": "Senha extra"
+        },
+        {
+          "quando": "diferente",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "vazia",
+          "faz": "esvaziar"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "text": "Por isso não existe mensagem de erro. Uma letra maiúscula trocada e você está em outro endereço.",
+      "left": {
+        "label": "Mito",
+        "title": "Senha errada dá erro"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Senha errada abre outra carteira"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Eu só achei a minha quando lembrei a senha exata, letra por letra. Aí o endereço bateu.",
+      "prop": "cadeado",
+      "action": "destrancar",
+      "quando": "bateu",
+      "title": "Letra por *letra*"
+    },
+    {
+      "layout": "step-list",
+      "text": "Então anote a senha extra exatamente como digitou, guarde longe das palavras e teste a restauração.",
+      "title": "Faça isso hoje",
+      "steps": [
+        "Anote a senha extra",
+        "Guarde longe das palavras",
+        "Teste a restauração"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Salva esse vídeo. Antes que você digite suas 24 palavras certinhas e abra uma carteira vazia.",
+      "title": "Teste *antes*"
+    }
+  ],
+  "handle": "@guruinvestidorbrasil",
+  "music": "auto",
+  "avancado": false,
+  "quality": "max",
+  "id": "job_1797539705741",
+  "created_at": "2026-12-17T20:35:05.742Z"
+}
