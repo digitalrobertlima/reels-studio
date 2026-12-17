@@ -1,0 +1,55 @@
+{
+  "id": "job_pet_mito_banho",
+  "marca": "focinhos-amados",
+  "title": "Mito ou fato: dar banho demais faz mal?",
+  "oferta": "Vagas de 26/12 em diante",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": [
+    "American Kennel Club: how often should you bathe your dog",
+    "Washington State University College of Veterinary Medicine: bathing your dog",
+    "PetMD: how often should you bathe a dog"
+  ],
+  "scenes": [
+    {
+      "text": "Dar banho demais no cachorro faz mal? A resposta é: depende. Vem que eu te explico!",
+      "layout": "hook-title",
+      "badge": "Mito ou fato",
+      "title": "Banho demais *faz mal*?"
+    },
+    {
+      "text": "Muita gente acha que quanto mais banho, melhor. Mas banho em excesso, ou com produto errado, tira a oleosidade natural do pelo e pode ressecar a pele.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "title": "Quanto mais banho, melhor"
+      },
+      "right": {
+        "title": "Banho em excesso *resseca a pele*"
+      }
+    },
+    {
+      "text": "O que faz diferença é usar xampu próprio para cachorro, secar muito bem o pelo, e respeitar o ritmo do seu pet.",
+      "layout": "step-list",
+      "title": "O segredo do banho certo",
+      "steps": [
+        "Xampu *próprio* para cães",
+        "Secar *muito bem* o pelo",
+        "Respeitar o *ritmo* dele"
+      ]
+    },
+    {
+      "text": "Esse ritmo depende do pelo, da rotina e da pele de cada um. E se a pele tem algum problema, quem decide é o veterinário.",
+      "layout": "hook-title",
+      "badge": "Cada pet é único",
+      "title": "Cada pet tem o *seu ritmo*"
+    }
+  ],
+  "cartao_fala": "Quer um banho no capricho, com produto certinho? Chama a gente no WhatsApp. O número tá aqui na tela!",
+  "created_at": "2026-12-17T06:43:36Z",
+  "quality": "normal"
+}
