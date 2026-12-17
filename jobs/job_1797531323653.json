@@ -1,0 +1,56 @@
+{
+  "marca": "focinhos-amados",
+  "title": "Natal cheirosinho: ainda tem horário",
+  "theme": "focinhos",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "avatar": "lessie",
+  "seed": 0,
+  "quality": "normal",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "oferta": "Ainda tem horário antes do Natal",
+  "scenes": [
+    {
+      "text": "Seu cachorro vai passar o Natal cheirosinho, no colo da família toda?",
+      "layout": "hook-title",
+      "title": "Natal *cheirosinho*",
+      "badge": "Natal"
+    },
+    {
+      "text": "Agendar é rapidinho. Um: chama a gente no WhatsApp. Dois: manda um vídeo do seu pet pra saber o valor. Três: escolhe o dia.",
+      "layout": "step-list",
+      "title": "Como agendar",
+      "steps": [
+        "Chama no *WhatsApp*",
+        "Manda um *vídeo* do pet",
+        "Escolhe o *dia*"
+      ]
+    },
+    {
+      "text": "Sem tempo nessa correria de fim de ano? A gente busca, dá o banho e leva de volta pra você.",
+      "layout": "hook-title",
+      "title": "Sem tempo? *Táxi Dog*",
+      "badge": "Táxi Dog"
+    },
+    {
+      "text": "Aqui a tia Ju cuida de cada um com muito carinho. E ainda tem horário antes do Natal!",
+      "layout": "hook-title",
+      "title": "Ainda tem horário *antes do Natal*",
+      "badge": "Agenda aberta"
+    }
+  ],
+  "format": "9:16",
+  "cartao_fala": "Bora deixar seu pet lindo pro Natal? Chama a gente no WhatsApp, o número tá aqui na tela!",
+  "instagram": "Seu pet vai passar o Natal cheirosinho? 🎄🐶\nAgendar é rapidinho: chama no WhatsApp, manda um vídeo do seu pet pra saber o valor e escolhe o dia. Sem tempo? O Táxi Dog busca e leva!\nAgende no WhatsApp (31) 98233-9672 · Ainda tem horário antes do Natal\n#PetShopBH #BanhoETosaBH #NovaCintra #TaxiDog #Natal",
+  "status": "Seu pet cheirosinho pro Natal 🎄 Ainda tem horário! Chama no WhatsApp 🐶",
+  "fontes": [
+    "Serviço do próprio pet shop (sem dica de saúde)"
+  ],
+  "avancado": false,
+  "id": "job_1797531323653",
+  "created_at": "2026-12-17T18:15:23.653Z"
+}
