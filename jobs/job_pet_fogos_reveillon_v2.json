@@ -1,0 +1,58 @@
+{
+  "id": "job_pet_fogos_reveillon_v2",
+  "marca": "focinhos-amados",
+  "title": "Fogos de Réveillon: como deixar seu cão mais tranquilo",
+  "oferta": "Vagas de 26/12 em diante",
+  "voice": "pt-BR-FranciscaNeural",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": [
+    "RSPCA: fireworks and pets",
+    "PDSA: keeping pets safe during fireworks",
+    "Cornell University College of Veterinary Medicine: noise anxiety",
+    "The Kennel Club: fireworks advice"
+  ],
+  "scenes": [
+    {
+      "text": "O Réveillon tá chegando, e com ele vêm os fogos. O seu cachorro morre de medo do barulho?",
+      "layout": "hook-title",
+      "badge": "Réveillon",
+      "title": "Fogos: como deixar seu cão *mais tranquilo*"
+    },
+    {
+      "text": "Antes da festa, passeie com ele mais cedo, antes dos fogos. Feche janelas e cortinas. E monte um cantinho seguro, tipo uma toca, com a caminha e o brinquedo dele.",
+      "layout": "step-list",
+      "title": "Antes da virada",
+      "steps": [
+        "Passeio *antes* dos fogos",
+        "Janelas e cortinas *fechadas*",
+        "Um *cantinho seguro* pra ele"
+      ]
+    },
+    {
+      "text": "Na hora do barulho, nunca brigue nem castigue: ele não está fazendo manha, está com medo. E nunca deixe o cachorro preso ou amarrado do lado de fora.",
+      "layout": "comparison-cards",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Não faça",
+        "title": "Brigar ou deixar *preso lá fora*"
+      },
+      "right": {
+        "label": "Faça",
+        "title": "Ele está com medo: *fique por perto*"
+      }
+    },
+    {
+      "text": "Deixe a plaquinha com o seu telefone sempre atualizada. E se o medo dele for muito forte, converse com o veterinário antes da virada.",
+      "layout": "hook-title",
+      "badge": "Segurança",
+      "title": "Plaquinha com *telefone* e fale com o vet"
+    }
+  ],
+  "cartao_fala": "Quer seu cão cheirosinho pra virada? Chama a gente no WhatsApp. O número tá aqui na tela!",
+  "created_at": "2026-12-17T06:53:34Z",
+  "quality": "normal"
+}

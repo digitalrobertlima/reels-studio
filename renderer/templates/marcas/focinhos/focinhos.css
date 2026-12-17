@@ -57,3 +57,7 @@
 /* no cartão final a legenda some (o cartão já mostra tudo) e o mascote fica maior no centro */
 #stage.pt-cartao-on .subs { opacity: 0; }
 #stage.pt-cartao-on .hud { opacity: 0; }
+/* legenda do pet: mais alta e longe da coluna de botões do Instagram (direita) e da legenda do post (embaixo) */
+#stage[data-marca].has-avatar .subs { left: 470px; right: 120px; bottom: 600px; height: 210px; }
+#stage[data-marca].has-avatar .sub-line { font-size: 46px; max-width: 490px; }
+#stage[data-marca]:not(.has-avatar) .subs { bottom: 560px; right: 120px; }
