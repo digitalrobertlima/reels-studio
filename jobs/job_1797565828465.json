@@ -1,0 +1,166 @@
+{
+  "title": "Como o BRLS roda por dentro: Bitcoin, Ethereum, Polygon e contratos",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+2%",
+  "quality": "max",
+  "avatar": "guru3d",
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "pause_ms": 250,
+  "handle": "@guruinvestidorbrasil",
+  "seed": 1219,
+  "thumb_text": "Onde o dinheiro *mora*",
+  "checar": [
+    "Bitnodes 2026: ~20 mil nós Bitcoin alcançáveis, >55% via Tor",
+    "Beaconcha.in out/2026: ~863 mil validadores ativos no Ethereum",
+    "Polygon PoS: ~100 validadores (limite 105); checkpoint ~34 min; L2BEAT: Ethereum não verifica validade dos checkpoints",
+    "Szabo 1997: máquina de vender como ancestral do contrato inteligente"
+  ],
+  "avancado": false,
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Já pensou onde o seu dinheiro digital mora de verdade? Não é numa nuvem. É em computadores de verdade, espalhados pelo mundo. Hoje a gente abre a caixa.",
+      "title": "Onde o dinheiro *mora*"
+    },
+    {
+      "layout": "step-list",
+      "text": "Vamos subir três andares. Primeiro o Bitcoin, depois o Ethereum, e por fim a Polygon, onde o BRLS vive. No caminho, a gente aprende o que é um contrato inteligente.",
+      "title": "O que vem aí",
+      "steps": [
+        "Bitcoin",
+        "Ethereum",
+        "Polygon e o BRLS",
+        "Contrato inteligente"
+      ]
+    },
+    {
+      "layout": "cena",
+      "text": "Começa pelo Bitcoin. Milhares de computadores, chamados nós, guardam a mesma lista de todas as transações. Os mineradores disputam um sorteio de números, o vencedor prende o bloco novo na corrente, e todos os nós conferem e copiam.",
+      "cena": "bitcoin",
+      "quando": "sorteio",
+      "title": "Como o *Bitcoin* roda",
+      "capitulo": "Bitcoin"
+    },
+    {
+      "layout": "big-stat",
+      "text": "E quantos nós são? Medições públicas do Bitnodes, em 2026, mostram cerca de 20 mil nós alcançáveis. Mais da metade se esconde atrás do Tor. Ninguém manda neles.",
+      "value": 20,
+      "prefix": "",
+      "suffix": "mil",
+      "label": "nós públicos do *Bitcoin*"
+    },
+    {
+      "layout": "cena",
+      "text": "Agora o Ethereum. Ele não guarda só quem pagou quem. Ele é um computador do mundo: uma máquina que roda programas ao mesmo tempo em muitos computadores. Quem valida tranca ETH como garantia, e se trapacear, perde.",
+      "cena": "ethereum",
+      "quando": "garantia",
+      "title": "O computador *mundial*",
+      "capitulo": "Ethereum"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Em outubro de 2026, o Ethereum tinha cerca de 863 mil validadores ativos. É um número enorme, mas repara: um mesmo dono pode rodar milhares deles.",
+      "value": 863,
+      "prefix": "",
+      "suffix": "mil",
+      "label": "validadores do *Ethereum*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Então olha o cuidado, Robert. Número de validadores não é número de donos. Contar chaves é fácil. Difícil é saber quantas mãos mandam nelas.",
+      "title": "Chaves *não* são donos"
+    },
+    {
+      "layout": "cena",
+      "text": "Agora a Polygon, onde o BRLS mora. Ela tem a sua própria turma de validadores, cerca de 100. De tempos em tempos, em torno de 34 minutos, ela grava um resumo no Ethereum. Mas atenção: o Ethereum guarda o resumo, não refaz as contas dela.",
+      "cena": "camadas",
+      "quando": "resumo",
+      "title": "Quem roda em *cima* de quem",
+      "capitulo": "A Polygon e o BRLS"
+    },
+    {
+      "layout": "cena",
+      "text": "Olha o tamanho de cada rede lado a lado. O Ethereum é gigante, o Bitcoin é médio, e a Polygon é um pontinho que precisa de lupa. Mas descentralização não é só tamanho: importa quantos donos de verdade existem.",
+      "cena": "proporcao",
+      "quando": "lupa",
+      "title": "O *tamanho* de cada rede"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Então seja honesto com a pessoa que vai usar. A Polygon é rápida e barata, mas é menos descentralizada que o Ethereum. É um trato: taxa de centavos em troca de uma turma menor de validadores.",
+      "mode": "vs",
+      "left": {
+        "label": "Polygon",
+        "title": "Rápida, barata, turma menor"
+      },
+      "right": {
+        "label": "Ethereum",
+        "title": "Cara, lenta, turma enorme"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Agora a peça que faltava: o contrato inteligente. É ele que faz o BRLS ser mais do que uma moeda parada.",
+      "title": "O contrato *inteligente*",
+      "capitulo": "Contrato inteligente"
+    },
+    {
+      "layout": "cena",
+      "text": "A melhor imagem é a máquina de vender. Quem criou a ideia, o cientista Nick Szabo, já usava essa comparação. A regra está à vista: se pagou o preço, entrega. Senão, devolve a moeda. Ninguém precisa confiar no dono da máquina.",
+      "cena": "contrato",
+      "quando": "Nick Szabo",
+      "title": "Uma máquina de *vender*"
+    },
+    {
+      "layout": "cena",
+      "text": "No BRLS, a mesma lógica protege o seu trabalho. O dinheiro fica travado no meio, e só sai quando o código certo aparece. Sem código, sem entrega. Ninguém trapaceia, porque a regra não depende de simpatia.",
+      "cena": "garantia",
+      "quando": "código",
+      "title": "Dinheiro *trancado* até o código"
+    },
+    {
+      "layout": "timeline",
+      "text": "Mas código também erra. Em 2016, um contrato famoso chamado The DAO perdeu dezenas de milhões de dólares por uma falha, e isso levou o Ethereum a se dividir. Por isso o BRLS ainda não é auditado.",
+      "title": "Código também *erra*",
+      "items": [
+        "2016 | The DAO é criado",
+        "2016 | Falha no código",
+        "Hoje | Auditoria virou regra"
+      ]
+    },
+    {
+      "layout": "quiz",
+      "text": "Pausa para fixar. Se a Polygon grava um resumo no Ethereum, o Ethereum refaz todas as contas dela? A resposta é não. Ele só guarda o resumo.",
+      "title": "O Ethereum *refaz* as contas?",
+      "options": [
+        "Sim, tudo",
+        "Não, só guarda o resumo",
+        "Só nos fins de semana"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "step-list",
+      "text": "Resumindo. Bitcoin é uma rede de milhares de nós. Ethereum é um computador do mundo. A Polygon é rápida, mas tem turma menor. E um contrato inteligente é uma regra que ninguém muda no meio do caminho.",
+      "title": "O que levar",
+      "steps": [
+        "Bitcoin: milhares de nós",
+        "Ethereum: computador do mundo",
+        "Polygon: rápida, turma menor",
+        "Contrato: regra trancada"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Quer ver o contrato trabalhando de verdade? No próximo vídeo, a gente segue um pagamento do começo ao fim. Se inscreve e vem comigo.",
+      "title": "Próximo: um *pagamento* por dentro"
+    }
+  ],
+  "id": "job_1797565828465",
+  "created_at": "2026-12-18T03:50:28.000Z"
+}
