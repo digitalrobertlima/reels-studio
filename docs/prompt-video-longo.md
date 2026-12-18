@@ -56,7 +56,7 @@ Alterne dois tipos de momento:
 Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena mais de 2 vezes seguidas. Use pelo menos 6 tipos diferentes no vídeo.
 
 ## CIÊNCIA QUE VOCÊ APLICA (obrigatório)
-- MULTIMÍDIA: toda ideia abstrata vira imagem concreta. Explicação = "processo"; metáfora rápida = "ilustracao" (objeto + ação); AÇÃO com história pronta (inflação, Pix, bloqueio, autocustódia, golpe, taxa, garantia, economia circular, backup) = "cena".
+- MULTIMÍDIA: toda ideia abstrata vira imagem concreta. Explicação = "processo"; metáfora rápida = "ilustracao" (objeto + ação); AÇÃO com história pronta (inflação, Pix, bloqueio, autocustódia, golpe, taxa, garantia, economia circular, redes, câmbio, jeitos de trocar, dólar digital, pontes, backup) = "cena".
 - CONTIGUIDADE: o visual acontece na palavra exata em que a voz fala dele. Nas cenas "processo" e "ilustracao" você indica essa palavra no campo "quando" (ela PRECISA estar escrita igual no "text").
 - SINALIZAÇÃO: uma palavra-chave por título entre *asteriscos*; os capítulos são a sinalização do vídeo inteiro.
 - COERÊNCIA: uma ideia por cena. Nada de enfeite, jargão ou dado sem fonte.
@@ -112,7 +112,11 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
    - "taxa": a nota passa pelo pedágio e a tesoura corta um pedaço (taxas, tarifas, juros do cartão).
    - "garantia": o dinheiro fica travado no meio e só sai com o código (contrato de garantia, escrow).
    - "roda": uma rede de comércios que cresce (de 3 para 12 lojas) com moedas pulando de loja em loja e o contador de "vezes de mão em mão" subindo (economia circular, dinheiro que gira).
-   - "rede": lado a lado, a rede BRLS (o dinheiro pula direto de carteira para carteira) e o Pix (cada pagamento passa pelos bancos no meio) (diferença entre as redes).
+   - "rede": lado a lado, a rede BRLS (o dinheiro pula direto de carteira para carteira) e o Pix (cada pagamento passa pelos bancos no meio); no fim aparece a ponte entre as duas e um Pix atravessa e vira BRLS (diferença entre as redes e como se entra no BRLS).
+   - "cambio": casa de câmbio — o brasileiro entrega reais e recebe dólares, o americano faz o contrário, e a cada troca uma moedinha cai no cofrinho do "spread" (a diferença entre o preço de compra e o de venda, que é o ganho da casa).
+   - "trocas": 4 jeitos de trocar moeda, um quadro por vez: pessoa para pessoa (com cadeado de garantia), pelo banco, pela corretora (livro de ofertas) e descentralizado (dois tanques que se equilibram, como uma pool da Uniswap).
+   - "usdt" / "usdc" / "stablecoin": dólar digital — o cliente manda dólares para a empresa (Tether ou Circle), as reservas enchem, a máquina cria as fichas na carteira; no fim a empresa congela outra carteira (as duas podem bloquear endereços) e aparece "1 ficha = 1 dólar guardado".
+   - "ponte": ponte entre blockchains — a moeda original fica trancada no cofre da ponte e uma cópia nasce do outro lado (trancar e criar). "ponte-hack": a mesma história, mas o cofre é arrombado e a cópia fica sem lastro (casos reais: Ronin, cerca de 625 milhões de dólares, e Wormhole, cerca de 325 milhões, em 2022).
    - "backup": as palavras e a senha extra em papéis separados; juntos abrem a carteira (backup, senha extra).
    Campos: "cena" (um nome da lista), "title" (até 5 palavras, 1 *destaque*), "quando" (palavra do "text" em que a história começa; recomendado), "label" opcional. A narração da cena deve ter 2 a 3 frases (a história precisa de tempo para acontecer). No máximo 1 "cena" a cada 4 cenas, e nunca a mesma história duas vezes no mesmo vídeo.
 1. "ilustracao" — objeto ilustrado que FAZ algo enquanto a voz explica. "prop", "action", "title" (até 5 palavras, 1 *destaque*). Opcional: "prop2" + "action2" (origem → destino), "label" (até 5 palavras), "quando" (palavra do "text" em que a ação acontece).
