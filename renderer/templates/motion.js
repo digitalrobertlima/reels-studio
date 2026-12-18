@@ -171,6 +171,7 @@
     "hook-title": ["left", "center", "bottom", "boxed", "giant"],
     "big-stat": ["center", "left"],
     ilustracao: ["top", "bottom", "tilt"],
+    cena: ["top", "bottom"],
     "comparison-cards": ["stack", "stagger"],
     "step-list": ["plain", "cards"],
     timeline: ["plain"], ranking: ["plain"], citacao: ["center", "left"], quiz: ["plain"], "svg-diagram": ["plain"],
@@ -302,6 +303,38 @@
         el, anims,
         layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, ctx.as + span * clamp(sc.action_at ?? 0.72)); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
         update(ts) { this.cues = [{ at: reveal, el: os[ans] }]; const p = E.out3(seg(ts, reveal, reveal + 500)); os.forEach((o, i) => { o.style.setProperty("--ok", i === ans ? p.toFixed(3) : "0"); o.style.setProperty("--no", i === ans ? "0" : p.toFixed(3)); }); },
+      };
+    },
+    cena(sc, m) {
+      // CENA ANIMADA: mini-história com vários personagens (RS_CENA). Sem cena conhecida, vira ilustração.
+      const C = window.RS_CENA;
+      const nome = C ? (C.resolve(sc.cena) || C.guess(sc.text)) : null;
+      if (!nome) return BUILDERS.ilustracao({ ...sc, layout: "ilustracao" }, m);
+      const el = h(`<section class="scene l-illu l-cena">
+        ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
+        ${sc.title ? `<h2 class="ill-title fit">${wordsHTML(sc.title)}</h2>` : ""}
+        <div class="ill-stage"><svg class="cena-svg a" viewBox="30 70 740 410">${C.svg(nome)}</svg></div>
+        ${sc.label ? `<p class="label">${richHTML(sc.label)}</p>` : ""}
+      </section>`);
+      const anims = [];
+      const k = el.querySelector(".kicker"); if (k) anims.push({ el: k, kind: "rise-sm", at: 0, dur: 500 });
+      const t = el.querySelector(".ill-title");
+      const tw = t ? titleWords(t, m, 80) : { anims: [], marks: [], markAt: 0 };
+      anims.push(...tw.anims);
+      const A = el.querySelector(".cena-svg");
+      anims.push({ el: A, kind: "pop", at: 120, dur: 700 });
+      const lab = el.querySelector(".label"); if (lab) anims.push({ el: lab, kind: "rise-sm", at: 900, dur: 600 });
+      return {
+        el, anims,
+        layout() { if (t) fit(t, 110, 50, 220); },
+        update(ts, ctx) {
+          updateMarks(tw.marks, ts, tw.markAt);
+          const qa = sc.quando ? ctx.wordAt(sc.quando) : null;
+          const at = qa != null ? Math.max(400, qa - 250) : Math.max(500, ctx.as + 0.12 * Math.max(600, ctx.ae - ctx.as));
+          const dur = clamp((ctx.ae - at) * 0.92, 3200, 9000) || 4000; // a história ocupa a fala (sem correr nem arrastar)
+          this.cues = [{ at, el: A }];
+          C.act(A, nome, seg(ts, at, at + dur), ts);
+        },
       };
     },
     ilustracao(sc, m) {
@@ -794,7 +827,7 @@
       b.el.dataset.layout = sc.layout || "hook-title";
       b.live = !!sc0.__live && !["aovivo", "mapa-tempo", "satelite", "previsao", "capitais"].includes(lay); // o livro ao vivo já mostra a própria hora de gravação // cena com dado ao vivo → selo com a data na tela (registro histórico)
       // nível de foco da cena (0 = momento leve, 1 = dado/explicação): o roteiro pode forçar com "foco"
-      const FOCUS = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, capitais: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
+      const FOCUS = { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, capitais: 1, "big-stat": 1, ranking: 1, processo: 1, timeline: 0.9, "comparison-cards": 0.9, "svg-diagram": 0.9, "step-list": 0.8, quiz: 0.7, cena: 0.7, ilustracao: 0.55, citacao: 0.2, "hook-title": 0 };
       const fz = { alto: 1, medio: 0.6, "médio": 0.6, baixo: 0 }[String(sc0.foco ?? "").toLowerCase()] ?? (sc0.foco != null && isFinite(Number(sc0.foco)) ? clamp(Number(sc0.foco)) : null);
       b.focus = fz ?? Math.max(FOCUS[lay] ?? 0.5, lay === "hook-title" && /\d/.test(sc0.title || "") ? 0.5 : 0);
       b.el.style.visibility = "hidden";
@@ -950,7 +983,7 @@
         else if (t > end - 2600) { gesture = "wave"; gw = E.out3(seg(t, end - 2600, end - 2150)) * (1 - E.out3(seg(t, end - 500, end))); }
       } else if (idx === 0 && lts < 2200) { gesture = "wave"; gw = E.out3(seg(lts, 150, 600)) * (1 - E.out3(seg(lts, 1700, 2200))); }
       // aponta com parcimônia: 1 vez por cena, só em cenas visuais, e alternando as cenas (senão vira "mão levantada" o tempo todo)
-      const POINTY = S.wide ? { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, capitais: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
+      const POINTY = S.wide ? { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, "mapa-tempo": 1, satelite: 1, previsao: 1, capitais: 1, ilustracao: 1, cena: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1, processo: 1, "svg-diagram": 1, ranking: 1, timeline: 1 } : { grafico: 1, livro: 1, liquidez: 1, aovivo: 1, ilustracao: 1, cena: 1, quiz: 1, "comparison-cards": 1, "big-stat": 1 };
       if (!S.pointPlan) { let k = 0; S.pointPlan = S.scenes.map((x) => POINTY[x.el.dataset.layout] ? (S.wide || k++ % 2 === 0) : false); }
       const cues = S.pointPlan[idx] ? (cur.cues || []).slice(0, 1) : [];
       for (const c of cues) {

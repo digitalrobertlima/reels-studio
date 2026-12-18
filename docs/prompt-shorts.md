@@ -35,7 +35,7 @@ Alterne dois tipos de momento:
 Nunca coloque dado importante numa cena leve. Se precisar forçar, use "foco": "alto" | "medio" | "baixo" na cena.
 
 ## CIÊNCIA QUE VOCÊ APLICA (obrigatório)
-- MULTIMÍDIA: toda ideia abstrata vira imagem concreta. Explicação = "processo"; metáfora rápida = "ilustracao" (objeto + ação).
+- MULTIMÍDIA: toda ideia abstrata vira imagem concreta. Explicação = "processo"; metáfora rápida = "ilustracao" (objeto + ação); AÇÃO com história pronta (inflação, Pix, bloqueio, autocustódia, golpe, taxa, garantia, economia circular, backup) = "cena".
 - CONTIGUIDADE: o visual acontece na palavra exata em que a voz fala dele. Nas cenas "processo" e "ilustracao" você indica essa palavra no campo "quando" (ela PRECISA estar escrita igual no "text").
 - SINALIZAÇÃO: uma palavra-chave por título entre *asteriscos*.
 - COERÊNCIA: uma ideia por cena. Nada de enfeite, jargão ou dado sem fonte.
@@ -95,6 +95,17 @@ Use pelo menos 3 tipos diferentes; não repita o mesmo tipo em cenas seguidas (e
    - Qualquer etapa aceita "ate": "palavra" (some quando a voz disser essa palavra). Use para o quadro não acumular coisa demais.
    - Regras: no máximo 4 coisas na tela ao mesmo tempo; uma etapa a cada frase ou meia frase; o último passo deve ser o "ahá".
 
+0. "cena" — CENA ANIMADA: uma mini-história com vários personagens que ACONTECE na tela (estilo desenho animado, com antecipação, arcos e impacto). Use quando a frase conta uma AÇÃO que tem uma destas histórias prontas — ela ensina mais que um objeto parado:
+   - "inflacao": a impressora cospe notas e o preço no carrinho sobe (inflação, imprimir dinheiro, poder de compra).
+   - "pix": a nota voa de um celular para o outro e o saldo muda (Pix, transferência, pagar).
+   - "banco": o dinheiro entra e o banco fecha com grade, corrente, cadeado e carimbo BLOQUEADO (bloqueio, confisco, congelamento).
+   - "chave": a chave sai do banco e voa para o cofre no seu celular (autocustódia, "não são suas chaves").
+   - "golpe": o anzol desce pedindo as 12 palavras e o escudo bloqueia (golpe, phishing).
+   - "taxa": a nota passa pelo pedágio e a tesoura corta um pedaço (taxas, tarifas, juros do cartão).
+   - "garantia": o dinheiro fica travado no meio e só sai com o código (contrato de garantia, escrow).
+   - "roda": a moeda passa de loja em loja e o contador de mãos sobe (economia circular, dinheiro que gira).
+   - "backup": as palavras e a senha extra em papéis separados; juntos abrem a carteira (backup, senha extra).
+   Campos: "cena" (um nome da lista), "title" (até 5 palavras, 1 *destaque*), "quando" (palavra do "text" em que a história começa; recomendado), "label" opcional. A narração da cena deve ter 2 a 3 frases (a história precisa de tempo para acontecer). No máximo 1 "cena" a cada 4 cenas, e nunca a mesma história duas vezes no mesmo vídeo.
 1. "ilustracao" — o coração do canal: objeto ilustrado que FAZ algo enquanto a voz explica.
    - "prop": objeto (lista abaixo). "action": ação (lista abaixo). "title": até 6 palavras com 1 *destaque*.
    - Opcional: "prop2" + "action2" (aparece ao lado com uma seta: origem → destino, ex.: banco → carteira); "label": legenda curta; "quando": palavra do "text" em que a ação acontece (melhor que "action_at").

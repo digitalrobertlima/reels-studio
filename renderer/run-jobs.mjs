@@ -33,7 +33,7 @@ const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMu
 export const PET = "focinhos-amados";
 const PET_LAYOUTS = ["foto"];                       // cenas exclusivas do pet shop
 const PET_FOTOS = join(HERE, "assets", "marcas", "focinhos-amados", "fotos");
-const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "capitais", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
+const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "capitais", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "cena", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
   const a = {}; const v = process.argv.slice(2);
@@ -62,7 +62,7 @@ export function sanitizeJob(raw, fallbackId) {
     } else delete sc.foto;
     // números no jeito brasileiro ("3.780,70") ou americano ("3,780.70") viram número de verdade (antes virava 0)
     if (s.value != null && typeof s.value === "string" && !/\{\{/.test(s.value)) { const v = ((v) => { if (typeof v === "number") return v; let s = String(v ?? "").replace(/[^\d.,-]/g, ""); if (!s) return NaN; const c = s.lastIndexOf(","), d = s.lastIndexOf("."); if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""); else if (c >= 0) s = /^-?\d{1,3}(,\d{3})+$/.test(s) ? s.replace(/,/g, "") : s.replace(",", "."); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); })(s.value); if (Number.isFinite(v)) sc.value = v; }
-    for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
+    for (const k of ["title", "badge", "subtitle", "label", "kicker", "prefix", "suffix", "mode", "prop", "action", "prop2", "action2", "cena", "variant", "transition"]) if (k in sc) sc[k] = clip(sc[k], 160);
     if (Array.isArray(sc.steps)) sc.steps = sc.steps.slice(0, 6).map((x) => clip(x, 120));
     if (Array.isArray(sc.nodes)) sc.nodes = sc.nodes.slice(0, 5).map((x) => clip(x, 90));
     for (const side of ["left", "right"]) if (sc[side]) sc[side] = { label: clip(sc[side].label, 40), title: clip(sc[side].title, 160), text: clip(sc[side].text, 220) };

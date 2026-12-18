@@ -146,6 +146,12 @@ export function planSfx(job, timeline, level = "epic", meta = null, { trilha = f
         if (s.prop2) add("whoosh", at + 450, 0.7);
         break;
       }
+      case "cena": { // mini-história: voo, impacto e fecho (os momentos-chave das histórias ficam por volta destes pontos)
+        add("whoosh", start + dur * 0.32, 0.6);
+        add("boom", start + dur * 0.58, 0.45);
+        add("ding", start + dur * 0.86, 0.8);
+        break;
+      }
       case "timeline": case "ranking": {
         const n = Math.min((s.items || []).length, 5);
         for (let k = 0; k < n; k++) add("tick", start + 300 + (k * dur * 0.8) / Math.max(n, 1));
