@@ -1321,3 +1321,14 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 /* legenda: cartão branco arredondado, letra grande (público acima de 50 anos) */
 [data-theme="focinhos"] .sub-line { background: #FFFFFF; color: var(--verde-noite); font: 900 58px/1.12 var(--font-body); border-radius: 22px; box-shadow: var(--sombra); padding: 14px 30px 16px; }
 [data-theme="focinhos"] .k-floor { opacity: .3; }
+
+/* ---------------- CENAS ANIMADAS ("layout": "cena") ---------------- */
+.l-cena .ill-stage { width: 100%; }
+.cena-svg { width: 100%; max-width: 1700px; height: auto; max-height: 100%; overflow: visible; aspect-ratio: 740 / 410; }
+#stage.has-avatar .cena-svg { max-width: 1240px; }
+.illu-prop.cena .k-red, .illu-prop.cena .k-yellow, .illu-prop.cena .k-orange, .illu-prop.cena .k-gold, .illu-prop.cena .k-green, .illu-prop.cena .k-teal,
+.illu-prop.cena .k-blue, .illu-prop.cena .k-pink, .illu-prop.cena .k-brown, .illu-prop.cena .k-browndark, .illu-prop.cena .k-gray, .illu-prop.cena .k-steel,
+.illu-prop.cena .k-dark, .illu-prop.cena .k-paper, .illu-prop.cena .k-skin, .illu-prop.cena .k-light { stroke: #FFF8EC; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+.illu-prop.cena .k-paper, .illu-prop.cena .k-light { stroke: rgba(30,27,46,.22); stroke-width: 3px; }
+.illu-prop.cena .cn-t { font-family: var(--font-head); font-weight: 800; letter-spacing: -.01em; stroke: none; }
+.illu-prop.cena .cn-ink { fill: var(--p-ink); } .illu-prop.cena .cn-red { fill: var(--p-red); } .illu-prop.cena .cn-paper { fill: var(--p-paper); }

@@ -51,6 +51,7 @@
     "step-list": "Passos",
     "svg-diagram": "Diagrama",
     "ilustracao": "Ilustração",
+    "cena": "🎬 Cena animada",
     "timeline": "Linha do tempo",
     "ranking": "Ranking",
     "citacao": "Citação",
@@ -207,7 +208,7 @@
     // é do Guru? (estilo do Guru, YouTube ou cena de finanças/tempo) · é do pet? (marca no JSON, ou colado na marca Focinhos)
     const guruLike = o.marca !== PET && ((o.theme && o.theme !== "focinhos") || !!o.youtube || o.scenes.some((x) => x && ["grafico", "livro", "liquidez", "processo", "mapa-tempo", "satelite", "previsao", "capitais", "aovivo"].includes(x.layout)));
     const petImp = o.marca === PET || (isPet() && !guruLike);
-    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao", ...(petImp ? ["foto"] : [])];
+    const LAY = ["hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "cena", "timeline", "ranking", "citacao", "quiz", "processo", "grafico", "livro", "liquidez", "mapa-tempo", "satelite", "previsao", ...(petImp ? ["foto"] : [])];
     const str = (v, n) => (v == null ? undefined : String(v).slice(0, n));
     const wideImp = o.format === "16:9" || o.formato === "16:9" || (o.scenes.length > 14 && o.scenes.some((x) => x && x.capitulo));
     const scenes = o.scenes.slice(0, wideImp ? 80 : 14).map((x) => {
@@ -307,6 +308,11 @@
           <div class="grid2">${inp("prop", "Objeto", "cofre", 'list="dl-props"')}${inp("action", "Ação", "abrir", 'list="dl-acts"')}</div>
           <div class="grid2">${inp("prop2", "2º objeto (opcional)", "carteira", 'list="dl-props"')}${inp("action2", "Ação do 2º", "abrir", 'list="dl-acts"')}</div>
           ${inp("label", "Legenda (opcional)")}`;
+      case "cena":
+        return `${inp("title", "Título (use *destaque*)", "A tesoura da *taxa*")}
+          ${inp("cena", "História animada (inflacao, pix, banco, chave, golpe, taxa, garantia, roda, backup)", "inflacao", 'list="dl-cenas"')}
+          ${inp("quando", "Começa na palavra (opcional)", "imprime")}
+          ${inp("label", "Legenda (opcional)")}<datalist id="dl-cenas">${["inflacao", "pix", "banco", "chave", "golpe", "taxa", "garantia", "roda", "backup"].map((c) => `<option value="${c}">`).join("")}</datalist>`;
       case "processo":
         return `${inp("title", "Título do quadro (use *destaque*)", "Dentro do *pastel*")}
           ${inp("base", "Desenho base (blockchain, rede, rede-central, internet, mineracao, transacao, chaves, domo, pote, barras, linha ou qualquer objeto)", "blockchain", 'list="dl-props"')}
@@ -494,6 +500,7 @@
       const keep = { "hook-title": ["title", "badge", "subtitle"], "big-stat": ["value", "prefix", "suffix", "label", "kicker"],
         "comparison-cards": ["mode", "title", "left", "right"], "step-list": ["title", "steps"], "svg-diagram": ["title", "nodes"],
         "ilustracao": ["title", "prop", "action", "prop2", "action2", "label", "kicker", "action_at"],
+        "cena": ["title", "cena", "label", "kicker"],
         "timeline": ["title", "items"], "ranking": ["title", "items", "prefix", "suffix"], "citacao": ["title", "label"],
         "quiz": ["title", "options", "answer", "badge", "action_at"], "foto": ["title", "label", "imagem"],
         "processo": ["title", "base", "etapas", "valores", "rotulos", "sufixo", "tendencia"], "grafico": ["title", "serie", "periodo", "indicador", "marcos", "destaque"], "livro": ["title", "par", "faixa"], "liquidez": ["title", "par", "faixa", "modo", "periodo"],
