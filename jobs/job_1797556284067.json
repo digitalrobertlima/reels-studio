@@ -1,0 +1,65 @@
+{
+  "marca": "focinhos-amados",
+  "title": "18/12 Sex — Dias quentes: cuide das patinhas",
+  "theme": "focinhos",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "avatar": "focinho",
+  "seed": 0,
+  "quality": "normal",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "oferta": "Aberto domingo 20/12 · Datas conforme agenda",
+  "scenes": [
+    {
+      "text": "Você sai pra passear com seu cachorro em dias quentes?",
+      "layout": "hook-title",
+      "title": "Dias quentes: cuide das *patinhas*",
+      "badge": "Dica do Focinho"
+    },
+    {
+      "text": "É importante que antes de sair você tome estes 3 cuidados. O número 1 é a preferência pelos horários mais frescos, assim o animalzinho não se queima ou passa muito calor. O cuidado número 2 que deve ser tomado é o teste no chão com as costas da mão. Se você não aguentar, o animalzinho também não vai! E muito importante, cuidado número 3: sempre leve água fresca.",
+      "layout": "step-list",
+      "title": "Antes do passeio",
+      "steps": [
+        "Horários mais *frescos*",
+        "Teste o *chão* antes",
+        "Leve *água* fresca"
+      ]
+    },
+    {
+      "text": "Evite o sol forte e nunca force a caminhada. Observe sempre seu amiguinho... Prefira sempre a sombra e um ritmo mais calmo pro seu cachorro.",
+      "layout": "comparison-cards",
+      "left": {
+        "label": "Evite",
+        "title": "Sol *forte* e caminhada forçada"
+      },
+      "right": {
+        "label": "Faça",
+        "title": "Prefira *sombra* e ritmo calmo"
+      }
+    },
+    {
+      "text": "Se ele ficar ofegante demais, fraco ou vomitar, pare tudo e leve ao veterinário. Cães podem sofrer severamente com excesso de calor.",
+      "layout": "hook-title",
+      "title": "Ofegando forte demais? Leve ao *veterinário*",
+      "badge": "Atenção"
+    }
+  ],
+  "format": "9:16",
+  "cartao_fala": "Quer seu cão fresquinho e bem cuidado? Chama a gente no WhatsApp, o número tá aqui na tela!",
+  "instagram": "Você sai pra passear com seu cachorro em dias quentes? ☀️🐾\nPrefira horários mais frescos, teste o chão com as costas da mão e leve água fresca.\nOfego forte, fraqueza ou vômito é sinal de alerta: leve ao veterinário.\nAgende no WhatsApp (31) 98233-9672 · Aberto domingo 20/12 · Datas conforme agenda\n#PetShopBH #NovaCintra #CachorroBH #DicaPet #FocinhosAmados",
+  "status": "Dia quente? Teste o chão antes do passeio! 🐾 Chama no WhatsApp pra agendar.",
+  "fontes": [
+    "ASPCA: hot weather safety tips",
+    "AVMA: warm weather pet safety",
+    "RSPCA: walking dogs in hot weather"
+  ],
+  "checar": [],
+  "avancado": false,
+  "id": "job_1797556284067",
+  "created_at": "2026-12-18T01:11:24.067Z"
+}
