@@ -1,0 +1,752 @@
+{
+ "id": "job_jornal_20261218_b",
+ "title": "Jornal do Guru: bolsa, juros e Bitcoin",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 18122,
+ "thumb_text": "Jornal *Brasil*",
+ "checar": [
+  "Fechamentos de 17/12/2026 (Ibovespa, dólar, NY)",
+  "Selic 13,75% (Copom 9/12) e projeções da ata e do Focus",
+  "Juros BCE 2,75% e BoE 4%: conferir; Japão e Fed não citados",
+  "Superávit 2027 e conta corrente: Exame/Banco Central"
+ ],
+ "youtube": {
+  "titulo": "Jornal do Guru: bolsa, dólar, juros e Bitcoin",
+  "descricao": "Jornal do Guru, edição do almoço, parte 2: bolsa, dólar, juros, escala 5x2, Imposto de Renda, mundo e Bitcoin, explicados do jeito que mexe no seu bolso.\n\nNeste vídeo:\n- Ibovespa e dólar: o que aconteceu e por quê\n- Selic, inflação e o que muda no dia a dia\n- Escala 5x2, isenção do IR e salário mínimo\n- Wall Street, petróleo e Bitcoin hoje\n\nSe inscreva no canal para o próximo jornal.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #Dólar #Selic #Bitcoin #Economia"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "{{hoje}}, segunda edição do almoço. Eu sou o Guru. Se você veio da primeira parte, já viu o tempo, o combustível e a economia de Minas. Agora vamos olhar o Brasil e o mundo pelo lado do seu bolso: a bolsa, o dólar, os juros, o trabalho, e o Bitcoin. Sem drama, com dados, e com as boas notícias em primeiro lugar.",
+   "title": "Jornal do *Guru*",
+   "badge": "Edição do almoço, parte 2",
+   "subtitle": "Brasil · Mundo · Seu bolso"
+  },
+  {
+   "layout": "step-list",
+   "text": "Mais uma vez, pega o prato e deixa rodar. Hoje vamos em seis blocos: a bolsa e o dólar, os juros e a inflação, o seu bolso com a escala cinco por dois e o imposto de renda, o mundo, o Bitcoin, e a semana que vem. No fim, um resumo.",
+   "title": "O que vem aí",
+   "steps": [
+    "Bolsa e dólar",
+    "Juros e inflação",
+    "Seu bolso em 2027",
+    "Mundo e Bitcoin"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "capitulo": "Bolsa e dólar",
+   "text": "Começamos pela bolsa de valores brasileira. Ontem, quinta-feira, 17 de dezembro, o Ibovespa fechou em alta de 0,87 por cento, aos 165 mil e 26 pontos. Foi a segunda alta seguida, puxada pela Petrobras e pelos bancos.",
+   "value": 165026,
+   "prefix": "",
+   "suffix": " pts",
+   "label": "Ibovespa no *fechamento* de ontem"
+  },
+  {
+   "layout": "grafico",
+   "text": "Este é o Ibovespa dos últimos seis meses, desenhado com os dados reais de hoje. Repare no caminho da linha: os altos, os baixos, e onde ela está agora. A bolsa sobe e desce o tempo todo, e o que importa para quem investe com calma é a direção ao longo dos meses.",
+   "serie": "ibovespa",
+   "periodo": "6m",
+   "title": "Ibovespa em *6 meses*"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um detalhe importante para não se confundir. Ontem foi de alta, mas no acumulado de dezembro o índice ainda aparece em queda, em torno de sete por cento. E no ano, ele segue positivo, em torno de dois por cento. É por isso que olhar um dia só engana.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "No mês",
+    "title": "Em queda, perto de -7%"
+   },
+   "right": {
+    "label": "No ano",
+    "title": "Ainda positivo, perto de +2%"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Agora o dólar, uma boa notícia para quem compra produto importado, viaja ou tem dívida em moeda estrangeira. Ontem a moeda americana fechou a 5 reais e 68 centavos, em queda de 1,72 por cento, o menor valor de fechamento desde o dia 2 de dezembro.",
+   "value": "5,68",
+   "label": "reais por dólar no *fechamento*",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "grafico",
+   "text": "Olha o dólar nos últimos seis meses. A linha mostra por onde ele andou, com a máxima, a mínima e a variação do período na tela. Quando o dólar cai, os produtos importados e as viagens ao exterior costumam ficar menos pesados. Quando sobe, acontece o contrário.",
+   "serie": "dolar",
+   "periodo": "6m",
+   "title": "Dólar em *6 meses*"
+  },
+  {
+   "layout": "step-list",
+   "text": "E por que o dólar cai? Não existe um único motivo, mas os analistas costumam citar três: o otimismo no mercado lá fora, a entrada de investimento estrangeiro no Brasil, e juros ainda altos aqui, que atraem quem quer ganhar com a diferença de taxa entre os países. Isso pode mudar rápido.",
+   "title": "Por que o *dólar cai*",
+   "steps": [
+    "Otimismo lá fora",
+    "Dinheiro de fora entrando",
+    "Juros altos no Brasil"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um exemplo prático do dólar mais baixo. Quem planeja comprar um eletrônico importado, uma passagem internacional ou um pacote de viagem pode sentir alívio no preço, mas o efeito não é imediato. As lojas levam semanas para repassar a queda, e nem sempre repassam tudo.",
+   "mode": "vs",
+   "left": {
+    "label": "Dólar mais baixo",
+    "title": "Importado e viagem aliviam"
+   },
+   "right": {
+    "label": "Dólar mais alto",
+    "title": "Importado e viagem pesam"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E uma notícia da Petrobras, que ajuda a explicar a alta da bolsa. As ações da empresa subiram 3,03 por cento ontem e fecharam a 40 reais e 9 centavos, impulsionadas pelo petróleo mais caro no mercado internacional.",
+   "value": "40,09",
+   "label": "reais: ação da *Petrobras* ontem",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "timeline",
+   "text": "Resumindo o capítulo. Ontem a bolsa subiu e o dólar caiu, em um dia bom para o mercado. Mas dias bons e dias ruins se alternam, e quem investe precisa de paciência. Um dia isolado nunca conta a história inteira. Vamos agora aos juros, que mexem com o preço de tudo que se compra parcelado.",
+   "title": "Dia de ontem em *resumo*",
+   "items": [
+    "17 dez | Ibovespa sobe 0,87%",
+    "17 dez | Dólar cai 1,72%",
+    "17 dez | Petrobras sobe 3%"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "capitulo": "Juros e inflação",
+   "text": "Juros. A taxa básica da economia, a Selic, está em 13 vírgula 75 por cento ao ano. Foi mantida pelo Comitê de Política Monetária na reunião do dia 9 de dezembro, por unanimidade, a segunda manutenção seguida.",
+   "value": 13.75,
+   "prefix": "",
+   "suffix": "%",
+   "label": "Selic *hoje*, ao ano"
+  },
+  {
+   "layout": "grafico",
+   "text": "Esta é a Selic nos últimos dois anos. Em 2026, ela começou o ano em 15 por cento, e caiu aos poucos, com cortes de março a setembro, até chegar onde está agora. A linha mostra essa descida, e depois o período de pausa.",
+   "serie": "selic",
+   "periodo": "2a",
+   "title": "Selic em *2 anos*"
+  },
+  {
+   "layout": "step-list",
+   "text": "O que a Selic significa na prática? Ela é o juro de referência: sobe e desce o custo do crédito, do financiamento, do cartão e do cheque especial, e também o rendimento de aplicações como o Tesouro Selic e muitos certificados de depósito bancário. Quando ela cai, o crédito tende a ficar mais barato com o tempo.",
+   "title": "O que a Selic *mexe*",
+   "steps": [
+    "Financiamentos",
+    "Cartão e cheque especial",
+    "Tesouro Selic",
+    "CDB e poupança"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Dois lados da mesma moeda. Para quem tem dinheiro guardado em renda fixa, juro alto significa rendimento maior. Para quem precisa de empréstimo ou financiamento, significa parcela mais cara. Por isso a Selic é boa notícia para uns e custo para outros, dependendo do seu momento.",
+   "mode": "vs",
+   "left": {
+    "label": "Para quem guarda",
+    "title": "Rende mais"
+   },
+   "right": {
+    "label": "Para quem deve",
+    "title": "Custa mais"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um exemplo para mostrar por que dívida cara assusta. É um exemplo hipotético, só para a conta: se alguém deve mil reais e a dívida cresce 10 por cento ao mês, depois de 12 meses ela vira cerca de 3 mil e 138 reais. Os juros compostos fazem a dívida mais que triplicar em um ano.",
+   "value": "3.138",
+   "label": "reais: *mil* a 10% ao mês, em 12 meses",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "grafico",
+   "text": "Agora a inflação oficial, o Índice de Preços ao Consumidor Amplo, nos últimos dois anos. A linha mostra o acumulado em 12 meses. Repare como ela evoluiu e onde está agora. A inflação é o termômetro que diz quanto os preços subiram, e é o que o Banco Central tenta controlar com os juros.",
+   "serie": "ipca",
+   "periodo": "2a",
+   "title": "IPCA em *2 anos*"
+  },
+  {
+   "layout": "big-stat",
+   "text": "A ata do Comitê de Política Monetária, divulgada na terça-feira, 15 de dezembro, projeta inflação de 5,5 por cento em 2026 e de 5,1 em 2027. Isso está acima da meta, e é o motivo pelo qual o Banco Central mantém os juros altos por mais tempo.",
+   "value": "5,1",
+   "label": "de inflação projetada para *2027*",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "ranking",
+   "text": "O boletim Focus, que reúne as projeções dos economistas, tinha na semana de 7 de dezembro uma inflação esperada de 5,18 por cento para 2026 e de 5,32 para 2027. Ou seja, o mercado enxerga a inflação resistente. Veja a comparação das projeções.",
+   "title": "Projeções de *inflação*",
+   "items": [
+    {
+     "label": "Copom 2026",
+     "value": 5.5
+    },
+    {
+     "label": "Focus 2027",
+     "value": 5.32
+    },
+    {
+     "label": "Focus 2026",
+     "value": 5.18
+    },
+    {
+     "label": "Copom 2027",
+     "value": 5.1
+    }
+   ],
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "step-list",
+   "text": "E o que fazer com essas informações no dia a dia? Algumas ideias gerais: evitar dívida cara, como cartão rotativo, comparar taxas antes de financiar, e lembrar que, com juro alto, quem guarda dinheiro em renda fixa consegue proteger o poder de compra. Não é recomendação, é educação financeira.",
+   "title": "Juros no *dia a dia*",
+   "steps": [
+    "Fugir do rotativo",
+    "Comparar taxas",
+    "Reserva em renda fixa",
+    "Planejar com calma"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma comparação simples entre guardar e dever. Se você tem dívida no cartão ou no cheque especial, quitar costuma render mais do que qualquer aplicação, porque esses juros são muito maiores que o rendimento da renda fixa. Primeiro apague o fogo, depois pense em investir.",
+   "mode": "vs",
+   "left": {
+    "label": "Dívida no rotativo",
+    "title": "Juros altíssimos"
+   },
+   "right": {
+    "label": "Renda fixa",
+    "title": "Rendimento menor que o juro da dívida"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Hora da pergunta. Se o Banco Central quer segurar a inflação, o que ele costuma fazer com a taxa de juros? Pensa aí. A resposta é manter ou subir os juros: o crédito fica mais caro, o consumo esfria e os preços sobem menos.",
+   "title": "Para segurar *preços*",
+   "options": [
+    "Baixar os juros",
+    "Manter ou subir juros",
+    "Imprimir dinheiro"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "capitulo": "Seu bolso em 2027",
+   "text": "Agora o bloco que mais mexe com a vida real: o trabalho, o imposto e o salário. Três mudanças já valem ou estão chegando, e vale entender cada uma sem complicação.",
+   "title": "Trabalho, imposto e *salário*",
+   "badge": "Seu bolso",
+   "subtitle": "Escala 5x2 · Imposto de Renda · Mínimo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Primeiro, a escala cinco por dois, que começou a valer na quarta-feira, dia 16 de dezembro. A jornada máxima passa a ser de 42 horas por semana, sem corte de salário, e a meta é chegar a 40 horas em dezembro de 2027. Mais de um milhão de trabalhadores mineiros são alcançados.",
+   "title": "Escala *5 por 2*",
+   "steps": [
+    "Desde 16 de dezembro",
+    "42 horas semanais",
+    "Sem corte de salário",
+    "40 horas em 2027"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Para o trabalhador, a promessa é mais descanso, com dois dias livres na semana. Para a empresa, o custo da hora trabalhada sobe, porque o salário mensal fica igual e a hora passa a valer mais. Por isso a transição é gradual, e a fiscalização vai acompanhar de perto.",
+   "mode": "vs",
+   "left": {
+    "label": "Trabalhador",
+    "title": "Mais descanso"
+   },
+   "right": {
+    "label": "Empresa",
+    "title": "Hora mais cara"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Segundo, o Imposto de Renda. Desde janeiro de 2026, quem ganha até 5 mil reais por mês deixou de pagar imposto de renda sobre o salário. Segundo o governo, isso beneficia cerca de 10 milhões de brasileiros, e o efeito aparece na declaração de 2027.",
+   "value": "5",
+   "label": "mil reais: *isenção* do Imposto de Renda",
+   "prefix": "R$",
+   "suffix": " mil"
+  },
+  {
+   "layout": "step-list",
+   "text": "E o décimo terceiro, que entra nessa regra. As novas regras zeram o imposto sobre o décimo terceiro de até 5 mil reais e dão desconto parcial até 7 mil e 350. Quem recebeu a segunda parcela esta semana sentiu a diferença. Lembre que o desconto do Instituto Nacional do Seguro Social continua valendo.",
+   "title": "13º com *desconto*",
+   "steps": [
+    "IR zero até R$ 5 mil",
+    "Desconto parcial até R$ 7.350",
+    "INSS continua",
+    "Segunda parcela: 18/12"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Terceiro, o salário mínimo. Hoje ele é de 1.621 reais. A projeção do orçamento para 2027 é de 1.741, ou seja, 120 reais a mais por mês, mas esse valor só é definido por decreto no fim do ano, depois que o Instituto Brasileiro de Geografia e Estatística fecha o índice de novembro.",
+   "value": "1.741",
+   "label": "reais: *projeção* do mínimo em 2027",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Atenção a um cuidado de quem faz conta. A projeção do orçamento pode mudar. O número oficial só sai com o decreto, normalmente publicado no fim de dezembro. Por isso vale esperar a confirmação antes de planejar gastos, aluguel ou contratos com base nesse valor.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "1.741 já é definitivo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Só o decreto confirma"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Resumindo o bolso de 2027. A escala cinco por dois já vale desde esta semana. A isenção até 5 mil reais está em vigor desde janeiro. E o salário mínimo novo será confirmado por decreto no fim do mês. Três mudanças que, juntas, tendem a deixar mais dinheiro e mais tempo livre para milhões de famílias.",
+   "title": "Seu bolso em *datas*",
+   "items": [
+    "Jan 2026 | IR zero até 5 mil",
+    "16 dez 2026 | Escala 5x2",
+    "Fim de dez | Decreto do mínimo",
+    "Dez 2027 | 40 horas semanais"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "capitulo": "O orçamento do país",
+   "text": "Vamos olhar um pouco para as contas do governo, porque elas explicam muita coisa sobre juros, dólar e inflação. Duas notícias desta semana, uma de cada lado.",
+   "title": "As contas do *país*",
+   "badge": "Brasil",
+   "subtitle": "Orçamento 2027 · Contas externas"
+  },
+  {
+   "layout": "big-stat",
+   "text": "O Congresso aprovou o orçamento federal de 2027. Segundo reportagem da Exame, o texto projeta um superávit efetivo de 35 bilhões e 200 milhões de reais, bem acima da meta oficial, que é de 8 bilhões. Um orçamento aprovado dá previsibilidade para o ano que vem.",
+   "value": "35,2",
+   "label": "bilhões de superávit projetado em *2027*",
+   "prefix": "R$",
+   "suffix": " bi"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Atenção ao significado dessa palavra: superávit é quando o governo arrecada mais do que gasta, sem contar os juros da dívida. Não quer dizer que a dívida acabou, mas ajuda a segurar o endividamento, e mercados costumam gostar de contas organizadas.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Superávit zera a dívida"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Governo gasta menos do que arrecada"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Nas contas com o resto do mundo, uma notícia boa: o investimento direto no país, aquele em fábricas, lojas e projetos de longo prazo, chegou a 11 bilhões e 270 milhões de dólares em novembro, segundo o Banco Central. É dinheiro que vem para ficar e gerar emprego.",
+   "value": "11,27",
+   "label": "bilhões de dólares em *investimento direto*",
+   "prefix": "US$",
+   "suffix": " bi"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "No mesmo relatório, o chamado déficit em conta corrente foi de 4 bilhões e 375 milhões de dólares em novembro, ou 2,37 por cento do Produto Interno Bruto em 12 meses. Parece ruim, mas o investimento direto cobre boa parte desse buraco, o que é considerado saudável.",
+   "mode": "vs",
+   "left": {
+    "label": "Déficit em conta corrente",
+    "title": "US$ 4,4 bi no mês"
+   },
+   "right": {
+    "label": "Investimento direto",
+    "title": "US$ 11,3 bi no mês"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Hoje à tarde, às 15 horas, o Tesouro Nacional apresenta o plano anual de financiamento da dívida pública para 2027. É um evento técnico, mas ajuda a mostrar como o governo pretende se financiar. Quem investe no Tesouro Direto costuma acompanhar esse anúncio.",
+   "title": "Hoje no *Tesouro*",
+   "steps": [
+    "Coletiva às 15h",
+    "Plano anual de 2027",
+    "Quem investe acompanha"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "capitulo": "O mundo",
+   "text": "Do Brasil, vamos para o mundo. Nesta semana, os bancos centrais de vários países decidiram o que fazer com os juros, e Wall Street teve um dia de forte alta. Vamos ver o que isso tem a ver com você.",
+   "title": "O que veio *de fora*",
+   "badge": "Mundo",
+   "subtitle": "Juros · Wall Street · Petróleo"
+  },
+  {
+   "layout": "ranking",
+   "text": "Olha a comparação de juros entre alguns países. No Brasil, a Selic está em 13,75 por cento ao ano. No Reino Unido, o banco central manteve 4 por cento. Na zona do euro, o Banco Central Europeu subiu os juros em 0,25 ponto, para 2,75 por cento. O Brasil continua com juros muito acima.",
+   "title": "Juros pelo *mundo*",
+   "items": [
+    {
+     "label": "Brasil",
+     "value": 13.75
+    },
+    {
+     "label": "Reino Unido",
+     "value": 4.0
+    },
+    {
+     "label": "Zona do euro",
+     "value": 2.75
+    }
+   ],
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por que isso importa? Porque juros mais altos aqui do que lá fora atraem investidores internacionais, que trazem dólares para ganhar a diferença de taxa. Isso ajuda a explicar, em parte, um dólar mais fraco. Mas o preço é o crédito caro dentro do país.",
+   "mode": "vs",
+   "left": {
+    "label": "Juros altos",
+    "title": "Atraem dinheiro de fora"
+   },
+   "right": {
+    "label": "Mas",
+    "title": "Crédito mais caro aqui"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Wall Street teve um dia forte ontem. O índice S&P 500 subiu 3,19 por cento, fechando em 7.196 pontos, o Nasdaq avançou 4,14 por cento, e o Dow Jones, 2,19. A alta foi puxada por empresas ligadas à inteligência artificial, como a Micron, que subiu mais de 7 por cento.",
+   "value": "3,19",
+   "label": "de alta do *S&P 500* ontem",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "grafico",
+   "text": "Este é o índice S&P 500, que reúne as 500 maiores empresas dos Estados Unidos, nos últimos 90 dias. Repare na linha e na subida mais recente. Quando Wall Street sobe, as bolsas do mundo costumam acompanhar, e isso influencia o dólar e os investidores brasileiros.",
+   "serie": "sp500",
+   "periodo": "90d",
+   "title": "S&P 500 em *90 dias*"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Na Ásia, o índice Nikkei, da bolsa de Tóquio, também subiu forte: quase 3 por cento. Quando as bolsas do mundo sobem juntas, existe um apetite maior por risco, e países emergentes, como o Brasil, costumam se beneficiar.",
+   "mode": "vs",
+   "left": {
+    "label": "Nikkei, Japão",
+    "title": "+2,99%"
+   },
+   "right": {
+    "label": "Ibovespa, Brasil",
+    "title": "+0,87%"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Para a nossa conversa de hoje, vale resumir como ler uma notícia de mercado sem se perder. Primeiro, olhe o período: um dia, um mês ou um ano contam histórias diferentes. Segundo, olhe a fonte. Terceiro, pergunte o que isso muda no seu bolso. Se não mudar nada, talvez não precise de ação.",
+   "title": "Como ler *notícia* de mercado",
+   "steps": [
+    "Olhe o período",
+    "Confira a fonte",
+    "Pergunte o efeito no bolso",
+    "Sem pressa para agir"
+   ]
+  },
+  {
+   "layout": "grafico",
+   "text": "Agora o petróleo, que influencia o preço da gasolina e do diesel. Este gráfico mostra o petróleo nos últimos seis meses, com dados reais. O Brent, que é a referência internacional, está em torno de 89 dólares o barril. Quando ele sobe, os combustíveis tendem a ficar mais caros.",
+   "serie": "petroleo",
+   "periodo": "6m",
+   "title": "Petróleo em *6 meses*"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Esse é o elo com o combustível que vimos na primeira edição. A Petrobras vende para as distribuidoras com base nos preços internacionais, e o governo prorrogou a isenção de tributos federais até 31 de dezembro. Fique de olho: o petróleo mais caro pode pressionar o preço na bomba.",
+   "mode": "vs",
+   "left": {
+    "label": "Petróleo sobe",
+    "title": "Pressão na bomba"
+   },
+   "right": {
+    "label": "Tributo federal zerado",
+    "title": "Alivia até 31/12"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Resumindo o mundo. Primeiro, bancos centrais em direções diferentes: o europeu subiu, o britânico manteve, o brasileiro segurou. Segundo, Wall Street em alta forte com a inteligência artificial. Terceiro, petróleo em torno de 89 dólares, mexendo com o combustível.",
+   "title": "O mundo *em 3 pontos*",
+   "steps": [
+    "Juros em direções diferentes",
+    "Wall Street em forte alta",
+    "Petróleo perto de US$ 89"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Chegamos ao assunto que muita gente da internet espera: as criptomoedas. Aqui o clima é diferente das bolsas tradicionais, e vale explicar com calma, porque tem muita gente perdida e muita informação ruim. Vamos aos dados de hoje.",
+   "title": "*Bitcoin* hoje",
+   "badge": "Criptomoedas",
+   "capitulo": "Bitcoin e cripto"
+  },
+  {
+   "layout": "big-stat",
+   "text": "{{hoje}}, o Bitcoin vale cerca de {{bitcoin:preco_usd|44.400}} dólares, ou aproximadamente {{bitcoin:preco_brl|253.000}} reais. É um número muito abaixo dos picos do ano passado, e é por isso que o assunto voltou às conversas.",
+   "value": "{{bitcoin:preco_usd|44400}}",
+   "prefix": "US$",
+   "label": "preço *agora* do Bitcoin"
+  },
+  {
+   "layout": "grafico",
+   "text": "Este é o Bitcoin no último ano, com a linha desenhada a partir dos dados reais. Repare onde ele esteve no começo, o ponto mais alto, e onde está agora. A variação do período aparece na tela, assim como a máxima e a mínima.",
+   "serie": "bitcoin",
+   "periodo": "1a",
+   "title": "Bitcoin em *1 ano*"
+  },
+  {
+   "layout": "grafico",
+   "text": "Agora uma visão mais ampla. Este indicador mostra quanto o Bitcoin está abaixo da sua máxima histórica, em cada momento. Nos fundos de 2018 e 2022, ele chegou perto de 80 por cento abaixo do topo, e depois se recuperou. Olha onde a linha termina hoje.",
+   "serie": "bitcoin",
+   "periodo": "max",
+   "indicador": "queda",
+   "title": "Distância do *topo*"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Atenção a um ponto de educação financeira. Queda forte já aconteceu antes no Bitcoin, e a recuperação posterior não é garantida. O passado não promete o futuro. Por isso quem investe em cripto deve usar só um dinheiro que pode ficar parado, sem aperto, por anos.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Bitcoin sempre volta"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Ninguém garante o futuro"
+   }
+  },
+  {
+   "layout": "grafico",
+   "text": "Mais um indicador. A média de 200 dias é o preço médio dos últimos 200 dias, e serve como termômetro de tendência. Quando o preço está acima dela, a tendência é considerada de alta; quando está abaixo, de baixa. Olha onde o Bitcoin está em relação a ela hoje.",
+   "serie": "bitcoin",
+   "periodo": "1a",
+   "indicador": "media200",
+   "title": "Média de *200 dias*"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Outro termômetro é o Índice de Medo e Ganância, que vai de zero a cem. Hoje ele aparece em 10, na faixa chamada de medo extremo. Quando o mercado está com medo, muita gente vende por impulso, e quem tem plano sofre menos que quem age no pânico.",
+   "value": "10",
+   "label": "de 100 no índice de *medo e ganância*",
+   "prefix": "",
+   "suffix": ""
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O índice mede sentimento, não prevê o futuro. Medo extremo pode durar semanas, e não é sinal de compra nem de venda. O que ele diz é que o mercado está nervoso, e que decisões tomadas no calor da emoção costumam sair caras.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Medo extremo é hora de comprar"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Só mede o humor do mercado"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Outro dado do dia: os fundos negociados em bolsa de Bitcoin nos Estados Unidos tiveram retirada líquida de 89 milhões de dólares ontem, segundo os levantamentos. Esses fundos mostram se investidores grandes estão entrando ou saindo, mas um dia sozinho não define tendência.",
+   "value": "89",
+   "label": "milhões de dólares de saída dos *fundos*",
+   "prefix": "US$",
+   "suffix": " mi"
+  },
+  {
+   "layout": "big-stat",
+   "text": "E o Ethereum, a segunda maior criptomoeda do mundo? {{hoje}}, ele vale cerca de {{ethereum:preco_usd|1.400}} dólares. Assim como o Bitcoin, ele está bem abaixo do pico anterior, em um mercado que, como um todo, soma cerca de 1,67 trilhão de dólares.",
+   "value": "{{ethereum:preco_usd|1400}}",
+   "prefix": "US$",
+   "label": "preço *agora* do Ethereum"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um comparativo que ajuda a entender o risco. O Bitcoin varia muito mais que o dólar e que a renda fixa. Em um mês, pode se mexer dez, vinte por cento ou mais. Já uma aplicação como o Tesouro Selic varia muito pouco. Cada ativo tem seu papel, e o risco precisa caber no seu bolso.",
+   "mode": "vs",
+   "left": {
+    "label": "Renda fixa",
+    "title": "Variação pequena"
+   },
+   "right": {
+    "label": "Cripto",
+    "title": "Variação enorme"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Se você tem interesse em cripto, algumas regras de educação financeira valem sempre. Estude antes de comprar, use só dinheiro que você pode deixar parado por anos, guarde suas chaves com segurança, e desconfie de qualquer promessa de lucro garantido. Quem promete ganho certo, quase sempre está vendendo ilusão.",
+   "title": "Regras de *ouro*",
+   "steps": [
+    "Estude antes",
+    "Só dinheiro que sobra",
+    "Guarde as chaves",
+    "Desconfie de lucro fácil"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Um conceito importante para quem entra nesse mundo: a custódia. Quando você deixa a moeda na corretora, quem guarda as chaves é a empresa. Quando você guarda numa carteira própria, as chaves são suas. Cada opção tem vantagens e riscos, e quem escolhe a carteira própria assume a responsabilidade de não perder a senha.",
+   "title": "Quem guarda as *chaves*",
+   "steps": [
+    "Corretora guarda",
+    "Carteira própria",
+    "Perdeu a senha, perdeu tudo",
+    "Backup é essencial"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida sobre o que aprendemos. O que o Índice de Medo e Ganância mede? Pensa aí. A resposta é o humor do mercado: ele mostra se os investidores estão com medo ou com ganância, mas não prevê o preço futuro.",
+   "title": "O que mede o *índice*?",
+   "options": [
+    "O preço do futuro",
+    "O humor do mercado",
+    "O lucro garantido"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "timeline",
+   "text": "Para fechar o capítulo, uma data para anotar. A plataforma Velocity, sucessora da antiga Drift, na rede Solana, anunciou que encerra as operações em 31 de dezembro. Quem tem dinheiro em plataformas assim precisa retirar antes. É um lembrete de olhar sempre para onde o seu dinheiro está guardado.",
+   "title": "Plataformas *encerrando*",
+   "items": [
+    "Hoje | Aviso de encerramento",
+    "Até 31 dez | Retirar os fundos",
+    "Sempre | Conferir onde guarda"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "capitulo": "A semana que vem",
+   "text": "Vamos olhar a semana que começa. É a semana do Natal, com poucas pausas e muitas decisões de bolso. Uma agenda simples para você se organizar.",
+   "title": "A *semana* que vem",
+   "badge": "Agenda",
+   "subtitle": "Natal · Verão · Bolsa"
+  },
+  {
+   "layout": "timeline",
+   "text": "Primeiro, o calendário. Domingo, dia 20, termina o prazo legal do décimo terceiro, que já vence hoje. Segunda, dia 21, começa o verão. Sexta, dia 25, é Natal, e a bolsa de valores brasileira não abre. Quem precisa fazer alguma operação deve se organizar antes.",
+   "title": "Agenda da *semana*",
+   "items": [
+    "Dom 20 | Prazo legal do 13º",
+    "Seg 21 | Começa o verão",
+    "Sex 25 | Natal, sem pregão",
+    "31 dez | Fim das isenções"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Uma dica de calendário financeiro: antes do feriado, confira as contas que vencem, programe os pagamentos, e lembre que o dia 25 não tem expediente bancário normal. Se você tem boleto ou investimento para movimentar, faça com antecedência e evite correria.",
+   "title": "Antes do *feriado*",
+   "steps": [
+    "Programe os pagamentos",
+    "Confira boletos",
+    "Movimente antes do dia 25",
+    "Guarde comprovantes"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E uma regra de ouro do Natal: não comprometa o décimo terceiro inteiro em presentes. Dividir o dinheiro entre contas, presentes e reserva evita o aperto de janeiro, quando chegam imposto do carro, material escolar e outros gastos. Presente bom é o que cabe no bolso.",
+   "mode": "vs",
+   "left": {
+    "label": "Presente que cabe",
+    "title": "Orçamento em dia"
+   },
+   "right": {
+    "label": "Presente no impulso",
+    "title": "Aperto em janeiro"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um dado do Dieese ajuda a dimensionar o Natal. O décimo terceiro deste ano deve injetar cerca de 399 bilhões de reais na economia. É o dinheiro que aquece o comércio, os supermercados e as viagens, e ajuda a explicar por que dezembro costuma ser o mês mais forte do varejo.",
+   "value": "399",
+   "label": "bilhões do 13º na *economia*",
+   "prefix": "R$",
+   "suffix": " bi"
+  },
+  {
+   "layout": "ranking",
+   "capitulo": "Resumo do dia",
+   "title": "O *placar* de hoje",
+   "items": [
+    {
+     "label": "Selic ao ano",
+     "value": 13.75
+    },
+    {
+     "label": "IR zero até (mil R$)",
+     "value": 5
+    },
+    {
+     "label": "Alta do S&P 500",
+     "value": 3.19
+    },
+    {
+     "label": "Alta do Ibovespa",
+     "value": 0.87
+    }
+   ],
+   "suffix": "",
+   "text": "Vamos ao placar. A Selic, em 13,75 por cento ao ano. A isenção do Imposto de Renda, até 5 mil reais. A alta do S&P 500 em Wall Street, de 3,19 por cento. E a alta de ontem do Ibovespa, de 0,87. Quatro números para guardar."
+  },
+  {
+   "layout": "step-list",
+   "text": "Então, o que levar deste jornal? Primeiro, o dólar mais baixo e a bolsa em alta são boas notícias, mas um dia só não decide nada. Segundo, os juros continuam altos, e quem tem dívida cara deve priorizar pagar. Terceiro, o seu bolso ganha com a isenção do imposto e com a escala cinco por dois.",
+   "title": "O que *levar*",
+   "steps": [
+    "Um dia não decide",
+    "Juro alto: cuide da dívida",
+    "Seu bolso ganha em 2027"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Paciência *rende*",
+   "label": "Jornal do Guru",
+   "text": "Na bolsa, no dólar, no Bitcoin ou no mercado do bairro, a pressa costuma custar caro e a informação costuma economizar. Por isso este jornal existe: para você decidir com calma."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Esta foi a segunda edição do almoço. Se você ainda não viu a primeira, com o tempo, o combustível e a economia de Minas, ela está no canal. Se inscreva, ative o sininho e mande este jornal para quem merece um almoço bem informado. Até a próxima!",
+   "title": "Até a *próxima*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo informativo e educativo. Nada aqui é recomendação de compra, venda ou investimento. Confira sempre as fontes oficiais antes de decidir. Obrigado por assistir.",
+   "title": "Fim do *jornal*",
+   "badge": "Guru Investidor"
+  }
+ ]
+}

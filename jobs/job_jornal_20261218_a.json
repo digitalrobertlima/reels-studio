@@ -1,0 +1,810 @@
+{
+ "id": "job_jornal_20261218_a",
+ "title": "Jornal do Guru: Minas e o seu bolso",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 18122,
+ "thumb_text": "Jornal *Minas*",
+ "checar": [
+  "Preços de gasolina/etanol: ANP semana 6 a 12/12/2026",
+  "Previsões de tempo variam por fonte; cards mostram dados ao vivo",
+  "Resultado do leilão Minas-Rio: confirmar canais oficiais",
+  "Salário mínimo 2027: projeção; valor final só por decreto"
+ ],
+ "youtube": {
+  "titulo": "Jornal do Guru: tempo, gasolina e economia de Minas",
+  "descricao": "Jornal do Guru, edição do almoço: o tempo em Contagem, Betim e BH, o preço da gasolina e do etanol na bomba, o 13º, a ceia de Natal e a economia de Minas, tudo pensado para o seu bolso.\n\nNeste vídeo:\n- Tempo e previsão para Contagem, Betim, BH e o interior de Minas\n- Gasolina e etanol: quando compensa abastecer com cada um\n- 13º salário, ceia de Natal e inflação na Grande BH\n- Economia de Betim, Contagem e do estado\n\nSe inscreva no canal para o próximo jornal.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #Minas #Contagem #Betim #Economia"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "{{hoje}}, é hora do almoço e da notícia. Eu sou o Guru, e esta é a edição do almoço do Jornal do Guru, feita para Minas Gerais. Hoje: o tempo em Contagem, Betim e Belo Horizonte, quanto custa a gasolina e o etanol na bomba, o que mexe com o seu bolso neste Natal, e as boas notícias da economia mineira.",
+   "title": "Jornal do *Guru*",
+   "badge": "Edição do almoço",
+   "subtitle": "Contagem · Betim · BH · Minas"
+  },
+  {
+   "layout": "step-list",
+   "text": "Pega o prato e deixa rodar. Vamos em blocos curtos. Primeiro o tempo, depois o preço do combustível, que é a conta que todo mundo sente. Em seguida o bolso de dezembro, com décimo terceiro e ceia. Depois Betim e Contagem, e por fim o estado inteiro, com um resumo no final.",
+   "title": "O que vem aí",
+   "steps": [
+    "Tempo na região",
+    "Gasolina e etanol",
+    "Bolso de dezembro",
+    "Betim, Contagem e Minas"
+   ]
+  },
+  {
+   "layout": "mapa-tempo",
+   "capitulo": "O tempo agora",
+   "regiao": "sudeste",
+   "mostrar": "chuva",
+   "dia": "hoje",
+   "title": "Chuva no *Sudeste* hoje",
+   "text": "Começamos pelo tempo. Este mapa real do Sudeste mostra a chance de chuva de hoje em cada capital. Repare em Minas: dezembro é um dos meses mais chuvosos do ano, e o calor de verão vem acompanhado de pancadas, principalmente à tarde e à noite. O mapa foi montado com dados de {{hoje}}, às {{hora}}."
+  },
+  {
+   "layout": "satelite",
+   "regiao": "sudeste",
+   "modo": "tempestade",
+   "title": "As *nuvens* agora",
+   "text": "Esta é a imagem real de satélite de agora. As manchas coloridas mostram nuvens altas e frias, aquelas que costumam trazer pancadas de chuva com trovoada. Repare como o desenho se mexe sobre Minas e sobre a Grande BH, que é o nosso foco de hoje. Essa imagem é atualizada a cada dez minutos."
+  },
+  {
+   "layout": "previsao",
+   "text": "Vamos para Contagem. Duas previsões que consultei hoje trazem a mínima perto de 20 graus e a máxima entre 25 e 27. A chuva é mais provável à noite, com volume entre 10 e 12 milímetros no dia. Na tela você confere a máxima, a mínima e a chance de chuva dos próximos cinco dias.",
+   "cidade": "Contagem",
+   "title": "Contagem: *5 dias*"
+  },
+  {
+   "layout": "previsao",
+   "text": "Agora Betim. A previsão de hoje fala em mínima de 21 graus, máxima de 26, e uma chuva mais fraca, com maior chance de manhã. Já o sábado pede guarda-chuva: a chance passa de 80 por cento, e a água vem mais à noite. Veja os cinco dias na tela.",
+   "cidade": "Betim",
+   "title": "Betim: *5 dias*"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um detalhe que confunde muita gente: o que significa chance de chuva de 60 por cento? Não quer dizer que vai chover durante 60 por cento do dia. Significa que, em cada dez situações parecidas com a de hoje, a chuva aparece em cerca de seis. Por isso, mesmo com chance alta, pode chover pouco, e com chance baixa, cair um temporal.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "60% é chuva o dia todo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "É a chance de chover em algum ponto"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Dia de calor com chuva à noite pede um kit simples. Não é nada complicado, é só organização. Quem sai de casa de manhã com o sol forte costuma voltar à noite com a chuva do verão, e quem se prepara não perde a noite nem o cabelo.",
+   "title": "Kit do *verão mineiro*",
+   "steps": [
+    "Guarda-chuva na bolsa",
+    "Protetor solar",
+    "Garrafinha de água",
+    "Casaco leve à noite"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida, pensando no que você viu. Segundo as previsões de hoje, em Contagem, quando a chuva é mais provável? Pensa aí. A resposta é à noite: é quando as previsões concentram a maior chance e o maior volume de água.",
+   "title": "Quando chove *mais*?",
+   "options": [
+    "De manhã cedo",
+    "À tarde",
+    "À noite"
+   ],
+   "answer": 2
+  },
+  {
+   "layout": "timeline",
+   "text": "Resumindo o que vem pela frente na região. Hoje, sexta, calor e noite chuvosa. Sábado, instável. Domingo, de novo com chance alta de chuva, perto de 80 por cento em Contagem e Betim. E na segunda, 21 de dezembro, começa o verão. A soma de chuva da semana nas duas cidades gira em torno de 20 milímetros.",
+   "title": "A *semana*",
+   "items": [
+    "Sex 18 | Calor e chuva à noite",
+    "Sáb 19 | Instável",
+    "Dom 20 | Chance alta de chuva",
+    "Seg 21 | Começa o verão"
+   ]
+  },
+  {
+   "layout": "capitais",
+   "capitulo": "Belo Horizonte",
+   "title": "Nas *capitais*",
+   "cidades": [
+    "Belo Horizonte",
+    "São Paulo",
+    "Rio de Janeiro",
+    "Brasília",
+    "Vitória",
+    "Salvador"
+   ],
+   "dia": "hoje",
+   "text": "Agora Belo Horizonte, no quadro das capitais. Pelo Instituto Nacional de Meteorologia, a capital mineira tem hoje mínima de 18 graus, máxima de 27, muitas nuvens e pancadas de chuva com trovoadas isoladas. Compare com São Paulo, Rio, Brasília, Vitória e Salvador aqui na tela."
+  },
+  {
+   "layout": "previsao",
+   "text": "Belo Horizonte, cinco dias. O fim de semana vem mais quente: a previsão do Instituto fala em máxima de 32 graus no sábado e de 33 no domingo, ainda com pancadas de chuva. Um sábado e um domingo de calor abafado, com a água chegando no fim da tarde.",
+   "cidade": "Belo Horizonte",
+   "title": "BH: *5 dias*"
+  },
+  {
+   "layout": "previsao",
+   "text": "Sete Lagoas, na região central, vizinha da Grande BH e polo industrial e agrícola. Veja a previsão dos próximos cinco dias para quem mora ou trabalha por lá.",
+   "cidade": "Sete Lagoas",
+   "title": "Sete Lagoas: *5 dias*"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um detalhe bonito do dia. Em Betim, o sol nasce às 5 horas e 13 minutos e se põe às 18 horas e 33 minutos. São mais de 13 horas de luz. E o verão começa oficialmente na segunda-feira, 21 de dezembro. Dá tempo de aproveitar a tarde.",
+   "value": "13",
+   "label": "de luz no dia em *Betim*",
+   "prefix": "",
+   "suffix": " horas"
+  },
+  {
+   "layout": "mapa-tempo",
+   "capitulo": "Minas inteira",
+   "regiao": "sudeste",
+   "mostrar": "temperatura",
+   "dia": "hoje",
+   "cidades": [
+    "Belo Horizonte"
+   ],
+   "title": "Calor no *Sudeste*",
+   "text": "Vamos ao interior de Minas. Este mapa mostra a temperatura máxima de hoje nas capitais do Sudeste. Minas fica com um calor típico de verão, e as pancadas de chuva aparecem em boa parte do estado. Agora, algumas cidades importantes, uma por vez."
+  },
+  {
+   "layout": "previsao",
+   "text": "Uberlândia, no Triângulo Mineiro, a maior cidade do interior de Minas. O Triângulo costuma ter verões bem quentes. Confira a previsão dos próximos cinco dias.",
+   "cidade": "Uberlândia",
+   "title": "Uberlândia: *5 dias*"
+  },
+  {
+   "layout": "previsao",
+   "text": "Juiz de Fora, na Zona da Mata, uma das cidades mais tradicionais do estado. Veja a previsão da máxima, da mínima e da chuva nos próximos dias.",
+   "cidade": "Juiz de Fora",
+   "title": "Juiz de Fora: *5 dias*"
+  },
+  {
+   "layout": "step-list",
+   "title": "Como ler a *previsão*",
+   "steps": [
+    "Máxima: o calor do dia",
+    "Mínima: a madrugada",
+    "Chance de chuva",
+    "Volume em milímetros"
+   ],
+   "text": "Antes de seguir pelo interior, um lembrete de como ler cada cartão de previsão. A máxima é o calor da tarde, a mínima é a temperatura da madrugada, a chance de chuva diz a probabilidade de cair água, e o volume em milímetros mostra quanto pode chover. Cada milímetro é um litro por metro quadrado."
+  },
+  {
+   "layout": "previsao",
+   "text": "Montes Claros, no Norte de Minas. O clima ali é mais seco que na Grande BH, mas dezembro também traz calor intenso e algumas pancadas. Veja os cinco dias.",
+   "cidade": "Montes Claros",
+   "title": "Montes Claros: *5 dias*"
+  },
+  {
+   "layout": "previsao",
+   "text": "Ipatinga, no Vale do Aço, coração da siderurgia mineira. Calor úmido e chuva de verão fazem parte da rotina. A tela mostra tudo dos próximos dias.",
+   "cidade": "Ipatinga",
+   "title": "Ipatinga: *5 dias*"
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Capital",
+    "title": "Prédios guardam calor"
+   },
+   "right": {
+    "label": "Interior",
+    "title": "Mais espaço aberto"
+   },
+   "text": "Uma curiosidade do clima. Cidades grandes costumam ficar um pouco mais quentes à noite que as vizinhas menores, porque o concreto e o asfalto guardam o calor do dia. É o que chamam de ilha de calor. Por isso a previsão de cada cidade pode variar alguns graus, mesmo com pouca distância."
+  },
+  {
+   "layout": "previsao",
+   "text": "Poços de Caldas, no Sul de Minas, mais alta e geralmente mais amena. Muita gente passa as festas de fim de ano por lá. Veja a previsão.",
+   "cidade": "Poços de Caldas",
+   "title": "Poços: *5 dias*"
+  },
+  {
+   "layout": "previsao",
+   "text": "Divinópolis, no Centro-Oeste do estado, polo de confecções e comércio. Veja a previsão dos próximos cinco dias.",
+   "cidade": "Divinópolis",
+   "title": "Divinópolis: *5 dias*"
+  },
+  {
+   "layout": "previsao",
+   "text": "Governador Valadares, no Vale do Rio Doce, uma das regiões mais quentes de Minas no verão. Olha como ficam as máximas nos próximos dias.",
+   "cidade": "Governador Valadares",
+   "title": "Valadares: *5 dias*"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, a conta que todo motorista confere toda semana: o combustível. Vamos ver quanto custa o litro da gasolina e do etanol aqui em Belo Horizonte e em Minas, segundo a pesquisa semanal da Agência Nacional do Petróleo, e, principalmente, como gastar menos na hora de abastecer.",
+   "title": "Na *bomba*",
+   "badge": "Gasolina e etanol",
+   "capitulo": "Na bomba"
+  },
+  {
+   "layout": "big-stat",
+   "text": "A pesquisa da Agência Nacional do Petróleo, feita de 6 a 12 de dezembro, mostra que a gasolina comum custou, em média, 6 reais e 48 centavos o litro em Belo Horizonte. A média de Minas Gerais ficou em 6 reais e 38. E a média nacional da semana anterior foi de 6,47.",
+   "value": "6,48",
+   "label": "o litro da *gasolina* em BH",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "big-stat",
+   "text": "E o etanol? Em Belo Horizonte, o litro ficou perto de 4 reais e 49 centavos, na mesma pesquisa. Isso é cerca de 31 por cento mais barato que a gasolina. Mas mais barato por litro não significa, sempre, mais barato por quilômetro, e já vamos ver por quê.",
+   "value": "4,49",
+   "label": "o litro do *etanol* em BH",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "step-list",
+   "text": "A regra de bolso é simples. Pegue o preço do etanol e divida pelo preço da gasolina. Se o resultado for menor que 0,70, o etanol costuma compensar, porque ele rende cerca de 30 por cento menos. Se for maior, vale mais a gasolina. É só uma conta de dividir.",
+   "title": "Etanol ou *gasolina*?",
+   "steps": [
+    "Etanol ÷ gasolina",
+    "Menos de 0,70: etanol",
+    "Mais de 0,70: gasolina",
+    "Confira no seu carro"
+   ]
+  },
+  {
+   "layout": "ranking",
+   "text": "Fazendo a conta com os números de Belo Horizonte: 70 por cento do preço da gasolina dá cerca de 4 reais e 54. O etanol está em 4,49, um pouquinho abaixo. Ou seja, está no ponto de equilíbrio, com leve vantagem para o etanol, na casa de 69 por cento.",
+   "title": "O ponto de *equilíbrio*",
+   "items": [
+    {
+     "label": "Limite de 70% da gasolina",
+     "value": 4.54
+    },
+    {
+     "label": "Etanol hoje em BH",
+     "value": 4.49
+    }
+   ],
+   "prefix": "R$ ",
+   "suffix": ""
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Vamos a um exemplo prático com um carro popular flex. Suponha que ele faça 12 quilômetros por litro de gasolina e 8,4 com etanol, que é cerca de 30 por cento menos. Com a gasolina a 6,48, cada quilômetro custa 54 centavos. Com o etanol a 4,49, custa 53 centavos. A diferença é pequena, por isso a conta importa.",
+   "mode": "vs",
+   "left": {
+    "label": "Gasolina",
+    "title": "R$ 0,54 por km"
+   },
+   "right": {
+    "label": "Etanol",
+    "title": "R$ 0,53 por km"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Na média do país, o etanol aparece mais competitivo: a paridade nacional ficou em 67,65 por cento, enquanto em Minas foi de 69,28. Em estados onde o etanol é produzido, como São Paulo e Goiás, ele costuma compensar mais; em Minas, está quase empatado.",
+   "mode": "vs",
+   "left": {
+    "label": "Brasil",
+    "title": "Etanol a 67,65% da gasolina"
+   },
+   "right": {
+    "label": "Minas",
+    "title": "Etanol a 69,28%"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Agora uma dica de ouro: dentro da mesma cidade, o preço muda muito de posto para posto. Em Belo Horizonte, a gasolina variou de 6,10 a 6,99 na pesquisa. Essa diferença, num tanque de 40 litros, dá cerca de 36 reais. Pesquisar rende mais que qualquer cupom.",
+   "value": "36",
+   "label": "de diferença num tanque de *40 litros*",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "step-list",
+   "text": "Ainda sobre economizar no posto: aplicativos de comparação de preço e as notas fiscais mostram o preço real de cada posto. Vale também olhar o desconto de pagamento em dinheiro ou no Pix, que alguns postos oferecem, e programas de fidelidade dos bancos. Pequenos descontos, somados ao longo do mês, viram um tanque a mais.",
+   "title": "Onde *economizar*",
+   "steps": [
+    "Apps de comparação",
+    "Desconto no Pix",
+    "Programas de fidelidade",
+    "Pesquisar o caminho"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Outra dica que ajuda o bolso: o interior mineiro costuma ter gasolina mais barata que a capital. Das 47 cidades de Minas com pelo menos três postos pesquisados, 35 cobram menos que Belo Horizonte. O preço típico do interior é de 6,29, contra 6,49 na capital.",
+   "mode": "vs",
+   "left": {
+    "label": "Belo Horizonte",
+    "title": "R$ 6,49"
+   },
+   "right": {
+    "label": "Interior de Minas",
+    "title": "R$ 6,29"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Quem mora em Contagem ou Betim, vizinhas de BH, pode usar isso a seu favor. Antes de abastecer, vale comparar dois ou três postos no caminho do trabalho, abastecer com o carro frio e evitar encher o tanque em posto de rodovia, que costuma cobrar mais caro.",
+   "title": "Dicas de *economia*",
+   "steps": [
+    "Compare dois ou três postos",
+    "Abasteça com o carro frio",
+    "Evite posto de rodovia",
+    "Anote o consumo do carro"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "E o diesel, que move o transporte e a comida? O diesel S10 em Belo Horizonte custou, em média, 6 reais e 91 centavos na pesquisa, o quarto mais barato entre todas as capitais do Brasil.",
+   "value": "6,91",
+   "label": "o litro do *diesel S10* em BH",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "timeline",
+   "text": "Uma informação de calendário que interessa a quem abastece. O governo federal prorrogou até 31 de dezembro de 2026 a desoneração de tributos federais sobre a gasolina e o etanol. Ou seja, até o fim do ano esses tributos seguem zerados. O que acontece depois será decidido pelo governo.",
+   "title": "Tributos *federais*",
+   "items": [
+    "Até 31/12 | Desoneração em vigor",
+    "Jan 2027 | Decisão do governo"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Combustível anotado. Agora o bolso de dezembro, o mês do décimo terceiro, do Natal e da ceia. Vamos ver o que está acontecendo com o dinheiro que entra e com o preço do que você vai colocar na mesa.",
+   "title": "O bolso de *dezembro*",
+   "badge": "Décimo terceiro e Natal",
+   "capitulo": "Bolso de dezembro"
+  },
+  {
+   "layout": "big-stat",
+   "text": "A segunda parcela do décimo terceiro salário deve ser paga até hoje, sexta-feira, 18 de dezembro. O prazo legal seria 20, mas o dia 20 cai num domingo, e por isso o pagamento é antecipado para o último dia útil. Se ainda não caiu na sua conta, vale perguntar ao RH.",
+   "value": "18",
+   "label": "de dezembro: prazo do *13º*",
+   "prefix": "",
+   "suffix": "/12"
+  },
+  {
+   "layout": "step-list",
+   "text": "Na segunda parcela entram os descontos, por isso ela vem menor que a primeira. O desconto do Instituto Nacional do Seguro Social vale para quem tem carteira assinada. E tem uma boa notícia em 2026: as novas regras do Imposto de Renda zeram o imposto sobre o décimo terceiro de até 5 mil reais.",
+   "title": "13º *sem imposto*",
+   "steps": [
+    "Segunda parcela: até 18/12",
+    "Descontos do INSS",
+    "IR zero até R$ 5 mil",
+    "Redução parcial até R$ 7.350"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Esse dinheiro movimenta o país. Segundo o Dieese, o décimo terceiro deve injetar cerca de 399 bilhões de reais na economia neste ano. É o dinheiro que vai para o comércio, para os supermercados, para as viagens e para as festas.",
+   "value": "399",
+   "label": "bilhões do 13º na *economia*",
+   "prefix": "R$",
+   "suffix": " bi"
+  },
+  {
+   "layout": "step-list",
+   "text": "Como usar bem esse dinheiro? Uma ideia simples que educadores financeiros repetem: dividir em três partes. Uma para as contas atrasadas, se existirem, outra para as compras de Natal, e uma terceira para a reserva de emergência. É uma ideia geral, que cada família ajusta à sua realidade.",
+   "title": "Dividir o *13º*",
+   "steps": [
+    "Contas atrasadas",
+    "Compras de Natal",
+    "Reserva de emergência"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Uma referência para a reserva de emergência: educadores financeiros costumam recomendar guardar o equivalente a seis meses de gastos fixos. Para uma família que gasta 3 mil reais por mês, são 18 mil reais. Parece muito, mas se constrói aos poucos, e o décimo terceiro é uma boa chance de dar o primeiro passo.",
+   "value": "6",
+   "label": "meses de gastos como *reserva ideal*",
+   "prefix": "",
+   "suffix": " meses"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Vamos à ceia. Em Belo Horizonte, uma pesquisa do Ipead, da Universidade Federal de Minas Gerais, mostrou que a cesta natalina ficou 4,18 por cento mais barata em novembro de 2026 do que um ano antes. Foram 26 produtos pesquisados, e 14 deles ficaram mais baratos.",
+   "value": "4,18",
+   "label": "mais barata a *cesta natalina* em BH",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O destaque foi o chester, que ficou quase 23 por cento mais barato em um ano. Mas atenção: a boa notícia não vale para tudo. Nove produtos subiram mais que a inflação de Belo Horizonte, de 4,58 por cento em 12 meses. Por isso, pesquisar continua valendo.",
+   "mode": "vs",
+   "left": {
+    "label": "Mais barato",
+    "title": "Chester: -22,99%"
+   },
+   "right": {
+    "label": "Atenção",
+    "title": "9 itens subiram acima da inflação"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "No Brasil, o retrato é um pouco diferente. A InfoPrice, que monitora preços do varejo, calculou que a cesta de Natal está 3,3 por cento mais cara que em 2025, com o bacalhau subindo mais de 19 por cento e o arroz, quase 10. Dependendo da cidade e da pesquisa, o resultado muda.",
+   "mode": "vs",
+   "left": {
+    "label": "Em BH",
+    "title": "Cesta natalina -4,18%"
+   },
+   "right": {
+    "label": "No Brasil",
+    "title": "Cesta de Natal +3,3%"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Como economizar na ceia sem estragar a festa? Planeje o cardápio antes de ir ao mercado, compare preços em mais de um lugar, e lembre que pagar no Pix costuma render desconto. E pense na quantidade: onde o grupo grande perde dinheiro é na sobra.",
+   "title": "Ceia *inteligente*",
+   "steps": [
+    "Monte a lista antes",
+    "Compare em dois mercados",
+    "Pix pode dar desconto",
+    "Calcule a quantidade"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um exemplo de escolha que muda a conta: a carne que você serve pode fazer o valor da ceia mais que dobrar, mesmo com o resto do cardápio igual. Frango, chester e pernil custam muito menos que cortes nobres. O Natal bonito é o Natal que cabe no orçamento.",
+   "mode": "vs",
+   "left": {
+    "label": "Opção em conta",
+    "title": "Chester, frango, pernil"
+   },
+   "right": {
+    "label": "Opção cara",
+    "title": "Bacalhau e cortes nobres"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Para quem vai viajar nas festas, um dado: a rodoviária de Belo Horizonte espera cerca de 493 mil embarques e desembarques entre hoje e 4 de janeiro de 2027. As empresas programaram cerca de 2,5 mil partidas extras para dar conta da demanda.",
+   "value": "493",
+   "label": "passageiros esperados até *4 de janeiro*",
+   "prefix": "",
+   "suffix": " mil",
+   "capitulo": "Viagem de fim de ano"
+  },
+  {
+   "layout": "capitais",
+   "title": "Amanhã nas *capitais*",
+   "dia": "amanha",
+   "cidades": [
+    "Belo Horizonte",
+    "São Paulo",
+    "Rio de Janeiro",
+    "Brasília",
+    "Vitória",
+    "Salvador"
+   ],
+   "text": "E como fica o sábado para quem vai viajar? Este quadro mostra a previsão de amanhã nas capitais. Em Belo Horizonte, mais calor, com chuva à tarde e à noite. Quem vai para o Rio, para o Espírito Santo ou para São Paulo pode comparar as condições aqui na tela."
+  },
+  {
+   "layout": "step-list",
+   "text": "Para a estrada, um checklist rápido que serve em qualquer cidade. Revisar pneus e freios, conferir faróis e limpador de para-brisa, sair com o tanque cheio e descansar a cada duas horas de viagem. Chegar bem é o melhor presente de Natal.",
+   "title": "Checklist da *estrada*",
+   "steps": [
+    "Pneus e freios em dia",
+    "Faróis e limpador",
+    "Tanque cheio",
+    "Pausa a cada 2 horas"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Agora, a economia da nossa região, começando por Betim. A cidade tem o segundo maior Produto Interno Bruto de Minas Gerais e virou potência industrial em duas etapas: a chegada da refinaria da Petrobras, em 1968, e a da Fiat, em 1976. Hoje os polos petroquímico e automotivo sustentam empregos e impostos.",
+   "title": "Betim em *datas*",
+   "items": [
+    "1968 | Chega a refinaria",
+    "1976 | Começa a Fiat",
+    "2026 | 50 anos da fábrica",
+    "2027 | Orçamento de 4,2 bi"
+   ],
+   "capitulo": "Betim"
+  },
+  {
+   "layout": "big-stat",
+   "text": "A Stellantis, dona da Fiat, projetou fechar 2026 com perto de 600 mil veículos fabricados em Betim, o que seria um novo recorde anual da fábrica. Para isso, ativou um terceiro turno a partir de agosto e abriu cerca de 1.500 vagas entre Betim e outras fábricas do grupo no Brasil.",
+   "value": "600",
+   "label": "veículos em *2026*, recorde projetado",
+   "prefix": "",
+   "suffix": " mil"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Vale lembrar que uma fábrica grande não é só emprego direto. Para cada vaga na linha de montagem, existem vagas em empresas de autopeças, logística, alimentação, vigilância e limpeza. Quando o setor vai bem, o comércio do bairro sente primeiro, e quando vai mal, também.",
+   "mode": "vs",
+   "left": {
+    "label": "Emprego direto",
+    "title": "Na montadora"
+   },
+   "right": {
+    "label": "Emprego indireto",
+    "title": "Fornecedores e comércio"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Por que isso importa para quem não trabalha em montadora? Porque uma fábrica desse tamanho gera efeito em cadeia: fornecedores, transporte, comércio, aluguel e arrecadação da prefeitura. É assim que um turno a mais na linha de montagem aparece no comércio do bairro.",
+   "title": "O efeito *cascata*",
+   "steps": [
+    "Montadora produz mais",
+    "Fornecedores contratam",
+    "Comércio vende mais",
+    "Prefeitura arrecada"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "E como Betim tenta crescer em outras frentes? Segundo reportagem do Diário do Comércio, de novembro, a estratégia combina logística, menos burocracia e qualificação de mão de obra. Entre as apostas estão um aeroporto de cargas, de iniciativa privada, e um campus da Universidade Federal de Minas Gerais.",
+   "title": "Plano para *crescer*",
+   "steps": [
+    "Aeroporto de cargas",
+    "Campus da UFMG",
+    "Menos burocracia",
+    "Qualificação"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "E as contas da prefeitura? A Câmara de Betim aprovou o orçamento do município para 2027: 4,2 bilhões de reais. É o dinheiro que a cidade prevê usar com saúde, educação, obras e serviços no ano que vem.",
+   "value": "4,2",
+   "label": "bilhões no *orçamento 2027* de Betim",
+   "prefix": "R$",
+   "suffix": " bi"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Falamos de Betim, vizinha de Contagem. Agora a cidade que dá nome a esta edição: Contagem, primeiro distrito industrial de Minas e casa de um dos maiores centros de abastecimento do estado.",
+   "title": "Agora, *Contagem*",
+   "badge": "Economia de Contagem",
+   "capitulo": "Contagem"
+  },
+  {
+   "layout": "timeline",
+   "text": "Contagem foi o primeiro distrito industrial construído em Minas Gerais, ainda nos anos 1940, e continua com um grande parque industrial dentro da Grande BH. A cidade também abriga a Ceasa Minas, o centro de abastecimento por onde passa boa parte das frutas, legumes e verduras que chegam à mesa mineira.",
+   "title": "Contagem em *destaque*",
+   "items": [
+    "Anos 1940 | Primeiro distrito industrial",
+    "Hoje | Grande parque industrial",
+    "Hoje | Ceasa Minas na cidade"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Uma notícia útil que vence hoje. A Prefeitura de Contagem abriu o Concilia Contagem, com desconto de cem por cento em juros e multas para quem quiser negociar dívidas de imposto sobre serviços e taxas municipais em dívida ativa. O prazo de adesão termina hoje, 18 de dezembro.",
+   "title": "Último dia para *negociar*",
+   "steps": [
+    "Dívida ativa de Contagem",
+    "Desconto em juros e multas",
+    "Imposto sobre serviços",
+    "Prazo: hoje, 18/12"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Leia as regras com calma antes de fechar. O desconto de cem por cento vale para juros e multas, e não para o valor principal da dívida. Nas multas isoladas, o benefício depende de quitar integralmente os débitos abrangidos. Quem tem dívida e pode negociar hoje faz uma boa economia.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Perdoa a dívida inteira"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Zera juros e multas"
+   }
+  },
+  {
+   "layout": "ranking",
+   "capitulo": "Preços na Grande BH",
+   "title": "Inflação em *12 meses*",
+   "items": [
+    {
+     "label": "Grande BH",
+     "value": 5.22
+    },
+    {
+     "label": "Brasil",
+     "value": 4.82
+    }
+   ],
+   "suffix": "%",
+   "text": "Para fechar o bloco do bolso, um termômetro. A inflação na Região Metropolitana de Belo Horizonte, que inclui Contagem e Betim, chegou a 5,22 por cento em 12 meses até novembro. É um pouco acima da média nacional, de 4,82. Entender isso ajuda a planejar o orçamento."
+  },
+  {
+   "layout": "big-stat",
+   "text": "Quem puxou foram os alimentos e as despesas pessoais. O destaque foi o tomate, que ficou mais de 50 por cento mais caro no mês e adicionou um quarto de ponto percentual na inflação da região. A dica de mercado é trocar por produtos da estação, que costumam ficar mais baratos.",
+   "value": "53",
+   "label": "de alta no *tomate* no mês",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "hook-title",
+   "text": "E agora, as boas notícias do estado inteiro. Minas Gerais está crescendo, e vamos ver de onde vem esse crescimento.",
+   "title": "Minas *crescendo*",
+   "badge": "Economia do estado",
+   "capitulo": "Minas e o estado"
+  },
+  {
+   "layout": "big-stat",
+   "text": "O Produto Interno Bruto de Minas Gerais cresceu 5,1 por cento no terceiro trimestre de 2026, na comparação com o mesmo período de 2025, e chegou a 318,6 bilhões de reais, segundo a Fundação João Pinheiro, divulgado na terça-feira, dia 15.",
+   "value": "5,1",
+   "label": "de alta no *PIB de Minas*",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Quem puxou esse crescimento? A agropecuária, que subiu 37,5 por cento. O campo mineiro, com café, grãos, leite e florestas, carregou o resultado e ajudou a compensar a queda da indústria no trimestre. É a força do interior ajudando a economia do estado inteiro.",
+   "mode": "vs",
+   "left": {
+    "label": "Agropecuária",
+    "title": "+37,5%"
+   },
+   "right": {
+    "label": "Serviços",
+    "title": "Também em alta"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Na energia, a Cemig aprovou, na quarta-feira, dia 16, a distribuição de 417 milhões e 300 mil reais em dividendos, que serão pagos em 30 de dezembro. A empresa também projeta investir 40,5 bilhões de reais até 2031 na rede.",
+   "value": "417",
+   "label": "milhões em *dividendos* da Cemig",
+   "prefix": "R$",
+   "suffix": " mi"
+  },
+  {
+   "layout": "step-list",
+   "text": "Para quem quer entender melhor a conta de luz, algumas dicas simples valem em qualquer cidade. Trocar lâmpadas por LED, desligar da tomada o que não usa, e evitar banho muito longo com chuveiro elétrico reduzem a fatura. O chuveiro elétrico é um dos maiores consumidores de energia de uma casa.",
+   "title": "Economia na *conta de luz*",
+   "steps": [
+    "Lâmpadas de LED",
+    "Desligar da tomada",
+    "Banho mais curto",
+    "Ar-condicionado a 23 graus"
+   ]
+  },
+  {
+   "layout": "ranking",
+   "text": "E a mineração? A agência nacional da área validou uma projeção de 18,86 bilhões de reais em royalties da mineração para Minas Gerais. Esse dinheiro volta para estados e municípios mineradores, e financia saúde, educação e obras.",
+   "title": "Mineração e *royalties*",
+   "items": [
+    {
+     "label": "Royalties projetados",
+     "value": 18.86
+    }
+   ],
+   "prefix": "R$ ",
+   "suffix": " bi"
+  },
+  {
+   "layout": "timeline",
+   "text": "Na logística, uma novidade importante. Ontem foi o leilão do corredor ferroviário Minas-Rio, com 733 quilômetros de trilhos entre Minas e o Rio de Janeiro. Só um consórcio entregou proposta, e a agência de transportes a aceitou. A futura operadora cuidará da ferrovia por 99 anos, e o resultado oficial deve ser conferido nos canais do governo.",
+   "title": "Ferrovia *Minas-Rio*",
+   "items": [
+    "14 dez | Entrega de propostas",
+    "16 dez | Proposta aceita",
+    "17 dez | Leilão na B3",
+    "99 anos | Prazo"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por que isso importa? A ferrovia conecta Minas aos portos do Sudeste e pode baratear o transporte de fertilizantes e, principalmente, de café, que é uma das riquezas do estado. Frete mais barato pode significar produto mais barato e exportação mais competitiva.",
+   "mode": "vs",
+   "left": {
+    "label": "Pode ganhar",
+    "title": "Café e fertilizante com frete menor"
+   },
+   "right": {
+    "label": "Objetivo",
+    "title": "Ligar Minas aos portos"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma notícia para quem emprega e para quem trabalha: a federação das indústrias de Minas projeta crescimento de 1,3 por cento da economia mineira em 2026, e de 0,8 em 2027. Crescer menos não é recessão: é um ritmo mais cauteloso, que pede planejamento do empresário e do trabalhador.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "2026",
+    "title": "1,3% de crescimento"
+   },
+   "right": {
+    "label": "2027",
+    "title": "0,8% de crescimento"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Hora de testar o que você aprendeu. Qual setor puxou o crescimento do Produto Interno Bruto de Minas no terceiro trimestre de 2026? Pensa aí. A resposta é a agropecuária, com alta de 37,5 por cento.",
+   "title": "Quem puxou o *PIB*?",
+   "options": [
+    "Indústria",
+    "Agropecuária",
+    "Mineração"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "timeline",
+   "title": "Datas *importantes*",
+   "items": [
+    "18 dez | 13º e Concilia",
+    "20 dez | Domingo",
+    "21 dez | Começa o verão",
+    "25 dez | Natal"
+   ],
+   "text": "Antes do resumo, um calendário para você anotar. Hoje, sexta, termina o prazo do décimo terceiro e do Concilia Contagem. Domingo, dia 20, é o dia em que o prazo do décimo terceiro cairia. Segunda, dia 21, começa o verão. E na sexta seguinte, dia 25, é Natal."
+  },
+  {
+   "layout": "ranking",
+   "capitulo": "Resumo do dia",
+   "title": "O *placar* do dia",
+   "items": [
+    {
+     "label": "Agropecuária de MG",
+     "value": 37.5
+    },
+    {
+     "label": "PIB de Minas",
+     "value": 5.1
+    },
+    {
+     "label": "Cesta natalina BH (queda)",
+     "value": 4.18
+    }
+   ],
+   "suffix": "%",
+   "text": "Vamos ao placar do dia. A agropecuária mineira cresceu 37,5 por cento. O Produto Interno Bruto do estado subiu 5,1. E a cesta natalina de Belo Horizonte ficou 4,18 por cento mais barata em um ano. Boas notícias para o campo e para a mesa."
+  },
+  {
+   "layout": "step-list",
+   "text": "Então, o que levar deste jornal? Primeiro, o fim de semana vem com calor e chuva de verão, então leve o guarda-chuva. Segundo, compare postos e faça a conta do etanol: pode economizar dezenas de reais por tanque. Terceiro, hoje é o último dia do Concilia Contagem e do prazo do décimo terceiro.",
+   "title": "O que *levar*",
+   "steps": [
+    "Calor e guarda-chuva",
+    "Compare os postos",
+    "Faça a conta do etanol",
+    "Hoje: 13º e Concilia"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Informação *economiza*",
+   "label": "Jornal do Guru",
+   "text": "Um litro de gasolina, um prato de ceia, uma dívida negociada. Pequenas decisões, bem informadas, viram dinheiro no fim do mês. É para isso que este jornal existe."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Esta foi a primeira edição do almoço, focada em Minas e no seu bolso. Se você gostou, assista agora à segunda edição, com o mercado de hoje, os juros, o dólar, a escala cinco por dois, o imposto de renda e o Bitcoin. Se inscreva no canal e mande este jornal para alguém de Contagem ou Betim. Até a próxima!",
+   "title": "Até a *próxima*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo informativo e educativo. Nada aqui é recomendação de compra, venda ou investimento. Confira sempre as fontes oficiais antes de decidir. Obrigado por assistir.",
+   "title": "Segue a *segunda edição*",
+   "badge": "Mercado, trabalho e cripto"
+  }
+ ]
+}
