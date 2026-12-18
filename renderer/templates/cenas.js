@@ -81,48 +81,74 @@
   const ICON_SORVETE = `<path d="M-9 0 L0 20 L9 0Z" class="k-gold"/><circle cx="0" cy="-5" r="10" class="k-pink"/>`;
   const ICON_CAIXA = `<rect x="-12" y="-10" width="24" height="20" rx="2" class="k-brown"/><rect x="-12" y="-10" width="24" height="5" class="k-browndark"/>`;
 
+  // loja pequena (rede de comércios): centro em 0,0 na base; ícone por cima do toldo
+  const loja = (cor, icon) => `<rect x="-40" y="-26" width="80" height="50" rx="6" class="k-paper"/><path d="M-46 -26 L-38 -50 L38 -50 L46 -26Z" class="${cor}"/>
+    <rect x="-11" y="2" width="22" height="22" rx="3" class="k-browndark"/><g transform="translate(0 -14) scale(.8)">${icon}</g>`;
+  const ICON_PAO = `<path d="M-12 4 Q-14 -10 0 -11 Q14 -10 12 4Z" class="k-gold"/>`;
+  const ICON_CAFE = `<rect x="-9" y="-8" width="16" height="16" rx="3" class="k-brown"/><path d="M7 -4 Q14 -2 7 4" fill="none" class="s-brown" stroke-width="3"/>`;
+  const ICON_TESOURA = `<circle cx="-6" cy="6" r="5" fill="none" class="s-red" stroke-width="3"/><circle cx="6" cy="6" r="5" fill="none" class="s-red" stroke-width="3"/><path d="M-4 2 L8 -12 M4 2 L-8 -12" class="s-steel" stroke-width="3"/>`;
+  const ICON_GALAO = `<rect x="-8" y="-10" width="16" height="20" rx="5" class="k-blue"/><rect x="-4" y="-14" width="8" height="5" rx="2" class="k-bluedark"/>`;
+  const ICON_REMEDIO = `<rect x="-11" y="-4" width="22" height="9" rx="4.5" class="k-red"/><rect x="0" y="-4" width="11" height="9" rx="4.5" class="k-paper"/>`;
+  const ICON_MOTO = `<circle cx="-8" cy="6" r="5" class="k-dark"/><circle cx="8" cy="6" r="5" class="k-dark"/><path d="M-8 6 L0 -4 L8 6" fill="none" class="s-orange" stroke-width="4"/>`;
+  const RODA_LOJAS = [[400, 280, "k-teal", ICON_PATA], [270, 220, "k-pink", ICON_SORVETE], [530, 220, "k-orange", ICON_CAIXA], [400, 150, "k-gold", ICON_PAO],
+    [250, 340, "k-red", ICON_REMEDIO], [550, 340, "k-blue", ICON_GALAO], [130, 270, "k-brown", ICON_CAFE], [670, 270, "k-purple", ICON_TESOURA],
+    [300, 430, "k-green", ICON_MOTO], [500, 430, "k-yellow", ICON_PAO], [140, 150, "k-pink", ICON_CAFE], [660, 150, "k-teal", ICON_GALAO]];
+  const RODA_ENTRA = [0, 0, 0, 0.16, 0.24, 0.3, 0.38, 0.44, 0.5, 0.55, 0.6, 0.64];
+  const RODA_ARESTAS = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [0, 4], [1, 4], [0, 5], [2, 5], [1, 6], [4, 6], [2, 7], [5, 7], [4, 8], [8, 9], [5, 9], [6, 10], [3, 10], [7, 11], [3, 11]];
+  const RODA_ROTAS = [[0, 1, 2], [3, 1, 4, 0, 5, 2], [6, 4, 8, 9, 5, 7, 2, 3], [10, 3, 11, 7, 5, 0, 1, 6], [8, 4, 0, 2, 7, 11, 3, 1, 6, 10]];
+  const REDE_A = [[130, 200, "k-teal", ICON_PATA], [290, 200, "k-pink", ICON_SORVETE], [110, 330, "k-gold", ICON_PAO], [212, 280, "k-orange", ICON_CAIXA], [310, 345, "k-blue", ICON_GALAO]];
+  const REDE_A_ARESTAS = [[0, 1], [0, 3], [1, 3], [2, 3], [3, 4], [0, 2], [1, 4]];
+  const REDE_A_ROTAS = [[0, 1, 3], [2, 3, 4, 1, 0], [4, 3, 0, 2]];
+  const REDE_B = [[480, 190, "k-teal", ICON_PATA], [700, 190, "k-pink", ICON_SORVETE], [470, 360, "k-gold", ICON_PAO], [706, 360, "k-orange", ICON_CAIXA]];
+  const REDE_B_ROTAS = [[0, 1, 3], [2, 3, 0]];
+  const BANK_ART = `<rect x="-150" y="110" width="300" height="22" rx="4" class="k-gray"/><rect x="-132" y="92" width="264" height="20" rx="4" class="k-light"/>
+    ${[-108, -52, 22, 78].map((cx) => `<rect x="${cx}" y="-30" width="30" height="122" class="k-paper"/>`).join("")}
+    <rect x="-122" y="-52" width="244" height="24" rx="3" class="k-paper"/><polygon points="-140,-50 0,-130 140,-50" class="k-red"/>
+    <circle cx="0" cy="-82" r="18" class="k-gold"/><text x="0" y="-74" text-anchor="middle" class="cn-t cn-ink" font-size="22">$</text><text x="0" y="168" text-anchor="middle" class="cn-t cn-ink" font-size="44">bancos</text>`;
+
   /* ---------------- as cenas ---------------- */
   const CENAS = {
-    /* 1. INFLAÇÃO — a impressora cospe notas e o preço no carrinho sobe */
+    /* 1. INFLAÇÃO — 10 pães, 10 notas: cada pão custa 1. Entram mais 10 notas: cada pão passa a custar 2.
+       (Modelo simplificado de propósito: a mesma quantidade de pães e o dobro de dinheiro.) */
     inflacao: {
-      svg: `${floor(190, 410, 150)}${floor(610, 410, 140)}
-        <g data-p="pile">${[0, 1, 2, 3, 4, 5].map((i) => `<g data-p="pl${i}" opacity="0" transform="${tr(400 + (i % 3) * 14 - 14, 392 - i * 11, (i % 2 ? 6 : -5))}">${NOTE}</g>`).join("")}</g>
-        <g data-p="pr"><g data-p="pr-b">
-          <rect x="70" y="210" width="240" height="160" rx="22" class="k-gray"/><rect x="92" y="180" width="196" height="40" rx="10" class="k-steel"/>
-          <rect x="96" y="250" width="188" height="16" rx="8" class="k-dark"/><circle cx="270" cy="320" r="12" class="k-red"/><circle cx="236" cy="320" r="12" class="k-yellow"/>
-          <rect x="104" y="296" width="96" height="10" rx="5" class="k-light"/><rect x="104" y="316" width="70" height="10" rx="5" class="k-light"/></g></g>
-        ${[0, 1, 2, 3, 4, 5].map((i) => note(`fn${i}`, 'opacity="0"')).join("")}
-        <g data-p="cart" transform="translate(610 330)">
-          <path d="M-120 -70 L-96 -70 L-70 40 L90 40 L110 -40 L-84 -40" fill="none" class="s-ink" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="-66" y="-36" width="164" height="66" rx="6" class="k-light" opacity=".6"/><rect x="-50" y="-64" width="40" height="40" rx="6" class="k-red"/><rect x="0" y="-74" width="34" height="50" rx="6" class="k-blue"/><circle cx="62" cy="-48" r="22" class="k-orange"/>
-          <circle cx="-50" cy="64" r="15" class="k-dark"/><circle cx="70" cy="64" r="15" class="k-dark"/></g>
-        <g data-p="tag" transform="translate(640 150)"><g data-p="tag-b"><path d="M-70 -34 H52 L80 0 L52 34 H-70Z" class="k-yellow"/><circle cx="54" cy="0" r="8" class="k-paper"/>
-          <text data-p="price" x="-8" y="14" text-anchor="middle" class="cn-t cn-ink" font-size="40">R$ 10</text></g></g>
-        <path d="M610 184 V250" class="s-ink" stroke-width="4" stroke-dasharray="6 6" opacity=".5"/>
-        ${sparkle("sp0", 520, 110)}${sparkle("sp1", 750, 200, .8)}`,
+      svg: `${floor(560, 452, 230)}
+        <g data-p="shelf"><rect x="330" y="214" width="460" height="16" rx="6" class="k-browndark"/><rect x="330" y="346" width="460" height="16" rx="6" class="k-browndark"/><rect x="336" y="360" width="16" height="84" class="k-brown"/><rect x="768" y="360" width="16" height="84" class="k-brown"/></g>
+        ${Array.from({ length: 10 }, (_, i) => { const c = i % 5, l = Math.floor(i / 5), x = 380 + c * 90, y = l ? 330 : 198; return `<g data-p="pao${i}" transform="translate(${x} ${y})" opacity="0">
+          <path d="M-34 0 Q-38 -34 0 -36 Q38 -34 34 0Z" class="k-gold"/><path d="M-18 -26 L-10 -10 M0 -30 L4 -12 M16 -26 L10 -10" class="s-golddark" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <g data-p="tg${i}" transform="translate(0 -62)"><rect x="-24" y="-17" width="48" height="30" rx="7" class="k-paper"/><rect x="-18" y="-10" width="18" height="12" rx="2" class="k-green"/><text data-p="pv${i}" x="13" y="6" text-anchor="middle" class="cn-t cn-ink" font-size="17">1</text></g></g>`; }).join("")}
+        <g data-p="pile" transform="translate(190 420)">${Array.from({ length: 20 }, (_, i) => { const col = i % 4, row = Math.floor(i / 4); return `<g data-p="pn${i}" transform="${tr(-66 + col * 44, -row * 16, (i % 3) - 1, 0.42)}" opacity="0">${NOTE}</g>`; }).join("")}</g>
+        <g transform="translate(190 290)"><rect x="-74" y="-30" width="148" height="56" rx="14" class="k-paper"/><text data-p="cnt" x="0" y="10" text-anchor="middle" class="cn-t cn-ink" font-size="30">10 notas</text></g>
+        <g data-p="pr" transform="translate(150 140)"><g data-p="pr-b"><rect x="-88" y="-50" width="176" height="104" rx="18" class="k-gray"/><rect x="-66" y="-74" width="132" height="32" rx="8" class="k-steel"/>
+          <rect x="-64" y="20" width="128" height="12" rx="6" class="k-dark"/><circle cx="62" cy="-20" r="9" class="k-red"/><text x="-6" y="-8" text-anchor="middle" class="cn-t cn-ink" font-size="18">dinheiro novo</text></g></g>
+        ${Array.from({ length: 10 }, (_, i) => note(`fn${i}`, 'opacity="0"')).join("")}
+        <g data-p="eq" opacity="0" transform="translate(560 462)"><rect x="-200" y="-34" width="400" height="64" rx="18" class="k-dark"/><text x="0" y="10" text-anchor="middle" class="cn-t cn-paper" font-size="26">10 pães · 20 notas = 2 cada</text></g>`,
       act(r, q, t) {
-        // impressora: antecipação (afunda) e depois sacode enquanto imprime (ação secundária)
-        const a = seg(q, 0, 0.08), pr = seg(q, 0.08, 0.68);
-        const sy = a < 1 ? 1 - 0.1 * Math.sin(a * Math.PI) : 1 + 0.03 * Math.sin(t / 45) * (pr > 0 && pr < 1 ? 1 : 0);
-        set(P(r, "pr-b"), `translate(190 370) scale(${f(2 - sy)} ${f(sy)}) translate(-190 -370)`);
-        for (let i = 0; i < 6; i++) {
-          const p = seg(pr, i * 0.14, i * 0.14 + 0.3), n = P(r, `fn${i}`);
-          if (p <= 0 || p >= 1) op(n, 0);
-          else { const o = arc(190, 250, 400 + (i % 3) * 14 - 14, 392 - i * 11, 170, io(p)); op(n, 1); set(n, tr(o.x, o.y, o.a * 0.6 + 360 * p, 0.9)); }
-          const land = seg(pr, i * 0.14 + 0.3, i * 0.14 + 0.42), pl = P(r, `pl${i}`);
-          op(pl, pr >= i * 0.14 + 0.3 ? 1 : 0);
-          const [sx, sy2] = squash(land);
-          set(pl, tr(400 + (i % 3) * 14 - 14, 392 - i * 11, (i % 2 ? 6 : -5), sx * 0.9, sy2 * 0.9));
+        // 1) os pães chegam na prateleira, cada um com a etiqueta "1 nota"; as 10 notas já estão no bolso da cidade
+        for (let i = 0; i < 10; i++) { const p = seg(q, 0.02 + i * 0.012, 0.1 + i * 0.012); op(P(r, `pao${i}`), p > 0 ? 1 : 0); const [sx, sy] = squash(seg(q, 0.1 + i * 0.012, 0.2 + i * 0.012)); const c = i % 5, l = Math.floor(i / 5); set(P(r, `pao${i}`), tr(380 + c * 90, (l ? 330 : 198) - 60 * (1 - out3(p)), 0, sx, sy)); }
+        for (let i = 0; i < 10; i++) op(P(r, `pn${i}`), q > 0.04 + i * 0.01 ? 1 : 0);
+        // 2) a máquina de dinheiro novo (antecipação: afunda) e cospe mais 10 notas em arco até a pilha
+        const a = seg(q, 0.24, 0.3), pr = seg(q, 0.3, 0.64);
+        const sy = a < 1 ? 1 - 0.12 * Math.sin(a * Math.PI) : 1 + 0.035 * Math.sin(t / 40) * (pr > 0 && pr < 1 ? 1 : 0);
+        set(P(r, "pr-b"), `translate(0 54) scale(${f(2 - sy)} ${f(sy)}) translate(0 -54)`);
+        let chegou = 0;
+        for (let i = 0; i < 10; i++) {
+          const p = seg(pr, i * 0.07, i * 0.07 + 0.3), n = P(r, `fn${i}`), k = 10 + i, col = k % 4, row = Math.floor(k / 4);
+          const tx = 190 - 66 + col * 44, ty = 420 - row * 16;
+          if (p <= 0 || p >= 1) op(n, 0); else { const o = arc(150, 170, tx, ty, 120, io(p)); op(n, 1); set(n, tr(o.x, o.y, o.a * 0.5 + 300 * p, 0.55)); }
+          const landed = pr >= i * 0.07 + 0.3; if (landed) chegou++;
+          op(P(r, `pn${k}`), landed ? 1 : 0);
+          const [sx2, sy2] = squash(seg(pr, i * 0.07 + 0.3, i * 0.07 + 0.42));
+          set(P(r, `pn${k}`), tr(-66 + col * 44, -row * 16, (k % 3) - 1, 0.42 * sx2, 0.42 * sy2));
         }
-        // preço sobe em degraus, cada degrau com um pulinho (comprimir e esticar)
-        const s = seg(q, 0.22, 0.86), v = 10 + 10 * s, frac = v - Math.floor(v);
-        txt(P(r, "price"), `R$ ${Math.floor(v)}`);
-        const bump = s > 0 && s < 1 ? 1 - out3(clamp(frac * 3)) : 0, end = seg(q, 0.86, 0.96);
-        const big = 1 + 0.14 * bump + 0.22 * Math.sin(end * Math.PI);
-        set(P(r, "tag-b"), `scale(${f(big)}) rotate(${f(wob(end, 8, 2))})`);
-        P(r, "tag-b").firstElementChild.setAttribute("class", q > 0.86 ? "k-red" : "k-yellow");
-        set(P(r, "cart"), tr(610 + wob(seg(q, 0.86, 1), 6, 3), 330));
-        [0, 1].forEach((i) => { const p = seg(q, 0.88 + i * 0.03, 1); op(P(r, `sp${i}`), Math.sin(p * Math.PI)); });
+        txt(P(r, "cnt"), `${10 + chegou} notas`);
+        // 3) as etiquetas viram, uma por uma: agora cada pão custa 2 notas
+        for (let i = 0; i < 10; i++) {
+          const p = seg(q, 0.68 + i * 0.016, 0.74 + i * 0.016), flip = Math.abs(Math.cos(p * Math.PI));
+          txt(P(r, `pv${i}`), p >= 0.5 ? "2" : "1");
+          set(P(r, `tg${i}`), `translate(0 -62) scale(${f(1 + 0.2 * Math.sin(p * Math.PI))} ${f(p > 0 && p < 1 ? flip : 1)})`);
+          const tag = P(r, `tg${i}`).firstElementChild; tag.setAttribute("class", p >= 0.5 ? "k-yellow" : "k-paper");
+        }
+        const e = seg(q, 0.88, 0.96); op(P(r, "eq"), e > 0 ? 1 : 0); set(P(r, "eq"), tr(560, 462, 0, 0.9 * back(e)));
       },
     },
 
@@ -279,31 +305,81 @@
       },
     },
 
-    /* 8. RODA DO DINHEIRO — a moeda passa de mão em mão pelo bairro */
+    /* 8. RODA DO DINHEIRO — uma rede de comércios que cresce, e o dinheiro passando de mão em mão */
     roda: {
-      svg: `<circle cx="400" cy="270" r="170" fill="none" class="s-gray" stroke-width="6" stroke-dasharray="4 16" opacity=".6"/>
-        ${shop("s0", 230, 170, "k-teal", ICON_PATA)}${shop("s1", 570, 170, "k-pink", ICON_SORVETE)}${shop("s2", 400, 420, "k-orange", ICON_CAIXA)}
-        <g transform="translate(400 280)"><rect x="-66" y="-30" width="132" height="60" rx="14" class="k-paper"/><text x="0" y="-6" text-anchor="middle" class="cn-t cn-ink" font-size="16">passou por</text><text data-p="cnt" x="0" y="22" text-anchor="middle" class="cn-t cn-ink" font-size="28">0 mãos</text></g>
-        ${[0, 1, 2].map((i) => `<g data-p="c${i}" opacity="0">${COIN}</g>`).join("")}`,
+      svg: (() => {
+        const L = RODA_LOJAS;
+        let s = `<g data-p="edges">${RODA_ARESTAS.map(([a, b], i) => `<path data-p="e${i}" d="M${L[a][0]} ${L[a][1]} L${L[b][0]} ${L[b][1]}" class="s-gray" stroke-width="5" stroke-dasharray="6 10" fill="none" opacity="0"/>`).join("")}</g>`;
+        s += L.map(([x, y, cor, ic], i) => `<g data-p="lj${i}" transform="translate(${x} ${y})" opacity="0"><g data-p="lj${i}-b">${loja(cor, ic)}</g></g>`).join("");
+        s += Array.from({ length: 5 }, (_, i) => `<g data-p="c${i}" opacity="0">${COIN}</g>`).join("");
+        s += `<g transform="translate(400 470)"><rect x="-150" y="-28" width="300" height="52" rx="14" class="k-dark"/><text data-p="cnt" x="0" y="9" text-anchor="middle" class="cn-t cn-paper" font-size="24">0 vezes de mão em mão</text></g>`;
+        return s;
+      })(),
       act(r, q, t) {
-        const pts = [[230, 140], [570, 140], [400, 395]];
-        const pos = (u) => { const L = ((u % 3) + 3) % 3, i = Math.floor(L), p = L - i, A = pts[i], B = pts[(i + 1) % 3]; const o = arc(A[0], A[1], B[0], B[1], 70, io(p)); return { ...o, i, p }; };
-        const laps = 6 * seg(q, 0.05, 0.92);
-        let hands = 0;
+        const L = RODA_LOJAS, E = RODA_ARESTAS;
+        // a rede cresce: cada loja entra com um pulinho, e a ligação aparece junto
+        for (let i = 0; i < L.length; i++) { const p = seg(q, RODA_ENTRA[i], RODA_ENTRA[i] + 0.06); op(P(r, `lj${i}`), p > 0 ? 1 : 0); const [sx, sy] = squash(seg(q, RODA_ENTRA[i] + 0.06, RODA_ENTRA[i] + 0.14)); set(P(r, `lj${i}`), tr(L[i][0], L[i][1] - 40 * (1 - out3(p)), 0, (0.6 + 0.4 * out3(p)) * sx, (0.6 + 0.4 * out3(p)) * sy)); }
+        E.forEach(([a, b], i) => op(P(r, `e${i}`), seg(q, Math.max(RODA_ENTRA[a], RODA_ENTRA[b]) + 0.04, Math.max(RODA_ENTRA[a], RODA_ENTRA[b]) + 0.1) * 0.8));
+        let total = 0;
+        const hitAt = new Array(L.length).fill(0);
+        for (let k = 0; k < 5; k++) {
+          const c = P(r, `c${k}`), rota = RODA_ROTAS[k], ini = 0.06 + k * 0.15, vel = 9 + k * 2;
+          const u = Math.max(0, q - ini) * vel; // quantos saltos já deu
+          if (q < ini) { op(c, 0); continue; }
+          const n = Math.floor(u), p = u - n, a = rota[n % rota.length], b = rota[(n + 1) % rota.length];
+          if (!(q > Math.max(RODA_ENTRA[a], RODA_ENTRA[b]))) { op(c, 0); continue; }
+          const o = arc(L[a][0], L[a][1] - 30, L[b][0], L[b][1] - 30, 46, io(p));
+          const [sx, sy] = p > 0.85 ? squash((p - 0.85) / 0.15) : [1, 1];
+          op(c, 1); set(c, tr(o.x, o.y, 0, 0.62 * sx, 0.62 * sy));
+          total += n; if (p > 0.85) hitAt[b] = Math.max(hitAt[b], (p - 0.85) / 0.15);
+        }
+        txt(P(r, "cnt"), `${total} ${total === 1 ? "vez" : "vezes"} de mão em mão`);
+        for (let i = 0; i < L.length; i++) { const [sx, sy] = squash(hitAt[i]); set(P(r, `lj${i}-b`), `translate(0 24) scale(${f(sx)} ${f(sy)}) translate(0 -24)`); }
+      },
+    },
+
+    /* 10. REDE — na rede BRLS o dinheiro vai de carteira para carteira; no Pix, cada pagamento passa pelos bancos */
+    rede: {
+      svg: (() => {
+        const A = REDE_A, B = REDE_B;
+        let s = `<rect x="34" y="90" width="356" height="350" rx="24" class="k-light" opacity=".45"/><rect x="410" y="90" width="356" height="350" rx="24" class="k-light" opacity=".45"/>
+          <text x="212" y="126" text-anchor="middle" class="cn-t cn-ink" font-size="22">rede BRLS</text><text x="588" y="126" text-anchor="middle" class="cn-t cn-ink" font-size="22">Pix</text>
+          <text x="212" y="428" text-anchor="middle" class="cn-t cn-ink" font-size="16">de carteira para carteira</text><text x="588" y="428" text-anchor="middle" class="cn-t cn-ink" font-size="16">passa pelos bancos</text>`;
+        s += REDE_A_ARESTAS.map(([a, b]) => `<path d="M${A[a][0]} ${A[a][1]} L${A[b][0]} ${A[b][1]}" class="s-green" stroke-width="5" stroke-dasharray="6 9" fill="none" opacity=".55"/>`).join("");
+        s += B.map(([x, y]) => `<path d="M${x} ${y} L588 270" class="s-gray" stroke-width="5" stroke-dasharray="6 9" fill="none" opacity=".7"/>`).join("");
+        s += `<g data-p="hub" transform="translate(588 270)"><g data-p="hub-b" transform="scale(.42)">${BANK_ART}</g></g>`;
+        s += A.map(([x, y, cor, ic], i) => `<g data-p="a${i}" transform="translate(${x} ${y}) scale(.62)"><g data-p="a${i}-b">${loja(cor, ic)}</g></g>`).join("");
+        s += B.map(([x, y, cor, ic], i) => `<g data-p="b${i}" transform="translate(${x} ${y}) scale(.62)"><g data-p="b${i}-b">${loja(cor, ic)}</g></g>`).join("");
+        s += Array.from({ length: 3 }, (_, i) => `<g data-p="ca${i}" opacity="0"><circle r="16" class="k-green"/><text y="6" text-anchor="middle" class="cn-t cn-paper" font-size="13">BRLS</text></g>`).join("");
+        s += Array.from({ length: 2 }, (_, i) => `<g data-p="cb${i}" opacity="0"><circle r="16" class="k-teal"/><text y="6" text-anchor="middle" class="cn-t cn-paper" font-size="15">Pix</text></g>`).join("");
+        return s;
+      })(),
+      act(r, q, t) {
+        const A = REDE_A, B = REDE_B;
+        // esquerda: as moedas pulam direto de uma loja para a vizinha
+        const hitA = new Array(A.length).fill(0);
         for (let k = 0; k < 3; k++) {
-          const start = k === 0 ? 0 : 1.5 + k * 1.1, u = laps - start, c = P(r, `c${k}`);
-          if (u <= 0) { op(c, 0); continue; }
-          const o = pos(u); op(c, 1);
-          const [sx, sy] = o.p < 0.15 ? squash(o.p / 0.15) : [1, 1];
-          set(c, tr(o.x, o.y, o.a * 0.3, sx, sy));
-          hands += Math.floor(u);
+          const c = P(r, `ca${k}`), rota = REDE_A_ROTAS[k], ini = 0.05 + k * 0.1, u = Math.max(0, q - ini) * 7;
+          if (q < ini) { op(c, 0); continue; }
+          const n = Math.floor(u), p = u - n, a = rota[n % rota.length], b = rota[(n + 1) % rota.length];
+          const o = arc(A[a][0], A[a][1] - 22, A[b][0], A[b][1] - 22, 34, io(p));
+          op(c, 1); set(c, tr(o.x, o.y)); if (p > 0.85) hitA[b] = Math.max(hitA[b], (p - 0.85) / 0.15);
         }
-        txt(P(r, "cnt"), `${hands} ${hands === 1 ? "mão" : "mãos"}`);
-        for (let s = 0; s < 3; s++) {
-          let hit = 0; for (let k = 0; k < 3; k++) { const start = k === 0 ? 0 : 1.5 + k * 1.1, u = laps - start; if (u <= 0) continue; const L = u % 3, arrive = (s + 2) % 3; const d = L - arrive; if (d >= 0 && d < 0.25 && u >= 1) hit = Math.max(hit, 1 - d / 0.25); }
-          const [sx, sy] = squash(hit > 0 ? 1 - hit : 0);
-          set(P(r, `s${s}-b`), `translate(0 50) scale(${f(sx)} ${f(sy)}) translate(0 -50)`);
+        A.forEach((_, i) => { const [sx, sy] = squash(hitA[i]); set(P(r, `a${i}-b`), `translate(0 24) scale(${f(sx)} ${f(sy)}) translate(0 -24)`); });
+        // direita: cada Pix vai até os bancos no meio e só depois chega na outra loja
+        let pulse = 0;
+        const hitB = new Array(B.length).fill(0);
+        for (let k = 0; k < 2; k++) {
+          const c = P(r, `cb${k}`), rota = REDE_B_ROTAS[k], ini = 0.08 + k * 0.17, u = Math.max(0, q - ini) * 3.6;
+          if (q < ini) { op(c, 0); continue; }
+          const n = Math.floor(u), p = u - n, a = rota[n % rota.length], b = rota[(n + 1) % rota.length];
+          let x, y;
+          if (p < 0.5) { const s1 = io(p / 0.5); x = B[a][0] + (588 - B[a][0]) * s1; y = B[a][1] - 22 + (270 - B[a][1] + 22) * s1; if (p > 0.42) pulse = Math.max(pulse, (p - 0.42) / 0.16); }
+          else { const s2 = io((p - 0.5) / 0.5); x = 588 + (B[b][0] - 588) * s2; y = 270 + (B[b][1] - 22 - 270) * s2; if (p < 0.58) pulse = Math.max(pulse, 1 - (p - 0.5) / 0.16); }
+          op(c, 1); set(c, tr(x, y)); if (p > 0.9) hitB[b] = Math.max(hitB[b], (p - 0.9) / 0.1);
         }
+        set(P(r, "hub-b"), `scale(${f(0.42 * (1 + 0.12 * pulse))})`);
+        B.forEach((_, i) => { const [sx, sy] = squash(hitB[i]); set(P(r, `b${i}-b`), `translate(0 24) scale(${f(sx)} ${f(sy)}) translate(0 -24)`); });
       },
     },
 
@@ -337,12 +413,12 @@
   };
 
   const ALIAS = { "inflação": "inflacao", impressora: "inflacao", transferencia: "pix", "transferência": "pix", pagamento: "pix", bloqueio: "banco", "banco-trava": "banco",
-    autocustodia: "chave", "autocustódia": "chave", phishing: "golpe", fraude: "golpe", tarifa: "taxa", escrow: "garantia", "economia-circular": "roda", circular: "roda", "seed": "backup", palavras: "backup" };
+    autocustodia: "chave", "autocustódia": "chave", phishing: "golpe", fraude: "golpe", tarifa: "taxa", escrow: "garantia", "economia-circular": "roda", circular: "roda", "rede-brls": "rede", "pix-vs-brls": "rede", "seed": "backup", palavras: "backup" };
   const GUESS = [
-    [/infla|impress|imprim|preço sub|poder de compra/i, "inflacao"], [/\bpix\b|transfer|mandou o dinheiro|enviar dinheiro/i, "pix"],
+    [/infla|impress|imprim|preço sub|poder de compra|pães|pão/i, "inflacao"], [/\bpix\b|transfer|mandou o dinheiro|enviar dinheiro/i, "pix"],
     [/bloque|congel|confisc|trav(a|ou) (a|sua) conta/i, "banco"], [/autocust|sua chave|tirar do banco|na sua mão/i, "chave"],
     [/golp|phishing|isca|fisg/i, "golpe"], [/taxa|tarifa|pedágio|juros do cart/i, "taxa"], [/garantia|escrow|travad[oa] no contrato|código de entrega/i, "garantia"],
-    [/mão em mão|economia circular|passa(r)? de mão|roda do dinheiro/i, "roda"], [/backup|senha extra|12 palavras|24 palavras|frase/i, "backup"],
+    [/passa pelos bancos|rede separada|sem passar pelo banco|de carteira para carteira/i, "rede"], [/mão em mão|economia circular|passa(r)? de mão|roda do dinheiro/i, "roda"], [/backup|senha extra|12 palavras|24 palavras|frase/i, "backup"],
   ];
   window.RS_CENA = {
     names() { return Object.keys(CENAS); },
