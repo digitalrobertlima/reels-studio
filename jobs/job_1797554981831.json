@@ -1,0 +1,268 @@
+{
+  "title": "Conversa com o Guru, parte 4: o canal e o seu tempo",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+2%",
+  "quality": "max",
+  "avatar": "guru3d",
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "pause_ms": 250,
+  "handle": "@guruinvestidorbrasil",
+  "seed": 1221,
+  "thumb_text": "O canal e o *tempo*",
+  "checar": [
+    "YouTube: hoje 1.000 inscritos + 4.000 h em 12 meses ou 10 mi de Shorts em 90 dias; a partir de 01/02/2027, 8.000 h ou 20 mi",
+    "Shorts no feed não contam para as horas de vídeo longo"
+  ],
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Robert, uma notícia que muda a estratégia do canal: em 1 de fevereiro de 2027, o YouTube dobra a régua para começar a pagar os canais novos.",
+      "title": "A régua *dobra*",
+      "badge": "Parte 4 de 4"
+    },
+    {
+      "layout": "step-list",
+      "text": "Nesta última parte: o que muda no YouTube, por que o vídeo longo vale ouro, como o estúdio trabalha por você, e o seu bem mais escasso, que é o seu tempo.",
+      "title": "Nesta parte",
+      "steps": [
+        "O que muda no YouTube",
+        "O vídeo longo",
+        "O estúdio",
+        "O seu tempo"
+      ]
+    },
+    {
+      "layout": "timeline",
+      "text": "Hoje, para receber dos anúncios, o canal precisa de mil inscritos e mais 4.000 horas assistidas em 12 meses, ou 10 milhões de visualizações em Shorts em 90 dias. A partir de 1 de fevereiro de 2027, as horas sobem para 8.000 e os Shorts para 20 milhões.",
+      "title": "A nova *régua*",
+      "items": [
+        "Hoje | 4.000 horas ou 10 milhões",
+        "Fevereiro 2027 | 8.000 horas ou 20 milhões",
+        "Sempre | 1.000 inscritos"
+      ],
+      "capitulo": "O que muda no YouTube"
+    },
+    {
+      "layout": "big-stat",
+      "text": "Para ter uma ideia: 8.000 horas num ano dá uma média de umas 22 horas de vídeo assistido por dia, todos os dias. Não é impossível, mas exige constância.",
+      "value": 22,
+      "prefix": "",
+      "suffix": "",
+      "label": "horas assistidas *por dia*"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Repara num detalhe: a régua nova vale para quem entra depois de fevereiro. Os canais que já estão no programa não são expulsos. Por isso, as próximas semanas valem mais do que parecem.",
+      "prop": "calendario",
+      "action": "pulsar",
+      "quando": "próximas semanas",
+      "title": "O relógio *corre*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E um detalhe que pouca gente sabe: o tempo assistido nos Shorts, no feed de Shorts, não conta para essas horas. Os Shorts trazem inscritos. As horas vêm dos vídeos longos.",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Shorts somam horas"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Horas vêm do longo"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Por isso, a estratégia muda de peso. O Short é a vitrine. O vídeo longo é a loja.",
+      "title": "Vitrine e *loja*",
+      "capitulo": "O vídeo longo"
+    },
+    {
+      "layout": "processo",
+      "text": "O caminho fica assim. A pessoa vê um Short de 40 segundos, gosta do Guru e se inscreve. Depois assiste um vídeo longo de 10 minutos. E cada vídeo longo assistido soma horas para o canal.",
+      "title": "Do Short ao *longo*",
+      "base": "funil",
+      "etapas": [
+        {
+          "quando": "Short de 40 segundos",
+          "faz": "rotulo",
+          "texto": "Short"
+        },
+        {
+          "quando": "se inscreve",
+          "faz": "adicionar",
+          "texto": "Inscrito",
+          "objeto": "sino"
+        },
+        {
+          "quando": "vídeo longo de 10 minutos",
+          "faz": "adicionar",
+          "texto": "Vídeo longo",
+          "objeto": "monitor"
+        },
+        {
+          "quando": "soma horas",
+          "faz": "multiplicar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E você já tem o motor disso. De cada vídeo longo, o estúdio corta 5 Shorts ligados a ele. Um trabalho de roteiro vira 6 vídeos.",
+      "prop": "tesoura",
+      "action": "pulsar",
+      "quando": "5 Shorts",
+      "title": "Um vira *seis*"
+    },
+    {
+      "layout": "quiz",
+      "text": "Pausa para fixar. Qual tempo assistido conta para as horas do programa de parceiros? O do Short no feed, ou o do vídeo longo? A resposta: o do vídeo longo.",
+      "title": "O que *conta*?",
+      "options": [
+        "O do Short no feed",
+        "O do vídeo longo",
+        "Os dois iguais"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E a conversa de hoje mostra o que funciona: uma história real, com começo, susto e lição. Antes, você explicava conceitos. Agora, você mostra a sua jornada construindo em público.",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Antes",
+        "title": "Explicar conceitos"
+      },
+      "right": {
+        "label": "Agora",
+        "title": "Mostrar a jornada"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Só um cuidado nessa jornada pública. Nunca mostre papel de backup, endereço da carteira do criador ou onde você guarda as coisas. Conte a lição, nunca o mapa.",
+      "prop": "escudo",
+      "action": "proteger",
+      "quando": "nunca o mapa",
+      "title": "A lição, não o *mapa*"
+    },
+    {
+      "layout": "processo",
+      "text": "O Reels Studio é o seu funcionário que não dorme. Você manda o roteiro, as máquinas do GitHub narram, desenham e montam o vídeo, e ele cai pronto na galeria. Sem nenhum servidor seu ligado.",
+      "title": "O funcionário que *não dorme*",
+      "base": "robo",
+      "etapas": [
+        {
+          "quando": "manda o roteiro",
+          "faz": "rotulo",
+          "texto": "Roteiro"
+        },
+        {
+          "quando": "narram",
+          "faz": "adicionar",
+          "texto": "Voz",
+          "objeto": "microfone"
+        },
+        {
+          "quando": "montam o vídeo",
+          "faz": "adicionar",
+          "texto": "Vídeo",
+          "objeto": "video"
+        },
+        {
+          "quando": "galeria",
+          "faz": "certo"
+        }
+      ],
+      "capitulo": "O estúdio"
+    },
+    {
+      "layout": "hook-title",
+      "text": "E agora você nem precisa abrir o estúdio. Pede o vídeo na conversa, e ele já sai renderizando. Como este que você está assistindo.",
+      "title": "Como *este* vídeo"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "O pet shop também tem a sua marca no estúdio, separada do Guru, com o Focinho e a Lessie. Lá o objetivo é outro: trazer gente do bairro para o banho, não inscritos.",
+      "mode": "vs",
+      "left": {
+        "label": "Guru",
+        "title": "Inscritos e horas"
+      },
+      "right": {
+        "label": "Pet shop",
+        "title": "Banho agendado"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Agora a parte que nenhum app resolve. O seu bem mais escasso não é dinheiro. É o seu tempo.",
+      "title": "O bem mais *escasso*",
+      "capitulo": "O seu tempo"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Olha quantas frentes estão abertas: o pet shop, o canal, o BRLS, a Caixa Forte, a pesquisa de rua. Cada uma é uma boa ideia. Todas ao mesmo tempo viram cansaço.",
+      "prop": "relogio",
+      "action": "passar",
+      "quando": "cansaço",
+      "title": "Muitas *frentes*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E aprenda a dizer ainda não. Toda ideia nova passa pelo filtro do roadmap: funciona com uma pessoa só? Precisa de alguém guardando o dinheiro dos outros? Você ganha sem gerir dinheiro alheio? Se não passa, ela espera na gaveta, sem culpa.",
+      "mode": "vs",
+      "left": {
+        "label": "Sim para tudo",
+        "title": "Nada termina"
+      },
+      "right": {
+        "label": "Ainda não",
+        "title": "O importante termina"
+      }
+    },
+    {
+      "layout": "step-list",
+      "text": "Uma regra que o sábio usaria: uma frente principal por dia. Primeiro, o que paga as contas agora, o pet shop. Depois, o canal, que constrói o amanhã. E o BRLS só quando a pesquisa trouxer uma dor de verdade.",
+      "title": "Uma frente por dia",
+      "steps": [
+        "Primeiro: o pet shop",
+        "Depois: o canal",
+        "BRLS: quando houver dor"
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E descanso também é trabalho. Um susto como o de hoje cansa. Dormir bem é o que deixa você lúcido para não errar a próxima senha.",
+      "prop": "lua",
+      "action": "pulsar",
+      "quando": "Dormir bem",
+      "title": "Descanso é *trabalho*"
+    },
+    {
+      "layout": "step-list",
+      "text": "Resumindo toda a conversa. A chave: palavras e senha extra em papéis separados, e testadas. O cliente: ouvir 12 pessoas antes de construir. A rua: pet shop primeiro, sorveteria como teste. O canal: vídeos longos antes de fevereiro.",
+      "title": "As 4 lições",
+      "steps": [
+        "A chave testada",
+        "12 conversas",
+        "Pet shop primeiro",
+        "Vídeo longo"
+      ],
+      "capitulo": "Resumo da conversa"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Robert, foi uma honra caminhar com você nesta conversa. Uma pessoa, depois duas, depois uma rua inteira. Amanhã a gente rega as sementes. Até breve.",
+      "title": "Até *breve*"
+    }
+  ],
+  "avancado": false,
+  "id": "job_1797554981831",
+  "created_at": "2026-12-18T00:49:41.827Z"
+}

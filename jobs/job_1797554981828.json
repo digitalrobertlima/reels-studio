@@ -1,0 +1,343 @@
+{
+  "title": "Conversa com o Guru, parte 1: a chave e o cofre",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+2%",
+  "quality": "max",
+  "avatar": "guru3d",
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "pause_ms": 250,
+  "handle": "@guruinvestidorbrasil",
+  "seed": 1218,
+  "thumb_text": "A chave e o *cofre*",
+  "checar": [
+    "Chainalysis 2020: cerca de 20% dos BTC parados há 5+ anos",
+    "Howells: disco com 8.000 BTC jogado fora em 2013; Justiça negou escavação em 2025",
+    "Android: verificação de desenvolvedor vale no Brasil desde 30/09/2026"
+  ],
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Robert, sente aqui. Hoje você digitou as suas palavras e o que abriu foi uma carteira vazia. Esse foi o minuto mais importante do seu dia.",
+      "title": "O minuto que *ensina*",
+      "badge": "Parte 1 de 4"
+    },
+    {
+      "layout": "step-list",
+      "text": "Vamos conversar sem pressa. Nesta primeira parte, a chave e o cofre: o que aconteceu, por que importa tanto, o que já está de pé e quais riscos a gente ainda carrega.",
+      "title": "Nesta parte",
+      "steps": [
+        "O que aconteceu",
+        "Por que importa",
+        "O que está de pé",
+        "Os riscos honestos"
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Começa pelo começo. Lá atrás, quando você criou a carteira mais importante do seu projeto, anotou 24 palavras e colocou uma senha extra, diferente de todas as senhas que você usa.",
+      "prop": "documento",
+      "action": "assinar",
+      "quando": "senha extra",
+      "title": "O dia da *criação*",
+      "capitulo": "O que aconteceu"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Depois veio o atalho. Troca de celular, reinstala, e a cada vez você restaurava só com a chave privada. Funcionava. E justamente por funcionar, ninguém olhou de novo para as palavras.",
+      "prop": "celular",
+      "action": "notificar",
+      "quando": "chave privada",
+      "title": "O atalho *confortável*"
+    },
+    {
+      "layout": "processo",
+      "text": "Só que esse caminho tem mão única. As palavras geram uma semente, a semente gera a chave privada, e a chave gera o endereço. Dá para descer essa escada. Subir de volta, nunca.",
+      "title": "Só de *ida*",
+      "base": "chaves",
+      "etapas": [
+        {
+          "quando": "palavras geram",
+          "faz": "rotulo",
+          "texto": "24 palavras"
+        },
+        {
+          "quando": "semente gera",
+          "faz": "adicionar",
+          "texto": "Semente",
+          "objeto": "semente"
+        },
+        {
+          "quando": "endereço",
+          "faz": "destacar"
+        },
+        {
+          "quando": "Subir de volta",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E aqui veio o susto. Você esperava uma mensagem de erro se a senha extra estivesse errada. Mas não existe erro. Cada senha diferente abre uma carteira nova, válida e vazia.",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Senha errada avisa"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Senha errada abre outra"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "A primeira senha que você lembrou abriu mais uma carteira vazia. O coração disparou. Mas aí veio a memória certa, letra por letra, e o endereço bateu do primeiro ao último caractere.",
+      "prop": "coracao",
+      "action": "pulsar",
+      "quando": "endereço bateu",
+      "title": "Letra por *letra*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Repara numa coisa, Robert. O dinheiro nunca saiu do lugar. O que quase se perdeu foi o caminho até ele. Na autocustódia, perder o caminho é o mesmo que perder o dinheiro.",
+      "title": "O caminho *é* o dinheiro"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E por que aceitar esse risco? Porque no banco quem guarda a chave é o banco. Ele reseta a sua senha, mas também pode bloquear, congelar ou quebrar. Na sua carteira, ninguém bloqueia. E ninguém reseta.",
+      "mode": "vs",
+      "left": {
+        "label": "No banco",
+        "title": "Ele guarda a chave"
+      },
+      "right": {
+        "label": "Na Caixa Forte",
+        "title": "Você guarda a chave"
+      },
+      "capitulo": "Por que importa"
+    },
+    {
+      "layout": "big-stat",
+      "text": "O preço dessa liberdade é real. Em 2020, a Chainalysis estimou que cerca de 20% dos bitcoins estavam parados havia mais de 5 anos, provavelmente perdidos para sempre.",
+      "value": 20,
+      "prefix": "",
+      "suffix": "%",
+      "label": "dos bitcoins provavelmente *perdidos*"
+    },
+    {
+      "layout": "timeline",
+      "text": "E tem o caso mais famoso. Em 2013, um engenheiro do País de Gales jogou fora um disco com a chave de 8.000 bitcoins. Em 2025, a Justiça negou a escavação do aterro. Os bitcoins continuam lá.",
+      "title": "Um disco no *lixo*",
+      "items": [
+        "2013 | Disco vai pro lixo",
+        "2025 | Justiça nega escavação",
+        "Hoje | Bitcoins seguem parados"
+      ]
+    },
+    {
+      "layout": "processo",
+      "text": "Então a regra de ouro é simples. Palavras num papel, numeradas. A senha extra em outro papel, guardado em outro lugar. Quem achar um papel só não abre nada.",
+      "title": "Dois *papéis*",
+      "base": "cofre",
+      "etapas": [
+        {
+          "quando": "Palavras num papel",
+          "faz": "rotulo",
+          "texto": "Papel 1"
+        },
+        {
+          "quando": "senha extra em outro",
+          "faz": "adicionar",
+          "texto": "Papel 2",
+          "objeto": "cadeado"
+        },
+        {
+          "quando": "outro lugar",
+          "faz": "destacar"
+        },
+        {
+          "quando": "não abre nada",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E a peça que faltou no seu caso: o teste. Backup que nunca foi testado é só esperança. Uma vez com a carteira vazia, e de novo de tempos em tempos, porque a memória falha.",
+      "prop": "ampulheta",
+      "action": "girar",
+      "quando": "esperança",
+      "title": "Testar é *saber*"
+    },
+    {
+      "layout": "step-list",
+      "text": "O teste de 5 minutos, passo a passo. Anote o endereço. Restaure olhando só o papel, sem copiar e colar. Digite a senha extra, se usar. E compare o endereço do começo ao fim.",
+      "title": "O teste de 5 minutos",
+      "steps": [
+        "Anote o endereço",
+        "Restaure pelo papel",
+        "Digite a senha extra",
+        "Compare o endereço"
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Agora olha para o que você já construiu, porque às vezes o susto esconde o tamanho da obra.",
+      "title": "O tamanho da *obra*",
+      "capitulo": "O que está de pé"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "A Caixa Forte é um aplicativo para Android que guarda Bitcoin e BRLS no celular da pessoa. As chaves ficam no aparelho, e a conexão com a rede passa pelo Tor, que esconde de onde vem o pedido.",
+      "prop": "caixa-forte",
+      "action": "pulsar",
+      "quando": "Tor",
+      "title": "A Caixa *Forte*"
+    },
+    {
+      "layout": "processo",
+      "text": "E ela se atualiza sozinha. O aplicativo procura a versão nova, baixa, confere a impressão digital do arquivo e confere que ele foi assinado com a mesma chave. Só então instala.",
+      "title": "Atualiza *sozinha*",
+      "base": "celular",
+      "etapas": [
+        {
+          "quando": "procura a versão nova",
+          "faz": "rotulo",
+          "texto": "Versão nova"
+        },
+        {
+          "quando": "impressão digital",
+          "faz": "adicionar",
+          "texto": "Confere o arquivo",
+          "objeto": "impressao digital"
+        },
+        {
+          "quando": "mesma chave",
+          "faz": "destacar"
+        },
+        {
+          "quando": "instala",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Hoje nasceu a página de baixar. Ela ensina a segurança antes de entregar o aplicativo: as regras de ouro, o teste de 5 minutos e o aviso de que ninguém nunca deve pedir as suas palavras.",
+      "prop": "navegador",
+      "action": "pulsar",
+      "quando": "regras de ouro",
+      "title": "Ensinar *antes*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E nasceram 4 vídeos para o canal, contando o susto para quem ainda não passou por ele. Antes, essa história era só sua. Agora ela protege outras pessoas.",
+      "mode": "antes-depois",
+      "left": {
+        "label": "Antes",
+        "title": "Um susto seu"
+      },
+      "right": {
+        "label": "Depois",
+        "title": "Uma lição para muitos"
+      }
+    },
+    {
+      "layout": "quiz",
+      "text": "Pausa para fixar. Se uma pessoa só tem a chave privada, ela consegue gerar as palavras de volta? A resposta é não. O caminho só desce.",
+      "title": "Dá para *voltar*?",
+      "options": [
+        "Sim, com um aplicativo",
+        "Não, o caminho só desce",
+        "Só com a senha extra"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Agora a parte que um sábio nunca esconde. Os contratos do BRLS ainda não passaram por auditoria externa. Por isso a página avisa: comece com pouco dinheiro.",
+      "prop": "lupa",
+      "action": "pulsar",
+      "quando": "auditoria",
+      "title": "Sem *auditoria* ainda",
+      "capitulo": "Os riscos honestos"
+    },
+    {
+      "layout": "timeline",
+      "text": "Segundo risco: o Google. Desde 30 de setembro de 2026, o Brasil é um dos primeiros países onde o Android exige que o desenvolvedor do aplicativo seja verificado. Sem isso, a instalação fica mais difícil.",
+      "title": "A regra do *Google*",
+      "items": [
+        "Março 2026 | Verificação aberta",
+        "Setembro 2026 | Vale no Brasil",
+        "2027 | Resto do mundo"
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Você escolheu não se registrar por enquanto. Tudo bem. O preço é que algumas pessoas vão travar na instalação. O sinal para mudar de ideia é simples: mensagens de quem não conseguiu instalar.",
+      "mode": "vs",
+      "left": {
+        "label": "Sem registro",
+        "title": "Liberdade, mais atrito"
+      },
+      "right": {
+        "label": "Com registro",
+        "title": "Menos atrito, documento e taxa"
+      }
+    },
+    {
+      "layout": "processo",
+      "text": "Terceiro risco, o maior de todos: a chave do criador. O endereço dela está gravado nos contratos e não pode ser trocado. Ela recebe metade das taxas e é dona da Reserva. Se ela se perde, isso se perde junto.",
+      "title": "A chave do *criador*",
+      "base": "chave",
+      "etapas": [
+        {
+          "quando": "chave do criador",
+          "faz": "rotulo",
+          "texto": "Chave do criador"
+        },
+        {
+          "quando": "gravado nos contratos",
+          "faz": "destacar"
+        },
+        {
+          "quando": "se perde junto",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Por isso, esta semana: passe a senha extra para um papel separado. Faça uma segunda cópia de cada papel. Guarde em dois lugares diferentes. E repita o teste daqui a alguns meses.",
+      "prop": "cofre",
+      "action": "trancar",
+      "quando": "dois lugares",
+      "title": "Proteja a *chave*"
+    },
+    {
+      "layout": "step-list",
+      "text": "Resumindo esta primeira parte. O caminho das palavras só desce. Senha extra errada não avisa. Backup só vale depois de testado. E a chave do criador é insubstituível.",
+      "title": "O que levar",
+      "steps": [
+        "O caminho só desce",
+        "Senha errada não avisa",
+        "Backup testado",
+        "Chave insubstituível"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Na próxima parte, a pergunta mais difícil de todas: por que alguém usaria o BRLS amanhã? Respira fundo, pega uma água, e vem comigo.",
+      "title": "Próxima: o *primeiro* cliente"
+    }
+  ],
+  "avancado": false,
+  "id": "job_1797554981828",
+  "created_at": "2026-12-18T00:49:41.827Z"
+}

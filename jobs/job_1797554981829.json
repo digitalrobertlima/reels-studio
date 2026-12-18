@@ -1,0 +1,304 @@
+{
+  "title": "Conversa com o Guru, parte 2: o primeiro cliente",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+2%",
+  "quality": "max",
+  "avatar": "guru3d",
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "pause_ms": 250,
+  "handle": "@guruinvestidorbrasil",
+  "seed": 1219,
+  "thumb_text": "O primeiro *cliente*",
+  "checar": [
+    "Chivo (El Salvador): US$ 30 em bitcoin para quem baixasse a carteira; a maioria parou de usar depois do bônus",
+    "Praia Bitcoin: cerca de R$ 1 mil/mês em bitcoin até abril de 2022 (InfoMoney)",
+    "Bitcoin Ekasi: salários dos treinadores em bitcoin antes dos comércios"
+  ],
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Robert, você mesmo disse uma verdade dura: nem você paga as suas contas em BRLS. Se nem o criador usa, por que um motoboy usaria amanhã?",
+      "title": "Por que *amanhã*?",
+      "badge": "Parte 2 de 4"
+    },
+    {
+      "layout": "step-list",
+      "text": "Esta é a parte mais importante da conversa. Vamos olhar o problema de frente, ver quem já tentou, entender como ouvir as pessoas do jeito certo e achar o valor que funciona com uma pessoa só.",
+      "title": "Nesta parte",
+      "steps": [
+        "O problema",
+        "Quem já tentou",
+        "Ouvir do jeito certo",
+        "Valor para um só"
+      ]
+    },
+    {
+      "layout": "processo",
+      "text": "Isso tem nome: o problema da partida a frio. Uma moeda vale pelo número de lugares que a aceitam. Sem lojas, ninguém quer a moeda. E sem gente com a moeda, nenhuma loja aceita.",
+      "title": "Partida a *frio*",
+      "base": "rede",
+      "etapas": [
+        {
+          "quando": "partida a frio",
+          "faz": "rotulo",
+          "texto": "Partida a frio"
+        },
+        {
+          "quando": "lugares que a aceitam",
+          "faz": "destacar"
+        },
+        {
+          "quando": "Sem lojas",
+          "faz": "riscar"
+        },
+        {
+          "quando": "nenhuma loja aceita",
+          "faz": "riscar"
+        }
+      ],
+      "capitulo": "O problema"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E o BRLS concorre com um gigante: o Pix. De graça, instantâneo, em qualquer banco, e todo brasileiro já sabe usar. Para ganhar do Pix, não basta ser parecido. Precisa resolver algo que o Pix não resolve.",
+      "mode": "vs",
+      "left": {
+        "label": "Pix",
+        "title": "Grátis e conhecido"
+      },
+      "right": {
+        "label": "BRLS",
+        "title": "Precisa de um motivo"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Repara na sua própria resposta na pesquisa. Você perdeu 44 reais de juros num Pix no crédito, nesta semana. Esse é o tipo de fato que importa: uma dor recente, com valor e com data.",
+      "prop": "porcentagem",
+      "action": "tremer",
+      "quando": "44 reais",
+      "title": "Uma dor *real*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Mas cuidado. A sua resposta não entra na conta. Quem criou a pesquisa sabe o que ela procura, e isso puxa a resposta. A dor só é dor de verdade quando aparece na boca dos outros.",
+      "title": "A sua *não conta*"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Vamos aprender com quem tentou antes. Em El Salvador, o governo deu 30 dólares em bitcoin para cada cidadão que baixasse a carteira oficial. Muita gente baixou, gastou o bônus e nunca mais voltou.",
+      "prop": "presente",
+      "action": "cair",
+      "quando": "nunca mais voltou",
+      "title": "O bônus *some*",
+      "capitulo": "Quem já tentou"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "A lição: dinheiro de presente traz gente, mas não segura ninguém. Por isso pagar 5 reais para alguém testar o app não resolveria. A pessoa testa, ganha e some.",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Brinde gera uso"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Brinde gera visita"
+      }
+    },
+    {
+      "layout": "timeline",
+      "text": "Aqui no Brasil teve a Praia Bitcoin, em Jericoacoara. Desde 2021, eles distribuíram pequenas quantias para a população e ajudaram comércios a aceitar. Mesmo assim, em abril de 2022, o faturamento com bitcoin era de cerca de mil reais por mês.",
+      "title": "Praia *Bitcoin*",
+      "items": [
+        "2021 | Projeto começa",
+        "2022 | Mil reais por mês",
+        "Hoje | Segue em construção"
+      ]
+    },
+    {
+      "layout": "processo",
+      "text": "Agora o caso que deu certo: o Bitcoin Ekasi, na África do Sul. Começou numa escola de surfe que já existia. Primeiro, os treinadores passaram a receber o salário em bitcoin. Só depois vieram os comércios do bairro.",
+      "title": "Bitcoin *Ekasi*",
+      "base": "prancha",
+      "etapas": [
+        {
+          "quando": "escola de surfe",
+          "faz": "rotulo",
+          "texto": "Escola de surfe"
+        },
+        {
+          "quando": "salário em bitcoin",
+          "faz": "adicionar",
+          "texto": "Salário",
+          "objeto": "bitcoin"
+        },
+        {
+          "quando": "comércios do bairro",
+          "faz": "adicionar",
+          "texto": "Comércios",
+          "objeto": "loja"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Repara na ordem, Robert. O dinheiro entrou por onde as pessoas ganham, não por onde ganham brinde. Quem recebe salário numa moeda precisa gastar essa moeda. E aí a loja tem motivo para aceitar.",
+      "title": "Entra por onde se *ganha*"
+    },
+    {
+      "layout": "processo",
+      "text": "E o segredo que o fundador repete: o que importa não é o tamanho, é a densidade. Uma loja aceitando é só adoção. Para virar economia, o dinheiro precisa passar por várias mãos antes de alguém trocar por reais.",
+      "title": "Densidade, não *tamanho*",
+      "base": "moedas",
+      "etapas": [
+        {
+          "quando": "densidade",
+          "faz": "destacar"
+        },
+        {
+          "quando": "Uma loja",
+          "faz": "rotulo",
+          "texto": "1 loja"
+        },
+        {
+          "quando": "várias mãos",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "trocar por reais",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Então, antes de construir mais, o sábio escuta. Mas escutar tem técnica.",
+      "title": "Escutar tem *técnica*",
+      "capitulo": "Ouvir do jeito certo"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "A técnica vem de um livro chamado The Mom Test. A ideia é simples: se você perguntar para a sua mãe se a sua ideia é boa, ela vai dizer que sim. Pergunte sobre a vida da pessoa, não sobre a sua ideia.",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Perguntar se é boa"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Perguntar o que aconteceu"
+      }
+    },
+    {
+      "layout": "step-list",
+      "text": "Na prática, três regras. Pergunte sobre o passado, não sobre o futuro. Peça fatos com data, como a última vez que aconteceu. E nunca mostre a sua solução antes da pessoa falar da dor.",
+      "title": "As 3 regras",
+      "steps": [
+        "Passado, não futuro",
+        "Fatos com data",
+        "Solução só depois"
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Por isso o cartaz novo não fala de cripto. Se falasse, só quem já gosta de cripto responderia, e já chegaria querendo agradar. O cartaz é uma conversa: me conta como foi a sua semana.",
+      "prop": "megafone",
+      "action": "pulsar",
+      "quando": "não fala de cripto",
+      "title": "O cartaz *neutro*"
+    },
+    {
+      "layout": "big-stat",
+      "text": "E a meta está no roadmap: 12 respostas da pesquisa de rua, com uma dor escolhida, antes de qualquer função nova no BRLS. Doze pessoas que não são você.",
+      "value": 12,
+      "prefix": "",
+      "suffix": "",
+      "label": "respostas antes de *construir*"
+    },
+    {
+      "layout": "quiz",
+      "text": "Pausa. Qual pergunta é melhor para a pesquisa? Você usaria uma carteira digital? Ou: quanto você pagou de taxa no mês passado? A resposta: a da taxa. É fato, tem número e tem data.",
+      "title": "Qual é *melhor*?",
+      "options": [
+        "Você usaria uma carteira digital?",
+        "Quanto pagou de taxa no mês passado?",
+        "Você gosta de cripto?"
+      ],
+      "answer": 1
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Agora o seu filtro, o que está no roadmap. Toda ideia precisa funcionar com uma pessoa só. Se precisa de mil usuários para ter valor, ela espera.",
+      "prop": "pessoa",
+      "action": "acenar",
+      "quando": "uma pessoa só",
+      "title": "Funciona com *um*?",
+      "capitulo": "Valor para um só"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E o que já funciona com uma pessoa só? A Caixa Forte, como cofre de Bitcoin sem banco. E o app Investir, que mostra o balanço do seu dinheiro: o que entrou, o que saiu, quanto foi taxa e quanto foi variação de preço.",
+      "mode": "vs",
+      "left": {
+        "label": "Caixa Forte",
+        "title": "Cofre sem banco"
+      },
+      "right": {
+        "label": "Investir",
+        "title": "Balanço que fecha"
+      }
+    },
+    {
+      "layout": "processo",
+      "text": "E tem o trabalho com garantia. O cliente trava o pagamento no contrato, e o dinheiro só sai com o código de entrega. Isso tem valor entre duas pessoas que não se conhecem, mesmo que sejam só duas.",
+      "title": "Trabalho com *garantia*",
+      "base": "contrato",
+      "etapas": [
+        {
+          "quando": "trava o pagamento",
+          "faz": "rotulo",
+          "texto": "Pagamento travado"
+        },
+        {
+          "quando": "código de entrega",
+          "faz": "destacar"
+        },
+        {
+          "quando": "só duas",
+          "faz": "certo"
+        }
+      ]
+    },
+    {
+      "layout": "hook-title",
+      "text": "Essa é a ponte, Robert. Primeiro a pessoa vem pela ferramenta que resolve a vida dela sozinha. Depois, quando mais gente estiver ali, ela fica pela rede.",
+      "title": "Vem pela *ferramenta*"
+    },
+    {
+      "layout": "step-list",
+      "text": "Resumindo. O problema é a partida a frio. Brinde traz visita, não traz uso. O dinheiro entra por onde as pessoas ganham. E antes de construir, 12 conversas sobre fatos.",
+      "title": "O que levar",
+      "steps": [
+        "Partida a frio",
+        "Brinde traz visita",
+        "Entra pelo salário",
+        "12 conversas antes"
+      ],
+      "capitulo": "Resumo"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Na terceira parte, a gente desce para a rua: o pet shop, a sorveteria parceira e como o superapp nasce de verdade. Vem comigo.",
+      "title": "Próxima: a *rua*"
+    }
+  ],
+  "avancado": false,
+  "id": "job_1797554981829",
+  "created_at": "2026-12-18T00:49:41.827Z"
+}

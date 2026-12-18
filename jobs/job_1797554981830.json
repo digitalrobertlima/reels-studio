@@ -1,0 +1,346 @@
+{
+  "title": "Conversa com o Guru, parte 3: a rua e o superapp",
+  "format": "16:9",
+  "theme": "guru",
+  "voice": "pt-BR-AntonioNeural",
+  "voice_style": "calm, wise teacher, warm, unhurried",
+  "rate": "+2%",
+  "quality": "max",
+  "avatar": "guru3d",
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "pause_ms": 250,
+  "handle": "@guruinvestidorbrasil",
+  "seed": 1220,
+  "thumb_text": "A rua e o *superapp*",
+  "checar": [
+    "Starbucks encerrou o Odyssey (NFT) em 31/03/2024",
+    "Lava-rápido (Nunes e Drèze, 2006): 34% contra 19%",
+    "Resoluções BCB 519/520/521 em vigor desde 02/02/2026",
+    "Lei 5.768/1971: sorteio precisa de autorização prévia"
+  ],
+  "scenes": [
+    {
+      "layout": "hook-title",
+      "text": "Robert, o superapp que você sonha não começa no código. Começa num balcão de pet shop e numa sorveteria do bairro.",
+      "title": "Começa no *balcão*",
+      "badge": "Parte 3 de 4"
+    },
+    {
+      "layout": "step-list",
+      "text": "Nesta última parte: o pet shop primeiro, a fidelidade do jeito que a ciência mostra, a sorveteria e o que a lei permite, e como o superapp nasce como consequência.",
+      "title": "Nesta parte",
+      "steps": [
+        "O pet shop primeiro",
+        "Fidelidade com prova",
+        "A sorveteria e a lei",
+        "O superapp"
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "O pet shop já tem clientes, já tem rotina, já tem confiança. É o lugar mais forte que você tem. Por isso ele vem primeiro, e por enquanto fica separado do BRLS.",
+      "prop": "casa",
+      "action": "construir",
+      "quando": "separado",
+      "title": "A base *mais forte*",
+      "capitulo": "O pet shop primeiro"
+    },
+    {
+      "layout": "processo",
+      "text": "Hoje ele ganhou a pesquisa dos clientes: uma conversa no celular, uma pergunta de cada vez. As respostas vão para o WhatsApp da loja. E no fim, o botão de avaliar no Google.",
+      "title": "Ouvir o *cliente*",
+      "base": "celular",
+      "etapas": [
+        {
+          "quando": "pesquisa dos clientes",
+          "faz": "rotulo",
+          "texto": "Pesquisa"
+        },
+        {
+          "quando": "WhatsApp da loja",
+          "faz": "adicionar",
+          "texto": "WhatsApp",
+          "objeto": "conversa"
+        },
+        {
+          "quando": "avaliar no Google",
+          "faz": "adicionar",
+          "texto": "Google",
+          "objeto": "estrela"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Uma regra importante do Google: o botão aparece para todo mundo, não só para quem gostou. Pedir avaliação só aos satisfeitos é proibido, e não pode ter prêmio em troca.",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "Pedir só a quem gostou"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Pedir a todos, sem prêmio"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E repara no cuidado da pesquisa. Você entrega o cachorro na mão do cliente, e por educação ele diz que estava tudo ótimo. Respondendo sozinho no celular, ele fala com mais verdade.",
+      "prop": "cachorro",
+      "action": "pulsar",
+      "quando": "mais verdade",
+      "title": "Sozinho fala *verdade*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "Agora a fidelidade. Você queria prêmio em cripto. Vamos ver o que a ciência e os casos reais dizem.",
+      "title": "Fidelidade com *prova*",
+      "capitulo": "Fidelidade com prova"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Primeiro, o caso da Starbucks. Ela criou um programa de fidelidade com selos em NFT. Em março de 2024, desligou o programa e o mercado onde os selos eram trocados.",
+      "prop": "nft",
+      "action": "cair",
+      "quando": "desligou",
+      "title": "O NFT da *Starbucks*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "A lição: tecnologia não é motivo para o cliente voltar. Se para juntar selo de banho a pessoa precisa criar uma carteira de cripto, o programa morre antes de nascer.",
+      "mode": "mito-fato",
+      "left": {
+        "label": "Mito",
+        "title": "NFT atrai cliente"
+      },
+      "right": {
+        "label": "Fato",
+        "title": "Atrito afasta cliente"
+      }
+    },
+    {
+      "layout": "big-stat",
+      "text": "Agora a prova do que funciona. Num lava-rápido, metade dos clientes ganhou um cartão de 8 carimbos vazio. A outra metade, um cartão de 10 com 2 já carimbados. O esforço era o mesmo.",
+      "value": 34,
+      "prefix": "",
+      "suffix": "%",
+      "label": "completaram com o cartão *já carimbado*"
+    },
+    {
+      "layout": "processo",
+      "text": "Depois de 9 meses, 19% de quem começou do zero ganhou o prêmio. Com o cartão já carimbado, foram 34%. Quase o dobro, só porque a pessoa não começou do zero.",
+      "title": "Quase o *dobro*",
+      "base": "cartao",
+      "etapas": [
+        {
+          "quando": "19%",
+          "faz": "rotulo",
+          "texto": "Começou do zero"
+        },
+        {
+          "quando": "34%",
+          "faz": "adicionar",
+          "texto": "Já carimbado",
+          "objeto": "selo"
+        },
+        {
+          "quando": "Quase o dobro",
+          "faz": "destacar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Por isso, a trilha do pet shop pode começar com um selo de boas-vindas. E com um motivo escrito, porque o presente funciona melhor quando a pessoa entende por que ganhou.",
+      "prop": "selo",
+      "action": "brilhar",
+      "quando": "boas-vindas",
+      "title": "Um selo de *presente*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E o prêmio em bitcoin? Você mesmo viu: num prêmio pequeno, a taxa de envio engole um pedaço grande. Por agora, o prêmio é a hidratação. Na rede Polygon a taxa custa centavos, mas o BRLS ainda precisa de onde ser gasto.",
+      "mode": "vs",
+      "left": {
+        "label": "Bitcoin",
+        "title": "Taxa pesa no prêmio"
+      },
+      "right": {
+        "label": "Hidratação",
+        "title": "Cliente volta, custo baixo"
+      }
+    },
+    {
+      "layout": "hook-title",
+      "text": "Agora a sorveteria parceira. Aqui mora o primeiro teste da roda do dinheiro.",
+      "title": "O primeiro *teste*",
+      "capitulo": "A sorveteria e a lei"
+    },
+    {
+      "layout": "processo",
+      "text": "O teste de uma pessoa só funciona assim. Você compra um sorvete pagando em BRLS. E observa a pergunta que decide tudo: o que a sorveteria faz com esse dinheiro amanhã?",
+      "title": "O teste de *um só*",
+      "base": "sorvete",
+      "etapas": [
+        {
+          "quando": "pagando em BRLS",
+          "faz": "rotulo",
+          "texto": "Pago em BRLS"
+        },
+        {
+          "quando": "decide tudo",
+          "faz": "destacar"
+        },
+        {
+          "quando": "amanhã",
+          "faz": "adicionar",
+          "texto": "E amanhã?",
+          "objeto": "calendario"
+        }
+      ]
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "Se ela consegue gastar o BRLS com um fornecedor, ou trocar por reais sozinha, a roda gira. Se precisa de você para trocar, a roda depende de você. E isso o seu filtro não aceita.",
+      "mode": "vs",
+      "left": {
+        "label": "Troca sozinha",
+        "title": "A roda gira"
+      },
+      "right": {
+        "label": "Depende de você",
+        "title": "A roda trava"
+      }
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E tem a lei. Desde 2 de fevereiro de 2026, prestar serviço de troca de cripto para outras pessoas é atividade regulada pelo Banco Central. Se você virar o câmbio da sorveteria, passa a gerir dinheiro de outros.",
+      "prop": "martelo-juiz",
+      "action": "tremer",
+      "quando": "Banco Central",
+      "title": "O câmbio é *regulado*"
+    },
+    {
+      "layout": "comparison-cards",
+      "text": "E sorteio também tem regra. Pela Lei 5.768, de 1971, prêmio por sorteio precisa de autorização prévia do Ministério da Fazenda. Um benefício garantido a todo cliente, sem sorte, é outro caso. Na dúvida, o contador confirma.",
+      "mode": "vs",
+      "left": {
+        "label": "Sorteio",
+        "title": "Precisa de autorização"
+      },
+      "right": {
+        "label": "Benefício garantido",
+        "title": "Confirme com o contador"
+      }
+    },
+    {
+      "layout": "quiz",
+      "text": "Pausa. A sorveteria recebeu BRLS e quer reais. Quem deve fazer essa troca? Você, o pet shop, ou uma empresa autorizada? A resposta: uma empresa autorizada.",
+      "title": "Quem *troca*?",
+      "options": [
+        "Você mesmo",
+        "O pet shop",
+        "Uma empresa autorizada"
+      ],
+      "answer": 2
+    },
+    {
+      "layout": "hook-title",
+      "text": "E o superapp, o seu sonho? Ele não é o começo. Ele é a consequência.",
+      "title": "O superapp é *consequência*",
+      "capitulo": "O superapp"
+    },
+    {
+      "layout": "processo",
+      "text": "Ele nasce em camadas. Primeiro, ferramentas que servem a uma pessoa só. Depois, um quarteirão onde o dinheiro passa de mão em mão. Só então, a casa dos apps, onde outros desenvolvedores constroem junto.",
+      "title": "Nasce em *camadas*",
+      "base": "predios",
+      "etapas": [
+        {
+          "quando": "uma pessoa só",
+          "faz": "rotulo",
+          "texto": "1 pessoa"
+        },
+        {
+          "quando": "um quarteirão",
+          "faz": "adicionar",
+          "texto": "1 quarteirão",
+          "objeto": "loja"
+        },
+        {
+          "quando": "casa dos apps",
+          "faz": "adicionar",
+          "texto": "Casa dos apps",
+          "objeto": "aplicativo"
+        },
+        {
+          "quando": "constroem junto",
+          "faz": "multiplicar"
+        }
+      ]
+    },
+    {
+      "layout": "ilustracao",
+      "text": "E a casa dos apps já existe no código. Qualquer desenvolvedor pode criar um app para a rede, e as ideias sem dono ficam com um convite de procura-se. O superapp não precisa ser feito só por você.",
+      "prop": "pessoas",
+      "action": "pulsar",
+      "quando": "procura-se",
+      "title": "Não é só *seu*"
+    },
+    {
+      "layout": "processo",
+      "text": "E como você ganha com isso? Pelo desenho que já está nos contratos: uma taxa pequena na emissão, no resgate e nos pagamentos com garantia, dividida meio a meio com o colchão do sistema. Se a roda gira, a taxa passa. Sem roda, não tem nada.",
+      "title": "Como você *ganha*",
+      "base": "moeda",
+      "etapas": [
+        {
+          "quando": "taxa pequena",
+          "faz": "rotulo",
+          "texto": "Taxa pequena"
+        },
+        {
+          "quando": "meio a meio",
+          "faz": "destacar"
+        },
+        {
+          "quando": "Se a roda gira",
+          "faz": "multiplicar"
+        },
+        {
+          "quando": "não tem nada",
+          "faz": "riscar"
+        }
+      ]
+    },
+    {
+      "layout": "step-list",
+      "text": "Então, a trilha da semana. Imprima o cartaz e entregue os cartõezinhos. Converse com a sorveteria sobre fatos. Publique um vídeo curto por dia. E guarde a senha extra num papel separado.",
+      "title": "Esta semana",
+      "steps": [
+        "Cartaz e cartõezinhos",
+        "Conversa com a sorveteria",
+        "Um vídeo por dia",
+        "Senha extra separada"
+      ],
+      "capitulo": "A trilha da semana"
+    },
+    {
+      "layout": "ilustracao",
+      "text": "Robert, hoje você quase perdeu uma chave e ganhou uma lição. Construiu páginas, vídeos e cartazes. E aprendeu a ouvir antes de construir.",
+      "prop": "chave",
+      "action": "brilhar",
+      "quando": "lição",
+      "title": "O que foi *hoje*"
+    },
+    {
+      "layout": "hook-title",
+      "text": "O superapp não nasce de uma vez. Nasce de uma pessoa, depois de duas, depois de uma rua inteira. Na quarta e última parte, a gente fala do canal e do seu tempo. Vem comigo.",
+      "title": "Uma rua *por vez*"
+    }
+  ],
+  "avancado": false,
+  "id": "job_1797554981830",
+  "created_at": "2026-12-18T00:49:41.827Z"
+}
