@@ -96,14 +96,15 @@ Use pelo menos 3 tipos diferentes; não repita o mesmo tipo em cenas seguidas (e
    - Regras: no máximo 4 coisas na tela ao mesmo tempo; uma etapa a cada frase ou meia frase; o último passo deve ser o "ahá".
 
 0. "cena" — CENA ANIMADA: uma mini-história com vários personagens que ACONTECE na tela (estilo desenho animado, com antecipação, arcos e impacto). Use quando a frase conta uma AÇÃO que tem uma destas histórias prontas — ela ensina mais que um objeto parado:
-   - "inflacao": a impressora cospe notas e o preço no carrinho sobe (inflação, imprimir dinheiro, poder de compra).
+   - "inflacao": 10 pães, 10 notas, cada pão custa 1; a máquina de "dinheiro novo" solta mais 10 notas e as etiquetas viram 2 (inflação, mais dinheiro para a mesma quantidade de coisas). É um modelo simplificado: diga na fala que, na vida real, o dinheiro novo nasce principalmente do crédito dos bancos e que o Banco Central não pode emprestar ao Tesouro (Constituição, art. 164).
    - "pix": a nota voa de um celular para o outro e o saldo muda (Pix, transferência, pagar).
    - "banco": o dinheiro entra e o banco fecha com grade, corrente, cadeado e carimbo BLOQUEADO (bloqueio, confisco, congelamento).
    - "chave": a chave sai do banco e voa para o cofre no seu celular (autocustódia, "não são suas chaves").
    - "golpe": o anzol desce pedindo as 12 palavras e o escudo bloqueia (golpe, phishing).
    - "taxa": a nota passa pelo pedágio e a tesoura corta um pedaço (taxas, tarifas, juros do cartão).
    - "garantia": o dinheiro fica travado no meio e só sai com o código (contrato de garantia, escrow).
-   - "roda": a moeda passa de loja em loja e o contador de mãos sobe (economia circular, dinheiro que gira).
+   - "roda": uma rede de comércios que cresce (de 3 para 12 lojas) com moedas pulando de loja em loja e o contador de "vezes de mão em mão" subindo (economia circular, dinheiro que gira).
+   - "rede": lado a lado, a rede BRLS (o dinheiro pula direto de carteira para carteira) e o Pix (cada pagamento passa pelos bancos no meio) (diferença entre as redes).
    - "backup": as palavras e a senha extra em papéis separados; juntos abrem a carteira (backup, senha extra).
    Campos: "cena" (um nome da lista), "title" (até 5 palavras, 1 *destaque*), "quando" (palavra do "text" em que a história começa; recomendado), "label" opcional. A narração da cena deve ter 2 a 3 frases (a história precisa de tempo para acontecer). No máximo 1 "cena" a cada 4 cenas, e nunca a mesma história duas vezes no mesmo vídeo.
 1. "ilustracao" — o coração do canal: objeto ilustrado que FAZ algo enquanto a voz explica.
