@@ -1,0 +1,68 @@
+{
+  "marca": "focinhos-amados",
+  "title": "Agenda de Natal: domingo aberto e só banho",
+  "theme": "focinhos",
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "avatar": "lessie",
+  "seed": 0,
+  "quality": "normal",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "oferta": "Domingo 20/12 aberto · Tosa volta 26/12",
+  "scenes": [
+    {
+      "text": "Vai tosar seu cachorro antes do Natal? Nós temos alguns avisos para você...",
+      "layout": "hook-title",
+      "title": "Aviso de *Natal* pro seu pet",
+      "badge": "Aviso Especial"
+    },
+    {
+      "text": "Nesta sexta e sábado ainda cabem tosa na agenda, verifique se ainda temos disponibilidade com a tosadora. Outra coisa é que domingo dia 20 abriremos conforme a agenda. E por fim, na semana do Natal é só banho. Não faremos tosas.",
+      "layout": "step-list",
+      "title": "Agenda especial de *Natal*",
+      "steps": [
+        "Sexta e sábado: cabe *tosa*",
+        "Domingo 20: aberto pela *agenda*",
+        "Semana do Natal: só *banho*"
+      ]
+    },
+    {
+      "text": "Evite deixar a tosa pra semana do Natal. Pela alta demanda, a tia Ju, nossa tosadora, faz só banho nessa data de natal, conseguindo atender até 2 cães juntos.",
+      "layout": "comparison-cards",
+      "left": {
+        "label": "Evite",
+        "title": "Deixar a *tosa* pra semana do Natal"
+      },
+      "right": {
+        "label": "Faça",
+        "title": "Conte com *banho* calmo e com antecedência"
+      }
+    },
+    {
+      "text": "A tosa voltará somente no dia 26! Dia 24 abriremos até de tarde e dia 25 estaremos fechados. O Táxi Dog também continua buscando e levando normalmente.",
+      "layout": "hook-title",
+      "title": "Tosa volta dia *26/12*",
+      "badge": "Horário Natal"
+    },
+    {
+      "text": "Setenta e nove por cento da nossa agenda já está preenchida, não fique de fora e não deixe para a última hora! Agende no whatsapp ou em nosso site...",
+      "layout": "big-stat",
+      "value": 79,
+      "suffix": "%",
+      "label": "Agenda *preenchida*"
+    }
+  ],
+  "format": "9:16",
+  "cartao_fala": "Tomando banho aqui no Pet Shop Focinhos Amado estou cheirosa! Manda um vídeo do pet e chama a gente no WhatsApp, o número tá aqui na tela!",
+  "instagram": "Vai tosar seu cachorro antes do Natal? Tenho um aviso! 🎄🐶\nSexta (18) e sábado (19) ainda cabe tosa. Domingo (20) abrimos conforme a agenda, e na semana do Natal atendemos só banho — até 2 cães por vez com a tia Ju e Táxi Dog!\nDia 24 até de tarde, dia 25 fechado e a tosa volta em 26/12. Mande um vídeo do pet pra saber o valor. 🐾\nAgende no WhatsApp (31) 98233-9672 · Domingo 20/12 aberto · Tosa volta 26/12\n#PetShopBH #NovaCintra #BanhoETosa #NatalPet #FocinhosAmados",
+  "status": "Domingo 20/12 aberto! Semana do Natal só banho, tosa volta 26/12. Chama no WhatsApp!",
+  "fontes": [],
+  "checar": [],
+  "avancado": false,
+  "id": "job_1797566698819",
+  "created_at": "2026-12-18T04:04:58.819Z"
+}
