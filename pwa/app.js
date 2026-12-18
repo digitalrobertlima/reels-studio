@@ -310,9 +310,9 @@
           ${inp("label", "Legenda (opcional)")}`;
       case "cena":
         return `${inp("title", "Título (use *destaque*)", "A tesoura da *taxa*")}
-          ${inp("cena", "História animada (inflacao, pix, banco, chave, golpe, taxa, garantia, roda, rede, cambio, trocas, usdt, usdc, ponte, ponte-hack, backup)", "inflacao", 'list="dl-cenas"')}
+          ${inp("cena", "História animada (inflacao, pix, banco, chave, golpe, taxa, garantia, roda, rede, cambio, trocas, usdt, usdc, ponte, ponte-hack, bitcoin, ethereum, camadas, proporcao, contrato, backup)", "inflacao", 'list="dl-cenas"')}
           ${inp("quando", "Começa na palavra (opcional)", "imprime")}
-          ${inp("label", "Legenda (opcional)")}<datalist id="dl-cenas">${["inflacao", "pix", "banco", "chave", "golpe", "taxa", "garantia", "roda", "rede", "cambio", "trocas", "usdt", "usdc", "stablecoin", "ponte", "ponte-hack", "backup"].map((c) => `<option value="${c}">`).join("")}</datalist>`;
+          ${inp("label", "Legenda (opcional)")}<datalist id="dl-cenas">${["inflacao", "pix", "banco", "chave", "golpe", "taxa", "garantia", "roda", "rede", "cambio", "trocas", "usdt", "usdc", "stablecoin", "ponte", "ponte-hack", "bitcoin", "ethereum", "camadas", "proporcao", "contrato", "backup"].map((c) => `<option value="${c}">`).join("")}</datalist>`;
       case "processo":
         return `${inp("title", "Título do quadro (use *destaque*)", "Dentro do *pastel*")}
           ${inp("base", "Desenho base (blockchain, rede, rede-central, internet, mineracao, transacao, chaves, domo, pote, barras, linha ou qualquer objeto)", "blockchain", 'list="dl-props"')}

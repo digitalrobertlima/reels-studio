@@ -93,6 +93,8 @@
   const ICON_GALAO = `<rect x="-8" y="-10" width="16" height="20" rx="5" class="k-blue"/><rect x="-4" y="-14" width="8" height="5" rx="2" class="k-bluedark"/>`;
   const ICON_REMEDIO = `<rect x="-11" y="-4" width="22" height="9" rx="4.5" class="k-red"/><rect x="0" y="-4" width="11" height="9" rx="4.5" class="k-paper"/>`;
   const ICON_MOTO = `<circle cx="-8" cy="6" r="5" class="k-dark"/><circle cx="8" cy="6" r="5" class="k-dark"/><path d="M-8 6 L0 -4 L8 6" fill="none" class="s-orange" stroke-width="4"/>`;
+  // nós do Bitcoin espalhados pelo globo (posições fixas, sorteio feito uma vez)
+  const BTC_NOS = Array.from({ length: 46 }, (_, i) => { const a = i * 2.399963, rr = 140 * Math.sqrt((i + 0.5) / 46); return [Math.round(400 + rr * Math.cos(a)), Math.round(250 + rr * Math.sin(a))]; });
   const RODA_LOJAS = [[400, 280, "k-teal", ICON_PATA], [270, 220, "k-pink", ICON_SORVETE], [530, 220, "k-orange", ICON_CAIXA], [400, 150, "k-gold", ICON_PAO],
     [250, 340, "k-red", ICON_REMEDIO], [550, 340, "k-blue", ICON_GALAO], [130, 270, "k-brown", ICON_CAFE], [670, 270, "k-purple", ICON_TESOURA],
     [300, 430, "k-green", ICON_MOTO], [500, 430, "k-yellow", ICON_PAO], [140, 150, "k-pink", ICON_CAFE], [660, 150, "k-teal", ICON_GALAO]];
@@ -547,6 +549,171 @@
       },
     },
 
+    /* 15. BITCOIN — milhares de computadores conferem tudo; os mineradores disputam, o vencedor prende o bloco na corrente */
+    bitcoin: {
+      svg: (() => {
+        let s = `<circle cx="400" cy="250" r="150" class="k-light" opacity=".55"/><path d="M290 190 Q330 150 380 175 T470 160 Q520 200 500 250 T430 330 Q370 340 330 300 T290 190Z" class="k-green" opacity=".35"/>`;
+        s += BTC_NOS.map(([x, y], i) => `<circle data-p="nd${i}" cx="${x}" cy="${y}" r="7" class="k-dark"/>`).join("");
+        s += [[140, 150], [660, 150], [140, 350], [660, 350]].map(([x, y], i) => `<g data-p="mn${i}" transform="translate(${x} ${y})"><rect x="-44" y="-34" width="88" height="62" rx="8" class="k-gray"/><rect x="-34" y="-24" width="68" height="34" rx="4" class="k-dark"/><text data-p="hs${i}" y="0" text-anchor="middle" class="cn-t cn-paper" font-size="13">a3f9</text><rect x="-20" y="30" width="40" height="8" rx="3" class="k-steel"/></g>`).join("");
+        s += `<g data-p="blk" opacity="0"><rect x="-34" y="-26" width="68" height="52" rx="8" class="k-orange"/><text y="7" text-anchor="middle" class="cn-t cn-paper" font-size="15">bloco</text></g>`;
+        s += `<g transform="translate(400 448)">${Array.from({ length: 6 }, (_, i) => `<g data-p="ch${i}" opacity="${i < 4 ? 1 : 0}" transform="translate(${-250 + i * 100} 0)"><rect x="-34" y="-22" width="68" height="44" rx="8" class="k-orange"/><text y="6" text-anchor="middle" class="cn-t cn-paper" font-size="13">#${936 + i}</text>${i ? `<rect x="-66" y="-4" width="32" height="8" rx="4" class="k-steel"/>` : ""}</g>`).join("")}</g>`;
+        s += `<circle data-p="wave" cx="400" cy="250" r="20" fill="none" class="s-orange" stroke-width="6" opacity="0"/>`;
+        s += `<g transform="translate(400 92)"><rect x="-176" y="-24" width="352" height="46" rx="14" class="k-dark"/><text x="16" y="7" text-anchor="middle" class="cn-t cn-paper" font-size="19">milhares de nós conferindo</text><circle cx="-150" r="17" class="k-orange"/><text x="-150" y="6" text-anchor="middle" class="cn-t cn-paper" font-size="17">B</text></g>`;
+        return s;
+      })(),
+      act(r, q, t) {
+        // os mineradores "chutam" números até um acertar (o número muda a cada quadro); o vencedor pula
+        const HEX = "0123456789abcdef";
+        for (let k = 0; k < 2; k++) {
+          const a = k * 0.46, race = seg(q, a, a + 0.22), win = k === 0 ? 1 : 2;
+          for (let i = 0; i < 4; i++) {
+            const n = Math.floor(t / 70 + i * 7);
+            if (race > 0 && race < 1) txt(P(r, `hs${i}`), HEX[n % 16] + HEX[(n * 3) % 16] + HEX[(n * 7) % 16] + HEX[(n * 11) % 16]);
+            if (race >= 1 && i === win && q < a + 0.46) txt(P(r, `hs${i}`), "0000");
+            const jump = i === win ? Math.sin(seg(q, a + 0.22, a + 0.28) * Math.PI) : 0;
+            set(P(r, `mn${i}`), tr([140, 660, 140, 660][i], [150, 150, 350, 350][i] - 20 * jump, shake(race, 1.5)));
+          }
+          // o bloco sai do vencedor e vai para a corrente (arco), a corrente ganha um elo
+          const fly = seg(q, a + 0.28, a + 0.4), wx = [140, 660, 140, 660][win], wy = [150, 150, 350, 350][win];
+          if (fly > 0 && fly < 1) { const o = arc(wx, wy, -250 + (4 + k) * 100 + 400, 448, 140, io(fly)); op(P(r, "blk"), 1); set(P(r, "blk"), tr(o.x, o.y, wob(fly, 10, 2))); }
+          else if (k === 0 || q < 0.46) op(P(r, "blk"), 0);
+          const land = seg(q, a + 0.4, a + 0.48); if (q >= a + 0.4) { op(P(r, `ch${4 + k}`), 1); const [sx, sy] = squash(land); set(P(r, `ch${4 + k}`), `translate(${-250 + (4 + k) * 100} 0) scale(${f(sx)} ${f(sy)})`); }
+          // a novidade se espalha: os nós acendem em onda
+          const w = seg(q, a + 0.4, a + 0.56);
+          if (w > 0 && w < 1) { op(P(r, "wave"), 1 - w); P(r, "wave").setAttribute("r", f(20 + 160 * w)); }
+          BTC_NOS.forEach(([x, y], i) => { const d = Math.hypot(x - 400, y - 250) / 160; if (w > d * 0.9 && w < d * 0.9 + 0.25) P(r, `nd${i}`).setAttribute("class", "k-orange"); else if (w >= 1 || w <= 0) P(r, `nd${i}`).setAttribute("class", "k-dark"); });
+        }
+        if (q > 0.96) op(P(r, "wave"), 0);
+      },
+    },
+
+    /* 16. ETHEREUM — um computador do mundo: muitos validadores rodam os contratos juntos */
+    ethereum: {
+      svg: (() => {
+        let s = `<rect x="150" y="96" width="500" height="300" rx="26" class="k-dark"/><rect x="174" y="120" width="452" height="230" rx="12" class="k-bluedark" opacity=".55"/>
+          <rect x="350" y="396" width="100" height="34" class="k-dark"/><rect x="290" y="426" width="220" height="18" rx="9" class="k-dark"/>`;
+        s += Array.from({ length: 160 }, (_, i) => { const c = i % 20, l = Math.floor(i / 20); return `<circle data-p="v${i}" cx="${190 + c * 22.4}" cy="${138 + l * 26.5}" r="5" class="k-gray" opacity=".6"/>`; }).join("");
+        s += [["contrato", 260, 205, "k-teal"], ["token", 400, 260, "k-gold"], ["troca", 540, 205, "k-pink"]].map(([n, x, y, c], i) => `<g data-p="ap${i}" opacity="0" transform="translate(${x} ${y})"><rect x="-62" y="-30" width="124" height="60" rx="10" class="k-paper"/><rect x="-62" y="-30" width="124" height="16" rx="8" class="${c}"/><text y="18" text-anchor="middle" class="cn-t cn-ink" font-size="18">${n}</text></g>`).join("");
+        s += `<g data-p="stk" transform="translate(705 300)"><rect x="-40" y="-30" width="80" height="70" rx="10" class="k-gray"/>${lock("sl", 0, -30, 0.45)}<g data-p="eth"><circle r="16" class="k-blue"/><text y="5" text-anchor="middle" class="cn-t cn-paper" font-size="12">ETH</text></g><text y="60" text-anchor="middle" class="cn-t cn-ink" font-size="15">garantia</text></g>`;
+        s += `<g transform="translate(400 470)"><rect x="-190" y="-22" width="380" height="42" rx="12" class="k-paper"/><text y="6" text-anchor="middle" class="cn-t cn-ink" font-size="17">cada pontinho: um validador</text></g>`;
+        return s;
+      })(),
+      act(r, q, t) {
+        // a tela liga (os validadores acendem como ruído de TV que vira ordem)
+        for (let i = 0; i < 160; i++) { const on = seg(q, 0.02 + (i % 20) * 0.006 + Math.floor(i / 20) * 0.004, 0.12 + (i % 20) * 0.006); const blink = ((i * 37 + Math.floor(t / 120)) % 23 === 0) ? 1 : 0; const v = P(r, `v${i}`); v.setAttribute("class", blink && q > 0.3 ? "k-yellow" : on > 0 ? "k-green" : "k-gray"); op(v, 0.4 + 0.6 * on); }
+        // os programas (contratos) abrem como janelas, com pulinho
+        for (let i = 0; i < 3; i++) { const p = seg(q, 0.3 + i * 0.08, 0.38 + i * 0.08); op(P(r, `ap${i}`), p > 0 ? 1 : 0); const [x, y] = [[260, 205], [400, 260], [540, 205]][i]; set(P(r, `ap${i}`), tr(x, y + 30 * (1 - out3(p)), 0, back(p))); }
+        // quem valida deixa ETH de garantia trancado (se trapacear, perde)
+        const e = seg(q, 0.62, 0.74); set(P(r, "eth"), tr(0, -80 * (1 - io(e)) + 6, 0, 1));
+        set(P(r, "sl-sh"), `translate(0 ${f(-18 * (1 - io(seg(q, 0.74, 0.8))))})`);
+        const [sx, sy] = squash(seg(q, 0.74, 0.84)); set(P(r, "stk"), `translate(705 300) scale(${f(sx)} ${f(sy)})`);
+      },
+    },
+
+    /* 17. CAMADAS — de perto, a moeda BRLS; a câmera abre e mostra a Polygon por baixo; abre mais e aparece o
+       supercomputador Ethereum embaixo de tudo. Proporção honesta: ~860 mil validadores × ~100 × uma moedinha. */
+    camadas: {
+      svg: `<g data-p="cam">
+        <g><rect x="70" y="300" width="660" height="150" rx="18" class="k-dark"/>
+          ${Array.from({ length: 6 }, (_, p) => `<g transform="translate(${92 + p * 106} 314)"><rect width="94" height="96" rx="8" class="k-bluedark" opacity=".7"/>
+            ${Array.from({ length: 24 }, (_, i) => `<circle data-p="el${p * 24 + i}" cx="${12 + (i % 6) * 14}" cy="${12 + Math.floor(i / 6) * 14}" r="4" class="k-blue"/>`).join("")}
+            <rect x="10" y="70" width="74" height="5" rx="2" class="k-dark"/><rect x="10" y="80" width="74" height="5" rx="2" class="k-dark"/></g>`).join("")}
+          <rect x="110" y="450" width="60" height="18" rx="4" class="k-dark"/><rect x="630" y="450" width="60" height="18" rx="4" class="k-dark"/>
+          <rect x="190" y="420" width="420" height="26" rx="8" class="k-paper"/><text x="400" y="439" text-anchor="middle" class="cn-t cn-ink" font-size="17">Ethereum · cerca de 860 mil validadores</text></g>
+        <path d="M290 296 V306 M350 296 V306 M450 296 V306 M510 296 V306" class="s-gray" stroke-width="8"/>
+        <g><rect x="236" y="212" width="328" height="86" rx="14" class="k-purple"/>
+          ${Array.from({ length: 28 }, (_, i) => `<circle data-p="pl${i}" cx="${256 + (i % 14) * 22}" cy="${230 + Math.floor(i / 14) * 18}" r="4" class="k-paper"/>`).join("")}
+          <text x="400" y="288" text-anchor="middle" class="cn-t cn-paper" font-size="16">Polygon · cerca de 100 validadores</text></g>
+        <g data-p="brl" transform="translate(400 198)"><circle r="14" class="k-green"/><circle r="10" class="k-greendark" opacity=".4"/><text y="3" text-anchor="middle" class="cn-t cn-paper" font-size="8">BRLS</text></g>
+        <g data-p="ckp" opacity="0"><rect x="-30" y="-19" width="60" height="38" rx="5" class="k-gold"/><path d="M-30 -19 L0 6 L30 -19" fill="none" class="s-orange" stroke-width="4"/></g>
+      </g>
+      <g data-p="seta" opacity="0" transform="translate(400 150)"><rect x="-74" y="-22" width="148" height="38" rx="12" class="k-yellow"/><text y="5" text-anchor="middle" class="cn-t cn-ink" font-size="17">nossa moeda</text><path d="M-10 16 L0 34 L10 16Z" class="k-yellow"/></g>
+      <g data-p="nota" opacity="0" transform="translate(400 96)"><rect x="-290" y="-24" width="580" height="46" rx="14" class="k-paper"/><text y="7" text-anchor="middle" class="cn-t cn-ink" font-size="17">a Polygon grava um resumo no Ethereum de tempos em tempos</text></g>`,
+      act(r, q, t) {
+        // câmera: começa colada na moeda (7×) e abre em duas etapas (a escala anda em logaritmo: o zoom parece constante)
+        const z = 0.55 * io(seg(q, 0.08, 0.34)) + 0.45 * io(seg(q, 0.42, 0.68)), s = Math.pow(7, 1 - z), fy = 198 + 77 * z;
+        set(P(r, "cam"), `translate(400 275) scale(${f(s)}) translate(-400 ${f(-fy)})`);
+        set(P(r, "brl"), tr(400, 198 - 1.5 * Math.sin(t / 260), 0, 1 + 0.08 * Math.sin(seg(q, 0, 0.08) * Math.PI)));
+        // luzinhas: cada validador pisca no seu ritmo (o supercomputador está "vivo")
+        for (let i = 0; i < 144; i++) P(r, `el${i}`).setAttribute("opacity", (i * 53 + Math.floor(t / 140)) % 9 === 0 ? ".25" : "1");
+        for (let i = 0; i < 28; i++) P(r, `pl${i}`).setAttribute("opacity", (i * 31 + Math.floor(t / 180)) % 7 === 0 ? ".3" : ".95");
+        // a seta acha a moedinha no meio de tudo
+        const a = seg(q, 0.66, 0.74); op(P(r, "seta"), a > 0 ? 1 : 0); set(P(r, "seta"), tr(400, 150 + 4 * Math.sin(t / 200), 0, back(a)));
+        // de tempos em tempos, um envelope (o resumo) desce da Polygon para o Ethereum
+        const e = P(r, "ckp"); let vis = 0;
+        for (const [a0, a1] of [[0.74, 0.84], [0.86, 0.96]]) { const c = seg(q, a0, a1); if (c > 0 && c < 1) { vis = 1; set(e, tr(470, 290 + 70 * io(c), wob(c, 8, 2))); } }
+        op(e, vis);
+        const n = seg(q, 0.76, 0.84); op(P(r, "nota"), n > 0 ? 1 : 0); set(P(r, "nota"), tr(400, 96, 0, back(n)));
+      },
+    },
+
+    /* 19. PROPORÇÃO — área de cada círculo = número de quem confere. Ethereum enorme, Bitcoin médio,
+       Polygon um pontinho (a lupa mostra os ~100). No fim: número não é tudo, importa quantos donos. */
+    proporcao: {
+      svg: (() => {
+        const R = 170, rb = R * Math.sqrt(20000 / 860000), rp = R * Math.sqrt(100 / 860000);
+        let s = `<g data-p="ge" transform="translate(245 255)"><circle r="${R}" class="k-blue"/>`;
+        for (let i = 0; i < 420; i++) { const a = i * 2.399963, rr = (R - 8) * Math.sqrt((i + 0.5) / 420); s += `<circle cx="${f(rr * Math.cos(a))}" cy="${f(rr * Math.sin(a))}" r="2.6" class="k-paper" opacity=".55"/>`; }
+        // o maior grupo (~22% do ETH em stake): uma fatia escura que aparece no fim
+        const a1 = -Math.PI / 2, a2 = a1 + 2 * Math.PI * 0.22;
+        s += `<path data-p="fatia" opacity="0" d="M0 0 L${f(R * Math.cos(a1))} ${f(R * Math.sin(a1))} A${R} ${R} 0 0 1 ${f(R * Math.cos(a2))} ${f(R * Math.sin(a2))}Z" class="k-bluedark"/>`;
+        s += `<text data-p="ft" opacity="0" x="62" y="-70" text-anchor="middle" class="cn-t cn-paper" font-size="16">maior grupo</text><text data-p="ft2" opacity="0" x="62" y="-50" text-anchor="middle" class="cn-t cn-paper" font-size="16">~1/5</text></g>`;
+        s += `<text x="245" y="458" text-anchor="middle" class="cn-t cn-ink" font-size="18">Ethereum · ~860 mil validadores</text>`;
+        s += `<g data-p="gb" transform="translate(530 255)"><circle r="${f(rb)}" class="k-orange"/><text y="6" text-anchor="middle" class="cn-t cn-paper" font-size="16">B</text></g>`;
+        s += `<text x="530" y="316" text-anchor="middle" class="cn-t cn-ink" font-size="17">Bitcoin</text><text x="530" y="338" text-anchor="middle" class="cn-t cn-ink" font-size="15">~20 mil nós públicos</text>`;
+        s += `<g data-p="gp" transform="translate(700 255)"><circle r="${f(Math.max(rp, 2))}" class="k-purple"/></g>`;
+        s += `<text x="700" y="316" text-anchor="middle" class="cn-t cn-ink" font-size="17">Polygon</text><text x="700" y="338" text-anchor="middle" class="cn-t cn-ink" font-size="15">~100 validadores</text>`;
+        s += `<g data-p="lupa" opacity="0"><path d="M700 252 L700 214" class="s-gray" stroke-width="3" stroke-dasharray="4 4"/><g transform="translate(700 160)"><circle r="54" class="k-paper"/><circle r="46" class="k-purple"/>
+          ${Array.from({ length: 100 }, (_, i) => `<circle cx="${-31.5 + (i % 10) * 7}" cy="${-31.5 + Math.floor(i / 10) * 7}" r="2.4" class="k-paper"/>`).join("")}
+          <circle r="54" fill="none" class="s-steel" stroke-width="8"/><path d="M38 38 L62 62" class="s-steel" stroke-width="12" stroke-linecap="round"/></g></g>`;
+        s += `<g data-p="cap" opacity="0" transform="translate(590 422)"><rect x="-170" y="-34" width="340" height="66" rx="14" class="k-paper"/><text y="-8" text-anchor="middle" class="cn-t cn-ink" font-size="17">número não é tudo:</text><text y="18" text-anchor="middle" class="cn-t cn-red" font-size="17">importa quantos donos</text></g>`;
+        return s;
+      })(),
+      act(r, q, t) {
+        // os círculos crescem um de cada vez (com pulinho), o maior primeiro
+        [["ge", 245, 0.04], ["gb", 530, 0.24], ["gp", 700, 0.4]].forEach(([k, x, a]) => { const p = seg(q, a, a + 0.14); set(P(r, k), tr(x, 255, 0, p > 0 ? back(p) : 0.001)); });
+        // a lupa chega em arco e mostra os ~100 validadores da Polygon
+        const l = seg(q, 0.52, 0.62); op(P(r, "lupa"), l > 0 ? 1 : 0); set(P(r, "lupa"), `translate(700 214) scale(${f(l > 0 ? back(l) : 0.001)}) translate(-700 -214)`);
+        // concentração: a fatia do maior grupo escurece dentro do Ethereum
+        const c = seg(q, 0.7, 0.8); op(P(r, "fatia"), c); op(P(r, "ft"), c); op(P(r, "ft2"), c);
+        const k = seg(q, 0.82, 0.9); op(P(r, "cap"), k > 0 ? 1 : 0); set(P(r, "cap"), tr(590, 422, 0, back(k)));
+      },
+    },
+
+    /* 18. CONTRATO INTELIGENTE — uma máquina de vender transparente: SE pagou, ENTÃO entrega; SENÃO, devolve */
+    contrato: {
+      svg: `${floor(400, 450, 220)}${person("pe", "k-teal", 120, 340, 1)}
+        <g transform="translate(420 270)"><rect x="-130" y="-170" width="260" height="330" rx="22" class="k-red"/><rect x="-110" y="-150" width="140" height="200" rx="10" class="k-light" opacity=".85"/><rect x="-110" y="70" width="140" height="62" rx="10" class="k-dark"/>
+          ${[0, 1, 2].map((i) => `<g transform="translate(-40 ${-110 + i * 62})"><rect x="-56" y="12" width="112" height="6" rx="3" class="k-steel"/><g data-p="it${i}"><rect x="-18" y="-22" width="36" height="34" rx="6" class="${["k-gold", "k-pink", "k-teal"][i]}"/></g></g>`).join("")}
+          <rect x="44" y="-150" width="70" height="44" rx="8" class="k-dark"/><text data-p="pv" x="79" y="-121" text-anchor="middle" class="cn-t cn-paper" font-size="16">10</text>
+          <rect x="62" y="-90" width="34" height="56" rx="6" class="k-dark"/><rect x="74" y="-80" width="10" height="36" rx="5" class="k-ink"/>
+          <text x="79" y="12" text-anchor="middle" class="cn-t cn-paper" font-size="13">troco</text><rect x="54" y="20" width="50" height="34" rx="6" class="k-dark"/></g>
+        <g transform="translate(680 170)"><rect x="-110" y="-70" width="220" height="150" rx="12" class="k-dark"/><text x="-96" y="-44" class="cn-t cn-paper" font-size="14" opacity=".6">regras (código)</text>
+          <text data-p="l0" x="-96" y="-16" class="cn-t cn-paper" font-size="18">SE pagou 10</text><text data-p="l1" x="-96" y="16" class="cn-t cn-paper" font-size="18">  ENTÃO entrega</text><text data-p="l2" x="-96" y="48" class="cn-t cn-paper" font-size="18">SENÃO devolve</text>
+          ${lock("lkc", 96, -48, 0.4)}</g>
+        ${["10", "5"].map((v, i) => `<g data-p="cn${i}" opacity="0">${COIN}<rect x="-30" y="-72" width="60" height="36" rx="10" class="k-paper"/><text y="-45" text-anchor="middle" class="cn-t cn-ink" font-size="26">${v}</text></g>`).join("")}
+        <g data-p="eq" opacity="0" transform="translate(420 70)"><rect x="-250" y="-24" width="500" height="46" rx="14" class="k-paper"/><text y="7" text-anchor="middle" class="cn-t cn-ink" font-size="18">ninguém muda as regras no meio do caminho</text></g>`,
+      act(r, q, t) {
+        const lines = ["l0", "l1", "l2"], hi = (k, on, ok) => { const el = P(r, k); el.style.fill = on ? (ok ? "var(--p-yellow)" : "var(--p-orange)") : ""; el.style.fontWeight = on ? 900 : ""; };
+        // 1ª vez: paga 10 → a regra acende e a máquina entrega (o item cai com peso)
+        const c0 = seg(q, 0.06, 0.2);
+        if (c0 > 0 && c0 < 1) { const o = arc(150, 300, 494, 210, 120, io(c0)); op(P(r, "cn0"), 1); set(P(r, "cn0"), tr(o.x, o.y, 0, 0.6)); } else op(P(r, "cn0"), 0);
+        const ok = seg(q, 0.2, 0.42);
+        lines.forEach((k, i) => hi(k, ok > 0 && ok < 1 && i < 2, true));
+        if (ok > 0) { const it = P(r, "it1"), fall = seg(q, 0.26, 0.38); const [sx, sy] = squash(seg(q, 0.38, 0.46)); set(it, `translate(0 ${f(150 * in2(fall))}) scale(${f(sx)} ${f(sy)})`); }
+        set(P(r, "pe-b"), `translate(0 ${f(-14 * Math.sin(seg(q, 0.42, 0.5) * Math.PI))})`);
+        // 2ª vez: paga 5 → a regra do SENÃO acende e a moeda volta
+        const c1 = seg(q, 0.52, 0.64);
+        if (c1 > 0 && c1 < 1) { const o = arc(150, 300, 494, 210, 120, io(c1)); op(P(r, "cn1"), 1); set(P(r, "cn1"), tr(o.x, o.y, 0, 0.45)); }
+        const back1 = seg(q, 0.7, 0.8);
+        if (back1 > 0 && back1 < 1) { op(P(r, "cn1"), 1); const o = arc(500, 307, 150, 300, 80, io(back1)); set(P(r, "cn1"), tr(o.x, o.y, 0, 0.45)); } else if (c1 >= 1 && back1 <= 0) { op(P(r, "cn1"), 1); set(P(r, "cn1"), tr(500 + shake(seg(q, 0.64, 0.7), 4), 307, 0, 0.45)); } else if (back1 >= 1) op(P(r, "cn1"), 0);
+        if (q > 0.64 && q < 0.82) hi("l2", true, false);
+        // as regras ficam trancadas: ninguém muda no meio do caminho
+        set(P(r, "lkc-sh"), `translate(0 ${f(-14 * (1 - io(seg(q, 0.84, 0.9))))})`);
+        const e = seg(q, 0.88, 0.96); op(P(r, "eq"), e > 0 ? 1 : 0); set(P(r, "eq"), tr(420, 70, 0, back(e)));
+      },
+    },
+
     /* 9. BACKUP — palavras e senha extra em papéis separados; juntos, abrem a carteira */
     backup: {
       svg: `${floor(400, 446, 260)}
@@ -577,14 +744,16 @@
   };
 
   const ALIAS = { "inflação": "inflacao", impressora: "inflacao", transferencia: "pix", "transferência": "pix", pagamento: "pix", bloqueio: "banco", "banco-trava": "banco",
-    autocustodia: "chave", "casa-de-cambio": "cambio", "câmbio": "cambio", "dolar-digital": "stablecoin", tether: "usdt", circle: "usdc", bridge: "ponte", "ponte-hackeada": "ponte-hack", "formas-de-trocar": "trocas", p2p: "trocas", dex: "trocas", "autocustódia": "chave", phishing: "golpe", fraude: "golpe", tarifa: "taxa", escrow: "garantia", "economia-circular": "roda", circular: "roda", "rede-brls": "rede", "pix-vs-brls": "rede", "seed": "backup", palavras: "backup" };
+    autocustodia: "chave", btc: "bitcoin", eth: "ethereum", "computador-mundial": "ethereum", layers: "camadas", polygon: "camadas", "smart-contract": "contrato", "contrato-inteligente": "contrato", "maquina-de-vender": "contrato", descentralizacao: "proporcao", tamanho: "proporcao", "casa-de-cambio": "cambio", "câmbio": "cambio", "dolar-digital": "stablecoin", tether: "usdt", circle: "usdc", bridge: "ponte", "ponte-hackeada": "ponte-hack", "formas-de-trocar": "trocas", p2p: "trocas", dex: "trocas", "autocustódia": "chave", phishing: "golpe", fraude: "golpe", tarifa: "taxa", escrow: "garantia", "economia-circular": "roda", circular: "roda", "rede-brls": "rede", "pix-vs-brls": "rede", "seed": "backup", palavras: "backup" };
   const GUESS = [
+    [/contrato inteligente|smart contract/i, "contrato"], [/quantos validadores|propor[cç][aã]o entre|tamanho de cada rede|descentraliza[cç][aã]o (de cada|total|das redes)/i, "proporcao"], [/camada|em cima d[ao] (ethereum|polygon)|rodando em cima/i, "camadas"], [/minera|minerador|bloco.*corrente|rede do bitcoin|nós do bitcoin/i, "bitcoin"],
     [/casa de câmbio|câmbio|trocar reais por dólar/i, "cambio"], [/\busdt\b|tether/i, "usdt"], [/\busdc\b|circle/i, "usdc"], [/stablecoin|dólar digital/i, "stablecoin"],
     [/ponte.*(hack|roub|invad)/i, "ponte-hack"], [/\bponte\b|bridge/i, "ponte"], [/peer-to-peer|p2p|corretora|descentraliz/i, "trocas"],
     [/infla|impress|imprim|preço sub|poder de compra|pães|pão/i, "inflacao"], [/\bpix\b|transfer|mandou o dinheiro|enviar dinheiro/i, "pix"],
     [/bloque|congel|confisc|trav(a|ou) (a|sua) conta/i, "banco"], [/autocust|sua chave|tirar do banco|na sua mão/i, "chave"],
     [/golp|phishing|isca|fisg/i, "golpe"], [/taxa|tarifa|pedágio|juros do cart/i, "taxa"], [/garantia|escrow|travad[oa] no contrato|código de entrega/i, "garantia"],
     [/passa pelos bancos|rede separada|sem passar pelo banco|de carteira para carteira/i, "rede"], [/mão em mão|economia circular|passa(r)? de mão|roda do dinheiro/i, "roda"], [/backup|senha extra|12 palavras|24 palavras|frase/i, "backup"],
+    [/computador mundial|ethereum|validador/i, "ethereum"],
   ];
   // variantes: a mesma história com outros nomes
   const VAR = {
