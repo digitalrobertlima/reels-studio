@@ -1,0 +1,26 @@
+{
+  "id": "job_pet_so_banho_2026",
+  "marca": "focinhos-amados",
+  "title": "Aviso: só banho até o fim de 2026",
+  "avatar": "lessie",
+  "voice": "en-US-AvaMultilingualNeural",
+  "oferta": "Até o fim de 2026: só banho",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": ["Aviso de funcionamento dado pelo próprio pet shop em 19/12 (sem dica de saúde)"],
+  "scenes": [
+    {"layout": "hook-title", "text": "Aviso importante pra quem quer tosar o pet: a tosa tá pausada!", "title": "Aviso: *tosa pausada*", "badge": "Aviso"},
+    {"layout": "comparison-cards", "mode": "antes-depois", "text": "Desde o dia 12 de dezembro, a gente não faz tosa. A procura tá muito alta, e a tia Ju quer cuidar de cada pet sem correria. Até o fim de 2026, só banho.", "left": {"label": "Desde 12/12", "title": "Sem tosa"}, "right": {"label": "Até o fim de 2026", "title": "Só banho"}},
+    {"layout": "step-list", "text": "O banho continua com todo o carinho. Um: seu pet fica cheirosinho. Dois: sai de laço e bandana. Três: o horário é só dele, com a tia Ju.", "title": "O banho segue", "steps": ["Pet *cheirosinho*", "Saiu *lindinho*", "Atenção *só pra ele*"]},
+    {"layout": "hook-title", "text": "Quer garantir o banho antes do Natal? Chama a gente no WhatsApp e pergunta os horários!", "title": "Garanta o *banho*", "badge": "Só banho"}
+  ],
+  "cartao_fala": "Banho cheirosinho até o fim do ano! Chama a gente no WhatsApp pra ver os horários, o número tá aqui na tela!",
+  "instagram": "Aviso: a tosa está pausada desde 12/12 por causa da alta procura. Até o fim de 2026 fazemos somente BANHO, com o mesmo carinho de sempre. 🛁🐶\nChama no WhatsApp (31) 98233-9672 e pergunte os horários.\n#PetShopBH #BanhoBH #NovaCintra #FocinhosAmados #Natal",
+  "status": "Aviso 🐶 Desde 12/12 estamos sem tosa. Até o fim de 2026, somente banho. Chama no WhatsApp pra ver os horários 🛁",
+  "quality": "normal",
+  "created_at": "2026-12-19T16:20:00Z"
+}
