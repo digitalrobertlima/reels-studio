@@ -1,0 +1,26 @@
+{
+  "id": "job_pet_vagas_banho_19dez",
+  "marca": "focinhos-amados",
+  "title": "Vagas de banho: hoje 3 e amanhã mais",
+  "avatar": "focinho",
+  "voice": "pt-BR-AntonioNeural",
+  "oferta": "3 vagas hoje · mais horários amanhã",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": ["Informação de agenda dada pelo próprio pet shop em 19/12 (sem dica de saúde)"],
+  "scenes": [
+    {"layout": "hook-title", "text": "Seu pet precisa de banho antes do Natal? Hoje tem só 3 vagas!", "title": "Só *3 vagas* hoje", "badge": "Banho hoje"},
+    {"layout": "big-stat", "text": "Hoje a gente tem exatamente 3 horários de banho. Quando acabar, acabou. Corre no WhatsApp!", "value": 3, "prefix": "", "suffix": " vagas", "label": "de *banho* hoje"},
+    {"layout": "comparison-cards", "mode": "vs", "text": "Perdeu as de hoje? Calma! Amanhã a gente tem mais horários. Hoje e amanhã, são só vagas de banho.", "left": {"label": "Hoje", "title": "3 vagas de banho"}, "right": {"label": "Amanhã", "title": "Mais horários de banho"}},
+    {"layout": "step-list", "text": "Pra garantir é rapidinho. Um: chama a gente no WhatsApp. Dois: manda um vídeo do seu pet. Três: escolhe o horário.", "title": "Como garantir", "steps": ["Chama no *WhatsApp*", "Manda um *vídeo* do pet", "Escolhe o *horário*"]}
+  ],
+  "cartao_fala": "Quer seu pet cheirosinho pro Natal? Garante o seu horário de banho agora: chama a gente no WhatsApp, o número tá aqui na tela!",
+  "instagram": "Só 3 vagas de banho HOJE! 🐶🛁\nAmanhã tem mais horários. Hoje e amanhã, apenas banho.\nGaranta o seu: chama no WhatsApp (31) 98233-9672, manda um vídeo do seu pet e escolhe o horário.\n#PetShopBH #BanhoBH #NovaCintra #FocinhosAmados #Natal",
+  "status": "🛁 Hoje: 3 vagas de banho! Amanhã tem mais horários. Chama no WhatsApp 🐶",
+  "quality": "normal",
+  "created_at": "2026-12-19T13:50:00Z"
+}
