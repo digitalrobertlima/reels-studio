@@ -1,0 +1,26 @@
+{
+  "id": "job_pet_tosa_volta_4jan",
+  "marca": "focinhos-amados",
+  "title": "A tosa volta dia 4 de janeiro",
+  "avatar": "focinho",
+  "voice": "pt-BR-AntonioNeural",
+  "oferta": "Tosa volta dia 4 de janeiro",
+  "rate": "+4%",
+  "pause_ms": 300,
+  "music": "auto",
+  "sfx": "soft",
+  "subtitles": true,
+  "handle": "@petshopfocinhos",
+  "fontes": ["Aviso de funcionamento dado pelo próprio pet shop em 19/12 (sem dica de saúde)"],
+  "scenes": [
+    {"layout": "hook-title", "text": "Boa notícia: a tosa tá voltando! Anota a data!", "title": "A *tosa* voltou!", "badge": "Novidade"},
+    {"layout": "big-stat", "text": "A tosa volta no dia 4 de janeiro. Já pode ir marcando o horário do seu pet!", "value": 4, "prefix": "", "suffix": " de janeiro", "label": "a *tosa* volta"},
+    {"layout": "step-list", "text": "Agendar é rapidinho. Um: chama a gente no WhatsApp. Dois: manda um vídeo do seu pet. Três: escolhe o dia da tosa.", "title": "Como agendar", "steps": ["Chama no *WhatsApp*", "Manda um *vídeo* do pet", "Escolhe o *dia*"]},
+    {"layout": "hook-title", "text": "Começar o ano com o pet cheirosinho e lindinho? Aqui a tia Ju cuida com muito carinho!", "title": "Ano novo, pet *lindinho*", "badge": "Banho e tosa"}
+  ],
+  "cartao_fala": "A tosa voltou! Garante o horário do seu pet: chama a gente no WhatsApp, o número tá aqui na tela!",
+  "instagram": "A TOSA VOLTA DIA 4 DE JANEIRO! ✂️🐶\nComece o ano com o pet cheirosinho e lindinho. Agende no WhatsApp (31) 98233-9672: manda um vídeo do seu pet e escolhe o dia.\n#PetShopBH #BanhoETosaBH #NovaCintra #FocinhosAmados #AnoNovo",
+  "status": "✂️ A tosa volta dia 4 de janeiro! Já pode agendar no WhatsApp 🐶",
+  "quality": "normal",
+  "created_at": "2026-12-19T16:25:00Z"
+}
