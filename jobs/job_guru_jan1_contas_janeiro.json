@@ -1,0 +1,339 @@
+{
+ "id": "job_guru_jan1_contas_janeiro",
+ "title": "Janeiro no vermelho? O plano para pagar as contas do começo do ano",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 701,
+ "thumb_text": "Janeiro no *vermelho*?",
+ "thumb": {
+  "cenas": [
+   "taxa",
+   "chave",
+   "taxa"
+  ],
+  "qs": [
+   0.55,
+   0.9,
+   0.5
+  ],
+  "numero": "88%",
+  "rotulo": "no *aperto* de janeiro",
+  "cor": "vermelho"
+ },
+ "checar": [
+  "Serasa: 88% dos motoristas sentem o acúmulo de despesas do início do ano como estresse",
+  "Exemplos numéricos são hipotéticos (R$ 2.000 com 5%, R$ 3.600/12)",
+  "Descontos à vista variam por estado e prefeitura"
+ ],
+ "youtube": {
+  "titulo": "Janeiro no vermelho? O plano para pagar as contas do começo do ano",
+  "descricao": "Imposto do carro, imposto da casa, escola e fatura do cartão chegando juntos? Este é o plano passo a passo para atravessar o começo do ano sem afundar em dívidas, e para o próximo janeiro ser tranquilo.\n\nNeste vídeo:\n- As contas que chegam no começo do ano\n- A ordem certa para pagar\n- Quando vale pagar à vista ou parcelar\n- Como dividir a conta do ano em pedacinhos por mês\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #EducacaoFinanceira #Dividas #IPVA #Organizacao"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Janeiro chega e parece que todas as contas combinaram de aparecer juntas: imposto do carro, imposto da casa, matrícula, material escolar e a fatura do cartão com os gastos do fim de ano. Se você sente que o mês não acaba, este vídeo é o seu plano de sobrevivência, passo a passo.",
+   "title": "Janeiro no *vermelho*?",
+   "badge": "Recomeço financeiro"
+  },
+  {
+   "layout": "step-list",
+   "text": "Você vai sair daqui com quatro coisas: a lista das contas que chegam no começo do ano, a ordem certa para pagar, quando vale pagar à vista ou parcelar, e um plano simples para nunca mais ser pego de surpresa.",
+   "title": "O plano de hoje",
+   "steps": [
+    "As contas do começo do ano",
+    "A ordem certa de pagar",
+    "À vista ou parcelado",
+    "Nunca mais no susto"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Antes de tudo, um alívio: você não está sozinho. Numa pesquisa da Serasa com motoristas, 88 por cento disseram sentir o acúmulo de despesas do início do ano como um fator de estresse financeiro. O problema é comum. E problema comum tem solução conhecida.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Só eu me enrolo em janeiro"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "88% sentem o aperto"
+   },
+   "capitulo": "As contas do começo do ano"
+  },
+  {
+   "layout": "step-list",
+   "text": "Vamos dar nome aos bois. As contas mais comuns do começo do ano são: o imposto do carro, que é o IPVA, o imposto da casa, que é o IPTU, a matrícula e o material escolar, e a fatura do cartão, que chega com as compras de dezembro.",
+   "title": "Os *4 vilões*",
+   "steps": [
+    "Imposto do carro",
+    "Imposto da casa",
+    "Escola",
+    "Fatura de dezembro"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Repara num detalhe importante: quase nenhuma dessas contas é surpresa. O imposto do carro e o da casa chegam todo ano, mais ou menos na mesma época. A escola também. O que pega a gente desprevenido não é a conta, é a falta de um plano para ela.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Parece",
+    "title": "Surpresa de janeiro"
+   },
+   "right": {
+    "label": "Na verdade",
+    "title": "Conta que chega todo ano"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "O primeiro passo é o mais simples e o que quase ninguém faz: somar tudo. Pega papel e caneta, ou o bloco de notas do celular, e escreve cada conta com o valor e a data de vencimento. Só de ver o total no papel, o monstro já diminui, porque agora ele tem tamanho.",
+   "value": "1",
+   "label": "folha de papel com *todas* as contas",
+   "prefix": "",
+   "suffix": " folha"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E faz a mesma coisa com o que entra: salário, sobra do décimo terceiro, qualquer renda extra. Agora você tem dois números: o que precisa sair e o que vai entrar. A diferença entre eles é o tamanho do desafio de janeiro.",
+   "prop": "balanca",
+   "action": "pulsar",
+   "title": "O que entra e o que *sai*"
+  },
+  {
+   "layout": "timeline",
+   "text": "Agora, a ordem certa para pagar, que é onde a maioria erra. Primeiro, o que mantém a casa de pé: aluguel ou prestação, luz, água, comida e transporte para trabalhar. Segundo, as dívidas com juros mais altos. Terceiro, os impostos e a escola. Por último, o que pode esperar.",
+   "title": "A ordem *certa*",
+   "items": [
+    "1º | A casa de pé",
+    "2º | Juros mais altos",
+    "3º | Impostos e escola",
+    "4º | O que pode esperar"
+   ],
+   "capitulo": "A ordem certa de pagar"
+  },
+  {
+   "layout": "cena",
+   "text": "Por que a dívida de juros altos vem antes dos impostos? Porque ela cresce todo dia. O rotativo do cartão e o cheque especial estão entre os créditos mais caros do país. Cada mês que passa, uma parte do seu dinheiro é cortada só para pagar juros.",
+   "cena": "taxa",
+   "title": "Os juros *cortam*",
+   "quando": "cortada"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma regra de ouro sobre a fatura do cartão: se não der para pagar o total, fuja do rotativo, que é pagar só o mínimo e deixar o resto rolar. É melhor procurar o banco e negociar um parcelamento com juros menores, ou trocar por um empréstimo mais barato.",
+   "mode": "vs",
+   "left": {
+    "label": "Pagar só o mínimo",
+    "title": "Juros altíssimos"
+   },
+   "right": {
+    "label": "Negociar um parcelamento",
+    "title": "Juros menores e prazo definido"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Na hora de negociar, quatro atitudes fazem diferença. Peça o valor total com e sem juros, por escrito. Pergunte a taxa de juros por mês. Compare com outra proposta antes de fechar. E só aceite uma parcela que caiba no seu orçamento de verdade, senão o acordo vira outra dívida.",
+   "title": "Como *negociar*",
+   "steps": [
+    "Peça tudo por escrito",
+    "Pergunte a taxa mensal",
+    "Compare propostas",
+    "Parcela que cabe"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Você tem dinheiro para pagar só uma coisa este mês: a fatura do cartão que vai cair no rotativo, ou um gasto que pode esperar. O que vem primeiro? Pensa aí. A resposta é a fatura: os juros do rotativo crescem muito mais rápido do que quase qualquer outra conta.",
+   "title": "O que pagar *primeiro*?",
+   "options": [
+    "O gasto que pode esperar",
+    "A fatura do cartão",
+    "Tanto faz"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Agora a grande dúvida de janeiro: pagar o imposto à vista ou parcelar? Muitas prefeituras e estados dão desconto para quem paga à vista. Parcelar, normalmente, não tem desconto. Então a pergunta é: vale a pena tirar o dinheiro de algum lugar para pegar o desconto?",
+   "mode": "vs",
+   "left": {
+    "label": "À vista",
+    "title": "Com desconto"
+   },
+   "right": {
+    "label": "Parcelado",
+    "title": "Sem desconto"
+   },
+   "capitulo": "À vista ou parcelado"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um exemplo para a conta ficar clara. Imagine um imposto de 2 mil reais, com 5 por cento de desconto à vista. Pagando à vista, você paga 1.900 reais. Você economiza 100 reais na hora, sem risco nenhum. É um ganho certo, e ganho certo é raro.",
+   "value": "100",
+   "label": "reais economizados no *exemplo*",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "step-list",
+   "text": "Mas atenção, porque o desconto só vale a pena em três situações: se o dinheiro já está guardado, se você não vai precisar dele para uma emergência, e se você não tem dívida cara rolando. Se você tem rotativo de cartão, quite primeiro a dívida cara. Os juros dela comem qualquer desconto.",
+   "title": "Quando *vale* o desconto",
+   "steps": [
+    "Dinheiro já guardado",
+    "Não é a sua reserva",
+    "Sem dívida cara rolando"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E o erro mais caro de todos: pegar empréstimo caro ou entrar no cheque especial para pagar o imposto à vista. Você ganha 5 por cento de desconto e paga muito mais do que isso em juros. É trocar uma conta barata por uma conta cara.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Desconto vale qualquer coisa"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Juros podem comer o desconto"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Se não der para pagar à vista, parcelar é uma solução honesta. O importante é colocar todas as parcelas no seu calendário, para nenhuma atrasar. Imposto atrasado gera multa e juros, e em alguns casos o nome vai para a dívida ativa.",
+   "value": "0",
+   "label": "parcelas *atrasadas*: a meta",
+   "prefix": "",
+   "suffix": ""
+  },
+  {
+   "layout": "hook-title",
+   "text": "Falamos de como pagar. Agora, de onde tirar o dinheiro quando a conta não fecha. Aqui não tem mágica, mas tem três caminhos práticos, e você pode usar os três juntos.",
+   "title": "Quando a conta não *fecha*",
+   "badge": "Plano B",
+   "capitulo": "Quando não fecha"
+  },
+  {
+   "layout": "step-list",
+   "text": "Primeiro caminho: cortar por um mês. Não é para sempre, é só para atravessar janeiro. Delivery, assinaturas que você nem usa, compras por impulso. Segundo: vender o que está parado em casa. Terceiro: uma renda extra temporária, com o que você já sabe fazer.",
+   "title": "Três *caminhos*",
+   "steps": [
+    "Cortar por um mês",
+    "Vender o que está parado",
+    "Renda extra temporária"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um truque que funciona muito: revise as assinaturas. Streaming, aplicativo, academia que você não vai, seguro que se repete. Muitas vezes estão ali, debitando todo mês, e a gente nem lembra. Cancelar o que não usa é um aumento de salário instantâneo.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Antes",
+    "title": "Débitos esquecidos"
+   },
+   "right": {
+    "label": "Depois",
+    "title": "Dinheiro de volta no mês"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E se mesmo assim não fechar, converse antes de atrasar. Escola, imobiliária, banco: todo mundo prefere negociar com quem avisa do que correr atrás de quem sumiu. Avisar antes abre portas que o atraso fecha.",
+   "prop": "conversa",
+   "action": "pulsar",
+   "title": "Avise *antes*"
+  },
+  {
+   "layout": "hook-title",
+   "text": "E agora a parte mais importante, porque o objetivo não é só sobreviver a este janeiro. É fazer o próximo janeiro ser tranquilo. E isso começa com uma ideia simples: transformar a conta grande do ano em pedacinhos por mês.",
+   "title": "Nunca mais no *susto*",
+   "badge": "O próximo janeiro",
+   "capitulo": "Nunca mais no susto"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Funciona assim. Some todas as contas fixas do começo do ano que vem: imposto do carro, da casa, escola. Imagine que dê 3.600 reais. Divida por 12 meses. São 300 reais por mês. Guardando esse valor todo mês, em janeiro o dinheiro já está lá, esperando.",
+   "value": "300",
+   "label": "reais por mês no *exemplo*",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "cena",
+   "text": "Uma imagem ajuda. Pensa num cofre separado, só para as contas do ano. Todo mês, uma parte do salário vai para lá, antes de você gastar com outras coisas. Quando o boleto chega, você abre o cofre e paga. Muitos bancos têm caixinhas ou cofrinhos para isso.",
+   "cena": "chave",
+   "title": "O cofre das *contas*",
+   "quando": "cofre"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Repara na diferença de sentimento. Sem plano, janeiro é susto, juros e aperto. Com plano, janeiro é só um mês em que você tira do cofre o que já guardou. Mesma conta, vida completamente diferente.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sem plano",
+    "title": "Susto e juros"
+   },
+   "right": {
+    "label": "Com plano",
+    "title": "Tira do cofre e paga"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E se você ainda tiver o décimo terceiro ou algum dinheiro extra, uma boa ideia é dividir em três partes: uma para as contas atrasadas, uma para as contas do começo do ano, e uma para começar a sua reserva de emergência, que é o assunto do próximo vídeo.",
+   "title": "Dividir o *extra*",
+   "steps": [
+    "Contas atrasadas",
+    "Contas do começo do ano",
+    "Começar a reserva"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando o plano. Primeiro, some tudo que entra e tudo que sai. Segundo, pague na ordem certa: casa de pé, dívida cara, impostos e escola. Terceiro, desconto à vista só com dinheiro guardado. Quarto, divida a conta do ano que vem em pedacinhos por mês.",
+   "title": "O plano em *4 passos*",
+   "items": [
+    "1 | Somar tudo",
+    "2 | Ordem certa",
+    "3 | Desconto com cuidado",
+    "4 | Pedacinhos por mês"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Se você levar uma coisa só deste vídeo, que seja esta: janeiro não é o problema. O problema é chegar em janeiro sem plano. E plano se faz com papel, caneta e um pouco de coragem para olhar os números de frente.",
+   "title": "O que *levar*",
+   "steps": [
+    "Janeiro não é o vilão",
+    "O vilão é não ter plano",
+    "Olhe os números de frente"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Quem não planeja, *paga juros*",
+   "label": "Guru Investidor",
+   "text": "Todo dinheiro tem dono. Se você não decidir para onde ele vai, os juros decidem por você."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Na próxima, a gente monta juntos a sua reserva de emergência, do zero: quanto guardar, onde deixar e em quanto tempo. Se inscreva e ative o sininho para não perder.",
+   "title": "Toda quinta, *18h*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. Cada situação é diferente: em caso de dúvida, procure orientação. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ]
+}

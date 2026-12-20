@@ -1,0 +1,343 @@
+{
+ "id": "job_guru_jan3_juros_compostos",
+ "title": "Juros compostos: a força que afunda a dívida ou constrói patrimônio",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 703,
+ "thumb_text": "Juros sobre *juros*",
+ "thumb": {
+  "cenas": [
+   "taxa",
+   "inflacao",
+   "taxa"
+  ],
+  "qs": [
+   0.55,
+   0.85,
+   0.55
+  ],
+  "numero": "R$ 415 mil",
+  "rotulo": "200 por mês em *30 anos*",
+  "cor": "azul"
+ },
+ "checar": [
+  "Exemplos hipotéticos calculados: 1.000 a 1% a.m. 12m = 1.126,83; 200/mês a 0,8% a.m.: 10a ≈ 40 mil, 20a ≈ 144 mil, 30a ≈ 415 mil; 1.000 a 10% a.m. 12m ≈ 3.138; 5% a.a. 10 anos ≈ +63%",
+  "Frase atribuída a Einstein: sem registro confiável"
+ ],
+ "youtube": {
+  "titulo": "Juros compostos: a força que afunda a dívida ou constrói patrimônio",
+  "descricao": "Juros compostos podem triplicar uma dívida em um ano ou transformar pouco dinheiro por mês em um patrimônio. Entenda a força mais poderosa das finanças, sem matemática chata, e aprenda a regra do 72.\n\nNeste vídeo:\n- O que são juros compostos, com exemplos simples\n- Por que dívida cara é a primeira a ser atacada\n- O poder do tempo: começar cedo vale mais que guardar muito\n- A regra do 72 para saber quando o dinheiro dobra\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #JurosCompostos #EducacaoFinanceira #Investimentos #Dividas"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Existe uma força nas finanças que trabalha 24 horas por dia, sem folga, sem feriado. Ela pode transformar uma dívida pequena num pesadelo, ou transformar 200 reais por mês em centenas de milhares. Ela se chama juros compostos. E quem entende de que lado ela está, muda de vida.",
+   "title": "A força dos *juros*",
+   "badge": "Recomeço financeiro"
+  },
+  {
+   "layout": "step-list",
+   "text": "Hoje você vai entender quatro coisas: o que são juros compostos, sem matemática chata. Por que eles destroem quem está devendo. Por que eles constroem patrimônio para quem espera. E a regra de bolso que todo mundo deveria saber de cor.",
+   "title": "O plano de hoje",
+   "steps": [
+    "O que são",
+    "O lado que destrói",
+    "O lado que constrói",
+    "A regra de bolso"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Começando pelo começo. Nos juros simples, você ganha sempre sobre o valor inicial. Nos juros compostos, você ganha juros sobre os juros. O rendimento de um mês entra na conta e passa a render também no mês seguinte. É uma bola de neve descendo a montanha.",
+   "mode": "vs",
+   "left": {
+    "label": "Juros simples",
+    "title": "Rende só sobre o inicial"
+   },
+   "right": {
+    "label": "Juros compostos",
+    "title": "Rende juros sobre juros"
+   },
+   "capitulo": "O que são"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um exemplo com números redondos. Mil reais rendendo 1 por cento ao mês, por 12 meses. Nos juros simples, viram 1.120 reais. Nos compostos, viram 1.126 reais e 83 centavos. Parece pouca diferença, né? Guarda esse número, porque a mágica não está no primeiro ano.",
+   "value": "1.126",
+   "label": "reais em 12 meses, no *exemplo*",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "processo",
+   "base": "linha",
+   "tendencia": "sobe",
+   "title": "A curva que *acelera*",
+   "text": "A mágica está no tempo. Repara na curva: no começo ela sobe devagar, quase reta. Com os anos, ela vai entortando para cima, cada vez mais rápido. Isso acontece porque a base que rende fica maior a cada mês. Quanto mais tempo, mais forte a aceleração.",
+   "etapas": [
+    {
+     "quando": "começo",
+     "faz": "rotulo",
+     "texto": "Devagar"
+    },
+    {
+     "quando": "entortando",
+     "faz": "rotulo",
+     "texto": "Acelera"
+    },
+    {
+     "quando": "mais forte",
+     "faz": "destacar"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um mito famoso: dizem que Albert Einstein chamou os juros compostos de oitava maravilha do mundo. Não existe registro confiável de que ele tenha dito isso. A frase é ótima, mas o autor é desconhecido. A ideia, essa sim, é verdadeira.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Einstein disse"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Autor desconhecido"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora o lado sombrio. Porque os juros compostos não escolhem lado. Eles trabalham com a mesma força para o banco, quando você está devendo.",
+   "title": "O lado que *destrói*",
+   "badge": "Dívidas",
+   "capitulo": "O lado que destrói"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um exemplo hipotético, só para entender a força. Uma dívida de mil reais crescendo 10 por cento ao mês, sem pagar nada. Em 12 meses, ela vira 3.138 reais. Mais que o triplo, em um ano. E existem linhas de crédito no Brasil com juros nessa faixa ou acima, como o rotativo do cartão.",
+   "value": "3.138",
+   "label": "reais: *mil* a 10% ao mês, em 1 ano",
+   "prefix": "R$",
+   "suffix": ""
+  },
+  {
+   "layout": "cena",
+   "text": "É por isso que dívida cara precisa ser atacada primeiro. Cada mês que ela fica aberta, uma fatia do seu dinheiro é cortada para pagar juros sobre juros. É como tentar encher um balde furado: você coloca dinheiro e ele escorre pelo fundo.",
+   "cena": "taxa",
+   "title": "O balde *furado*",
+   "quando": "fatia"
+  },
+  {
+   "layout": "step-list",
+   "text": "Como virar o jogo contra a dívida composta? Quatro passos: parar de aumentar a dívida, trocar a dívida cara por uma mais barata, pagar primeiro a de juros mais altos, e nunca pagar só o mínimo do cartão. Cada real de juros que você deixa de pagar é um real que volta para você.",
+   "title": "Virando o *jogo*",
+   "steps": [
+    "Parar de aumentar",
+    "Trocar por mais barata",
+    "Atacar a mais cara",
+    "Fugir do mínimo"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E repara numa coisa: quitar uma dívida que cobra 10 por cento ao mês é como conseguir um investimento que rende 10 por cento ao mês, garantido. Nenhuma aplicação séria paga isso. Por isso, para quem está devendo caro, quitar a dívida é o melhor investimento que existe.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Pagar dívida cara",
+    "title": "Ganho garantido"
+   },
+   "right": {
+    "label": "Investir com dívida cara",
+    "title": "Corrida perdida"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Onde os juros compostos aparecem no seu dia a dia, sem você perceber? No rotativo do cartão, no cheque especial, no financiamento do carro e da casa, e nos empréstimos parcelados. Sempre que você paga em parcelas com juros, eles estão trabalhando contra você.",
+   "title": "Onde eles se *escondem*",
+   "steps": [
+    "Rotativo do cartão",
+    "Cheque especial",
+    "Financiamentos",
+    "Empréstimos parcelados"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um alerta sobre o famoso parcelado sem juros. Às vezes, o preço à vista com desconto é menor que a soma das parcelas. Nesse caso, os juros estão escondidos no preço. Antes de parcelar, pergunte sempre: qual é o preço à vista? Se houver diferença, o sem juros não é tão sem juros assim.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Sem juros é sempre igual"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O juro pode estar no preço"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora vamos para o lado bom. Porque se a bola de neve dos juros pode crescer contra você, ela também pode crescer a seu favor. E aí o ingrediente principal não é dinheiro. É tempo.",
+   "title": "O lado que *constrói*",
+   "badge": "Patrimônio",
+   "capitulo": "O lado que constrói"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Imagine alguém guardando 200 reais por mês, com rendimento hipotético de 0,8 por cento ao mês, durante 30 anos. No total, essa pessoa colocou 72 mil reais do próprio bolso. Com os juros compostos, o saldo chega perto de 415 mil reais. Mais de 340 mil vieram só dos juros.",
+   "value": "415",
+   "label": "mil reais em 30 anos, no *exemplo*",
+   "prefix": "R$",
+   "suffix": " mil"
+  },
+  {
+   "layout": "ranking",
+   "text": "Agora repara no poder do tempo. Os mesmos 200 reais por mês, com o mesmo rendimento hipotético. Em 10 anos, cerca de 40 mil. Em 20 anos, cerca de 144 mil. Em 30 anos, cerca de 415 mil. Os últimos 10 anos rendem mais do que os 20 primeiros juntos.",
+   "title": "O peso do *tempo*",
+   "items": [
+    {
+     "label": "30 anos",
+     "value": 415
+    },
+    {
+     "label": "20 anos",
+     "value": 144
+    },
+    {
+     "label": "10 anos",
+     "value": 40
+    }
+   ],
+   "prefix": "R$ ",
+   "suffix": " mil"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma observação honesta, porque aqui no canal a verdade vem primeiro: esses números são nominais. Eles não descontam a inflação nem os impostos, e o rendimento real varia com o tempo. O objetivo do exemplo é mostrar a força do tempo, não prometer um valor.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Vai dar exatamente isso"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "É um exemplo, sem inflação"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Duas pessoas guardam o mesmo valor por mês, com o mesmo rendimento. Uma começa 10 anos antes. Quem chega com mais dinheiro, e por quê? Pensa aí. A resposta: quem começou antes, por causa do tempo. Os juros compostos premiam mais quem dá tempo do que quem dá mais dinheiro.",
+   "title": "Quem *chega na frente*?",
+   "options": [
+    "Quem começou depois",
+    "Quem começou antes",
+    "Os dois iguais"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E tem um vilão silencioso que também usa juros compostos: a inflação. Se os preços sobem 5 por cento ao ano, em 10 anos tudo fica cerca de 63 por cento mais caro. Dinheiro parado embaixo do colchão perde poder de compra todo ano, de forma composta.",
+   "mode": "vs",
+   "left": {
+    "label": "Preços a 5% ao ano",
+    "title": "Mais 63% em 10 anos"
+   },
+   "right": {
+    "label": "Dinheiro parado",
+    "title": "Compra cada vez menos"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "É por isso que, no longo prazo, não basta guardar: é preciso guardar num lugar que pelo menos acompanhe a inflação. Quando se imprime dinheiro novo sem produção nova, os preços sobem, e quem está com dinheiro parado paga a conta sem perceber.",
+   "cena": "inflacao",
+   "title": "A conta *invisível*",
+   "quando": "imprime"
+  },
+  {
+   "layout": "hook-title",
+   "text": "E agora a ferramenta mais útil deste vídeo. Uma conta de cabeça que responde, em segundos, quanto tempo leva para um dinheiro dobrar.",
+   "title": "A *regra do 72*",
+   "badge": "Regra de bolso",
+   "capitulo": "A regra de bolso"
+  },
+  {
+   "layout": "big-stat",
+   "text": "A regra do 72 funciona assim: divida 72 pela taxa de juros anual. O resultado é, aproximadamente, quantos anos leva para o dinheiro dobrar. A 6 por cento ao ano, dobra em cerca de 12 anos. A 12 por cento ao ano, dobra em cerca de 6.",
+   "value": "72",
+   "label": "dividido pela *taxa* = anos para dobrar",
+   "prefix": "",
+   "suffix": ""
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E ela funciona para os dois lados. Uma dívida a 24 por cento ao ano dobra em cerca de 3 anos. Um investimento a 8 por cento ao ano dobra em cerca de 9. A mesma conta mostra o perigo da dívida e o poder da paciência.",
+   "mode": "vs",
+   "left": {
+    "label": "Dívida a 24% ao ano",
+    "title": "Dobra em 3 anos"
+   },
+   "right": {
+    "label": "Aplicação a 8% ao ano",
+    "title": "Dobra em 9 anos"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Então, como colocar os juros compostos do seu lado? Primeiro, quite as dívidas caras. Segundo, monte a reserva de emergência. Terceiro, guarde todo mês, mesmo pouco, num lugar que pelo menos vença a inflação. E quarto, o mais difícil: dê tempo ao tempo.",
+   "title": "Os juros *do seu lado*",
+   "steps": [
+    "Quite as dívidas caras",
+    "Monte a reserva",
+    "Guarde todo mês",
+    "Dê tempo ao tempo"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando. Juros compostos são juros sobre juros. Contra você, numa dívida, eles podem triplicar o valor em um ano. A seu favor, com tempo, eles fazem a maior parte do trabalho. E a regra do 72 mostra em segundos quanto tempo leva para dobrar.",
+   "title": "Juros em *4 ideias*",
+   "items": [
+    "Juros sobre juros",
+    "Dívida: inimigo",
+    "Tempo: aliado",
+    "Regra do 72"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Se você levar uma coisa só: os juros compostos não perdoam e não esquecem. Eles vão trabalhar de qualquer jeito, todo dia. A única escolha que você tem é se eles vão trabalhar para você ou contra você.",
+   "title": "O que *levar*",
+   "steps": [
+    "Eles trabalham sempre",
+    "Escolha o lado",
+    "Comece hoje"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Tempo é o *ingrediente*",
+   "label": "Guru Investidor",
+   "text": "Quem entende juros compostos recebe. Quem não entende, paga. E o melhor dia para começar a receber foi ontem. O segundo melhor é hoje."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Na próxima, a gente vai do zero ao Bitcoin: o que é, como funciona e por que ninguém consegue imprimir mais. Se inscreva e ative o sininho.",
+   "title": "Toda quinta, *18h*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. Os exemplos deste vídeo são hipotéticos e não consideram inflação nem impostos. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ]
+}

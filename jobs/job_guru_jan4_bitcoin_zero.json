@@ -1,0 +1,322 @@
+{
+ "id": "job_guru_jan4_bitcoin_zero",
+ "title": "Bitcoin do zero: o dinheiro que ninguém consegue imprimir",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 704,
+ "thumb_text": "Bitcoin do *zero*",
+ "thumb": {
+  "cenas": [
+   "bitcoin",
+   "inflacao",
+   "chave"
+  ],
+  "qs": [
+   0.85,
+   0.85,
+   0.9
+  ],
+  "numero": "21 milhões",
+  "rotulo": "e *nem um a mais*",
+  "cor": "laranja"
+ },
+ "checar": [
+  "Whitepaper 31/10/2008; bloco gênese 03/01/2009 com manchete do The Times",
+  "Pizza: 10 mil BTC por duas pizzas em 22/05/2010",
+  "21 milhões; halving a cada 210 mil blocos (~4 anos); blocos ~10 min",
+  "Quedas > 70% em 2018 e 2022"
+ ],
+ "youtube": {
+  "titulo": "Bitcoin do zero: o dinheiro que ninguém consegue imprimir",
+  "descricao": "O que é o Bitcoin, de onde ele veio e por que ninguém consegue imprimir mais? Uma explicação do zero, sem economês, incluindo os riscos reais que muita gente esconde.\n\nNeste vídeo:\n- A história: Satoshi Nakamoto, 2008 e o primeiro bloco\n- Como funciona a blockchain e a rede de milhares de computadores\n- O limite de 21 milhões e o halving\n- Os riscos reais: volatilidade, golpes e custódia\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #Bitcoin #Blockchain #EducacaoFinanceira #Criptomoedas"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Em 2008, enquanto os bancos quebravam e os governos imprimiam dinheiro para salvá-los, alguém com um nome falso publicou um documento de 9 páginas propondo um dinheiro que nenhum governo e nenhum banco poderia imprimir. Hoje você vai entender, do zero, o que é o Bitcoin.",
+   "title": "Bitcoin do *zero*",
+   "badge": "Recomeço financeiro"
+  },
+  {
+   "layout": "step-list",
+   "text": "Sem economês, você vai entender quatro coisas: de onde o Bitcoin veio, como ele funciona por dentro, por que ninguém consegue imprimir mais, e os riscos reais que ninguém deveria esconder de você.",
+   "title": "O plano de hoje",
+   "steps": [
+    "De onde veio",
+    "Como funciona",
+    "Por que é escasso",
+    "Os riscos reais"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "A história começa assim. Em 31 de outubro de 2008, uma pessoa, ou grupo, usando o nome Satoshi Nakamoto, publicou o documento que descrevia o Bitcoin. Em 3 de janeiro de 2009, nasceu o primeiro bloco da rede. Até hoje, ninguém sabe com certeza quem é Satoshi.",
+   "title": "Como *começou*",
+   "items": [
+    "31 out 2008 | O documento",
+    "3 jan 2009 | Primeiro bloco",
+    "Até hoje | Satoshi anônimo"
+   ],
+   "capitulo": "De onde veio"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E tem um detalhe genial. Dentro desse primeiro bloco, Satoshi gravou a manchete de um jornal britânico daquele dia, que falava de um ministro à beira de um segundo resgate aos bancos. Muita gente lê isso como um recado: o Bitcoin nasceu como resposta a um sistema que socorre bancos com dinheiro novo.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "O mundo em 2008",
+    "title": "Resgate aos bancos"
+   },
+   "right": {
+    "label": "A resposta",
+    "title": "Um dinheiro sem impressora"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Para entender por que isso importa, olha como o dinheiro comum funciona. Quando um país cria muito dinheiro novo sem produzir mais coisas, cada nota passa a comprar menos. Os preços sobem. É a inflação, e ela tira poder de compra de quem guarda dinheiro, sem pedir licença.",
+   "cena": "inflacao",
+   "title": "A *impressora*",
+   "quando": "cria muito dinheiro"
+  },
+  {
+   "layout": "big-stat",
+   "text": "No começo, o Bitcoin valia quase nada. Em 2010, um programador pagou 10 mil bitcoins por duas pizzas, na primeira compra famosa com a moeda. Esse dia é lembrado até hoje pela comunidade como o Dia da Pizza do Bitcoin.",
+   "value": "10.000",
+   "label": "bitcoins por *duas pizzas*, em 2010",
+   "prefix": "",
+   "suffix": " BTC"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, como ele funciona por dentro. Prometo que é mais simples do que parece. Pense num caderno de contas que todo mundo tem uma cópia.",
+   "title": "Como *funciona*",
+   "badge": "Por dentro",
+   "capitulo": "Como funciona"
+  },
+  {
+   "layout": "processo",
+   "base": "blockchain",
+   "title": "O caderno *de todos*",
+   "text": "O Bitcoin é um grande caderno de registros, chamado blockchain. A cada cerca de 10 minutos, uma nova página, o bloco, é adicionada. Cada página carrega uma marca da página anterior. Se alguém tentar adulterar uma página antiga, a corrente quebra dali para frente e todos percebem. Por isso, o passado não pode ser reescrito.",
+   "etapas": [
+    {
+     "quando": "nova página",
+     "faz": "adicionar"
+    },
+    {
+     "quando": "marca da página anterior",
+     "faz": "destacar",
+     "alvo": 1
+    },
+    {
+     "quando": "adulterar",
+     "faz": "adulterar",
+     "alvo": 1
+    },
+    {
+     "quando": "todos percebem",
+     "faz": "validar"
+    }
+   ]
+  },
+  {
+   "layout": "cena",
+   "text": "E quem guarda esse caderno? Não é um banco nem um governo. São milhares de computadores espalhados pelo mundo, chamados nós, cada um com uma cópia completa. Os mineradores competem para escrever a próxima página, e todos os nós conferem se as regras foram seguidas.",
+   "cena": "bitcoin",
+   "title": "A rede de *todos*",
+   "quando": "computadores"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por isso o Bitcoin não tem um botão de desligar. Num sistema central, se o centro cai, tudo cai. Numa rede espalhada, se um computador desliga, os outros continuam. Para mudar as regras, seria preciso convencer a maior parte da rede, no mundo inteiro.",
+   "mode": "vs",
+   "left": {
+    "label": "Sistema central",
+    "title": "Um ponto de falha"
+   },
+   "right": {
+    "label": "Rede espalhada",
+    "title": "Sem botão de desligar"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Uma dúvida comum: precisa comprar um bitcoin inteiro? Não. Cada bitcoin pode ser dividido em 100 milhões de pedacinhos, chamados satoshis, em homenagem ao criador. Dá para ter frações bem pequenas, como se fossem os centavos do Bitcoin.",
+   "value": "100",
+   "label": "milhões de *satoshis* em 1 bitcoin",
+   "prefix": "",
+   "suffix": " mi"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um mito muito repetido: o Bitcoin seria anônimo e perfeito para crimes. Na verdade, todas as transações ficam registradas para sempre num caderno público, que qualquer pessoa pode consultar. Os endereços não mostram nomes, mas investigadores já rastrearam muitos casos seguindo esse rastro. É pseudônimo, não invisível.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "É totalmente anônimo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Tudo fica registrado em público"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "E aqui está a ideia mais poderosa do Bitcoin, a que mais diferencia ele do dinheiro comum: a quantidade máxima já está escrita nas regras, desde o primeiro dia.",
+   "title": "Por que é *escasso*",
+   "badge": "Escassez",
+   "capitulo": "Por que é escasso"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Nunca vão existir mais do que 21 milhões de bitcoins. Esse limite está no código, e qualquer computador da rede rejeita blocos que tentem criar moedas além das regras. Não tem reunião, não tem decreto, não tem impressora.",
+   "value": "21",
+   "label": "milhões de bitcoins, *no máximo*",
+   "prefix": "",
+   "suffix": " mi"
+  },
+  {
+   "layout": "timeline",
+   "text": "E as moedas novas saem cada vez mais devagar. A cada 210 mil blocos, mais ou menos a cada 4 anos, a recompensa dos mineradores cai pela metade. Esse evento se chama halving. Começou com 50 moedas por bloco, depois 25, depois 12,5, e assim por diante, até parar.",
+   "title": "O *halving*",
+   "items": [
+    "Início | 50 por bloco",
+    "Depois | 25 por bloco",
+    "Depois | 12,5 por bloco",
+    "Cada ~4 anos | Metade"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Compare com o ouro: ninguém sabe exatamente quanto ouro ainda existe na terra, e quando o preço sobe, minera-se mais. No Bitcoin, não importa o preço: o ritmo de emissão é fixo e o teto é conhecido. É escassez com data e hora marcadas.",
+   "mode": "vs",
+   "left": {
+    "label": "Ouro",
+    "title": "Teto desconhecido"
+   },
+   "right": {
+    "label": "Bitcoin",
+    "title": "Teto de 21 milhões"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Se a demanda pelo Bitcoin dobrar amanhã, quantas moedas novas a mais vão ser criadas por causa disso? Pensa aí. A resposta é nenhuma. O ritmo de emissão não muda com o preço nem com a procura. Só as regras do código mandam.",
+   "title": "Mais *procura*, mais moedas?",
+   "options": [
+    "Dobra a quantidade",
+    "Nenhuma a mais",
+    "Depende do governo"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "grafico",
+   "text": "Este gráfico mostra a história do preço do Bitcoin desde os primeiros anos, em escala que deixa ver o longo prazo. Repara no desenho: subidas enormes, quedas fortes, e depois novos picos. É uma das trajetórias mais impressionantes e mais turbulentas da história das finanças.",
+   "serie": "bitcoin",
+   "periodo": "max",
+   "title": "Bitcoin *desde o início*",
+   "indicador": "log"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, a parte que muito canal esconde e aqui não: os riscos. Porque entender o Bitcoin também é entender o que pode dar errado.",
+   "title": "Os *riscos reais*",
+   "badge": "Sem enganação",
+   "capitulo": "Os riscos reais"
+  },
+  {
+   "layout": "grafico",
+   "text": "O primeiro risco é a volatilidade. Este gráfico mostra quanto o Bitcoin já caiu a partir de cada máximo histórico. Em ciclos anteriores, como em 2018 e em 2022, ele chegou a perder mais de 70 por cento do valor antes de se recuperar. E ninguém garante que vai se recuperar sempre.",
+   "serie": "bitcoin",
+   "periodo": "max",
+   "indicador": "queda",
+   "title": "As quedas *do caminho*"
+  },
+  {
+   "layout": "cena",
+   "text": "O segundo risco é o golpe. Quem guarda o próprio Bitcoin recebe uma lista de 12 ou 24 palavras, que é a chave de tudo. Golpistas vivem pedindo essas palavras, com sites falsos, falso suporte e até falsos policiais. Ninguém sério pede as suas palavras. Nunca.",
+   "cena": "golpe",
+   "title": "O anzol das *palavras*",
+   "quando": "palavras"
+  },
+  {
+   "layout": "cena",
+   "text": "O terceiro risco é a custódia. Deixar o Bitcoin numa corretora é deixar a chave com outra empresa, que pode quebrar, ser hackeada ou bloquear a sua conta. Guardar numa carteira própria dá a você o controle total, mas também a responsabilidade total: perdeu as palavras, perdeu tudo.",
+   "cena": "chave",
+   "title": "De quem é a *chave*?",
+   "quando": "corretora"
+  },
+  {
+   "layout": "step-list",
+   "text": "Então, se você quiser estudar o Bitcoin, quatro regras de ouro. Estude antes de colocar qualquer dinheiro. Só use dinheiro que pode ficar parado por anos sem te fazer falta. Guarde as palavras no papel, longe de qualquer tela. E desconfie de qualquer promessa de lucro fácil.",
+   "title": "Regras de *ouro*",
+   "steps": [
+    "Estude antes",
+    "Só dinheiro que sobra",
+    "Palavras no papel",
+    "Fuja do lucro fácil"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E lembre da ordem que a gente construiu neste mês: primeiro, as contas em dia e as dívidas caras quitadas. Depois, a reserva de emergência. Só então, se fizer sentido para você, um ativo de risco como o Bitcoin. Começar pelo fim é a receita do arrependimento.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Começar pelo risco",
+    "title": "Arrependimento"
+   },
+   "right": {
+    "label": "Base primeiro",
+    "title": "Decisão com calma"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando. O Bitcoin nasceu em 2009, criado por alguém anônimo, como resposta a um dinheiro que se imprime à vontade. Ele funciona como um caderno de registros guardado por milhares de computadores. Tem limite de 21 milhões de moedas. E tem riscos reais: volatilidade, golpes e custódia.",
+   "title": "Bitcoin em *4 ideias*",
+   "items": [
+    "Nasceu em 2009",
+    "Caderno de todos",
+    "Limite de 21 milhões",
+    "Riscos reais"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Se você levar uma coisa só deste vídeo: o Bitcoin é uma ideia nova sobre o que é dinheiro, um dinheiro com regras que ninguém pode mudar sozinho. Você não precisa comprar para entender. E entender vem sempre antes de comprar.",
+   "title": "O que *levar*",
+   "steps": [
+    "Regras que ninguém muda",
+    "Entender antes de comprar",
+    "Base financeira primeiro"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Não confie, *verifique*",
+   "label": "Princípio da comunidade do Bitcoin",
+   "text": "No Bitcoin, qualquer pessoa pode rodar um computador da rede e conferir as regras por conta própria. Esse é o espírito: em vez de confiar cegamente, verificar."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Se este mês de recomeço te ajudou, assista aos outros vídeos da série: as contas de janeiro, a reserva de emergência e os juros compostos. Se inscreva, ative o sininho e até quinta que vem.",
+   "title": "Toda quinta, *18h*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. Bitcoin é um ativo de alto risco e pode perder grande parte do valor. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ]
+}

@@ -22,3 +22,25 @@ Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
   - Paleta por vídeo: roxo, azul, vermelho, verde ou teal, sorteada pelo id. Laranja só se pedir.
   - Campo novo no roteiro: `thumb` = `{cenas, qs, numero, rotulo, cor}` (documentado em `docs/prompt-video-longo.md`).
   - Arquivos: `<id>_yt.jpg`, `<id>_yt_b.jpg`, `<id>_yt_c.jpg` vão para a Release. A galeria mostra os 3 botões e a dica do teste A/B.
+
+## 2026-12-20 — Calendário editorial de janeiro (série "Recomeço financeiro")
+
+Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, sem "hoje", sem preço ao vivo e sem data de edição, para deixar programados como Estreia:
+
+| Quinta | Vídeo | Job |
+|---|---|---|
+| 07/01/2027 18h | Janeiro no vermelho? O plano para as contas do começo do ano | job_guru_jan1_contas_janeiro |
+| 14/01/2027 18h | Reserva de emergência do zero | job_guru_jan2_reserva |
+| 21/01/2027 18h | Juros compostos: afunda a dívida ou constrói patrimônio | job_guru_jan3_juros_compostos |
+| 28/01/2027 18h | Bitcoin do zero: o dinheiro que ninguém consegue imprimir | job_guru_jan4_bitcoin_zero |
+
+**Decisões:**
+- A ordem forma uma escada:
+  1. contas em dia;
+  2. reserva;
+  3. juros a favor;
+  4. ativo de risco.
+- Cada vídeo termina chamando o próximo e repete "toda quinta, às 18 horas".
+- Duração de cerca de 8 minutos, o mínimo para o YouTube liberar anúncios no meio do vídeo.
+- Exemplos numéricos são hipotéticos e estão marcados como tal na fala e em `checar`.
+- Cada vídeo traz a miniatura 2.0, com as 3 variantes para o teste A/B.

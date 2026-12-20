@@ -1,0 +1,346 @@
+{
+ "id": "job_guru_jan2_reserva",
+ "title": "Reserva de emergência do zero: quanto guardar, onde deixar e como chegar lá",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 702,
+ "thumb_text": "Sua reserva do *zero*",
+ "thumb": {
+  "cenas": [
+   "chave",
+   "pix",
+   "chave"
+  ],
+  "qs": [
+   0.92,
+   0.8,
+   0.6
+  ],
+  "numero": "6 meses",
+  "rotulo": "do seu *custo de vida*",
+  "cor": "verde"
+ },
+ "checar": [
+  "Banco Central (educação financeira): 3 a 6 meses de despesas; educadores: até 12 para autônomos",
+  "FGC: até R$ 250 mil por CPF por instituição",
+  "Exemplos numéricos são hipotéticos (R$ 2.500 x 6; R$ 300/mês)"
+ ],
+ "youtube": {
+  "titulo": "Reserva de emergência do zero: quanto guardar e onde deixar",
+  "descricao": "O imprevisto não avisa. Neste vídeo, a gente monta a sua reserva de emergência do zero: quanto guardar, onde deixar o dinheiro e um plano realista para chegar lá, mesmo ganhando pouco.\n\nNeste vídeo:\n- O que é, e o que não é, reserva de emergência\n- Quantos meses guardar conforme a sua renda\n- Onde deixar: segurança, saque no mesmo dia e rendimento\n- O plano para sair do zero, com degraus pequenos\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #ReservaDeEmergencia #EducacaoFinanceira #Poupar #Investimentos"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "O carro quebrou. O dente doeu. A empresa cortou gente. Na vida, a pergunta não é se o imprevisto vai chegar, é quando. E a diferença entre um susto e uma dívida de anos tem nome: reserva de emergência. Hoje a gente monta a sua do zero, mesmo ganhando pouco.",
+   "title": "Sua reserva do *zero*",
+   "badge": "Recomeço financeiro"
+  },
+  {
+   "layout": "step-list",
+   "text": "Você vai sair daqui sabendo quatro coisas: o que é, e o que não é, reserva de emergência. Quanto você precisa guardar. Onde deixar esse dinheiro. E um plano para chegar lá, começando com pouco.",
+   "title": "O plano de hoje",
+   "steps": [
+    "O que é a reserva",
+    "Quanto guardar",
+    "Onde deixar",
+    "Como chegar lá"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Reserva de emergência é um dinheiro guardado só para imprevistos de verdade: perda de renda, problema de saúde, conserto urgente. Ela não é para viagem, nem para promoção, nem para o celular novo. É o seu colchão: você espera nunca precisar, mas dorme melhor sabendo que ele existe.",
+   "prop": "cofrinho",
+   "action": "encher",
+   "title": "O seu *colchão*",
+   "capitulo": "O que é a reserva"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por que ela vem antes de qualquer investimento? Porque sem reserva, qualquer imprevisto vira dívida, e dívida no Brasil costuma ter juros altíssimos. Com reserva, o imprevisto vira só um mês apertado. A reserva é o que impede um problema pequeno de virar um problema grande.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sem reserva",
+    "title": "Imprevisto vira dívida"
+   },
+   "right": {
+    "label": "Com reserva",
+    "title": "Imprevisto vira só um susto"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um mito muito comum: a reserva de emergência é coisa de rico. É o contrário. Quem ganha menos é quem mais precisa dela, porque tem menos margem para absorver um baque. E ninguém começa com a reserva pronta. Todo mundo começa do zero.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Reserva é coisa de rico"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Quem ganha menos precisa mais"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "O que conta como emergência de verdade? Uma regrinha ajuda: é inesperado, é necessário e é urgente. Se faltar qualquer um dos três, não é emergência. Promoção imperdível é inesperada, mas não é necessária. O IPVA é necessário, mas não é inesperado.",
+   "title": "É *emergência*?",
+   "steps": [
+    "Inesperado",
+    "Necessário",
+    "Urgente"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Agora, quanto guardar. A conta não começa pelo salário, começa pelo gasto. Some tudo o que você precisa por mês para viver: moradia, comida, contas, transporte, remédios. Esse é o seu custo de vida mensal, o número mais importante deste vídeo.",
+   "value": "1",
+   "label": "número que manda: seu *custo de vida*",
+   "prefix": "",
+   "suffix": " número",
+   "capitulo": "Quanto guardar"
+  },
+  {
+   "layout": "ranking",
+   "text": "E quantos meses guardar? Depende da estabilidade da sua renda. A referência do Banco Central, nas orientações de educação financeira, é de 3 a 6 meses das despesas. Muitos educadores sugerem mais para quem tem renda variável, chegando a 12 meses para autônomos e empresários.",
+   "title": "Quantos *meses*",
+   "items": [
+    {
+     "label": "Autônomo ou empresário",
+     "value": 12
+    },
+    {
+     "label": "Renda variável",
+     "value": 9
+    },
+    {
+     "label": "Carteira assinada",
+     "value": 6
+    },
+    {
+     "label": "Servidor estável",
+     "value": 3
+    }
+   ],
+   "prefix": "",
+   "suffix": " meses"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um exemplo para ficar concreto. Uma família com custo de vida de 2.500 reais por mês, com carteira assinada, mira 6 meses. A reserva completa seria de 15 mil reais. Parece muito, eu sei. Mas calma, ninguém junta isso de uma vez.",
+   "value": "15",
+   "label": "mil reais no *exemplo* de 6 meses",
+   "prefix": "R$",
+   "suffix": " mil"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E aqui vem o segredo que destrava tudo: comece com uma meta pequena. Antes dos 6 meses, mire o primeiro mês. Antes do primeiro mês, mire os primeiros mil reais. Cada degrau vencido já te protege de uma parte dos imprevistos.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Meta gigante",
+    "title": "Desanima"
+   },
+   "right": {
+    "label": "Degraus pequenos",
+    "title": "Dá vontade de continuar"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Para calcular a sua reserva de emergência, qual número você usa como base? Pensa aí. A resposta é o custo de vida mensal, o quanto você gasta para viver. Não é o salário: é o que você precisaria para manter a casa funcionando se a renda parasse.",
+   "title": "Qual é a *base*?",
+   "options": [
+    "O salário bruto",
+    "O custo de vida mensal",
+    "O limite do cartão"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, onde deixar esse dinheiro. E aqui muita gente erra feio, porque escolhe pelo rendimento. A reserva tem outras prioridades.",
+   "title": "Onde *deixar*",
+   "badge": "Onde guardar",
+   "capitulo": "Onde deixar"
+  },
+  {
+   "layout": "step-list",
+   "text": "A reserva precisa de três qualidades, nesta ordem. Primeiro, segurança: o dinheiro não pode correr risco de virar pó. Segundo, liquidez: você precisa sacar no mesmo dia, sem multa. E só em terceiro lugar vem o rendimento: render pelo menos o suficiente para não perder para a inflação.",
+   "title": "As *3 qualidades*",
+   "steps": [
+    "Segurança",
+    "Saque no mesmo dia",
+    "Render o bastante"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por isso, lugares que balançam não servem para a reserva: ações, criptomoedas, fundos que oscilam. Eles podem estar em queda justamente no dia em que você precisar. E dinheiro parado na conta corrente, sem render nada, perde para a inflação todo mês.",
+   "mode": "vs",
+   "left": {
+    "label": "Não serve",
+    "title": "O que balança muito"
+   },
+   "right": {
+    "label": "Também não",
+    "title": "Conta parada sem render"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Os lugares mais usados para reserva no Brasil são: o Tesouro Selic, título público do governo, e os CDBs de liquidez diária de bancos sólidos. Muitos bancos digitais têm caixinhas que funcionam assim. O importante é poder sacar quando precisar e saber exatamente onde o dinheiro está.",
+   "title": "Onde *costuma* ficar",
+   "steps": [
+    "Tesouro Selic",
+    "CDB com saque diário",
+    "Caixinhas de banco"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Uma proteção que pouca gente conhece: depósitos como CDB e poupança em bancos associados têm a garantia do Fundo Garantidor de Créditos, o FGC. Se o banco quebrar, o fundo devolve até 250 mil reais por pessoa, por instituição, dentro das regras do fundo.",
+   "value": "250",
+   "label": "mil reais de garantia por *banco*",
+   "prefix": "R$",
+   "suffix": " mil"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E a poupança? Ela é segura e tem saque fácil, mas muitas vezes rende menos que as alternativas. Não é crime deixar a reserva na poupança, especialmente no começo. Mas vale comparar com as opções de saque diário que pagam mais.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Poupança é sempre a pior"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "É segura, mas compare"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora o plano para sair do zero. O maior inimigo da reserva não é ganhar pouco: é guardar o que sobra. Porque, no fim do mês, quase nunca sobra.",
+   "title": "Como *chegar lá*",
+   "badge": "O plano",
+   "capitulo": "Como chegar lá"
+  },
+  {
+   "layout": "cena",
+   "text": "Por isso, a regra é inverter a ordem: pague primeiro a você mesmo. No dia em que o salário cai, uma parte já vai direto para a reserva, antes de qualquer outro gasto. Se der, deixe uma transferência automática programada. O dinheiro some da vista e vai para o lugar certo.",
+   "cena": "pix",
+   "title": "Pague-se *primeiro*",
+   "quando": "salário"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Quanto guardar por mês? Qualquer valor conta, porque o hábito vale mais que o tamanho. No nosso exemplo, guardando 300 reais por mês, em 50 meses a família chega aos 15 mil, sem contar o rendimento. Com aumentos e dinheiro extra no caminho, o prazo encurta bastante.",
+   "value": "50",
+   "label": "meses no *exemplo* de R$ 300",
+   "prefix": "",
+   "suffix": " meses"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro aceleradores de reserva: o décimo terceiro, a restituição do imposto de renda, qualquer renda extra e cada aumento de salário. Uma ideia simples: metade de todo dinheiro extra vai para a reserva até ela ficar completa. A outra metade você aproveita sem culpa.",
+   "title": "*Aceleradores*",
+   "steps": [
+    "Décimo terceiro",
+    "Restituição do imposto",
+    "Renda extra",
+    "Aumento de salário"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E quando usar a reserva? Use sem medo quando a emergência for real. É para isso que ela existe. A única regra é: depois do susto, volte a reconstruir. A reserva não é um troféu para ficar intacto, é uma ferramenta para ser usada e reabastecida.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Emergência",
+    "title": "Usa sem culpa"
+   },
+   "right": {
+    "label": "Depois do susto",
+    "title": "Reabastece"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Antes do resumo, os quatro erros que mais derrubam reservas. Deixar a reserva na mesma conta do dia a dia, onde ela some sem você perceber. Colocar a reserva em algo que oscila. Usar para o que não é emergência. E desistir depois de usar uma vez, em vez de reconstruir.",
+   "title": "Os *4 erros*",
+   "steps": [
+    "Mesma conta do dia a dia",
+    "Algo que oscila",
+    "Gasto que não é emergência",
+    "Desistir depois de usar"
+   ],
+   "capitulo": "Os erros mais comuns"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Sobre o primeiro erro, um truque simples: separe a reserva fisicamente do dinheiro do mês. Outro banco, outra conta, outra caixinha, com um nome bem claro, como emergência. O que fica longe dos olhos fica longe das tentações. E o nome lembra você para que aquele dinheiro existe.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Tudo junto",
+    "title": "Some sem perceber"
+   },
+   "right": {
+    "label": "Separado e com nome",
+    "title": "Fica intocado"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E um lembrete sobre o tempo: a reserva não fica pronta em uma semana, e está tudo bem. O que importa é a direção. Cada transferência, por menor que seja, é um tijolo. Daqui a um ano, você vai agradecer a si mesmo por ter começado hoje.",
+   "prop": "relogio",
+   "action": "passar",
+   "title": "Tijolo por *tijolo*"
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando. Primeiro, descubra o seu custo de vida mensal. Segundo, defina quantos meses guardar, de 3 a 12, conforme a sua estabilidade. Terceiro, escolha um lugar seguro e com saque no mesmo dia. Quarto, pague-se primeiro todo mês, começando com degraus pequenos.",
+   "title": "Sua reserva em *4 passos*",
+   "items": [
+    "1 | Custo de vida",
+    "2 | Quantos meses",
+    "3 | Lugar seguro",
+    "4 | Pague-se primeiro"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Se você levar uma coisa só: a reserva de emergência é a base de toda a vida financeira. Ela vem antes de investir, antes de especular, antes de qualquer sonho maior. Com ela, você negocia melhor, dorme melhor e decide com calma.",
+   "title": "O que *levar*",
+   "steps": [
+    "A reserva vem primeiro",
+    "Comece pequeno",
+    "Lugar seguro e líquido"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Paz é ter *para onde correr*",
+   "label": "Guru Investidor",
+   "text": "Reserva de emergência não deixa ninguém rico. Ela impede que um dia ruim vire anos ruins. E isso vale mais do que qualquer rendimento."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Na próxima, a gente vai falar da força mais poderosa das finanças: os juros compostos, que podem afundar uma dívida ou construir um patrimônio. Se inscreva e ative o sininho.",
+   "title": "Toda quinta, *18h*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. Antes de escolher onde guardar, confira as condições de cada produto. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ]
+}
