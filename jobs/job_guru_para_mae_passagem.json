@@ -1,0 +1,352 @@
+{
+ "id": "job_guru_para_mae_passagem",
+ "title": "Mais leve, juntos: o caminho da nossa loja",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "-2%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 5233,
+ "intro": false,
+ "subtitles": true,
+ "thumb_text": "Mais *leve*, juntos",
+ "thumb": {
+  "numero": "90 dias",
+  "rotulo": "de *teste*",
+  "cor": "verde"
+ },
+ "checar": [
+  "Vídeo pessoal para assistir em família, não é para publicar no canal",
+  "Mais de 400 famílias atendidas em 2026 (exportações do Bem Prático: 430 clientes)"
+ ],
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "title": "A tosa *é sua*",
+   "badge": "Feito pelo Robert",
+   "subtitle": "Para você, mãe",
+   "text": "Antes de tudo, a coisa mais importante deste vídeo: ninguém vai mexer na sua tosa. A tosa é sua. Foi com ela que você construiu tudo isso, e ela continua nas suas mãos."
+  },
+  {
+   "layout": "step-list",
+   "title": "O que você vai *ver*",
+   "steps": [
+    "O que não muda",
+    "O que muda",
+    "Quem decide o quê",
+    "O caminho até março"
+   ],
+   "text": "Nos próximos minutos, você vai ver o que não muda, o que muda, quem decide o quê, e o caminho que vocês dois vão seguir até março. Sem pressa e sem susto."
+  },
+  {
+   "capitulo": "O que você construiu",
+   "layout": "big-stat",
+   "value": "400",
+   "prefix": "",
+   "suffix": " famílias",
+   "label": "atendidas por você *este ano*",
+   "text": "Começa olhando para trás. Só este ano, mais de 400 famílias trouxeram os seus cachorros até você. Isso não acontece por acaso."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "coracao",
+   "action": "pulsar",
+   "title": "A *confiança* é sua",
+   "label": "Os clientes voltam por você",
+   "quando": "confiança",
+   "text": "Esses clientes não voltam por causa de um sistema ou de um site. Voltam pela confiança em você, pelo jeito que você cuida de cada cachorro como se fosse seu."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Hoje",
+    "title": "Você faz tudo sozinha"
+   },
+   "right": {
+    "label": "O plano",
+    "title": "Você faz o que ama"
+   },
+   "text": "Só que hoje você faz tudo: dá banho, escova, seca, tosa, finaliza, dirige o táxi dog e ainda responde o WhatsApp. Ninguém aguenta isso por muito tempo. O plano é você fazer o que ama, com gente ajudando em volta."
+  },
+  {
+   "layout": "processo",
+   "title": "O seu *cansaço*",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "banho",
+     "faz": "encher",
+     "valor": 50
+    },
+    {
+     "quando": "celular",
+     "faz": "encher",
+     "valor": 95
+    },
+    {
+     "quando": "transborda",
+     "faz": "rotulo",
+     "texto": "Cansaço"
+    },
+    {
+     "quando": "dividir",
+     "faz": "esvaziar"
+    }
+   ],
+   "text": "Pensa num pote. Cada tarefa enche um pouco: o banho, a secagem, o táxi, o celular tocando sem parar. Quando ele fica cheio demais, o cansaço transborda. A ideia é dividir o peso, para esse pote baixar."
+  },
+  {
+   "layout": "hook-title",
+   "title": "O que *não muda*",
+   "badge": "Primeiro",
+   "text": "Então vamos começar pelo que mais importa para você: o que não muda de jeito nenhum."
+  },
+  {
+   "capitulo": "O que não muda",
+   "layout": "step-list",
+   "title": "Continua *seu*",
+   "steps": [
+    "A tosa",
+    "A qualidade",
+    "Seus horários",
+    "Seus clientes"
+   ],
+   "text": "Continua seu: a tosa, que ninguém faz igual a você. A qualidade do trabalho, que é o seu nome na rua. Os seus horários. E a relação com os seus clientes."
+  },
+  {
+   "layout": "quiz",
+   "title": "Quem aprova o *banho*?",
+   "options": [
+    "O Robert",
+    "O freelancer",
+    "Você"
+   ],
+   "answer": 2,
+   "text": "Uma pergunta rápida: quando um freelancer der banho num cachorro, quem decide se ficou bom? Pensa aí. Você. Ninguém trabalha aqui sem o seu sim."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Funcionário",
+    "title": "Só obedece"
+   },
+   "right": {
+    "label": "Você",
+    "title": "Decide e aprova"
+   },
+   "text": "Você falou uma coisa importante: que ia ficar igual funcionária. Mas funcionário só obedece. Você continua decidindo a tosa, aprovando quem trabalha e dizendo não ao que não concordar. Isso é papel de dona."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "coroa",
+   "action": "brilhar",
+   "title": "A *fundadora* é você",
+   "label": "Isso não muda",
+   "quando": "fundadora",
+   "text": "Você é a fundadora. Isso não muda com planilha nenhuma. O Robert não está pegando nada pronto. Ele quer cuidar junto daquilo que você levou anos para construir."
+  },
+  {
+   "layout": "hook-title",
+   "title": "E o que *muda*?",
+   "badge": "Agora",
+   "text": "Agora que está claro o que fica com você, vamos ver o que muda. E você vai perceber que é justamente o que mais pesa hoje."
+  },
+  {
+   "capitulo": "O que muda",
+   "layout": "step-list",
+   "title": "O Robert *cuida*",
+   "steps": [
+    "Agenda e WhatsApp",
+    "Caixa e contas",
+    "Freelancers",
+    "Site e clientes"
+   ],
+   "text": "O Robert cuida da parte do computador e do papel: a agenda e o WhatsApp, o caixa e as contas, chamar e pagar os freelancers, e o site e os clientes que sumiram."
+  },
+  {
+   "layout": "svg-diagram",
+   "title": "Nos dias *cheios*",
+   "nodes": [
+    "Freelancer no banho",
+    "Você na tosa",
+    "Agenda cheia"
+   ],
+   "text": "Na sexta e no sábado, que são os dias mais cheios, entra um freelancer de confiança, indicado por você, para dar banho. Você fica na tosa. E a agenda pode encher sem você se acabar."
+  },
+  {
+   "layout": "processo",
+   "title": "Dinheiro *organizado*",
+   "base": "cofrinho",
+   "etapas": [
+    {
+     "quando": "conta",
+     "faz": "rotulo",
+     "texto": "Conta da loja"
+    },
+    {
+     "quando": "salário",
+     "faz": "adicionar",
+     "objeto": "carteira",
+     "texto": "Seu salário"
+    },
+    {
+     "quando": "satisfação",
+     "faz": "certo"
+    }
+   ],
+   "text": "O dinheiro da loja passa a ter uma conta só dele. Dessa conta sai, todo mês, o seu salário. E ele é só seu: você gasta como quiser, sem dar satisfação a ninguém."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Parece",
+    "title": "Salário é de funcionário"
+   },
+   "right": {
+    "label": "Na verdade",
+    "title": "Dono também recebe pró-labore"
+   },
+   "text": "E salário não é coisa de funcionário. Todo dono de empresa organizada recebe um valor fixo por mês, que se chama pró-labore. É assim que o dono separa o dinheiro dele do dinheiro da empresa e para de se apertar."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "carro",
+   "action": "brilhar",
+   "title": "O que é seu *segue seu*",
+   "label": "Pago pela loja",
+   "quando": "carro",
+   "text": "E tem mais: o carro continua com você, pago pela loja, porque ele faz o táxi dog. O plano de saúde também segue pago pela loja. O que é seu continua seu."
+  },
+  {
+   "layout": "hook-title",
+   "title": "E quem *decide*?",
+   "badge": "A melhor parte",
+   "text": "Mas você deve estar pensando: e quem manda? Essa é a melhor parte, porque a resposta é: vocês dois, cada um no seu pedaço."
+  },
+  {
+   "capitulo": "Quem decide o quê",
+   "layout": "processo",
+   "title": "Cada um no *seu*",
+   "base": "balanca",
+   "etapas": [
+    {
+     "quando": "tosa",
+     "faz": "rotulo",
+     "texto": "Tosa e qualidade",
+     "lado": "esquerda"
+    },
+    {
+     "quando": "computador",
+     "faz": "rotulo",
+     "texto": "Caixa e agenda",
+     "lado": "direita"
+    },
+    {
+     "quando": "juntos",
+     "faz": "certo"
+    }
+   ],
+   "text": "De um lado da balança, o que é seu: a tosa, a qualidade e os seus horários. Do outro, o que fica com o Robert: o caixa, a agenda e o computador. E o que é grande, como preço e contratação, vocês decidem juntos."
+  },
+  {
+   "layout": "big-stat",
+   "value": "30",
+   "prefix": "",
+   "suffix": " minutos",
+   "label": "de conversa *toda semana*",
+   "text": "Toda semana, vocês sentam 30 minutos. O Robert mostra os números da loja: quanto entrou, quanto saiu, como está a agenda. Você vê tudo. Nada fica escondido de você."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Sem conversa",
+    "title": "Desconfiança"
+   },
+   "right": {
+    "label": "Com conversa",
+    "title": "Os dois no controle"
+   },
+   "text": "Essa conversa é o que garante que ninguém manda sozinho. O Robert presta contas para você, toda semana. É assim que os dois ficam no controle."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "documento",
+   "action": "assinar",
+   "title": "Nada no *papel* sem você",
+   "label": "Decidido junto",
+   "quando": "papel",
+   "text": "E qualquer mudança no papel, seja de contrato, de conta ou de empresa, vocês decidem juntos, com calma e com o contador. Nada é feito pelas suas costas."
+  },
+  {
+   "layout": "hook-title",
+   "title": "E o *caminho*?",
+   "badge": "Passo a passo",
+   "text": "Falta só uma coisa: como isso acontece na prática, passo a passo, sem pressa e sem susto."
+  },
+  {
+   "capitulo": "O caminho até março",
+   "layout": "timeline",
+   "title": "O *caminho*",
+   "items": [
+    "Dezembro | A conversa",
+    "Janeiro | Conta e freelancer",
+    "Toda semana | 30 minutos",
+    "Março | Rever juntos"
+   ],
+   "text": "Em dezembro, vocês conversam, e você responde a página da passagem no seu tempo. Em janeiro, começa a conta da loja e o freelancer nos dias cheios. Toda semana, a conversa de 30 minutos. E em março, vocês olham tudo juntos de novo."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Para sempre",
+    "title": "Dá medo"
+   },
+   "right": {
+    "label": "Teste de 90 dias",
+    "title": "Dá segurança"
+   },
+   "text": "Isso é um teste de 90 dias, não uma decisão para sempre. Se alguma coisa não estiver boa para você, vocês mudam. Você tem todo o direito de dizer: assim não dá."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "celular",
+   "action": "notificar",
+   "title": "A página da *passagem*",
+   "label": "No seu tempo",
+   "quando": "página",
+   "text": "O primeiro passo é simples: a página da passagem, no site da loja. São perguntas curtas, você responde no seu tempo, pode pular o que quiser, e as respostas vão para o Robert."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Para *terminar*",
+   "badge": "Guarde isto",
+   "text": "Antes de terminar, guarda só três coisas."
+  },
+  {
+   "capitulo": "O que fica",
+   "layout": "step-list",
+   "title": "Guarde *isto*",
+   "steps": [
+    "A tosa é sua",
+    "Ninguém decide sozinho",
+    "Teste de 90 dias"
+   ],
+   "text": "Primeiro: a tosa é sua, e ninguém vai mexer nisso. Segundo: ninguém decide sozinho, vocês conversam toda semana. Terceiro: é um teste de 90 dias, e você pode mudar o que não gostar."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Mais *leve*, juntos",
+   "badge": "Com carinho",
+   "subtitle": "Do seu filho, Robert",
+   "text": "O Robert não quer o seu lugar. Ele quer que você tenha mais tempo, mais saúde e menos peso, fazendo o que só você sabe fazer. A loja é a sua história. Agora ela tem mais uma pessoa cuidando dela com você."
+  }
+ ]
+}
