@@ -294,7 +294,7 @@ jobs:
           f="art/${{ matrix.id }}/${{ matrix.id }}.mp4"
           if [ -f "$f" ]; then
             gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "Vídeos longos (Reels Studio)" --notes "Vídeos 16:9 gerados automaticamente. Cada arquivo é um vídeo pronto para o YouTube."
-            extra=""; [ -f "art/${{ matrix.id }}/${{ matrix.id }}_yt.jpg" ] && extra="art/${{ matrix.id }}/${{ matrix.id }}_yt.jpg"
+            extra=""; for v in "" _b _c; do [ -f "art/${{ matrix.id }}/${{ matrix.id }}_yt${v}.jpg" ] && extra="$extra art/${{ matrix.id }}/${{ matrix.id }}_yt${v}.jpg"; done
             gh release upload "$RELEASE_TAG" "$f" $extra --clobber
             rm -f "$f"   # o mp4 grande não vai para a branch renders (limite de 100 MB por arquivo)
           fi

@@ -251,6 +251,7 @@
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
     meta.format = wideImp ? "16:9" : "9:16";
     if (o.thumb_text || o.miniatura) meta.thumb_text = str(o.thumb_text || o.miniatura, 60);
+    if (o.thumb && typeof o.thumb === "object") meta.thumb = { cena: o.thumb.cena ? str(o.thumb.cena, 30) : undefined, cenas: Array.isArray(o.thumb.cenas) ? o.thumb.cenas.slice(0, 3).map((v) => str(v, 30)) : undefined, numero: o.thumb.numero ? str(o.thumb.numero, 14) : undefined, rotulo: o.thumb.rotulo ? str(o.thumb.rotulo, 40) : undefined, cor: o.thumb.cor ? str(o.thumb.cor, 10) : undefined, q: o.thumb.q, qs: Array.isArray(o.thumb.qs) ? o.thumb.qs.slice(0, 3) : undefined };
     const yt = o.youtube || {}, yT = yt.titulo || o.titulo_youtube, yD = yt.descricao || o.descricao_youtube;
     if (yT || yD) meta.youtube = { titulo: str(yT || "", 100), descricao: str(yD || "", 5000), manual: true };
     return { meta, scenes };
@@ -1310,7 +1311,7 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
       const r = await fetch(base + "index.json?ts=" + Date.now(), { cache: "no-store" });
       if (!r.ok) throw new Error(r.status === 404 ? "Ainda não há vídeos publicados." : "HTTP " + r.status);
       const idx = await r.json();
-      galleryItems = (idx.items || []).filter((it) => (it.theme === "focinhos" || /^job_pet_/.test(it.id || "")) === isPet()).map((it) => ({ ...it, full: it.url || null, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null }));
+      galleryItems = (idx.items || []).filter((it) => (it.theme === "focinhos" || /^job_pet_/.test(it.id || "")) === isPet()).map((it) => ({ ...it, full: it.url || null, url: it.video ? new URL(it.video, base).href : it.url || null, thumbUrl: it.thumb ? new URL(it.thumb, base).href : null, thumbYtUrl: it.thumb_yt ? new URL(it.thumb_yt, base).href : null, thumbYtBUrl: it.thumb_yt_b ? new URL(it.thumb_yt_b, base).href : null, thumbYtCUrl: it.thumb_yt_c ? new URL(it.thumb_yt_c, base).href : null }));
       const dur = (x) => (x >= 90 ? `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, "0")}` : `${Math.round(x)}s`);
       box.innerHTML = galleryItems.map((it, i) => it.status === "done"
         ? `<button class="thumb${it.format === "16:9" ? " wide" : ""}" data-i="${i}"><img loading="lazy" src="${esc(it.thumbUrl)}" alt=""><span class="dur">${it.format === "16:9" ? "16:9 · " : ""}${dur(it.duration_s)}</span><span class="cap">${esc(it.title)}</span></button>`
@@ -1329,7 +1330,9 @@ IMPORTANTE: só use ferramentas que fazem algo (pesquisar, escrever_roteiro, con
     $("#pl-title").textContent = it.title;
     $("#pl-video").classList.toggle("wide", it.format === "16:9");
     $("#pl-thumb").hidden = !it.thumbYtUrl;
-    if (it.thumbYtUrl) { $("#pl-thumb").href = it.thumbYtUrl; $("#pl-thumb").download = `${it.id}_miniatura.jpg`; $("#pl-thumb").textContent = it.format === "16:9" ? "Miniatura do YouTube" : "Capa do Short (baixar)"; }
+    if (it.thumbYtUrl) { $("#pl-thumb").href = it.thumbYtUrl; $("#pl-thumb").download = `${it.id}_miniatura.jpg`; $("#pl-thumb").textContent = it.format === "16:9" ? (it.thumbYtBUrl ? "Miniatura A (Guru + assunto)" : "Miniatura do YouTube") : "Capa do Short (baixar)"; }
+    for (const [k, u] of [["b", it.thumbYtBUrl], ["c", it.thumbYtCUrl]]) { const el = $(`#pl-thumb-${k}`); if (!el) continue; el.hidden = !u; if (u) { el.href = u; el.download = `${it.id}_miniatura_${k}.jpg`; } }
+    if ($("#pl-thumb-dica")) $("#pl-thumb-dica").hidden = !(it.thumbYtBUrl || it.thumbYtCUrl);
     $("#pl-meta").textContent = `${it.duration_s >= 90 ? `${Math.floor(it.duration_s / 60)} min ${Math.round(it.duration_s % 60)} s` : `${it.duration_s}s`} · ${(it.size_bytes / 1048576).toFixed(1)} MB · voz ${it.engine === "edge" ? "neural" : it.engine}${it.music ? " · trilha" : ""} · ${ago(it.rendered_at)}`;
     const yt = it.youtube && it.youtube.titulo ? it.youtube : null;
     $("#pl-yt").hidden = !yt;

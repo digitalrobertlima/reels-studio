@@ -1332,3 +1332,25 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .illu-prop.cena .k-paper, .illu-prop.cena .k-light { stroke: rgba(30,27,46,.22); stroke-width: 3px; }
 .illu-prop.cena .cn-t { font-family: var(--font-head); font-weight: 800; letter-spacing: -.01em; stroke: none; }
 .illu-prop.cena .cn-ink { fill: var(--p-ink); } .illu-prop.cena .cn-red { fill: var(--p-red); } .illu-prop.cena .cn-paper { fill: var(--p-paper); }
+
+/* ---------- MINIATURA 2.0 (motion.js thumb): paleta por vídeo, assunto desenhado, Guru de busto, 3 variantes ---------- */
+.thumb-layer.th2 { background: radial-gradient(circle at 68% 48%, var(--t1) 0%, var(--t0) 72%) !important; }
+.th2 .th-rays { fill: rgba(255,255,255,.07); }
+.th2-glow { position: absolute; left: 820px; top: 160px; width: 1100px; height: 900px; border-radius: 50%; background: radial-gradient(circle, var(--t2) 0%, transparent 62%); opacity: .55; }
+.th2-hero { position: absolute; left: 790px; top: 300px; width: 1060px; height: 662px; border-radius: 40px; background: #FFF8EC; border: 16px solid #fff;
+  box-shadow: 0 34px 0 rgba(0,0,0,.28), 0 0 0 8px rgba(0,0,0,.25); transform: rotate(-2.5deg); overflow: hidden; }
+.th2-hero.th2-prop { background: transparent; border: none; box-shadow: none; left: 900px; top: 260px; width: 760px; height: 760px; transform: rotate(-4deg); }
+.th2-text { left: 760px !important; top: 26px !important; width: 1120px !important; height: 270px !important; align-items: center; }
+.th2-text span { -webkit-text-stroke: 14px #0b0712 !important; text-shadow: 0 14px 0 rgba(0,0,0,.45) !important; }
+.th2 .th-text mark, .th2-big mark { background: none; color: var(--tm) !important; }
+.th2-badge { white-space: nowrap; position: absolute; right: 60px; left: auto; top: 820px; padding: 10px 34px; border-radius: 26px; background: #FF2D3D; color: #fff; transform: rotate(6deg);
+  font: 900 108px/1.05 var(--font-body); letter-spacing: -.03em; -webkit-text-stroke: 6px #2a0408; paint-order: stroke fill; box-shadow: 0 16px 0 rgba(0,0,0,.35); border: 8px solid #fff; }
+/* b: número gigante à esquerda, assunto à direita, sem o Guru */
+.th2-b .th2-hero { left: 880px; top: 170px; width: 990px; height: 740px; transform: rotate(3deg); }
+.th2-big { position: absolute; left: 50px; top: 150px; width: 900px; display: flex; flex-direction: column; gap: 6px; color: #fff; text-transform: uppercase; }
+.th2-big b { font: 900 300px/0.92 var(--font-body); letter-spacing: -.05em; color: var(--tm); -webkit-text-stroke: 16px #0b0712; paint-order: stroke fill; text-shadow: 0 18px 0 rgba(0,0,0,.45); white-space: nowrap; }
+.th2-big span { font: 900 110px/0.98 var(--font-body); letter-spacing: -.03em; -webkit-text-stroke: 12px #0b0712; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.4); }
+#stage.thumb-v2-b .avatar { visibility: hidden; }
+/* c: sem texto, assunto ainda maior */
+.th2-c .th2-hero { left: 760px; top: 110px; width: 1120px; height: 860px; transform: rotate(-3deg); }
+.th2-hero .cn-t { font-family: var(--font-body) !important; font-weight: 900; }

@@ -1024,28 +1024,84 @@
     return m;
   }
 
-  /* miniatura do YouTube (só 16:9): fundo forte, título curto gigante, Guru grande apontando */
+  /* MINIATURA DO YOUTUBE 2.0 (só 16:9) — três variantes para o teste A/B nativo do YouTube ("Testar e comparar", até 3):
+   *   a = Guru de busto (rosto grande) + o ASSUNTO desenhado (a cena do vídeo) + 2 a 4 palavras + selo com o número
+   *   b = número gigante + o assunto (sem o Guru) — "número grande/dinheiro" foi o que mais venceu em testes de criadores
+   *   c = sem texto: Guru reagindo + o assunto, bem grande
+   * Paleta por vídeo (não é mais tudo laranja): escolhida por "thumb.cor" ou sorteada pelo id, sempre fundo escuro e vivo
+   * com texto branco/amarelo (contraste). O assunto vem de "thumb.cena", da 1ª cena animada do roteiro ou de um palpite. */
+  const TH_PAL = {
+    roxo: ["#14052E", "#6C2BD9", "#C084FC", "#FFE14D"], azul: ["#040F2B", "#1F5FD6", "#60A5FA", "#FFD23F"], vermelho: ["#2A0408", "#D62839", "#FF7A85", "#FFE14D"],
+    verde: ["#021A12", "#0E9F6E", "#5EEAD4", "#FFE14D"], teal: ["#031E22", "#0B8F8A", "#67E8F9", "#FFD23F"], laranja: ["#3A1204", "#F08A1C", "#FFD23F", "#FFF3B0"],
+  };
+  function thPick(o) {
+    const j = S.job || {}, tcfg = o.thumb || j.thumb || {};
+    const scenes = j.scenes || [];
+    const pedida = Array.isArray(tcfg.cenas) ? tcfg.cenas[{ a: 0, b: 1, c: 2 }[o.variante] ?? 0] || tcfg.cenas[0] : tcfg.cena;
+    let cena = pedida && window.RS_CENA && window.RS_CENA.has(pedida) ? pedida : null;
+    if (!cena) { const c = scenes.find((x) => x.layout === "cena" && window.RS_CENA && window.RS_CENA.has(x.cena)); if (c) cena = c.cena; }
+    if (!cena && window.RS_CENA) { const g = window.RS_CENA.guess(`${o.title || ""} ${j.title || ""}`); if (g && window.RS_CENA.has(g)) cena = g; }
+    let prop = null;
+    if (!cena) { const il = scenes.find((x) => x.layout === "ilustracao" && x.prop); prop = il ? il.prop : (window.RS_ILLU ? window.RS_ILLU.guess(`${o.title || ""} ${j.title || ""}`).prop : null); }
+    let numero = tcfg.numero ? String(tcfg.numero) : "";
+    if (!numero) { const m = String(o.title || "").replace(/\*/g, "").match(/(?:R\$|US\$)?\s?\d[\d.,]*(?:\s?(?:mil|mi|bi|%))?/i); if (m && /\d{2,}|%/.test(m[0])) numero = m[0].trim(); }
+    if (!numero) { const bs = scenes.find((x) => x.layout === "big-stat" && Number.isFinite(+x.value) && +x.value > 0); if (bs) numero = `${bs.prefix ? bs.prefix + " " : ""}${(+bs.value).toLocaleString("pt-BR")}`; }
+    const keys = Object.keys(TH_PAL); let h = 0; for (const ch of String(j.id || o.title || "")) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const cor = TH_PAL[tcfg.cor] ? tcfg.cor : keys[h % (keys.length - 1)]; // sorteio entre as 5 vivas (laranja só se pedir)
+    const qs = Array.isArray(tcfg.qs) ? tcfg.qs[{ a: 0, b: 1, c: 2 }[o.variante] ?? 0] : tcfg.q;
+    return { cena, prop, numero, rotulo: tcfg.rotulo ? String(tcfg.rotulo) : "", q: Number.isFinite(+qs) ? +qs : 0.9, pal: TH_PAL[cor] };
+  }
+  function thWords(t, max) {
+    let words = String(t || "").replace(/#\S+/g, "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean).slice(0, max);
+    if (!/\*/.test(words.join(" ")) && words.length) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; const m = words[k].match(/[?!.,]+$/); words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${m ? m[0] : ""}`; }
+    return words;
+  }
   async function thumb(o) {
     if (!S.wide || !S.ready) return false;
-    const stage = S.stage;
-    let txt = String(o.title || S.job.title || "").replace(/#\S+/g, "").replace(/\s+/g, " ").trim();
-    let words = txt.split(" ").filter(Boolean);
-    if (words.length > 5) words = words.slice(0, 5);
-    if (!/\*/.test(words.join(" "))) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${(words[k].match(/[?!.,]+$/) || [""])[0]}`; }
-    const html = words.join(" ").replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
+    const stage = S.stage, v = ["a", "b", "c"].includes(o.variante) ? o.variante : "a";
+    const P = thPick(o), [c0, c1, c2, mk] = P.pal;
     stage.querySelector(".thumb-layer")?.remove();
-    const rays = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2, b = a + Math.PI / 20, r = 2400, cx = 560, cy = 560; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
-    stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer"><svg class="th-rays" viewBox="0 0 1920 1080" width="1920" height="1080">${rays}</svg><div class="th-text"><span>${html}</span></div></div>`);
+    stage.classList.remove("thumb-v2-b", "thumb-v2-c");
+    const rays = Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, b = a + Math.PI / 24, r = 2600, cx = 1300, cy = 600; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
+    let hero = "";
+    if (P.cena) hero = `<svg viewBox="0 0 800 500" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
+    const words = thWords(o.title || S.job.title, v === "a" ? 4 : 3);
+    const html = words.join(" ").replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
+    const big = v === "b" && P.numero ? P.numero : "";
+    const semNum = words.filter((w) => !P.numero || w.replace(/\*/g, "") !== P.numero.split(" ").pop()).join(" ");
+    stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer th2 th2-${v}" style="--t0:${c0};--t1:${c1};--t2:${c2};--tm:${mk}">
+      <svg class="th-rays" viewBox="0 0 1920 1080" width="1920" height="1080">${rays}</svg><div class="th2-glow"></div>
+      ${hero ? `<div class="th2-hero${P.cena ? "" : " th2-prop"}">${hero}</div>` : ""}
+      ${v === "a" && P.numero ? `<div class="th2-badge" style="font-size:${P.numero.length > 6 ? 84 : 108}px">${P.numero}</div>` : ""}
+      ${big ? `<div class="th2-big"><b>${big}</b>${P.rotulo || semNum ? `<span>${(P.rotulo || semNum).replace(/\*([^*]+)\*/g, "<mark>$1</mark>")}</span>` : ""}</div>` : ""}
+      ${v !== "c" && !big ? `<div class="th-text th2-text"><span>${html}</span></div>` : ""}</div>`);
     stage.classList.add("thumb-mode");
-    const box = stage.querySelector(".th-text"), el = box.querySelector("span");
-    // título o maior possível em até 3 linhas, sem quebrar palavra
-    let fs = 200; box.style.fontSize = fs + "px";
-    const longest = Math.max(...words.map((w) => w.replace(/\*/g, "").length));
-    while ((el.offsetHeight > 820 || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > 80) { fs -= 6; box.style.fontSize = fs + "px"; }
-    void longest;
-    const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1920;
-    const target = { x: (r.left - sr.left) / k + 40, y: (r.top - sr.top) / k + r.height / k * 0.45 };
-    if (S.avatar3d) S.a3.update({ t: 4200, amp: 0.75, speaking: 1, gesture: "point", gw: 1, target, x: 500, walk: 0, phase: 0, yaw: 26, scale: 1.18 });
+    // a cena do assunto parada no quadro mais forte da história
+    const hEl = stage.querySelector(".th2-hero svg");
+    if (hEl && P.cena) window.RS_CENA.act(hEl, P.cena, P.q, 2400);
+    if (hEl && !P.cena && P.prop && window.RS_ILLU) { const acts = window.RS_ILLU.actions(P.prop); window.RS_ILLU.act(hEl, P.prop, acts[0], 0.6, 1200); }
+    // título: o maior possível na caixa, sem quebrar palavra
+    const box = stage.querySelector(".th2-text");
+    if (box) {
+      const el = box.querySelector("span"); let fs = 190; box.style.fontSize = fs + "px";
+      while ((el.offsetHeight > box.clientHeight || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > 70) { fs -= 6; box.style.fontSize = fs + "px"; }
+    }
+    const bigEl = stage.querySelector(".th2-big b");
+    if (bigEl) { let fs = 300; bigEl.style.fontSize = fs + "px"; while (bigEl.scrollWidth > 900 && fs > 120) { fs -= 10; bigEl.style.fontSize = fs + "px"; } }
+    // Guru de busto: rosto grande (≈1/3 da altura), virado para o assunto; na variante b ele sai de cena
+    const cv = stage.querySelector("canvas.guru3d");
+    if (v === "b") { if (cv) cv.style.visibility = "hidden"; if (!S.avatar3d && window.RS_AVATAR) stage.classList.add("thumb-v2-b"); }
+    else {
+      if (cv) cv.style.visibility = "";
+      const hr = stage.querySelector(".th2-hero"), sr = stage.getBoundingClientRect(), k = sr.width / 1920;
+      const target = hr ? (() => { const r = hr.getBoundingClientRect(); return { x: (r.left - sr.left) / k + 120, y: (r.top - sr.top) / k + 220 }; })() : { x: 1300, y: 400 };
+      if (S.avatar3d) {
+        const x = v === "c" ? 360 : 330, sc = v === "c" ? 1.9 : 1.78, dy = v === "c" ? 700 : 650;
+        S.a3.update({ t: 4200, amp: 0.85, speaking: 1, gesture: "point", gw: 1, target, x, walk: 0, phase: 0, yaw: 30, scale: sc });
+        if (cv) { cv.style.transformOrigin = "50% 96%"; cv.style.transform = `translateX(${(x - 450).toFixed(0)}px) translateY(${dy}px) scale(${sc})`; }
+      } else if (window.RS_AVATAR) { stage.classList.toggle("thumb-v2-c", v === "c"); window.RS_AVATAR.update({ t: 4200, amp: 0.85, speaking: 1, gesture: "point", gw: 1, target }); }
+    }
     await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
     return true;
   }

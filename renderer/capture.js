@@ -15,7 +15,7 @@
  */
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -255,16 +255,23 @@ export async function finalize(opt) {
   return { seconds: totalS, music: A.music ? basename(A.music) : null };
 }
 
-/** Miniatura do YouTube (1280x720): Guru grande apontando para um título curto e chamativo. */
+/** Miniatura do YouTube (1280x720) 2.0: três variantes para o teste A/B do YouTube — out (a), out_b.jpg (b), out_c.jpg (c). */
 export async function thumbnail({ page, job, out }) {
-  const ok = await page.evaluate(async (j) => (window.__thumb ? await window.__thumb(j) : false), { title: job.thumb_text || job.title, theme: job.theme });
-  if (!ok) return false;
-  const shot = await page.screenshot({ type: "jpeg", quality: 95 });
-  const tmp = out + ".full.jpg";
-  writeFileSync(tmp, shot);
-  const p = spawn("ffmpeg", ["-y", "-v", "error", "-i", tmp, "-vf", "scale=1280:720:flags=lanczos", "-q:v", "2", out], { stdio: "inherit" });
-  await new Promise((r) => p.on("close", r));
-  return existsSync(out);
+  let any = false;
+  for (const v of ["a", "b", "c"]) {
+    const dest = v === "a" ? out : out.replace(/\.jpg$/i, `_${v}.jpg`);
+    try {
+      const ok = await page.evaluate(async (j) => (window.__thumb ? await window.__thumb(j) : false), { title: job.thumb_text || job.title, theme: job.theme, thumb: job.thumb, variante: v });
+      if (!ok) continue;
+      const tmp = dest + ".full.jpg";
+      writeFileSync(tmp, await page.screenshot({ type: "jpeg", quality: 95 }));
+      const p = spawn("ffmpeg", ["-y", "-v", "error", "-i", tmp, "-vf", "scale=1280:720:flags=lanczos", "-q:v", "2", dest], { stdio: "inherit" });
+      await new Promise((r) => p.on("close", r));
+      try { rmSync(tmp, { force: true }); } catch (_) {}
+      if (existsSync(dest)) any = true;
+    } catch (e) { console.log(`[miniatura ${v}] não foi possível: ${e.message}`); }
+  }
+  return any;
 }
 
 /** Capa do Short (1080x1920): título gigante e Guru apontando. */

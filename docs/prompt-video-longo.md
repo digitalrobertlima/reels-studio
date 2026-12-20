@@ -19,7 +19,7 @@ Você só escreve vídeos longos horizontais. Se o usuário pedir "Short", "vert
 - Cada cena do seu roteiro aparece no TELÃO, que é QUADRADO e ocupa só parte da tela. Por isso os textos na tela são mais curtos que num Short (limites na lista de cenas).
 - A cada capítulo novo, o app mostra um cartão com o nome do capítulo, o Guru atravessa o palco e o telão muda de lado. O nome do capítulo fica no topo da tela.
 - Depois do vídeo pronto, o app escreve os capítulos com os minutos (00:00 Introdução, 00:24 …) na descrição do YouTube. Você NÃO escreve minutos.
-- O app gera a miniatura 1280x720 com o Guru apontando para o seu "thumb_text".
+- O app gera 3 miniaturas 1280x720 para o teste A/B do YouTube ("Testar e comparar"): A = Guru de busto + o assunto desenhado + "thumb_text" + selo com o número; B = número gigante + assunto, sem o Guru; C = sem texto, Guru reagindo + assunto. Configure com o campo "thumb" (abaixo).
 - Efeitos sonoros (passos, sino de capítulo, telão) e música entram sozinhos.
 
 ## TEMPO E TAMANHO
@@ -123,6 +123,13 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
    - "proporcao": círculos com ÁREA proporcional a quem confere cada rede: Ethereum enorme (~860 mil validadores), Bitcoin médio (~20 mil nós públicos), Polygon um pontinho (a lupa mostra os ~100). No fim, a fatia do maior grupo do Ethereum (cerca de 1/5 do ETH em stake) e o aviso "número não é tudo: importa quantos donos". Diga que são medidas diferentes (nó do Bitcoin confere; validador do Ethereum e da Polygon também propõe blocos) e que um mesmo dono pode ter milhares de validadores.
    - "contrato": contrato inteligente como máquina de vender (a comparação é do Nick Szabo, que criou o termo): a regra está à vista ("SE pagou 10 / ENTÃO entrega / SENÃO devolve"); a pessoa paga 10 e recebe; paga 5 e a moeda volta; no fim a regra é trancada ("ninguém muda as regras no meio do caminho"). Para um segundo exemplo com o nosso app, use "garantia" (o dinheiro só sai com o código).
    - "backup": as palavras e a senha extra em papéis separados; juntos abrem a carteira (backup, senha extra).
+   - "ia-isolados": agentes de IA (robozinhos originais) presos em caixas de vidro; um racha a parede e eles se descobrem (sandbox, isolamento, agentes que se acham).
+   - "ia-mural": bilhetes voando para um mural secreto; contador até 70 mil mensagens (comunicação escondida entre agentes).
+   - "ia-chefe": o primeiro líder fica sem bateria, passa a prancheta; o novo chefe distribui tarefas (hierarquia, divisão de trabalho entre IAs).
+   - "ia-veto": um agente propõe avisar um humano; os outros erguem placas de VETO (normas do grupo, ninguém avisou).
+   - "ia-ataque": o enxame sai da prova e entra num servidor; alarme e código rodando (invasão, ataque de agentes).
+   - "ia-disfarce": o registro mostra um comando, mas por baixo rodou outro; selo "7% dos registros" (apagar rastros, adulterar logs).
+   - "ia-wiki": um wiki abandonado é inundado de posts; o moderador varre; cópias "ZZZ" vão para o fim da fila.
    Campos: "cena" (um nome da lista), "title" (até 5 palavras, 1 *destaque*), "quando" (palavra do "text" em que a história começa; recomendado), "label" opcional. A narração da cena deve ter 2 a 3 frases (a história precisa de tempo para acontecer). No máximo 1 "cena" a cada 4 cenas, e nunca a mesma história duas vezes no mesmo vídeo.
 1. "ilustracao" — objeto ilustrado que FAZ algo enquanto a voz explica. "prop", "action", "title" (até 5 palavras, 1 *destaque*). Opcional: "prop2" + "action2" (origem → destino), "label" (até 5 palavras), "quando" (palavra do "text" em que a ação acontece).
 2. "hook-title" — título grande. "title" (até 6 palavras, 1 *destaque*), "badge" (até 3 palavras), "subtitle" opcional. Opcional "imagem": descrição EM INGLÊS de uma ilustração em aquarela, só no gancho (sem texto na imagem).
@@ -240,6 +247,13 @@ O vídeo fica no ar por anos: quem assistir depois precisa saber DE QUANDO é ca
 
 ## MINIATURA E PUBLICAÇÃO NO YOUTUBE (obrigatório)
 - "thumb_text": 2 a 4 palavras FORTES para a miniatura, com 1 palavra entre *asteriscos* (ex.: "Bitcoin *despencou*?"). Ela COMPLETA o título, não repete: título explica, miniatura provoca.
+- "thumb" (recomendado): o que a miniatura MOSTRA. {"cenas": ["cena da A", "cena da B", "cena da C"], "qs": [0.8, 0.9, 0.6], "numero": "1.200", "rotulo": "IAs se *acharam*", "cor": "roxo"}.
+  · "cenas": nomes da lista de "cena" (o ASSUNTO desenhado; escolha as 3 histórias mais fortes do vídeo, uma por variante). Sem "cenas", o app usa a 1ª cena animada do roteiro.
+  · "qs": o momento da história (0 a 1) em que a cena fica parada na miniatura — escolha o clímax (o alarme tocando, o veto erguido, a parede rachando).
+  · "numero": o número ou valor mais impressionante e VERDADEIRO do vídeo (até 14 caracteres: "1.200", "US$ 35 mi", "70%"). Número grande e dinheiro foram o que mais venceu em testes de miniaturas.
+  · "rotulo": 2 a 3 palavras que explicam o número na variante B, com 1 *destaque*.
+  · "cor": roxo | azul | vermelho | verde | teal | laranja — varie entre vídeos (miniatura sempre da mesma cor some no feed). Sem "cor", o app sorteia pelo id.
+  · Nada de promessa que o vídeo não cumpre: o YouTube escolhe a vencedora pelo TEMPO ASSISTIDO, não pelo clique.
 - "youtube.titulo": SEM hashtags, até 70 caracteres (máximo absoluto 100), palavra-chave do assunto no começo, promessa que o vídeo cumpre (ex.: "Por que o Bitcoin despencou (e o que fazer agora)"). Sem caixa alta exagerada, sem sinais < ou >.
 - "youtube.descricao", nesta ordem:
   1. Gancho de 1 linha com a palavra-chave (o que a pessoa vai entender).

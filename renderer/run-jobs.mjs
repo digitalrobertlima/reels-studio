@@ -147,6 +147,16 @@ export function sanitizeJob(raw, fallbackId) {
     intro: querIntro,
     intro_frase: clip(raw.intro_frase, 60) || undefined,
     thumb_text: clip(raw.thumb_text || raw.miniatura, 60) || undefined,
+    // miniatura 2.0: assunto (cena ou cenas por variante a/b/c), quadro da história (q/qs), número, rótulo e cor
+    thumb: raw.thumb && typeof raw.thumb === "object" ? {
+      cena: raw.thumb.cena ? clip(raw.thumb.cena, 30) : undefined,
+      cenas: Array.isArray(raw.thumb.cenas) ? raw.thumb.cenas.slice(0, 3).map((x) => clip(x, 30)) : undefined,
+      q: Number.isFinite(+raw.thumb.q) ? Math.max(0, Math.min(1, +raw.thumb.q)) : undefined,
+      qs: Array.isArray(raw.thumb.qs) ? raw.thumb.qs.slice(0, 3).map((x) => Math.max(0, Math.min(1, +x || 0.9))) : undefined,
+      numero: raw.thumb.numero ? clip(raw.thumb.numero, 14) : undefined,
+      rotulo: raw.thumb.rotulo ? clip(raw.thumb.rotulo, 40) : undefined,
+      cor: ["roxo", "azul", "vermelho", "verde", "teal", "laranja"].includes(raw.thumb.cor) ? raw.thumb.cor : undefined,
+    } : undefined,
     relacionado: /^job_[\w-]{1,60}$/.test(raw.relacionado || "") ? raw.relacionado : undefined,
     youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,
     voice_style: clip(raw.voice_style, 300),
@@ -261,7 +271,7 @@ function readIndex(dir) {
 }
 
 function sizeOf(it, dir) {
-  return [it.video, it.thumb, it.thumb_yt].filter(Boolean).reduce((a, f) => { try { return a + statSync(join(dir, basename(f))).size; } catch { return a; } }, 0);
+  return [it.video, it.thumb, it.thumb_yt, it.thumb_yt_b, it.thumb_yt_c].filter(Boolean).reduce((a, f) => { try { return a + statSync(join(dir, basename(f))).size; } catch { return a; } }, 0);
 }
 
 /** Limites: no máximo KEEP vídeos, KEEP_LONG longos e MAX_RENDERS_MB na branch. Apaga sempre os mais antigos. */
@@ -280,12 +290,12 @@ function prune(index, dir) {
     total -= sizeOf(it, dir); drop.add(it);
   }
   for (const it of drop) {
-    for (const f of [it.video, it.thumb, it.thumb_yt]) if (f) rmSync(join(dir, basename(f)), { force: true });
+    for (const f of [it.video, it.thumb, it.thumb_yt, it.thumb_yt_b, it.thumb_yt_c]) if (f) rmSync(join(dir, basename(f)), { force: true });
     log(`removido (limite de espaço/quantidade): ${it.id}`);
   }
   const keep = new Set([...done.filter((i) => !drop.has(i)), ...failed.slice(0, 20)]);
   // remove arquivos órfãos
-  const valid = new Set([...keep].flatMap((i) => [i.video, i.thumb, i.thumb_yt].filter(Boolean).map((f) => basename(f))));
+  const valid = new Set([...keep].flatMap((i) => [i.video, i.thumb, i.thumb_yt, i.thumb_yt_b, i.thumb_yt_c].filter(Boolean).map((f) => basename(f))));
   for (const f of readdirSync(dir)) if (/\.(mp4|jpg)$/.test(f) && !valid.has(f)) rmSync(join(dir, f), { force: true });
   index.items = [...keep].sort(byNew);
   writeFileSync(join(dirname(resolve(dir)), "keep-ids.txt"), index.items.map((i) => i.id).join("\n") + "\n"); // usado pela limpeza das Releases
@@ -333,7 +343,7 @@ function mergeEntries(entries, rendersDir, fileDirOf) {
   const summary = [];
   for (const { entry: e, dir } of entries) {
     if (e.status === "done") {
-      for (const f of [e.video, e.thumb, e.thumb_yt]) if (f && existsSync(join(dir, f))) copyFileSync(join(dir, f), join(rendersDir, f));
+      for (const f of [e.video, e.thumb, e.thumb_yt, e.thumb_yt_b, e.thumb_yt_c]) if (f && existsSync(join(dir, f))) copyFileSync(join(dir, f), join(rendersDir, f));
       summary.push(`| ${e.id} | ✅ | ${e.duration_s}s | ${e.engine} · ${e.render_seconds}s de render |`);
     } else summary.push(`| ${e.id} | ❌ | — | ${String(e.error).slice(0, 80).replace(/\|/g, "/")} |`);
     index.items = index.items.filter((i) => i.id !== e.id);
@@ -446,6 +456,8 @@ async function assembleMode(a) {
     catch (e) { log(`versão leve: ${e.message}`); }
     // miniaturas: a do YouTube (1280x720) e a da galeria (pequena)
     const thumb = join(outDir, `${id}.jpg`), thumbYt = join(outDir, `${id}_yt.jpg`);
+    const thumbYtB = join(outDir, `${id}_yt_b.jpg`), thumbYtC = join(outDir, `${id}_yt_c.jpg`);
+    for (const [src, dst] of [["thumb_yt_b.jpg", thumbYtB], ["thumb_yt_c.jpg", thumbYtC]]) if (existsSync(join(segs, src))) copyFileSync(join(segs, src), dst);
     if (existsSync(join(segs, "thumb_yt.jpg"))) {
       copyFileSync(join(segs, "thumb_yt.jpg"), thumbYt);
       sh("ffmpeg", ["-y", "-v", "error", "-i", thumbYt, "-vf", "scale=480:-2", "-q:v", "4", thumb], "miniatura da galeria");
@@ -466,6 +478,7 @@ async function assembleMode(a) {
       id, status: "done", title: job.title, theme: job.theme, format: "16:9",
       duration_s: Math.round(r.seconds * 10) / 10, engine: tl.engine, music: r.music,
       size_bytes: statSync(video).size, video_file: basename(video), video: existsSync(web) ? basename(web) : undefined, thumb: basename(thumb), thumb_yt: existsSync(thumbYt) ? basename(thumbYt) : undefined,
+      thumb_yt_b: existsSync(thumbYtB) ? basename(thumbYtB) : undefined, thumb_yt_c: existsSync(thumbYtC) ? basename(thumbYtC) : undefined,
       url: repo ? `https://github.com/${repo}/releases/download/${RELEASE_TAG}/${basename(video)}` : undefined,
       youtube: yt, chapters: caps || undefined,
       created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
