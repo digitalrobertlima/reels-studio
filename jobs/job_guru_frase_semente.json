@@ -1,0 +1,347 @@
+{
+ "id": "job_guru_frase_semente",
+ "title": "12 palavras que valem tudo: casos reais de frase semente vazada",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 1912,
+ "thumb_text": "12 palavras, *tudo*",
+ "checar": [
+  "Nevada 2022: frase vazou na bodycam; não há confirmação de saque",
+  "Ivan Bianco 2023: ~US$ 60 mil",
+  "Bloomberg dez/2013: US$ 20",
+  "LastPass: >US$ 35 mi, ~150 vítimas",
+  "SparkCat 2025: >242 mil downloads no Google Play",
+  "Coreia do Sul: 22 BTC após comunicado com a frase",
+  "Chainalysis: 7,3% (2022) → 44% (2024); 158 mil casos e 80 mil vítimas em 2025",
+  "País de Gales 2025: ~US$ 2,8 mi"
+ ],
+ "youtube": {
+  "titulo": "12 palavras que valem tudo: casos reais de frase semente vazada",
+  "descricao": "Doze palavras podem valer mais que uma casa e sumir em minutos. Casos reais de frases semente que vazaram, e como guardar as suas com segurança.\n\nNeste vídeo:\n- O que é a frase semente e por que ela é a própria carteira\n- Câmera de policial, live no YouTube, TV ao vivo e cofre de senhas\n- O vírus que lê fotos da galeria em busca das palavras\n- Como guardar no papel ou no metal, longe de tudo que é digital\n\nSe inscreva no canal para mais vídeos de segurança.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #Bitcoin #FraseSemente #Segurança #Autocustódia"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Doze palavras escritas num papel podem valer mais que a sua casa. E podem sumir em minutos, sem barulho, sem arrombamento, e sem ninguém para devolver. Hoje eu vou te mostrar casos reais de gente que perdeu tudo porque essas palavras caíram no lugar errado.",
+   "title": "12 palavras, *tudo*",
+   "badge": "Segurança"
+  },
+  {
+   "layout": "step-list",
+   "text": "Neste vídeo você vai entender três coisas. O que são essas palavras e por que elas valem tanto. Os casos reais em que elas vazaram, da câmera de um policial a uma live no YouTube. E, principalmente, como guardar as suas sem passar por isso.",
+   "title": "Hoje você vai entender",
+   "steps": [
+    "O que é a frase semente",
+    "Casos reais de vazamento",
+    "Como guardar com segurança"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Primeiro, o básico. Quando você cria uma carteira de Bitcoin por conta própria, ela te entrega uma lista de 12 ou 24 palavras, chamada frase semente. Essas palavras não são uma senha comum: elas são a própria carteira. Quem tem as palavras, tem o dinheiro.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "É só uma senha que dá pra trocar"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "As palavras são a carteira"
+   },
+   "capitulo": "O que é a frase semente"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "No banco, se alguém rouba a sua senha, você liga, bloqueia, contesta, e muitas vezes recupera. Com a frase semente não existe gerente, não existe central, não existe estorno. A transferência é definitiva. É justamente isso que dá liberdade, e é isso que exige cuidado.",
+   "mode": "vs",
+   "left": {
+    "label": "No banco",
+    "title": "Dá para bloquear e contestar"
+   },
+   "right": {
+    "label": "Na sua carteira",
+    "title": "Não existe estorno"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Por isso, uma regra que parece exagero, mas não é. Essas palavras não podem ser fotografadas, não podem ir para a nuvem, não podem ser digitadas em site nenhum, e não podem ficar à vista de ninguém. Nem de uma câmera.",
+   "title": "As 4 *proibições*",
+   "steps": [
+    "Não fotografar",
+    "Não salvar na nuvem",
+    "Não digitar em sites",
+    "Não deixar à vista"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "E agora os casos reais. Vou começar pelo mais curioso, que muita gente conta por aí, e vou te contar exatamente o que se sabe, sem aumentar nada.",
+   "title": "A câmera do *policial*",
+   "badge": "Caso 1",
+   "capitulo": "Casos reais"
+  },
+  {
+   "layout": "timeline",
+   "text": "Em dezembro de 2022, policiais de Nevada, nos Estados Unidos, revistaram o carro de um suspeito. A câmera presa na farda de um deles gravou tudo. No meio dos papéis, apareceu uma folha com uma frase semente escrita à mão, legível no vídeo, que depois viralizou na internet.",
+   "title": "Nevada, *2022*",
+   "items": [
+    "Dez 2022 | Revista no carro",
+    "Câmera da farda grava",
+    "Folha com as palavras",
+    "Vídeo viraliza"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um detalhe importante, porque a verdade vem primeiro. As reportagens confirmam que a frase virou registro público, mas não confirmam quanto havia na carteira nem se ela foi esvaziada. A lição não depende disso: o seu segredo ficou à vista de milhões de pessoas, e você não controla mais quem viu.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "O que se conta",
+    "title": "Limparam tudo na hora"
+   },
+   "right": {
+    "label": "O que se sabe",
+    "title": "A frase virou pública"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Caso 2, aqui do Brasil. Em 2023, o youtuber Ivan Bianco, do canal Fraternidade Crypto, abriu sem querer, durante uma live, um documento com as frases das suas carteiras. Em poucos minutos, cerca de 60 mil dólares em criptomoedas e NFTs foram levados por quem estava assistindo.",
+   "value": "60",
+   "label": "mil dólares levados durante uma *live*",
+   "prefix": "US$",
+   "suffix": " mil"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Repare na diferença de tempo. Ele levou anos para juntar esse dinheiro. Quem assistia levou minutos para levar. E não precisou de hacker genial: bastou copiar as palavras que apareceram na tela. Depois, ele apareceu em outra live, emocionado, explicando o que tinha acontecido.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Para juntar",
+    "title": "Anos"
+   },
+   "right": {
+    "label": "Para perder",
+    "title": "Minutos"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Caso 3, na televisão. Em dezembro de 2013, um apresentador da Bloomberg deu de presente, ao vivo, cartões com 20 dólares em Bitcoin para dois colegas. Um deles mostrou o cartão para a câmera por uns dez segundos. Um espectador escaneou o código pela televisão e levou o dinheiro.",
+   "value": "10",
+   "label": "segundos na tela foram *suficientes*",
+   "prefix": "",
+   "suffix": " segundos"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Eram só 20 dólares, e o próprio apresentador levou na esportiva: disse que era uma ótima lição de segurança. Mas pensa comigo: se dez segundos de televisão bastaram para 20 dólares, também bastariam para 20 mil. O valor muda, o erro é o mesmo.",
+   "mode": "vs",
+   "left": {
+    "label": "O que vazou",
+    "title": "20 dólares"
+   },
+   "right": {
+    "label": "O que poderia ser",
+    "title": "Qualquer valor"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Caso 4, e esse é para quem acha que o digital protege. Em 2022, o gerenciador de senhas LastPass sofreu um vazamento. Muita gente tinha guardado a frase semente lá dentro. Pesquisadores ligaram ao vazamento mais de 35 milhões de dólares roubados de cerca de 150 vítimas.",
+   "value": "35",
+   "label": "milhões de dólares ligados ao *LastPass*",
+   "prefix": "US$",
+   "suffix": " mi"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O detalhe mais assustador: as vítimas não eram iniciantes. Segundo a pesquisadora que investigou o caso, eram investidores antigos e cuidadosos com segurança. E os roubos continuaram por anos, porque os criminosos foram quebrando os cofres aos poucos. Um erro de 2022 ainda custava dinheiro em 2025.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Na nuvem com senha está seguro"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O cofre pode vazar"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Caso 5, a foto no celular. Em 2025, a Kaspersky encontrou um vírus, chamado SparkCat, escondido em aplicativos da App Store e do Google Play. Ele pedia acesso à galeria, lia o texto das fotos com inteligência artificial e procurava justamente prints de frases semente.",
+   "title": "O vírus da *galeria*",
+   "steps": [
+    "Aplicativo pede a galeria",
+    "Lê o texto das fotos",
+    "Procura frases semente",
+    "Envia para o criminoso"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Só no Google Play, os aplicativos infectados foram baixados mais de 242 mil vezes. E não eram aplicativos estranhos: um deles era de entrega de comida. Quem tirou print da frase por comodidade deixou a chave do cofre dentro do bolso de um desconhecido.",
+   "value": "242",
+   "label": "mil downloads de apps *infectados*",
+   "prefix": "",
+   "suffix": " mil"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Caso 6, e esse mostra que nem a polícia está livre do erro. Na Coreia do Sul, um comunicado oficial à imprensa trouxe uma frase semente de uma carteira apreendida. Resultado: 22 bitcoins sumiram da custódia. Qualquer pessoa que leu o comunicado poderia ter feito o saque.",
+   "value": "22",
+   "label": "bitcoins perdidos por um *comunicado*",
+   "prefix": "",
+   "suffix": " BTC"
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida, pensando nos casos. O que o policial de Nevada, o youtuber brasileiro e o apresentador da Bloomberg têm em comum? Pensa aí. A resposta: o segredo apareceu numa tela. Câmera, live ou televisão, bastou alguém ver para o dinheiro deixar de ser só seu.",
+   "title": "O que eles têm em *comum*?",
+   "options": [
+    "Usavam a mesma corretora",
+    "O segredo apareceu numa tela",
+    "Tinham pouco dinheiro"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "ranking",
+   "text": "Agora os números gerais, da Chainalysis, empresa que rastreia crimes com cripto. Os roubos de carteiras pessoais, aquelas que você mesmo guarda, saíram de 7,3 por cento de todo o valor roubado em 2022 para 44 por cento em 2024. O alvo mudou: os criminosos estão indo atrás das pessoas.",
+   "title": "Roubos de carteiras *pessoais*",
+   "items": [
+    {
+     "label": "2024",
+     "value": 44
+    },
+    {
+     "label": "2022",
+     "value": 7.3
+    }
+   ],
+   "prefix": "",
+   "suffix": "%",
+   "capitulo": "O tamanho do problema"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Em 2025, segundo o mesmo relatório, foram cerca de 158 mil casos de carteiras pessoais invadidas, com pelo menos 80 mil vítimas diferentes. É gente comum, que guardou mal, clicou onde não devia ou confiou na pessoa errada.",
+   "value": "158",
+   "label": "mil casos de carteiras invadidas em *2025*",
+   "prefix": "",
+   "suffix": " mil"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E tem um golpe que cresce junto: o falso policial. No País de Gales, em 2025, uma vítima recebeu ligação de alguém fingindo ser autoridade, digitou a frase num site falso e perdeu cerca de 2,8 milhões de dólares em Bitcoin. A polícia de lá avisou: nenhum policial pede a sua frase semente.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "A polícia pode pedir a frase"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Ninguém sério pede a frase"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Então, quem pode ver as suas palavras? A resposta curta: ninguém. Nem suporte de corretora, nem atendente, nem amigo que entende de tecnologia, nem site de verificação. Se alguém pediu, é golpe. Sem exceção.",
+   "title": "Quem pode *ver*?",
+   "steps": [
+    "Suporte: não",
+    "Atendente: não",
+    "Amigo expert: não",
+    "Site de verificação: não"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "E aqui entra uma conversa de família. Muita gente guarda as palavras numa agenda, num caderno, numa gaveta. Tudo bem guardar no papel, longe da internet. Mas a casa inteira precisa entender que aquele papel não é um papel qualquer.",
+   "title": "A agenda da *família*",
+   "badge": "Em casa",
+   "capitulo": "Como guardar"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Quando alguém de casa ouve: nunca abra essa agenda sem mim, pode até rir. Parece exagero. Mas pensa nos casos que você acabou de ver: uma foto, uma câmera ou um vídeo bastaram. O cuidado não é desconfiança da família, é proteção contra quem vem de fora.",
+   "mode": "vs",
+   "left": {
+    "label": "Parece",
+    "title": "Exagero"
+   },
+   "right": {
+    "label": "Na verdade",
+    "title": "Proteção da família"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "O jeito mais recomendado por especialistas é simples. Escreva as palavras à mão, no papel ou gravadas em metal, que resiste a fogo e água. Guarde em lugar seguro e discreto, longe de câmeras e de visitas. E nunca, em nenhuma hipótese, coloque essas palavras em nada conectado à internet.",
+   "title": "Como *guardar*",
+   "steps": [
+    "Escrever à mão",
+    "Metal resiste a fogo",
+    "Lugar discreto",
+    "Nada conectado à internet"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "E alguns cuidados extras, que fazem diferença. Não fale para os outros quanto você tem. Não mostre a carteira em vídeos, fotos ou lives. E combine com alguém de extrema confiança o que fazer se algo acontecer com você, para o dinheiro não se perder para sempre.",
+   "title": "Cuidados *extras*",
+   "steps": [
+    "Não conte quanto tem",
+    "Nada de foto ou live",
+    "Plano para a família"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Resumindo os casos que vimos. Em 2013, dez segundos de televisão. Em 2022, a câmera de uma farda e um cofre de senhas. Em 2023, uma live. Em 2025, um vírus na galeria. Muda o ano, muda o jeito, mas o erro é sempre o mesmo: as palavras foram vistas.",
+   "title": "Os casos *em resumo*",
+   "items": [
+    "2013 | Televisão",
+    "2022 | Câmera e LastPass",
+    "2023 | Live no YouTube",
+    "2025 | Vírus na galeria"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "O que levar deste vídeo? Primeiro, as palavras são o seu dinheiro, não uma senha. Segundo, nada de foto, nuvem, site ou tela. Terceiro, papel ou metal, num lugar discreto, e a família sabendo que aquilo é sagrado.",
+   "title": "O que *levar*",
+   "steps": [
+    "As palavras são o dinheiro",
+    "Nada digital, nada à vista",
+    "Papel ou metal, bem guardado"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Quem tem as palavras, *tem o dinheiro*",
+   "label": "Regra de ouro do Bitcoin",
+   "text": "Liberdade financeira vem com responsabilidade. Ninguém vai guardar as suas palavras por você, e é exatamente por isso que elas são só suas."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Se esse vídeo te fez pensar em alguém que guarda mal as próprias palavras, manda para essa pessoa. Pode salvar o patrimônio dela. Se inscreva no canal e até a próxima.",
+   "title": "Manda pra *quem precisa*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo informativo e educativo. Nada aqui é recomendação de compra, venda ou investimento.",
+   "title": "Até a *próxima*",
+   "badge": "Guru Investidor"
+  }
+ ]
+}
