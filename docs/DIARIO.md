@@ -55,3 +55,8 @@ Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, 
 - **Série nova:** toda segunda, às 18h, aulas de tecnologia básica, do zero. Roadmap de 12 módulos (48 aulas) em `docs/TECNOLOGIA-DO-ZERO.md`, baseado no DigComp 2.2 e nos dados da TIC Domicílios 2025.
 - **Janeiro (módulo 1):** celular por dentro, internet, bits e bytes, nuvem e backup. Quatro cenas animadas novas em `cenas-tz.js`.
 - O carregamento de cenas extras agora aceita vários arquivos (`window.RS_CENA_EXTRAS`).
+
+## 2026-12-20 (madrugada) — Falha passageira na montagem
+
+- A montagem da aula 1 do Tecnologia do Zero falhou porque o `apt-get update` do servidor do GitHub levou um 403 do repositório da Microsoft, que não tem nada a ver com o ffmpeg. Os pedaços já estavam prontos, então só a montagem foi refeita (re-run dos jobs que falharam).
+- Prevenção: o `apt-get update` agora tenta duas vezes e não derruba o job se só um repositório de terceiros falhar. O `install` do ffmpeg continua obrigatório.
