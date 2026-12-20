@@ -1,0 +1,85 @@
+# Conecta o runner do GitHub à sua VPS por WireGuard para usar a "IA própria" (Ollama) sem abrir
+# nenhuma porta de IA para a internet. Se algo falhar, devolve ok=0 e o roteirista usa a próxima IA.
+#
+# Uso (veja roteiro.yml): um passo "subir" antes de escrever e um passo "derrubar" com `if: always()` no fim.
+# Se WG_PRIVATE_KEY não estiver cadastrada, não faz nada (ok=skip) e tudo funciona como antes.
+name: "VPS por WireGuard"
+description: "Sobe ou derruba o túnel WireGuard entre o runner e a VPS e confere o portão de API."
+
+inputs:
+  acao:
+    description: "subir ou derrubar"
+    required: true
+  chave-privada:
+    description: "Chave privada WireGuard do runner (segredo WG_PRIVATE_KEY)"
+    required: false
+    default: ""
+  chave-publica-servidor:
+    description: "Chave pública do servidor (variável WG_SERVER_PUBLIC_KEY)"
+    required: false
+    default: ""
+  endpoint:
+    description: "IP_DA_VPS:443 (variável WG_ENDPOINT)"
+    required: false
+    default: ""
+  endereco:
+    description: "Endereço do runner na VPN, ex.: 10.8.0.10/32 (variável WG_ADDRESS)"
+    required: false
+    default: ""
+  llm-base-url:
+    description: "LLM_BASE_URL (ex.: http://10.8.0.1:11435/v1). O teste de saúde usa o mesmo endereço sem /v1."
+    required: false
+    default: ""
+
+outputs:
+  ok:
+    description: "1 = túnel e portão no ar; 0 = falhou (use outra IA); skip = WireGuard não configurado"
+    value: ${{ steps.subir.outputs.ok }}
+
+runs:
+  using: composite
+  steps:
+    - id: subir
+      if: inputs.acao == 'subir'
+      shell: bash
+      env:
+        WG_PK: ${{ inputs.chave-privada }}
+        WG_PUB: ${{ inputs.chave-publica-servidor }}
+        WG_EP: ${{ inputs.endpoint }}
+        WG_ADDR: ${{ inputs.endereco }}
+        BASE: ${{ inputs.llm-base-url }}
+      run: |
+        set -u
+        falhou() { echo "::warning title=VPS::$1 Usando a próxima IA da lista."; echo "ok=0" >> "$GITHUB_OUTPUT"; exit 0; }
+        if [ -z "$WG_PK" ]; then echo "ok=skip" >> "$GITHUB_OUTPUT"; echo "WireGuard não configurado: seguindo sem túnel."; exit 0; fi
+        # valida o formato antes de escrever no arquivo de configuração (nada de quebra de linha escondida)
+        [[ "$WG_PK"  =~ ^[A-Za-z0-9+/]{43}=$ ]] || falhou "WG_PRIVATE_KEY com formato inválido."
+        [[ "$WG_PUB" =~ ^[A-Za-z0-9+/]{43}=$ ]] || falhou "WG_SERVER_PUBLIC_KEY com formato inválido."
+        [[ "$WG_EP"  =~ ^[A-Za-z0-9.-]+:[0-9]{1,5}$ ]] || falhou "WG_ENDPOINT deve ser IP:porta."
+        [[ "$WG_ADDR" =~ ^10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/32$ ]] || falhou "WG_ADDRESS deve ser algo como 10.8.0.10/32."
+        [[ "$BASE" =~ ^http://(10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}):([0-9]{1,5})(/v1)?/?$ ]] || falhou "LLM_BASE_URL deve ser http://10.x.x.x:porta/v1 (o portão só existe dentro da VPN)."
+        SERVIDOR="${BASH_REMATCH[1]}"
+        SAUDE="http://${SERVIDOR}:${BASH_REMATCH[2]}/health"
+        echo "::add-mask::$WG_PK"
+        if ! command -v wg-quick >/dev/null 2>&1; then
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq wireguard-tools >/dev/null 2>&1 || falhou "Não consegui instalar o WireGuard no runner."
+        fi
+        sudo mkdir -p /etc/wireguard
+        printf '[Interface]\nPrivateKey = %s\nAddress = %s\n\n[Peer]\nPublicKey = %s\nEndpoint = %s\nAllowedIPs = %s/32\nPersistentKeepalive = 25\n' \
+          "$WG_PK" "$WG_ADDR" "$WG_PUB" "$WG_EP" "$SERVIDOR" | sudo tee /etc/wireguard/wg0.conf >/dev/null
+        sudo chmod 600 /etc/wireguard/wg0.conf
+        sudo wg-quick up wg0 >/dev/null 2>&1 || falhou "O túnel WireGuard não subiu."
+        # o primeiro pacote faz o aperto de mãos; tenta por ~25 s
+        for i in 1 2 3 4 5 6 7 8; do
+          if curl -fsS --max-time 5 "$SAUDE" >/dev/null 2>&1; then echo "ok=1" >> "$GITHUB_OUTPUT"; echo "Túnel e portão no ar."; exit 0; fi
+          sleep 3
+        done
+        falhou "A VPS não respondeu pelo túnel (desligada, porta UDP fechada ou chave errada)."
+
+    - if: inputs.acao == 'derrubar'
+      shell: bash
+      run: |
+        sudo wg-quick down wg0 >/dev/null 2>&1 || true
+        sudo rm -f /etc/wireguard/wg0.conf
+        echo "Túnel encerrado."
