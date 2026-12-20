@@ -742,6 +742,8 @@
       },
     },
   };
+  // histórias extras em arquivos separados (ex.: cenas-ia.js) — entram com as mesmas ferramentas de desenho
+  if (typeof window.RS_CENA_EXTRA === "function") Object.assign(CENAS, window.RS_CENA_EXTRA({ tr, set, op, txt, seg, io, out3, in2, back, arc, squash, wob, shake, f, P, PA, floor, check, cross, person, sparkle, clamp }));
 
   const ALIAS = { "inflação": "inflacao", impressora: "inflacao", transferencia: "pix", "transferência": "pix", pagamento: "pix", bloqueio: "banco", "banco-trava": "banco",
     autocustodia: "chave", btc: "bitcoin", eth: "ethereum", "computador-mundial": "ethereum", layers: "camadas", polygon: "camadas", "smart-contract": "contrato", "contrato-inteligente": "contrato", "maquina-de-vender": "contrato", descentralizacao: "proporcao", tamanho: "proporcao", "casa-de-cambio": "cambio", "câmbio": "cambio", "dolar-digital": "stablecoin", tether: "usdt", circle: "usdc", bridge: "ponte", "ponte-hackeada": "ponte-hack", "formas-de-trocar": "trocas", p2p: "trocas", dex: "trocas", "autocustódia": "chave", phishing: "golpe", fraude: "golpe", tarifa: "taxa", escrow: "garantia", "economia-circular": "roda", circular: "roda", "rede-brls": "rede", "pix-vs-brls": "rede", "seed": "backup", palavras: "backup" };
