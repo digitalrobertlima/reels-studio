@@ -1,0 +1,282 @@
+{
+ "id": "job_guru_mentor_passagem",
+ "title": "Guru Mentor: sua passagem de bastão",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+0%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 4120,
+ "intro": false,
+ "subtitles": true,
+ "thumb_text": "Sua *passagem*",
+ "thumb": {
+  "numero": "90 dias",
+  "rotulo": "de *teste*",
+  "cor": "verde"
+ },
+ "checar": [
+  "Vídeo pessoal de mentoria, não é para publicar no canal"
+ ],
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "title": "Gestor *não é* dono",
+   "badge": "Guru Mentor",
+   "subtitle": "Sua passagem de bastão",
+   "text": "Robert, em janeiro você assume a gestão do banho e tosa. E o maior risco dessa passagem não está no caixa. Está na sua mãe sentir que perdeu o negócio que ela construiu."
+  },
+  {
+   "layout": "step-list",
+   "title": "O plano de *hoje*",
+   "steps": [
+    "Cuidar, não controlar",
+    "A conversa certa",
+    "Dinheiro sem acusação",
+    "Sua semana de gestor"
+   ],
+   "text": "Hoje a gente prepara você em quatro passos: entender a diferença entre cuidar e controlar, abrir a conversa do jeito certo, falar de dinheiro sem acusar ninguém e montar a sua semana de gestor."
+  },
+  {
+   "capitulo": "Cuidar, não controlar",
+   "layout": "comparison-cards",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Como ela ouve",
+    "title": "Ele quer mandar em tudo"
+   },
+   "right": {
+    "label": "O que você quer",
+    "title": "Tirar peso dela"
+   },
+   "text": "Começa por aqui. Quando um filho pede para cuidar das contas, a mãe muitas vezes escuta: ele quer mandar em tudo. Mas o que você quer de verdade é outra coisa: tirar peso das costas dela."
+  },
+  {
+   "layout": "processo",
+   "title": "Quem decide o *quê*",
+   "base": "balanca",
+   "etapas": [
+    {
+     "quando": "tosa",
+     "faz": "rotulo",
+     "texto": "Tosa e qualidade",
+     "lado": "esquerda"
+    },
+    {
+     "quando": "agenda",
+     "faz": "rotulo",
+     "texto": "Caixa e agenda",
+     "lado": "direita"
+    },
+    {
+     "quando": "juntos",
+     "faz": "certo"
+    }
+   ],
+   "text": "Pensa numa balança. De um lado fica o que é dela: a tosa, a qualidade do trabalho e o próprio salário. Do outro, o que passa a ser seu: o caixa, a agenda, os freelancers e o marketing. Preço e contratação vocês decidem juntos."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "aperto-de-mao",
+   "action": "pulsar",
+   "title": "Combinado *claro*",
+   "label": "Escrito e simples",
+   "quando": "papel",
+   "text": "Esse combinado precisa estar claro e, de preferência, no papel. Combinado que fica só na cabeça vira briga quando o primeiro problema aparece."
+  },
+  {
+   "layout": "hook-title",
+   "title": "E agora, a *conversa*",
+   "badge": "Ponte",
+   "text": "Mini-conclusão: gestor cuida da estrutura, dona cuida do ofício. Mas nada disso funciona se a conversa começar errado. E é aqui que quase todo mundo tropeça."
+  },
+  {
+   "capitulo": "A conversa certa",
+   "layout": "step-list",
+   "title": "Antes de *falar*",
+   "steps": [
+    "Momento calmo",
+    "Fora do salão",
+    "Sem números ainda"
+   ],
+   "text": "Escolha bem o momento. Uma hora calma, fora do salão, sem cachorro esperando. E no começo, sem números na mesa. Primeiro a pessoa, depois a planilha."
+  },
+  {
+   "layout": "quiz",
+   "title": "Qual frase *abre* a porta?",
+   "options": [
+    "Me passa as senhas",
+    "Vou organizar sua bagunça",
+    "Quero tirar peso de você"
+   ],
+   "answer": 2,
+   "text": "Pensa aí: qual dessas frases abre a conversa? Me passa as senhas. Vou organizar sua bagunça. Ou: quero tirar peso de você. Pensa aí. A terceira, claro. Ela fala do que ela ganha, não do que ela perde."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Para sempre",
+    "title": "Assusta e trava"
+   },
+   "right": {
+    "label": "Teste de 90 dias",
+    "title": "Dá segurança"
+   },
+   "text": "Outra jogada de mestre: proponha um teste de 90 dias. Uma mudança para sempre assusta. Um teste, com data para rever juntos, dá segurança para ela dizer sim."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "celular",
+   "action": "notificar",
+   "title": "A página da *passagem*",
+   "label": "Ela responde no tempo dela",
+   "quando": "página",
+   "text": "E você já tem uma ferramenta pronta: a página da passagem no site. Ela responde no tempo dela, pula o que quiser, e as respostas chegam no seu WhatsApp."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Falta o *dinheiro*",
+   "badge": "Ponte",
+   "text": "Conversa aberta. Agora vem o assunto mais delicado de todos. E existe um jeito de falar dele sem que ela se sinta vigiada."
+  },
+  {
+   "capitulo": "Dinheiro sem acusação",
+   "layout": "comparison-cards",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Pedir as contas dela"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Criar um caixa novo"
+   },
+   "text": "O erro clássico é pedir acesso às contas dela. Isso soa como vigiar até o que ela compra. O caminho mais inteligente é outro: criar um caixa novo, só da loja, a partir de primeiro de janeiro."
+  },
+  {
+   "layout": "processo",
+   "title": "O caixa *novo*",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "entra",
+     "faz": "encher",
+     "valor": 80
+    },
+    {
+     "quando": "salário",
+     "faz": "rotulo",
+     "texto": "Salário dela",
+     "lado": "esquerda"
+    },
+    {
+     "quando": "contas",
+     "faz": "rotulo",
+     "texto": "Contas da loja",
+     "lado": "direita"
+    },
+    {
+     "quando": "sobra",
+     "faz": "rotulo",
+     "texto": "Reserva",
+     "lado": "direita"
+    }
+   ],
+   "text": "Todo Pix e todo cartão entra nessa conta. Dela sai primeiro o salário fixo da sua mãe. Depois as contas da loja e as pendências antigas. O que sobra vira reserva."
+  },
+  {
+   "layout": "svg-diagram",
+   "title": "O dinheiro *dela*",
+   "nodes": [
+    "Salário fixo",
+    "Conta dela",
+    "Gasta como quiser"
+   ],
+   "text": "E o ponto que muda tudo: o salário cai na conta dela e é só dela. Ninguém pergunta o que ela comprou. Você cuida do dinheiro da loja. O dinheiro dela continua livre."
+  },
+  {
+   "layout": "big-stat",
+   "value": "30",
+   "prefix": "",
+   "suffix": " min",
+   "label": "de conversa *por semana*",
+   "text": "E para ela não se sentir de fora, uma vez por semana vocês sentam 30 minutos, com uma folha só de números. Ela fica informada sem precisar controlar nada."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Hora da *rotina*",
+   "badge": "Ponte",
+   "text": "Resumindo: separar o caixa protege o dinheiro dela, não vigia. Agora, o que você faz, na prática, toda semana?"
+  },
+  {
+   "capitulo": "Sua semana de gestor",
+   "layout": "step-list",
+   "title": "Sua *semana*",
+   "steps": [
+    "Segunda: agenda cheia",
+    "Sexta: caixa e pendências",
+    "Domingo: conversa"
+   ],
+   "text": "Sua semana tem três marcos. Na segunda, você olha a agenda e preenche os buracos. Na sexta, confere o caixa e dá baixa nas pendências. E no domingo, a conversa de 30 minutos."
+  },
+  {
+   "layout": "processo",
+   "title": "Freelancer *aprovado*",
+   "base": "pessoa",
+   "etapas": [
+    {
+     "quando": "indicou",
+     "faz": "rotulo",
+     "texto": "Indicado por ela"
+    },
+    {
+     "quando": "teste",
+     "faz": "rotulo",
+     "texto": "Dia de teste"
+    },
+    {
+     "quando": "aprova",
+     "faz": "certo"
+    }
+   ],
+   "text": "Com os freelancers, use a confiança dela a seu favor. Quem ela indicou entra num dia de teste. E quem aprova o banho é ela. Você chama, combina e paga."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "megafone",
+   "action": "pulsar",
+   "title": "Cliente que *sumiu*",
+   "label": "Chamar no WhatsApp",
+   "quando": "mensagem",
+   "text": "E o seu superpoder é o computador. Tem cliente fiel que sumiu. Uma mensagem carinhosa no WhatsApp traz muita gente de volta sem gastar nada."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Vamos *fechar*",
+   "badge": "Ponte",
+   "text": "Você já tem o mapa inteiro. Falta guardar o essencial."
+  },
+  {
+   "capitulo": "O que levar daqui",
+   "layout": "step-list",
+   "title": "Leve *isto*",
+   "steps": [
+    "Tirar peso, não controlar",
+    "Caixa novo, salário dela",
+    "Rotina e conversa semanal"
+   ],
+   "text": "Três ideias para levar. Primeiro: o seu papel é tirar peso, não controlar. Segundo: caixa novo para a loja e salário que é só dela. Terceiro: rotina toda semana e uma conversa curta com ela."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Agora é *com você*",
+   "badge": "Guru Mentor",
+   "subtitle": "Treine a conversa antes",
+   "text": "Robert, gestor de verdade cuida das pessoas antes dos números. Treina a conversa, escolhe o momento e vai com calma. Quando quiser, a gente ensaia juntos. Boa passagem."
+  }
+ ]
+}
