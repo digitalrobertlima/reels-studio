@@ -146,6 +146,9 @@ export function sanitizeJob(raw, fallbackId) {
     format: wide ? "16:9" : "9:16",
     intro: querIntro,
     intro_frase: clip(raw.intro_frase, 60) || undefined,
+    // atemporal: vídeo sem data (série/aula/calendário) — some "Edição de <data>" da vinheta e o selo "dados de" das cenas ao vivo
+    atemporal: raw.atemporal === true || raw.atemporal === "true" ? true : undefined,
+    selo: clip(raw.selo, 40) || undefined,
     thumb_text: clip(raw.thumb_text || raw.miniatura, 60) || undefined,
     // miniatura 2.0: assunto (cena ou cenas por variante a/b/c), quadro da história (q/qs), número, rótulo e cor
     thumb: raw.thumb && typeof raw.thumb === "object" ? {

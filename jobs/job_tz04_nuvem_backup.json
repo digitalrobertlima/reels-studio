@@ -1,0 +1,304 @@
+{
+ "id": "job_tz04_nuvem_backup",
+ "title": "O que é a nuvem e a regra 3-2-1 do backup: aula 4 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1104,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 4",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "A nuvem *de verdade*",
+ "thumb": {
+  "cenas": [
+   "tz-nuvem",
+   "tz-nuvem",
+   "tz-memoria"
+  ],
+  "qs": [
+   0.6,
+   0.95,
+   0.9
+  ],
+  "numero": "3-2-1",
+  "rotulo": "a regra do *backup*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Google: 15 GB grátis compartilhados; iCloud: 5 GB grátis",
+  "Backup do WhatsApp: Configurações > Conversas > Backup de conversas",
+  "Regra 3-2-1: prática consagrada de backup"
+ ],
+ "youtube": {
+  "titulo": "O que é a nuvem e o backup 3-2-1 | Tecnologia do Zero #4",
+  "descricao": "Onde ficam as suas fotos quando vão para a nuvem? Entenda o que é a nuvem de verdade, por que sincronizar não é backup e a regra 3-2-1 que protege as suas memórias.\n\nNesta aula:\n- A nuvem é o computador de outra empresa\n- Sincronizar não é backup\n- A regra 3-2-1: três cópias, dois tipos de lugar, uma fora de casa\n- Como proteger a conta da nuvem\n\nAula 4 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Backup #Nuvem #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Se o seu celular caísse no rio agora, você perderia as fotos dos seus filhos, dos seus pais, da sua vida? Para muita gente, a resposta é sim. Nesta quarta aula do Tecnologia do Zero, você vai entender o que é a nuvem de verdade e a regra de backup que protege as suas memórias.",
+   "title": "A nuvem *de verdade*",
+   "badge": "Tecnologia do Zero · Aula 4"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro coisas nesta aula: o que é a nuvem, sem fantasia. A diferença entre sincronizar e fazer backup, que engana muita gente. A regra 3, 2, 1, usada por profissionais. E como proteger a conta onde as suas memórias ficam guardadas.",
+   "title": "A aula de hoje",
+   "steps": [
+    "O que é a nuvem",
+    "Sincronizar não é backup",
+    "A regra 3, 2, 1",
+    "Proteger a conta"
+   ]
+  },
+  {
+   "layout": "cena",
+   "text": "Quando você salva uma foto na nuvem, ela não vai para o céu. Ela viaja pela internet, em pacotes, como você aprendeu na aula 2, até um centro de dados: um prédio enorme, cheio de computadores ligados dia e noite, com energia, refrigeração e segurança. A nuvem é isso: o computador de outra empresa.",
+   "cena": "tz-nuvem",
+   "title": "O que é a *nuvem*",
+   "quando": "centro de dados",
+   "capitulo": "O que é a nuvem"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por que guardar lá? Porque esses centros de dados guardam várias cópias dos arquivos, em discos diferentes, e às vezes em cidades diferentes. Se um disco queima, outro tem a cópia. É muito mais difícil perder um arquivo lá do que no seu celular, que cai, molha e é roubado.",
+   "mode": "vs",
+   "left": {
+    "label": "Só no celular",
+    "title": "Cai, molha, some"
+   },
+   "right": {
+    "label": "Na nuvem",
+    "title": "Várias cópias em outro lugar"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Os serviços de nuvem mais comuns para fotos e arquivos são o Google Fotos e o Google Drive, o iCloud, da Apple, e o OneDrive, da Microsoft. Todos têm um espaço grátis e planos pagos para quem precisa de mais. Normalmente, o seu celular já vem com um deles pronto para ativar.",
+   "title": "Os mais *comuns*",
+   "steps": [
+    "Google Fotos e Drive",
+    "iCloud, da Apple",
+    "OneDrive, da Microsoft"
+   ]
+  },
+  {
+   "layout": "ranking",
+   "text": "Quanto vem de graça? Uma conta do Google oferece 15 gigabytes gratuitos, divididos entre e-mail, Drive e Fotos. O iCloud oferece 5 gigabytes grátis. Para muita gente, isso enche rápido, e aí vale decidir entre pagar um plano ou guardar uma cópia em outro lugar.",
+   "title": "Espaço *grátis*",
+   "items": [
+    {
+     "label": "Conta Google",
+     "value": 15
+    },
+    {
+     "label": "iCloud",
+     "value": 5
+    }
+   ],
+   "prefix": "",
+   "suffix": " GB"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E a nuvem tem um lado que precisa ser dito: os seus arquivos ficam no computador de uma empresa, sob as regras dela. Por isso vale ler as configurações de privacidade, usar uma senha forte e lembrar que nenhum lugar sozinho é perfeito. A nuvem é ótima, mas não deve ser o único lugar.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Na nuvem está 100% seguro"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "É ótima, mas não deve ser a única"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Agora o erro que mais faz gente perder fotos. Muitos serviços sincronizam: o que você faz num aparelho acontece em todos. Se você apaga uma foto no celular, ela também pode ser apagada da nuvem. Sincronizar é um espelho. Backup é uma cópia guardada, que continua lá mesmo se o original sumir.",
+   "mode": "vs",
+   "left": {
+    "label": "Sincronizar",
+    "title": "Um espelho"
+   },
+   "right": {
+    "label": "Backup",
+    "title": "Uma cópia guardada"
+   },
+   "capitulo": "Sincronizar não é backup"
+  },
+  {
+   "layout": "step-list",
+   "text": "Antes de apagar qualquer coisa para liberar espaço, quatro checagens. Confirme que as fotos aparecem no serviço de nuvem, abrindo pelo computador ou pelo site. Entenda se o seu serviço sincroniza as exclusões. Veja se existe uma lixeira e por quantos dias ela guarda. E só depois apague do celular.",
+   "title": "Antes de *apagar*",
+   "steps": [
+    "Confira na nuvem",
+    "Entenda a sincronização",
+    "Conheça a lixeira",
+    "Só então apague"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Com a sincronização ligada, você apaga uma foto no celular. O que pode acontecer com ela na nuvem? Pensa aí. A resposta: ela também pode ser apagada, indo para a lixeira do serviço. Por isso sincronizar não é o mesmo que ter um backup.",
+   "title": "E se *apagar*?",
+   "options": [
+    "Fica salva para sempre",
+    "Pode ser apagada também",
+    "Vira um vídeo"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora a regra que os profissionais usam para nunca perder arquivo importante. Ela tem só três números e cabe na cabeça de qualquer um.",
+   "title": "A regra *3, 2, 1*",
+   "badge": "Backup de verdade",
+   "capitulo": "A regra 3, 2, 1"
+  },
+  {
+   "layout": "step-list",
+   "text": "A regra é assim. Tenha 3 cópias dos arquivos importantes, contando o original. Guarde em 2 tipos de lugar diferentes, por exemplo o celular e um disco externo, ou um computador. E mantenha 1 cópia fora de casa, como a nuvem. Assim, nem um roubo, nem um incêndio, nem uma conta bloqueada levam tudo de uma vez.",
+   "title": "3, 2, *1*",
+   "steps": [
+    "3 cópias",
+    "2 tipos de lugar",
+    "1 fora de casa"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um exemplo prático e barato. Cópia 1: as fotos no celular. Cópia 2: a nuvem, com o backup automático ligado. Cópia 3: de tempos em tempos, as fotos mais importantes copiadas para um pen drive ou HD externo guardado em casa. Pronto: você está protegido contra quase tudo.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Uma cópia só",
+    "title": "Um acidente leva tudo"
+   },
+   "right": {
+    "label": "Regra 3, 2, 1",
+    "title": "Sempre sobra uma"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E um passo que quase ninguém faz: testar o backup. Pelo menos uma vez, tente abrir uma foto antiga direto da nuvem ou do HD externo. Backup que nunca foi testado é só esperança. Uma vez a cada 3 meses já é um ótimo hábito.",
+   "value": "3",
+   "label": "meses: teste o seu *backup*",
+   "prefix": "",
+   "suffix": " meses"
+  },
+  {
+   "layout": "step-list",
+   "text": "E o WhatsApp? As conversas têm um backup próprio, que você ativa nas configurações do aplicativo, dentro de Conversas e Backup. Ele guarda as mensagens na nuvem do Google, no Android, ou no iCloud, no iPhone. Sem ele, trocar de celular pode significar perder anos de conversa.",
+   "title": "Backup do *WhatsApp*",
+   "steps": [
+    "Configurações",
+    "Conversas",
+    "Backup",
+    "Ativar e escolher a frequência"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "E quando for trocar de celular, a regra 3, 2, 1 vira um passo a passo tranquilo. Primeiro, confira se as fotos e as conversas estão com backup em dia. Depois, entre na mesma conta no aparelho novo e restaure tudo. Confira se está tudo lá. Só então apague o celular antigo antes de vender ou doar.",
+   "title": "Trocar de celular *sem perder*",
+   "items": [
+    "1 | Backup em dia",
+    "2 | Mesma conta no novo",
+    "3 | Conferir tudo",
+    "4 | Só então apagar o antigo"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um cuidado com pen drives e HDs externos: eles também quebram, especialmente se ficarem anos sem uso, levarem pancada ou pegarem umidade. Por isso eles são uma das cópias, nunca a única. Guarde em lugar seco e confira de tempos em tempos se ainda abrem.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Pen drive dura para sempre"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Também falha com o tempo"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Agora o último elo, e talvez o mais importante. De nada adianta guardar tudo na nuvem se alguém consegue entrar na sua conta. A senha da conta de nuvem precisa ser forte e única, e a verificação em duas etapas precisa estar ligada. Essa é a fechadura de todas as suas memórias.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Senha fraca",
+    "title": "Porta aberta"
+   },
+   "right": {
+    "label": "Senha forte e duas etapas",
+    "title": "Porta trancada"
+   },
+   "capitulo": "Proteger a conta"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E guarde em lugar seguro os códigos de recuperação da conta, aqueles que o serviço oferece para quando você perde o celular. Sem eles, recuperar uma conta pode ser muito difícil. É como deixar uma chave reserva com alguém de confiança.",
+   "prop": "cadeado",
+   "action": "pulsar",
+   "title": "A chave *reserva*"
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 4. A nuvem é o computador de outra empresa, num centro de dados. Sincronizar é espelho, backup é cópia guardada. A regra 3, 2, 1 protege contra quase tudo: três cópias, dois tipos de lugar, uma fora de casa. E a conta precisa de senha forte e verificação em duas etapas.",
+   "title": "Aula 4 em *resumo*",
+   "items": [
+    "Nuvem é um prédio",
+    "Espelho não é cópia",
+    "3, 2, 1",
+    "Conta protegida"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: ligue o backup automático das fotos e o backup do WhatsApp. Depois, abra uma foto antiga direto da nuvem, pelo site, para ter certeza de que ela está mesmo lá.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Ligar backup das fotos",
+    "Ligar backup do WhatsApp",
+    "Testar uma foto antiga"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Memória não tem *preço*",
+   "label": "Tecnologia do Zero",
+   "text": "Celular se compra de novo. As fotos do primeiro aniversário, não. Quem faz backup não perde o que não tem como recomprar."
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E assim fechamos o primeiro módulo do Tecnologia do Zero: você entendeu o celular por dentro, a internet, os bits e bytes e a nuvem. No próximo módulo, toda segunda-feira, o assunto é o que mais protege a sua vida digital e o seu dinheiro: segurança.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Módulo 1",
+    "title": "Os fundamentos"
+   },
+   "right": {
+    "label": "Próximo módulo",
+    "title": "Segurança digital"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, começa o módulo 2, segurança digital, com a primeira aula: senhas que ninguém adivinha e você não esquece. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

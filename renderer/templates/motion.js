@@ -910,7 +910,7 @@
     // INTRO ÉPICA (vinheta do canal): cobre o palco inteiro durante a cena "intro"
     if (window.RS_INTRO && S.hasIntro) { const vi = cur && cur.el.dataset.layout === "intro"; window.RS_INTRO.update(vi ? t - S.tl.scenes[idx].start_ms : 0, vi ? S.tl.scenes[idx].end_ms - S.tl.scenes[idx].start_ms : 1, vi); }
     // SELO DE DATA: toda cena com dado ao vivo mostra quando o dado foi colhido (o vídeo vira registro histórico)
-    if (S.job && S.job.__agora) {
+    if (S.job && S.job.__agora && !S.job.atemporal) {
       let se = stage.querySelector(".live-stamp");
       if (!se) { stage.insertAdjacentHTML("beforeend", `<div class="live-stamp"><svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>dados de ${S.job.__agora.data_curta} · ${S.job.__agora.hora}</span></div>`); se = stage.querySelector(".live-stamp"); }
       const lts0 = cur ? t - cur.w.vs : 0;

@@ -251,6 +251,9 @@
     if (["fast", "normal", "max"].includes(o.quality)) meta.quality = o.quality;
     meta.format = wideImp ? "16:9" : "9:16";
     if (o.thumb_text || o.miniatura) meta.thumb_text = str(o.thumb_text || o.miniatura, 60);
+    if (o.atemporal === true) meta.atemporal = true;
+    if (o.selo) meta.selo = str(o.selo, 40);
+    if (o.intro_frase) meta.intro_frase = str(o.intro_frase, 60);
     if (o.thumb && typeof o.thumb === "object") meta.thumb = { cena: o.thumb.cena ? str(o.thumb.cena, 30) : undefined, cenas: Array.isArray(o.thumb.cenas) ? o.thumb.cenas.slice(0, 3).map((v) => str(v, 30)) : undefined, numero: o.thumb.numero ? str(o.thumb.numero, 14) : undefined, rotulo: o.thumb.rotulo ? str(o.thumb.rotulo, 40) : undefined, cor: o.thumb.cor ? str(o.thumb.cor, 10) : undefined, q: o.thumb.q, qs: Array.isArray(o.thumb.qs) ? o.thumb.qs.slice(0, 3) : undefined };
     const yt = o.youtube || {}, yT = yt.titulo || o.titulo_youtube, yD = yt.descricao || o.descricao_youtube;
     if (yT || yD) meta.youtube = { titulo: str(yT || "", 100), descricao: str(yD || "", 5000), manual: true };

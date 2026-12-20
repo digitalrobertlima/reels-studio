@@ -1,0 +1,322 @@
+{
+ "id": "job_tz02_como_internet_funciona",
+ "title": "Como a internet funciona de verdade: aula 2 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1102,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 2",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Como a internet *funciona*",
+ "thumb": {
+  "cenas": [
+   "tz-pacotes",
+   "tz-pacotes",
+   "chave"
+  ],
+  "qs": [
+   0.5,
+   0.45,
+   0.9
+  ],
+  "rotulo": "pedaços por *foto*",
+  "cor": "teal",
+  "numero": "1.000"
+ },
+ "checar": [
+  "Conceitos gerais de redes (TCP/IP, DNS, HTTPS)",
+  "Sites de golpe também usam https: alerta comum de órgãos de segurança"
+ ],
+ "youtube": {
+  "titulo": "Como a internet funciona de verdade | Tecnologia do Zero #2",
+  "descricao": "O caminho de uma mensagem, do seu dedo até o outro lado do mundo: pacotes, roteadores, endereço IP, DNS e o que o cadeado do navegador garante, e o que ele não garante.\n\nNesta aula:\n- A internet é uma rede de redes, com cabos até no fundo do mar\n- Por que as mensagens viajam em pacotes\n- Endereço IP e DNS, a agenda da internet\n- O cadeado do https e o erro que mais engana\n\nAula 2 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Internet #SegurancaDigital #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Você manda uma foto para alguém do outro lado do país e ela chega em segundos. Parece mágica, mas não é. Nesta segunda aula do Tecnologia do Zero, você vai seguir o caminho de uma mensagem, do seu dedo até a tela de quem recebe, e entender de verdade como a internet funciona.",
+   "title": "Como a internet *funciona*",
+   "badge": "Tecnologia do Zero · Aula 2"
+  },
+  {
+   "layout": "step-list",
+   "text": "Hoje você vai entender quatro coisas: o que é a internet, de verdade. Por que as mensagens viajam em pacotinhos. Como o seu celular acha o endereço certo. E o que significa aquele cadeado no navegador, incluindo o que ele não garante.",
+   "title": "A aula de hoje",
+   "steps": [
+    "O que é a internet",
+    "Os pacotinhos",
+    "Endereços e nomes",
+    "O cadeado"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Primeiro, um mito. Muita gente imagina a internet como uma coisa só, uma grande nuvem lá em cima. Na verdade, a internet é uma rede de redes: milhões de computadores, cabos, antenas e roteadores do mundo inteiro, ligados entre si e falando a mesma língua.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "É uma coisa só, lá em cima"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Uma rede de redes"
+   },
+   "capitulo": "O que é a internet"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E quem é o dono da internet? Ninguém sozinho. Cada pedaço tem um dono diferente: empresas de telecomunicação, provedores, universidades, governos. O que une tudo são regras técnicas públicas, os protocolos, que qualquer fabricante pode seguir. É por isso que um celular de uma marca conversa com o computador de outra.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Uma empresa é dona"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Regras públicas unem todos"
+   }
+  },
+  {
+   "layout": "processo",
+   "base": "internet",
+   "title": "O *caminho*",
+   "text": "Veja o caminho básico. Seu aparelho fala com o roteador da sua casa, ou com a antena da operadora. Dali, a mensagem segue pela rede do provedor até a grande internet. E finalmente chega ao servidor, que é o computador que guarda o site ou o serviço que você pediu.",
+   "etapas": [
+    {
+     "quando": "Seu aparelho",
+     "faz": "destacar",
+     "alvo": 0
+    },
+    {
+     "quando": "roteador",
+     "faz": "destacar",
+     "alvo": 1
+    },
+    {
+     "quando": "grande internet",
+     "faz": "destacar",
+     "alvo": 2
+    },
+    {
+     "quando": "servidor",
+     "faz": "destacar",
+     "alvo": 3
+    },
+    {
+     "quando": "que você pediu",
+     "faz": "enviar"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E boa parte desse caminho não é pelo ar. Mesmo no celular, o sinal sem fio vai só até a antena mais próxima. Dali em diante, quase tudo viaja por cabos de fibra óptica, inclusive cabos enormes no fundo do mar, que ligam os continentes. A internet é muito mais física do que parece.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Pelo ar",
+    "title": "Só até a antena"
+   },
+   "right": {
+    "label": "Por cabos",
+    "title": "Quase todo o resto"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Agora a parte mais genial. A sua foto não viaja inteira. Ela é quebrada em milhares de pedacinhos, chamados pacotes. Cada pacote leva um número e o endereço de destino. Eles podem ir por caminhos diferentes, e no destino são montados de novo, na ordem certa.",
+   "cena": "tz-pacotes",
+   "title": "Os *pacotinhos*",
+   "quando": "pacotes",
+   "capitulo": "Os pacotinhos"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por que dividir em pacotes? Porque é mais rápido e mais resistente. Se um caminho estiver congestionado ou quebrar, os pacotes desviam por outro. E se um pacote se perder, só ele precisa ser reenviado, e não a foto inteira. É como mandar uma mudança em várias caixas, em vez de um caminhão gigante.",
+   "mode": "vs",
+   "left": {
+    "label": "Tudo de uma vez",
+    "title": "Se travar, perde tudo"
+   },
+   "right": {
+    "label": "Em pacotes",
+    "title": "Desvia e reenvia só o que faltou"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Quem decide o caminho de cada pacote são os roteadores. Eles funcionam como guardas de trânsito em cada esquina da rede: leem o endereço do pacote e apontam a próxima rua. O roteador da sua casa é só o primeiro dessa fila de guardas.",
+   "prop": "roteador",
+   "action": "pulsar",
+   "title": "Os guardas de *trânsito*"
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Se um caminho da internet fica congestionado no meio da sua mensagem, o que acontece com os pacotes? Pensa aí. A resposta: eles desviam por outro caminho. Por isso a internet continua funcionando mesmo quando uma parte dela tem problema.",
+   "title": "E se *congestionar*?",
+   "options": [
+    "A mensagem se perde",
+    "Os pacotes desviam",
+    "A internet desliga"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Mas como os pacotes sabem para onde ir? Todo aparelho conectado tem um endereço numérico, chamado endereço IP. É parecido com o CEP e o número de uma casa: sem ele, o carteiro não acha o destino. O seu celular ganha um endereço desses sempre que se conecta.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Na rua",
+    "title": "CEP e número"
+   },
+   "right": {
+    "label": "Na internet",
+    "title": "Endereço IP"
+   },
+   "capitulo": "Endereços e nomes"
+  },
+  {
+   "layout": "step-list",
+   "text": "Só que ninguém decora números. Você digita nomes, como o endereço de um site. Quem traduz o nome para o número é o DNS, que funciona como a agenda de contatos da internet: você procura pelo nome, e ele te dá o número. Tudo isso acontece em frações de segundo.",
+   "title": "A *agenda* da internet",
+   "steps": [
+    "Você digita o nome",
+    "O DNS acha o número",
+    "O pacote sai com o endereço",
+    "O site responde"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E é por isso que digitar o endereço certo importa tanto. Golpistas criam sites com nomes quase iguais aos verdadeiros, trocando uma letra ou um ponto. A agenda leva você direitinho ao endereço que você digitou, mesmo que seja o do golpista. Confira o nome antes de entrar.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Nome parecido é o mesmo site"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Uma letra muda tudo"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E o Wi-Fi? Ele é só o trecho sem fio entre o seu aparelho e o roteador de casa. Quando o Wi-Fi está forte mas a internet não anda, muitas vezes o problema está depois do roteador, no provedor. Uma dica que resolve muita coisa: desligar o roteador da tomada, esperar uns 30 segundos e ligar de novo.",
+   "value": "30",
+   "label": "segundos com o roteador *desligado*",
+   "prefix": "",
+   "suffix": " s"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E aqui vai uma confusão clássica. A velocidade da internet é medida em megabits por segundo. O tamanho dos arquivos é medido em megabytes. Um byte tem 8 bits. Então, uma internet de 100 megabits baixa, no máximo, cerca de 12 megabytes por segundo. Não é propaganda enganosa, é só unidade diferente.",
+   "mode": "vs",
+   "left": {
+    "label": "Velocidade",
+    "title": "Megabits por segundo"
+   },
+   "right": {
+    "label": "Arquivos",
+    "title": "Megabytes"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Guarda esta conta de bolso: para saber quantos megabytes por segundo a sua internet baixa, divida a velocidade contratada por 8. Uma internet de 200 megabits baixa até uns 25 megabytes por segundo, na melhor das hipóteses, e o real costuma ser um pouco menos.",
+   "value": "8",
+   "label": "divida a velocidade *por 8*",
+   "prefix": "",
+   "suffix": ""
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E dados móveis ou Wi-Fi? Os dados móveis vêm da antena da operadora e são contados no seu plano: quando acaba, a internet fica lenta ou para. O Wi-Fi de casa normalmente não tem limite de uso. Para atualizar o celular, baixar vídeos e fazer backup, prefira o Wi-Fi.",
+   "mode": "vs",
+   "left": {
+    "label": "Dados móveis",
+    "title": "Contados no plano"
+   },
+   "right": {
+    "label": "Wi-Fi de casa",
+    "title": "Normalmente sem limite"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Agora o cadeado. Quando o endereço começa com https e aparece um cadeado, a conversa entre você e o site está criptografada. Isso quer dizer que os pacotes viajam embaralhados, e quem estiver no meio do caminho não consegue ler o que você digita, como uma senha.",
+   "cena": "chave",
+   "title": "O *cadeado*",
+   "quando": "criptografada",
+   "capitulo": "O cadeado"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Mas atenção, porque esse é o erro que mais engana as pessoas. O cadeado diz que a conversa está protegida no caminho. Ele não diz que o site é honesto. Golpistas também conseguem o cadeado para os sites falsos. O cadeado protege a estrada, não garante quem está no fim dela.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Cadeado é site confiável"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Só protege o caminho"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Então, para navegar com segurança, quatro hábitos. Confira o endereço com calma, letra por letra. Prefira digitar o endereço ou usar o aplicativo oficial, em vez de clicar em links recebidos. Desconfie de pressa e de oferta boa demais. E evite digitar senhas em Wi-Fi público aberto.",
+   "title": "Navegar *seguro*",
+   "steps": [
+    "Confira o endereço",
+    "Prefira o app oficial",
+    "Desconfie da pressa",
+    "Cuidado com Wi-Fi público"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 2. A internet é uma rede de redes, com muito cabo e pouca mágica. As mensagens viajam em pacotes, que desviam quando precisam. O endereço IP é o CEP da internet, e o DNS é a agenda que traduz nomes. E o cadeado protege o caminho, mas não garante a honestidade do site.",
+   "title": "Aula 2 em *resumo*",
+   "items": [
+    "Rede de redes",
+    "Pacotes",
+    "IP e DNS",
+    "Cadeado"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: abra o site do seu banco digitando o endereço você mesmo, e repare no nome completo na barra do navegador e no cadeado. Agora você sabe exatamente o que cada parte significa.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Digite o endereço",
+    "Leia o nome completo",
+    "Repare no cadeado"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "A internet não é *mágica*",
+   "label": "Tecnologia do Zero",
+   "text": "É engenharia: cabos, números, regras e milhões de pessoas cuidando de tudo. Quem entende o caminho, percebe quando alguém tenta desviar a sua estrada."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 3: bits e bytes, e por que o seu celular vive dizendo que a memória está cheia, com o passo a passo para liberar espaço. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

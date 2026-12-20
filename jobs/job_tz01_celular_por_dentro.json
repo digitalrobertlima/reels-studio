@@ -1,0 +1,319 @@
+{
+ "id": "job_tz01_celular_por_dentro",
+ "title": "Como o celular funciona por dentro: aula 1 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1101,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 1",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Seu celular *por dentro*",
+ "thumb": {
+  "cenas": [
+   "tz-celular",
+   "tz-celular",
+   "tz-celular"
+  ],
+  "qs": [
+   0.62,
+   0.9,
+   0.75
+  ],
+  "numero": "4 KB",
+  "rotulo": "levaram o homem à *Lua*",
+  "cor": "teal"
+ },
+ "checar": [
+  "TIC Domicílios 2025 (CGI.br): 29% dos usuários não relataram nenhuma das habilidades investigadas",
+  "Computador de bordo da Apollo: ~4 KB de memória de trabalho (2.048 palavras)",
+  "10% livres: referência prática, não regra oficial"
+ ],
+ "youtube": {
+  "titulo": "Como o celular funciona por dentro | Tecnologia do Zero #1",
+  "descricao": "Primeira aula da série Tecnologia do Zero: o que acontece dentro do celular quando você toca num aplicativo, explicado do zero, sem palavras difíceis.\n\nNesta aula:\n- Hardware e software: o corpo e o pensamento\n- Processador, memória RAM e armazenamento\n- O que é o sistema operacional\n- Por que o celular fica lento e o que fazer\n\nAula 1 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Celular #Tecnologia #InclusaoDigital #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Você usa o celular o dia inteiro. Mas você sabe o que acontece lá dentro quando você toca num aplicativo? Hoje começa o Tecnologia do Zero, uma série de aulas toda segunda-feira, para quem nunca entendeu direito como a tecnologia funciona. E a primeira aula é sobre o aparelho que está aí na sua mão.",
+   "title": "Seu celular *por dentro*",
+   "badge": "Tecnologia do Zero · Aula 1"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Se você sente que a tecnologia anda rápido demais, você está longe de estar sozinho. Na pesquisa TIC Domicílios 2025, do Comitê Gestor da Internet no Brasil, 29 por cento dos usuários de internet não relataram nenhuma das habilidades digitais investigadas. Esta série existe para mudar isso, um passo por vez.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Tecnologia é só para jovem"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Qualquer um aprende do zero"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Nesta aula você vai entender quatro coisas: a diferença entre hardware e software, as três peças que fazem o celular funcionar, o que é o sistema operacional, e por que o celular fica lento, com dicas que você pode usar hoje mesmo.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Hardware e software",
+    "As 3 peças principais",
+    "O sistema operacional",
+    "Por que fica lento"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Começando pelo básico. Hardware é a parte física: a tela, a bateria, os chips, tudo que dá para tocar. Software é a parte invisível: os programas, as instruções que dizem ao hardware o que fazer. Tem até uma piada antiga: hardware é o que você chuta, software é o que você xinga.",
+   "mode": "vs",
+   "left": {
+    "label": "Hardware",
+    "title": "O que dá para tocar"
+   },
+   "right": {
+    "label": "Software",
+    "title": "As instruções invisíveis"
+   },
+   "capitulo": "Hardware e software"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Um jeito fácil de lembrar: o hardware é como o corpo, e o software é como os pensamentos. Um corpo sem pensamentos não faz nada. Pensamentos sem corpo não conseguem agir. O celular só funciona com os dois juntos.",
+   "prop": "celular",
+   "action": "pulsar",
+   "title": "Corpo e *pensamento*"
+  },
+  {
+   "layout": "cena",
+   "text": "Agora vamos abrir o celular. Lá dentro, três peças fazem quase todo o trabalho. O processador, que é o cérebro, faz as contas. A memória RAM, que é a mesa de trabalho, guarda o que está sendo usado agora. E o armazenamento, que é o armário, guarda tudo o que fica salvo: fotos, vídeos, aplicativos.",
+   "cena": "tz-celular",
+   "title": "As *3 peças*",
+   "quando": "três peças",
+   "capitulo": "As 3 peças"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O processador é o chip que faz bilhões de pequenas contas por segundo. É por causa dele que um vídeo roda, um jogo se mexe e uma foto fica pronta na hora. Quanto mais rápido o processador, mais rápido o celular responde aos seus toques.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Você toca",
+    "title": "Um comando"
+   },
+   "right": {
+    "label": "O processador",
+    "title": "Bilhões de contas"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "A diferença entre RAM e armazenamento confunde muita gente, então guarda esta imagem. A RAM é a mesa: rápida, mas pequena, e ela se esvazia quando o celular desliga. O armazenamento é o armário: maior, mais lento, mas guarda tudo mesmo desligado.",
+   "mode": "vs",
+   "left": {
+    "label": "RAM, a mesa",
+    "title": "Rápida e temporária"
+   },
+   "right": {
+    "label": "Armazenamento, o armário",
+    "title": "Grande e permanente"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E o poder que cabe no seu bolso é impressionante. O computador que ajudou a levar astronautas até a Lua, nas missões Apollo, tinha cerca de 4 quilobytes de memória de trabalho. Um celular comum de hoje tem milhões de vezes mais. Você carrega mais tecnologia do que a NASA tinha em 1969.",
+   "value": "4",
+   "label": "quilobytes de memória na *Apollo*",
+   "prefix": "",
+   "suffix": " KB"
+  },
+  {
+   "layout": "step-list",
+   "text": "Além das três peças principais, o celular é cheio de sensores, pequenos órgãos dos sentidos. A câmera enxerga, o microfone escuta, o GPS sabe onde você está, e um sensor de movimento percebe quando você vira a tela. Tudo isso conversa com o processador o tempo todo.",
+   "title": "Os *sentidos* do celular",
+   "steps": [
+    "Câmera: enxerga",
+    "Microfone: escuta",
+    "GPS: localiza",
+    "Sensor de movimento"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E uma curiosidade: por dentro, o celular e o computador são primos. Os dois têm processador, memória RAM, armazenamento e sistema operacional. A diferença é o tamanho, o consumo de bateria e o jeito de usar. Quem entende um, já entende boa parte do outro.",
+   "mode": "vs",
+   "left": {
+    "label": "Celular",
+    "title": "Compacto e com bateria"
+   },
+   "right": {
+    "label": "Computador",
+    "title": "Maior e mais potente"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida para fixar. Quando você abre um aplicativo, ele sai de onde e vai para onde? Pensa aí. A resposta: ele sai do armazenamento, o armário, e vai para a memória RAM, a mesa de trabalho, onde o processador consegue usar rápido.",
+   "title": "Para onde vai o *app*?",
+   "options": [
+    "Do armário para a mesa",
+    "Da mesa para o armário",
+    "Da internet para a bateria"
+   ],
+   "answer": 0
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Agora, o maestro de tudo isso: o sistema operacional. É o programa principal, que liga quando você liga o aparelho e organiza todos os outros. No celular, os mais comuns são o Android e o iOS, do iPhone. No computador, o Windows, o macOS e o Linux.",
+   "prop": "engrenagem",
+   "action": "girar",
+   "title": "O *maestro*",
+   "capitulo": "O sistema operacional"
+  },
+  {
+   "layout": "step-list",
+   "text": "O que o sistema operacional faz por você, sem você ver? Ele divide a memória entre os aplicativos, controla a bateria, cuida da segurança, conversa com a câmera, o Wi-Fi e o alto-falante, e mostra tudo na tela de um jeito que você entende.",
+   "title": "O que ele *faz*",
+   "steps": [
+    "Divide a memória",
+    "Cuida da bateria",
+    "Protege o aparelho",
+    "Organiza a tela"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E os aplicativos? São programas feitos para uma tarefa: conversar, ver vídeo, pagar uma conta. Eles rodam em cima do sistema operacional e pedem permissão a ele para usar a câmera, o microfone ou a sua localização. Essas permissões vão ganhar uma aula só delas mais para frente.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sistema operacional",
+    "title": "O maestro"
+   },
+   "right": {
+    "label": "Aplicativos",
+    "title": "Os músicos"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora a parte que você vai usar hoje mesmo: por que o celular fica lento, e o que dá para fazer sem gastar nada.",
+   "title": "Por que fica *lento*?",
+   "badge": "Na prática",
+   "capitulo": "Por que fica lento"
+  },
+  {
+   "layout": "step-list",
+   "text": "Os quatro motivos mais comuns: a mesa cheia, com muitos aplicativos abertos ao mesmo tempo. O armário quase lotado, sem espaço para o sistema trabalhar. Sistema e aplicativos desatualizados. E a bateria envelhecida, que em muitos aparelhos faz o sistema reduzir o desempenho.",
+   "title": "Os *4 motivos*",
+   "steps": [
+    "Muitos apps abertos",
+    "Armazenamento lotado",
+    "Falta de atualização",
+    "Bateria envelhecida"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma dica simples que resolve muito: reinicie o celular de vez em quando. Desligar e ligar de novo esvazia a mesa de trabalho, a RAM, e encerra processos que ficaram travados em segundo plano. É o famoso já tentou desligar e ligar de novo? E funciona mesmo.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Reiniciar não adianta"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Esvazia a mesa"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um mito famoso: fechar todos os aplicativos toda hora deixa o celular mais rápido. Nos sistemas modernos, isso quase nunca ajuda. O próprio sistema operacional já gerencia a memória, e reabrir um app do zero pode até gastar mais bateria. Feche só o que travou ou que você não vai usar mais.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Fechar tudo acelera"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O sistema já organiza"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Outra dica: mantenha o sistema atualizado. As atualizações corrigem falhas de segurança e problemas de desempenho. Aquele aviso de atualização disponível não é chatice, é proteção. Faça com a bateria carregada e conectado ao Wi-Fi.",
+   "title": "Atualizar é *proteger*",
+   "steps": [
+    "Corrige falhas de segurança",
+    "Melhora o desempenho",
+    "Bateria carregada",
+    "Conectado ao Wi-Fi"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "E a dica mais importante: deixe sempre uma folga no armazenamento. Quando o armário fica quase lotado, o sistema perde espaço para trabalhar e tudo fica mais lento. Uma boa referência prática é manter pelo menos uns 10 por cento livres. Na aula 3, a gente aprende a liberar espaço do jeito certo.",
+   "value": "10",
+   "label": "livres no armazenamento, *no mínimo*",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a primeira aula. Hardware é o corpo, software é o pensamento. O processador é o cérebro, a RAM é a mesa e o armazenamento é o armário. O sistema operacional é o maestro. E para o celular não ficar lento: reiniciar, atualizar e deixar folga no armário.",
+   "title": "Aula 1 em *resumo*",
+   "items": [
+    "Hardware e software",
+    "Cérebro, mesa e armário",
+    "O maestro",
+    "Reiniciar e atualizar"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma comparação para quem vai comprar um celular novo. Mais memória RAM ajuda a manter vários aplicativos abertos sem travar. Mais armazenamento deixa guardar mais fotos e vídeos. Para muita gente, faltar armazenamento incomoda mais do que faltar RAM. Na dúvida, olhe os dois números antes de comprar, e não só a câmera.",
+   "mode": "vs",
+   "left": {
+    "label": "Mais RAM",
+    "title": "Mais apps abertos juntos"
+   },
+   "right": {
+    "label": "Mais armazenamento",
+    "title": "Mais fotos e vídeos"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa, rapidinha: hoje à noite, reinicie o seu celular e veja nas configurações quanto espaço livre você tem no armazenamento. Anota esse número. Na aula 3, a gente vai usar.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Reiniciar o celular",
+    "Ver o espaço livre",
+    "Anotar o número"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Entender é *perder o medo*",
+   "label": "Tecnologia do Zero",
+   "text": "Ninguém nasce sabendo tecnologia. Quem entende como as coisas funcionam por dentro usa melhor, gasta menos e cai menos em golpe."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 2: como a internet funciona de verdade, e o caminho que uma mensagem faz até chegar do outro lado do mundo. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

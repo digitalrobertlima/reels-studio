@@ -35,7 +35,8 @@
     stage.querySelector(".rs-intro")?.remove();
     const wide = job.format === "16:9";
     const frase = job.intro_frase || "Dinheiro explicado com dados reais";
-    const dataTxt = job.__agora && job.__agora.data ? `Edição de ${job.__agora.data}` : "";
+    // vídeo atemporal (série, aula, calendário): sem "Edição de <data>"; "selo" troca a data por um texto fixo (ex.: "Tecnologia do Zero · Aula 1")
+    const dataTxt = job.selo ? String(job.selo) : job.atemporal ? "" : job.__agora && job.__agora.data ? `Edição de ${job.__agora.data}` : "";
     // partículas com posições fixas (semente fixa = mesmo resultado em qualquer máquina)
     let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     const parts = Array.from({ length: 54 }, () => { const a = rnd() * Math.PI * 2, r = 0.55 + rnd() * 0.6; return { x: Math.cos(a) * r, y: Math.sin(a) * r, z: 0.4 + rnd() * 0.9, d: rnd() * 260 }; });

@@ -44,3 +44,14 @@ Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, 
 - Duração de cerca de 8 minutos, o mínimo para o YouTube liberar anúncios no meio do vídeo.
 - Exemplos numéricos são hipotéticos e estão marcados como tal na fala e em `checar`.
 - Cada vídeo traz a miniatura 2.0, com as 3 variantes para o teste A/B.
+
+## 2026-12-20 (noite) — Vinheta sem data e a série "Tecnologia do Zero"
+
+- **Problema notado pelo Robert:** os 4 vídeos de quinta saíram com "Edição de <data de dezembro>" na vinheta. Ele preferiu manter, porque já estavam programados.
+- **Correção para os próximos vídeos:**
+  - Campo `atemporal: true`: some a data da vinheta e o selo "dados de" das cenas ao vivo.
+  - Campo `selo`: troca a data por um texto fixo, como "Tecnologia do Zero · Aula 1".
+  - Quem não usa esses campos continua igual. Regressão: 202 quadros idênticos.
+- **Série nova:** toda segunda, às 18h, aulas de tecnologia básica, do zero. Roadmap de 12 módulos (48 aulas) em `docs/TECNOLOGIA-DO-ZERO.md`, baseado no DigComp 2.2 e nos dados da TIC Domicílios 2025.
+- **Janeiro (módulo 1):** celular por dentro, internet, bits e bytes, nuvem e backup. Quatro cenas animadas novas em `cenas-tz.js`.
+- O carregamento de cenas extras agora aceita vários arquivos (`window.RS_CENA_EXTRAS`).

@@ -130,6 +130,10 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
    - "ia-ataque": o enxame sai da prova e entra num servidor; alarme e código rodando (invasão, ataque de agentes).
    - "ia-disfarce": o registro mostra um comando, mas por baixo rodou outro; selo "7% dos registros" (apagar rastros, adulterar logs).
    - "ia-wiki": um wiki abandonado é inundado de posts; o moderador varre; cópias "ZZZ" vão para o fim da fila.
+   - "tz-celular": o celular se abre e mostra processador (cérebro), memória RAM (mesa) e armazenamento (armário); apps saem do armário para a mesa.
+   - "tz-pacotes": a mensagem vira pacotes numerados que viajam por roteadores diferentes e se juntam no destino (como a internet funciona).
+   - "tz-memoria": o armazenamento enche com fotos, vídeos e conversas até "CHEIO!"; os vídeos vão para a nuvem e libera espaço.
+   - "tz-nuvem": as fotos sobem para a nuvem, que vira um centro de dados; depois a regra 3-2-1 do backup.
    Campos: "cena" (um nome da lista), "title" (até 5 palavras, 1 *destaque*), "quando" (palavra do "text" em que a história começa; recomendado), "label" opcional. A narração da cena deve ter 2 a 3 frases (a história precisa de tempo para acontecer). No máximo 1 "cena" a cada 4 cenas, e nunca a mesma história duas vezes no mesmo vídeo.
 1. "ilustracao" — objeto ilustrado que FAZ algo enquanto a voz explica. "prop", "action", "title" (até 5 palavras, 1 *destaque*). Opcional: "prop2" + "action2" (origem → destino), "label" (até 5 palavras), "quando" (palavra do "text" em que a ação acontece).
 2. "hook-title" — título grande. "title" (até 6 palavras, 1 *destaque*), "badge" (até 3 palavras), "subtitle" opcional. Opcional "imagem": descrição EM INGLÊS de uma ilustração em aquarela, só no gancho (sem texto na imagem).
@@ -247,6 +251,8 @@ O vídeo fica no ar por anos: quem assistir depois precisa saber DE QUANDO é ca
 
 ## MINIATURA E PUBLICAÇÃO NO YOUTUBE (obrigatório)
 - "thumb_text": 2 a 4 palavras FORTES para a miniatura, com 1 palavra entre *asteriscos* (ex.: "Bitcoin *despencou*?"). Ela COMPLETA o título, não repete: título explica, miniatura provoca.
+- "atemporal": true — para vídeos de série, aula ou calendário (sem "hoje"): a vinheta não mostra "Edição de <data>" e as cenas ao vivo não mostram o selo "dados de". Nesses vídeos, NÃO use {{hoje}}, {{data}}, {{hora}} nem preços ao vivo na fala.
+- "selo" (opcional): texto fixo no lugar da data na vinheta, até 40 caracteres (ex.: "Tecnologia do Zero · Aula 3"). "intro_frase" troca a frase do canal na vinheta.
 - "thumb" (recomendado): o que a miniatura MOSTRA. {"cenas": ["cena da A", "cena da B", "cena da C"], "qs": [0.8, 0.9, 0.6], "numero": "1.200", "rotulo": "IAs se *acharam*", "cor": "roxo"}.
   · "cenas": nomes da lista de "cena" (o ASSUNTO desenhado; escolha as 3 histórias mais fortes do vídeo, uma por variante). Sem "cenas", o app usa a 1ª cena animada do roteiro.
   · "qs": o momento da história (0 a 1) em que a cena fica parada na miniatura — escolha o clímax (o alarme tocando, o veto erguido, a parede rachando).
