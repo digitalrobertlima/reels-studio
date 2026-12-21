@@ -1,0 +1,277 @@
+{
+ "id": "job_tz06_celular_roubado",
+ "title": "Celular roubado ou perdido, o que fazer: aula 6 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1106,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 6",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Celular *roubado*?",
+ "thumb": {
+  "cenas": [
+   "tz-golpe",
+   "tz-celular",
+   "tz-golpe"
+  ],
+  "qs": [
+   0.95,
+   0.9,
+   0.62
+  ],
+  "numero": "15 min",
+  "rotulo": "que salvam o seu *mês*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Celular Seguro: gratuito, governo federal; política permanente em 2026; pessoa de confiança; bloqueio mesmo sem app instalado (atualização dez/2025)",
+  "IMEI: *#06#",
+  "Anuário Brasileiro de Segurança Pública 2026: 2.261.055 estelionatos em 2025, 258 por hora"
+ ],
+ "youtube": {
+  "titulo": "Celular roubado ou perdido: o que fazer | Tecnologia do Zero #6",
+  "descricao": "O plano completo para celular roubado ou perdido: o que preparar antes, o que fazer nos primeiros minutos, como proteger o banco e como recomeçar sem perder nada.\n\nNesta aula:\n- O checklist de preparo, com IMEI e Celular Seguro\n- Os 4 passos dos primeiros minutos\n- Senhas, família e boletim de ocorrência\n- Como recomeçar pelo backup\n\nAula 6 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #CelularSeguro #SegurancaDigital #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Num instante o celular estava no seu bolso, no outro, sumiu. Para muita gente, perder o celular hoje é perder o banco, as fotos, as conversas e as senhas de uma vez. Nesta aula do Tecnologia do Zero, o plano completo: o que preparar antes, e o que fazer nos primeiros minutos se o celular for roubado ou perdido.",
+   "title": "Celular *roubado*: e agora?",
+   "badge": "Tecnologia do Zero · Aula 6"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro partes nesta aula: o que preparar hoje, com o celular ainda na mão. O que fazer nos primeiros minutos. O que fazer nas horas seguintes. E como recomeçar sem perder o que importa.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Preparar antes",
+    "Os primeiros minutos",
+    "As horas seguintes",
+    "Recomeçar"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Comece pelo que mais importa: quem se prepara antes sofre muito menos depois. Quase tudo que salva você num roubo precisa ser configurado com o celular ainda no bolso. Depois que ele some, é tarde para ligar a maioria das proteções.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sem preparo",
+    "title": "Correria e prejuízo"
+   },
+   "right": {
+    "label": "Com preparo",
+    "title": "Bloqueia em minutos"
+   },
+   "capitulo": "Preparar antes"
+  },
+  {
+   "layout": "step-list",
+   "text": "O checklist de preparo tem cinco itens. Bloqueio de tela forte, com código ou biometria. A função de localizar o aparelho ligada: no Android, Encontre meu dispositivo; no iPhone, Buscar. Backup de fotos e conversas em dia. Cadastro no Celular Seguro, o programa do governo federal. E o código do aparelho anotado fora dele.",
+   "title": "O *checklist*",
+   "steps": [
+    "Bloqueio de tela forte",
+    "Localizar o aparelho ligado",
+    "Backup em dia",
+    "Cadastro no Celular Seguro",
+    "Código do aparelho anotado"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Que código é esse? É o IMEI, a identidade do aparelho, um número de 15 dígitos. Para ver o seu, digite no teclado de ligação asterisco, cerquilha, zero, seis, cerquilha. Anote num papel ou num lugar fora do celular. Ele ajuda no bloqueio e no boletim de ocorrência.",
+   "value": "15",
+   "label": "dígitos: o *IMEI* do aparelho",
+   "prefix": "",
+   "suffix": " dígitos"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Sobre o Celular Seguro: é um serviço gratuito do governo federal, que avisa de uma vez operadoras e bancos parceiros para bloquear a linha, o aparelho e o acesso a aplicativos. Em 2026, ele virou política permanente do Estado. Dá para cadastrar uma pessoa de confiança que pode pedir o bloqueio por você.",
+   "mode": "vs",
+   "left": {
+    "label": "Sem o programa",
+    "title": "Ligar para cada empresa"
+   },
+   "right": {
+    "label": "Com o programa",
+    "title": "Um alerta para vários"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um preparo que pouca gente faz: no aplicativo do banco, reduza os limites de transferência e de Pix para valores que você realmente usa no dia a dia. Muitos bancos também permitem esconder ou travar o aplicativo com uma senha extra. Se o celular cair em mãos erradas, o estrago possível fica bem menor.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Limites altos",
+    "title": "Prejuízo grande"
+   },
+   "right": {
+    "label": "Limites ajustados",
+    "title": "Prejuízo pequeno"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E na rua, principalmente em festa e multidão, como no Carnaval, alguns cuidados simples. Celular no bolso da frente ou numa bolsa fechada junto ao corpo. Evite usar o aparelho na janela do ônibus ou do carro parado. E em festa grande, considere levar só o necessário.",
+   "title": "Cuidados *na rua*",
+   "steps": [
+    "Bolso da frente ou bolsa fechada",
+    "Nada de celular na janela",
+    "Em festa, leve o necessário"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, o momento difícil: o celular sumiu. Respira. Siga a ordem, porque cada minuto conta, e o objetivo é proteger o dinheiro primeiro.",
+   "title": "Os primeiros *minutos*",
+   "badge": "Plano de ação",
+   "capitulo": "Os primeiros minutos"
+  },
+  {
+   "layout": "timeline",
+   "text": "Passo um: de outro aparelho, peça o bloqueio pelo Celular Seguro, ou pela pessoa de confiança que você cadastrou. Passo dois: ligue para a operadora e bloqueie o chip, para ninguém receber os seus códigos por mensagem. Passo três: avise os seus bancos e bloqueie o acesso pelo telefone ou pelo site. Passo quatro: tente localizar e, se for o caso, apagar o aparelho à distância.",
+   "title": "Os *4 passos*",
+   "items": [
+    "1 | Celular Seguro",
+    "2 | Bloquear o chip",
+    "3 | Avisar os bancos",
+    "4 | Localizar ou apagar"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por que bloquear o chip é tão urgente? Porque muitos serviços mandam códigos de acesso por mensagem de texto. Com o seu chip em outro aparelho, o ladrão pode receber esses códigos e tentar entrar no seu e-mail, no WhatsApp e até no banco. Bloquear a linha corta esse caminho.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Chip ativo",
+    "title": "Ladrão recebe os códigos"
+   },
+   "right": {
+    "label": "Chip bloqueado",
+    "title": "Caminho cortado"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E a localização? Pelo site ou aplicativo de localizar aparelho, entrando na sua conta Google ou Apple de outro dispositivo, você vê onde o celular está, faz ele tocar, bloqueia com uma mensagem ou apaga tudo à distância. Mas atenção: se for roubo, não vá atrás sozinho. Passe a localização para a polícia.",
+   "prop": "celular",
+   "action": "tremer",
+   "title": "Localizar *com cuidado*"
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Seu celular foi roubado agora. O que vem primeiro: postar nas redes avisando os amigos, ou bloquear o chip e avisar o banco? Pensa aí. A resposta: bloquear o chip e avisar o banco. Proteger o dinheiro e os códigos vem antes de tudo.",
+   "title": "O que vem *primeiro*?",
+   "options": [
+    "Postar nas redes",
+    "Bloquear chip e avisar banco",
+    "Esperar o ladrão devolver"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "step-list",
+   "text": "Nas horas seguintes, quatro tarefas. Troque a senha do seu e-mail principal, que recupera todas as outras contas. Troque as senhas das contas que estavam abertas no aparelho. Avise a família e os amigos que alguém pode pedir dinheiro em seu nome. E registre o boletim de ocorrência, que em muitos estados pode ser feito pela internet.",
+   "title": "As *horas seguintes*",
+   "steps": [
+    "Trocar senha do e-mail",
+    "Trocar senhas das contas",
+    "Avisar família e amigos",
+    "Boletim de ocorrência"
+   ],
+   "capitulo": "As horas seguintes"
+  },
+  {
+   "layout": "cena",
+   "text": "Esse aviso para a família é importante. Um golpe comum depois de um roubo é usar o seu WhatsApp, ou um número novo com a sua foto, para pedir dinheiro aos seus contatos. Combine com os seus uma regra simples: pedido de dinheiro por mensagem só vale depois de uma ligação de voz.",
+   "cena": "tz-golpe",
+   "title": "Seus contatos viram *alvo*",
+   "quando": "número novo"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Por que tanto cuidado? Segundo o Anuário Brasileiro de Segurança Pública, o Brasil registrou mais de 2,2 milhões de golpes em 2025, uma média de 258 por hora. Muitos começam justamente com um celular ou uma conta nas mãos erradas.",
+   "value": "258",
+   "label": "golpes por hora no Brasil em *2025*",
+   "prefix": "",
+   "suffix": ""
+  },
+  {
+   "layout": "hook-title",
+   "text": "E depois, como recomeçar? Se você fez o preparo, essa parte é bem mais tranquila.",
+   "title": "Recomeçar *sem perder*",
+   "badge": "Depois",
+   "capitulo": "Recomeçar"
+  },
+  {
+   "layout": "step-list",
+   "text": "No celular novo: entre na mesma conta Google ou Apple e restaure o backup. Peça um chip novo com o mesmo número na operadora. Reinstale o WhatsApp e restaure as conversas. Ative de novo o bloqueio de tela, a localização e o cadastro no Celular Seguro. E faça a verificação em duas etapas, que é a próxima aula.",
+   "title": "No celular *novo*",
+   "steps": [
+    "Mesma conta e backup",
+    "Chip novo, mesmo número",
+    "WhatsApp restaurado",
+    "Proteções ligadas de novo"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E se o aparelho aparecer depois? Se você apagou à distância, ele volta zerado, mas as suas fotos e contatos estão no backup. Se o bloqueio foi total pelo Celular Seguro, siga as orientações do próprio serviço para desbloquear, sempre pelos canais oficiais.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Aparelho apagado",
+    "title": "Zerado"
+   },
+   "right": {
+    "label": "Seu backup",
+    "title": "Tudo de volta"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 6. Antes: bloqueio de tela, localizar ligado, backup, Celular Seguro e IMEI anotado. Nos primeiros minutos: Celular Seguro, chip, bancos e localização. Depois: trocar senhas, avisar a família e registrar a ocorrência.",
+   "title": "Aula 6 em *resumo*",
+   "items": [
+    "Preparar antes",
+    "Chip e banco primeiro",
+    "Senhas e família",
+    "Recomeçar pelo backup"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: ainda hoje, ligue a localização do aparelho, anote o seu IMEI num papel e faça o cadastro no Celular Seguro, incluindo uma pessoa de confiança. São quinze minutos que podem salvar o seu mês.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Ligar localizar",
+    "Anotar o IMEI",
+    "Cadastro no Celular Seguro"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Preparo é *metade da proteção*",
+   "label": "Tecnologia do Zero",
+   "text": "Ninguém escolhe ser roubado. Mas todo mundo pode escolher estar preparado. Quinze minutos hoje valem mais do que horas de desespero depois."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 7: verificação em duas etapas, a segunda fechadura que deixa o ladrão do lado de fora mesmo se ele tiver a sua senha. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

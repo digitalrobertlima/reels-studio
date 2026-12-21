@@ -1,0 +1,295 @@
+{
+ "id": "job_tz10_permissoes",
+ "title": "Permissões dos aplicativos: aula 10 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1110,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 10",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Quem vê sua *câmera*?",
+ "thumb": {
+  "cenas": [
+   "tz-permissoes",
+   "tz-permissoes",
+   "tz-permissoes"
+  ],
+  "qs": [
+   0.12,
+   0.95,
+   0.6
+  ],
+  "numero": "5",
+  "rotulo": "permissões *sensíveis*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Indicador de câmera/microfone em uso: iOS 14+ e Android 12+",
+  "Remoção automática de permissões de apps não usados (Android 11+; iOS tem controles equivalentes)",
+  "Caminhos variam por fabricante e versão"
+ ],
+ "youtube": {
+  "titulo": "Permissões dos apps: quem vê sua câmera? | Tecnologia do Zero #10",
+  "descricao": "Quem está usando a sua câmera, o seu microfone e a sua localização? Entenda as permissões dos aplicativos, revise tudo em poucos minutos e reconheça os pedidos suspeitos.\n\nNesta aula:\n- O que são permissões\n- As 5 permissões mais sensíveis\n- Como revisar no Android e no iPhone\n- Sinais de alerta, incluindo acessibilidade\n\nAula 10 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Privacidade #Celular #SegurancaDigital #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Por que um aplicativo de lanterna precisaria dos seus contatos e da sua localização? Não precisa. Mas muita gente aperta permitir sem ler. Nesta aula do Tecnologia do Zero, você vai descobrir quem está usando a sua câmera, o seu microfone e a sua localização, e como mandar no seu próprio celular.",
+   "title": "Quem vê sua *câmera*?",
+   "badge": "Tecnologia do Zero · Aula 10"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro partes: o que são permissões, as permissões mais sensíveis, como revisar tudo em poucos minutos, e os sinais de que um aplicativo está pedindo demais.",
+   "title": "A aula de hoje",
+   "steps": [
+    "O que são permissões",
+    "As mais sensíveis",
+    "Revisar em minutos",
+    "Sinais de alerta"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Lembra que os aplicativos pedem licença ao sistema operacional para usar as partes do celular? Essa licença é a permissão. Sem ela, o aplicativo não acessa a câmera, o microfone, a localização, os contatos ou as fotos. E quem dá ou tira a permissão é você.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sem permissão",
+    "title": "App não acessa"
+   },
+   "right": {
+    "label": "Com permissão",
+    "title": "App acessa"
+   },
+   "capitulo": "O que são permissões"
+  },
+  {
+   "layout": "cena",
+   "text": "Veja um exemplo. Uma lanterna pede câmera, microfone, localização e contatos. A câmera até faz sentido, porque muitos celulares usam o flash da câmera como lanterna. Mas microfone, localização e contatos? Nenhum motivo. Então você nega. O aplicativo continua funcionando para o que importa.",
+   "cena": "tz-permissoes",
+   "title": "O app *pede*, você decide",
+   "quando": "nega"
+  },
+  {
+   "layout": "step-list",
+   "text": "As permissões mais sensíveis, que merecem mais atenção, são cinco. Localização, que mostra onde você mora e por onde anda. Microfone, que pode ouvir conversas. Câmera. Contatos, que expõe as pessoas que você conhece. E fotos e arquivos.",
+   "title": "As *5 sensíveis*",
+   "steps": [
+    "Localização",
+    "Microfone",
+    "Câmera",
+    "Contatos",
+    "Fotos e arquivos"
+   ],
+   "capitulo": "As mais sensíveis"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "A localização tem opções diferentes, e a melhor quase nunca é sempre. Os sistemas modernos oferecem: permitir só durante o uso, perguntar toda vez, ou nunca. Um aplicativo de mapa precisa da localização enquanto você usa, mas não o tempo inteiro. Escolha durante o uso sempre que puder.",
+   "mode": "vs",
+   "left": {
+    "label": "Sempre",
+    "title": "Rastreia o dia todo"
+   },
+   "right": {
+    "label": "Só durante o uso",
+    "title": "Só quando você abre"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Outra opção útil é permitir só uma vez. Você deixa o aplicativo usar a câmera ou a localização naquele momento, e da próxima vez ele precisa pedir de novo. Ótimo para aplicativos que você usa raramente.",
+   "value": "1",
+   "label": "vez: a permissão *temporária*",
+   "prefix": "",
+   "suffix": " vez"
+  },
+  {
+   "layout": "step-list",
+   "text": "E tem um aviso que você talvez nunca tenha reparado. No Android e no iPhone mais recentes, quando um aplicativo está usando a câmera ou o microfone, aparece um pontinho ou um ícone colorido no canto da tela. Se esse sinal aparecer sem você estar usando nada, desconfie e investigue.",
+   "title": "O *pontinho* que avisa",
+   "steps": [
+    "Câmera ou microfone em uso",
+    "Aparece no canto da tela",
+    "Sem motivo? Investigue"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma dúvida comum: o celular fica ouvindo tudo o que eu falo para mostrar propaganda? Não há evidência sólida de que os aplicativos grandes gravem conversas para anúncios. O que acontece é que eles já sabem muito por outros caminhos: localização, buscas, curtidas e contatos. Por isso revisar permissões e configurações de anúncio faz diferença de verdade.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Ouve tudo para anúncio"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Já sabe muito por outros caminhos"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E as fotos? Nos sistemas mais recentes, você pode dar acesso só a algumas fotos escolhidas, em vez da galeria inteira. Use isso para aplicativos de loja, de cadastro ou de edição. Assim o aplicativo vê apenas a foto do documento que você precisa enviar, e não as fotos da família.",
+   "title": "Fotos *escolhidas*",
+   "steps": [
+    "Acesso a algumas fotos",
+    "Em vez da galeria inteira",
+    "Ideal para cadastro e loja"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Um aplicativo de calculadora pede acesso aos seus contatos e à sua localização. O que você faz? Pensa aí. A resposta: nega. Uma calculadora não precisa de nenhuma das duas. Se ela parar de funcionar sem isso, é sinal de que o aplicativo não é confiável.",
+   "title": "A *calculadora* pede…",
+   "options": [
+    "Permite tudo",
+    "Nega e desconfia",
+    "Permite só a localização"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, a revisão geral, que leva poucos minutos. Você vai ver a lista de quem tem acesso a quê, e vai se surpreender.",
+   "title": "Revisar em *minutos*",
+   "badge": "Passo a passo",
+   "capitulo": "Revisar em minutos"
+  },
+  {
+   "layout": "timeline",
+   "text": "No Android, o caminho mais comum é: Configurações, Segurança e privacidade, Privacidade, Gerenciador de permissões. No iPhone: Ajustes, Privacidade e Segurança. Os nomes mudam um pouco de modelo para modelo, mas a lógica é a mesma: escolha uma permissão, como localização, e veja todos os aplicativos que a têm.",
+   "title": "O *caminho*",
+   "items": [
+    "Android: Privacidade",
+    "Gerenciador de permissões",
+    "iPhone: Privacidade e Segurança",
+    "Uma permissão de cada vez"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma dica: revise por permissão, e não por aplicativo. Abra localização e veja a lista inteira de quem pode saber onde você está. Depois microfone, depois câmera. Fica muito mais fácil perceber quem não deveria estar ali.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "App por app",
+    "title": "Demora e cansa"
+   },
+   "right": {
+    "label": "Permissão por permissão",
+    "title": "Rápido e revelador"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E os aplicativos esquecidos? Os sistemas mais recentes conseguem retirar automaticamente as permissões de aplicativos que você não abre há meses. Vale deixar essa opção ligada. E melhor ainda: apague o que você não usa. Aplicativo parado com permissões é porta aberta.",
+   "title": "Apps *esquecidos*",
+   "steps": [
+    "Retirar permissões automaticamente",
+    "Deixe essa opção ligada",
+    "Apague o que não usa"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E não é só no celular. A sua conta Google ou Apple guarda uma lista de sites e aplicativos que você conectou com o botão entrar com Google ou entrar com Apple. Vale abrir essa lista uma vez por ano e remover o que você não usa mais. É a mesma lógica das permissões, só que na conta.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Contas conectadas esquecidas",
+    "title": "Acesso sobrando"
+   },
+   "right": {
+    "label": "Lista revisada",
+    "title": "Só quem você usa"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Para revisar a localização com calma, um roteiro rápido. Primeiro, veja quais aplicativos usam a localização sempre. Segundo, troque para durante o uso. Terceiro, desligue a localização precisa dos que só precisam saber a cidade, como o aplicativo do tempo. Quarto, confira o histórico de localização da sua conta e decida se quer mantê-lo.",
+   "title": "Roteiro da *localização*",
+   "items": [
+    "1 | Quem usa sempre",
+    "2 | Trocar para durante o uso",
+    "3 | Desligar a precisa",
+    "4 | Histórico da conta"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Por fim, os sinais de que um aplicativo está pedindo demais. Desconfie quando aparecer um destes.",
+   "title": "Sinais de *alerta*",
+   "badge": "Atenção",
+   "capitulo": "Sinais de alerta"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro sinais de alerta. Permissões que não combinam com a função do aplicativo. Aplicativo que não funciona de jeito nenhum se você negar algo que não precisa. Pedido de acessibilidade ou de administrador do aparelho sem motivo claro. E aplicativo instalado de fora da loja oficial, por um link.",
+   "title": "Os *4 sinais*",
+   "steps": [
+    "Pedido sem sentido",
+    "Não funciona sem o desnecessário",
+    "Acessibilidade ou administrador",
+    "Instalado fora da loja"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O pedido de acessibilidade merece atenção especial. Essa permissão foi feita para ajudar pessoas com deficiência, e permite ver e controlar a tela inteira. Golpistas usam aplicativos falsos que pedem justamente essa permissão para mexer no banco da vítima. Só conceda a aplicativos que você conhece e que realmente precisam.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "O que parece",
+    "title": "Só um ajuste"
+   },
+   "right": {
+    "label": "O que pode ser",
+    "title": "Controle da sua tela"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 10. Permissão é a licença que você dá ao aplicativo. As mais sensíveis são localização, microfone, câmera, contatos e fotos. Prefira durante o uso ou só uma vez. Revise permissão por permissão. E desconfie de pedidos sem sentido, principalmente de acessibilidade.",
+   "title": "Aula 10 em *resumo*",
+   "items": [
+    "Você decide",
+    "As 5 sensíveis",
+    "Durante o uso",
+    "Revise e apague"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: abra o gerenciador de permissões, escolha localização e tire o acesso de todo aplicativo que não precisa saber onde você está. Depois faça o mesmo com microfone.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Revisar a localização",
+    "Revisar o microfone",
+    "Apagar apps esquecidos"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Seu celular, *suas regras*",
+   "label": "Tecnologia do Zero",
+   "text": "Cada permitir é uma chave que você entrega. Entregue só para quem precisa, só pelo tempo necessário, e de vez em quando confira quem ainda está com ela."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 11: bateria, os mitos e as verdades, e como fazer a sua durar mais anos. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

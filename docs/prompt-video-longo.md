@@ -134,6 +134,12 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
    - "tz-pacotes": a mensagem vira pacotes numerados que viajam por roteadores diferentes e se juntam no destino (como a internet funciona).
    - "tz-memoria": o armazenamento enche com fotos, vídeos e conversas até "CHEIO!"; os vídeos vão para a nuvem e libera espaço.
    - "tz-nuvem": as fotos sobem para a nuvem, que vira um centro de dados; depois a regra 3-2-1 do backup.
+   - "tz-senha": 123456 → Maria1980 → M@ria#80 → uma frase comprida; a barra do tempo para adivinhar cresce e o cadeado fecha.
+   - "tz-2fa": porta com duas fechaduras (senha e código); o ladrão abre a primeira e trava na segunda.
+   - "tz-permissoes": um app de lanterna pede câmera, microfone, localização e contatos; você desliga o que não faz sentido.
+   - "tz-bateria": a carga sobe de 20% para 80% (a faixa amiga) e o calor leva um X.
+   - "tz-golpe": mensagem de número novo pedindo Pix; acendem canal diferente, urgência, emoção e pedido; cai o carimbo GOLPE.
+   - "tz-acess": a letra cresce na tela, a lupa amplia a bula e a legenda instantânea escreve o áudio.
    Campos: "cena" (um nome da lista), "title" (até 5 palavras, 1 *destaque*), "quando" (palavra do "text" em que a história começa; recomendado), "label" opcional. A narração da cena deve ter 2 a 3 frases (a história precisa de tempo para acontecer). No máximo 1 "cena" a cada 4 cenas, e nunca a mesma história duas vezes no mesmo vídeo.
 1. "ilustracao" — objeto ilustrado que FAZ algo enquanto a voz explica. "prop", "action", "title" (até 5 palavras, 1 *destaque*). Opcional: "prop2" + "action2" (origem → destino), "label" (até 5 palavras), "quando" (palavra do "text" em que a ação acontece).
 2. "hook-title" — título grande. "title" (até 6 palavras, 1 *destaque*), "badge" (até 3 palavras), "subtitle" opcional. Opcional "imagem": descrição EM INGLÊS de uma ilustração em aquarela, só no gancho (sem texto na imagem).

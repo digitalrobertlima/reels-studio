@@ -1,0 +1,299 @@
+{
+ "id": "job_tz12_atualizacoes_antivirus",
+ "title": "Atualizações e antivírus no celular: aula 12 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1112,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 12",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Atualizar ou *adiar*?",
+ "thumb": {
+  "cenas": [
+   "tz-celular",
+   "tz-celular",
+   "golpe"
+  ],
+  "qs": [
+   0.5,
+   0.9,
+   0.5
+  ],
+  "numero": "5",
+  "rotulo": "hábitos que *protegem*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Google Play Protect: verificação nativa de apps no Android",
+  "iOS: sandbox e App Store revisada; não há antivírus tradicional",
+  "Alguns modelos recentes (Pixel 8+, Galaxy S24+) com 7 anos de atualizações",
+  "Caminhos de menu variam"
+ ],
+ "youtube": {
+  "titulo": "Atualizações e antivírus: o que importa | Tecnologia do Zero #12",
+  "descricao": "Por que você não deve adiar a atualização do celular, se precisa ou não de antivírus, como reconhecer o falso alerta de vírus e os 5 hábitos que protegem de verdade.\n\nNesta aula:\n- Por que as atualizações importam\n- Como atualizar sem dor de cabeça\n- A verdade sobre antivírus no Android e no iPhone\n- Os 5 hábitos que protegem de verdade\n\nAula 12 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Antivirus #SegurancaDigital #Celular #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Aquela notificação de atualização disponível que você vive adiando? Ela pode ser a proteção mais importante do seu celular. E o antivírus que todo mundo diz que precisa? Talvez você não precise de nenhum. Nesta aula do Tecnologia do Zero: o que realmente protege o seu celular, e o que é só medo vendido.",
+   "title": "Atualizar ou *adiar*?",
+   "badge": "Tecnologia do Zero · Aula 12"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro partes: por que as atualizações importam tanto, como atualizar sem dor de cabeça, a verdade sobre antivírus no celular, e o que realmente protege você.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Por que atualizar",
+    "Atualizar sem dor",
+    "Antivírus: a verdade",
+    "O que protege de verdade"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Todo programa tem falhas, porque é feito por pessoas. Quando alguém descobre uma falha, os fabricantes correm para consertar e mandam a correção numa atualização. O problema: a partir desse momento, a falha fica pública, e os criminosos sabem exatamente onde atacar quem não atualizou.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sem atualizar",
+    "title": "Porta conhecida aberta"
+   },
+   "right": {
+    "label": "Atualizado",
+    "title": "Porta fechada"
+   },
+   "capitulo": "Por que atualizar"
+  },
+  {
+   "layout": "cena",
+   "text": "Lembra do maestro da aula 1, o sistema operacional? Atualizar o sistema é como trocar as fechaduras da casa sempre que alguém descobre um jeito de abrir as antigas. E os aplicativos também precisam: o banco, o WhatsApp e o navegador recebem correções o tempo todo.",
+   "cena": "tz-celular",
+   "title": "Trocar as *fechaduras*",
+   "quando": "maestro"
+  },
+  {
+   "layout": "step-list",
+   "text": "Existem três tipos de atualização. A do sistema, que é a grande, às vezes com cara nova. A de segurança, menor e mais frequente, que muitas vezes vem todo mês. E a dos aplicativos, pela loja. As três importam, e a de segurança é a mais urgente.",
+   "title": "Os *3 tipos*",
+   "steps": [
+    "Sistema",
+    "Segurança",
+    "Aplicativos"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Mito comum: atualizar deixa o celular lento. Em alguns aparelhos bem antigos, uma versão nova e mais pesada pode mesmo pesar um pouco. Mas as atualizações de segurança quase nunca mudam o desempenho, e muitas vezes até corrigem problemas. O risco de ficar sem atualizar é muito maior do que um pouco de lentidão.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Atualizar estraga"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Desatualizado é que é perigoso"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Para atualizar sem dor de cabeça, quatro passos. Faça antes o backup, lembrando da aula 4. Conecte ao Wi-Fi. Deixe a bateria acima da metade ou na tomada. E escolha um horário em que você não vai precisar do celular por uns minutos, como de noite. Melhor ainda: ligue a atualização automática.",
+   "title": "Atualizar *sem dor*",
+   "items": [
+    "1 | Backup",
+    "2 | Wi-Fi",
+    "3 | Bateria acima da metade",
+    "4 | Horário tranquilo"
+   ],
+   "capitulo": "Atualizar sem dor"
+  },
+  {
+   "layout": "step-list",
+   "text": "Onde ficam essas opções? No Android, normalmente em Configurações, Sistema ou Atualização de software. No iPhone, em Ajustes, Geral, Atualização de Software, onde dá para ligar as atualizações automáticas. Para os aplicativos, a própria loja tem a opção de atualizar automaticamente.",
+   "title": "Onde *atualizar*",
+   "steps": [
+    "Android: Atualização de software",
+    "iPhone: Geral, Atualização",
+    "Loja: atualizar automaticamente"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "E quanto tempo o seu aparelho recebe atualizações? Depende do modelo. Alguns aparelhos recentes prometem até 7 anos de atualizações, enquanto muitos modelos mais simples recebem bem menos. Quando o suporte acaba, o celular continua ligando, mas as portas que forem descobertas não serão mais fechadas.",
+   "value": "7",
+   "label": "anos de suporte em alguns *modelos*",
+   "prefix": "",
+   "suffix": " anos"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E aquela atualização gigante que exige reiniciar? Ela pode levar uns minutos, mas não apaga as suas coisas: fotos, conversas e aplicativos continuam lá. Mesmo assim, o backup antes é a regra de ouro, porque, raramente, algo pode dar errado no meio do caminho, como a bateria acabar.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Atualizar apaga tudo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Seus dados ficam, o backup garante"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "E o antivírus? Aqui vem uma verdade que muita gente não espera ouvir.",
+   "title": "Antivírus: a *verdade*",
+   "badge": "Sem medo vendido",
+   "capitulo": "Antivírus: a verdade"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "No iPhone, os aplicativos ficam isolados uns dos outros e só vêm da App Store, que revisa cada um. Por isso, não existe antivírus de verdade para iPhone: os aplicativos que se dizem antivírus fazem outras coisas, como checar sites ou vazamentos. Manter o iPhone atualizado é a principal proteção.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "iPhone precisa de antivírus"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Atualizar é o que protege"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "No Android, o Google já traz uma proteção chamada Google Play Protect, que verifica os aplicativos instalados e avisa quando encontra algo perigoso. Para quem instala só pela Play Store e mantém tudo atualizado, ele já cobre o básico. Um antivírus de marca conhecida pode ajudar quem instala muita coisa de fora da loja.",
+   "title": "Android: *Play Protect*",
+   "steps": [
+    "Já vem no Android",
+    "Verifica os apps instalados",
+    "Cobre o básico",
+    "Antivírus extra: casos específicos"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Cuidado com o falso antivírus. Sabe aquela tela que aparece do nada dizendo que o seu celular está infectado com três vírus e manda você baixar um aplicativo agora? Isso é propaganda enganosa ou golpe. Celular não avisa vírus pelo navegador. Feche a página e não instale nada.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "O que diz",
+    "title": "Seu celular tem vírus"
+   },
+   "right": {
+    "label": "O que é",
+    "title": "Propaganda ou golpe"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Apareceu no navegador uma tela vermelha dizendo que o seu celular tem vírus e que você precisa instalar um aplicativo de limpeza agora. O que fazer? Pensa aí. A resposta: fechar a página e não instalar nada. É golpe ou propaganda enganosa.",
+   "title": "Tela de *vírus*!",
+   "options": [
+    "Instalar o app",
+    "Fechar e ignorar",
+    "Ligar para o número"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E o navegador? Ele é a janela para a internet, e também precisa estar atualizado. Use o navegador que veio com o sistema ou um de marca conhecida, e evite navegadores desconhecidos que prometem internet mais rápida ou sem anúncios. Muitos desses vendem os seus dados ou mostram ainda mais propaganda.",
+   "mode": "vs",
+   "left": {
+    "label": "Navegador conhecido",
+    "title": "Atualizado e confiável"
+   },
+   "right": {
+    "label": "Navegador milagroso",
+    "title": "Risco aos seus dados"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Então, o que realmente protege o seu celular? Cinco hábitos, que valem mais do que qualquer aplicativo.",
+   "title": "O que protege *de verdade*",
+   "badge": "Os 5 hábitos",
+   "capitulo": "O que protege de verdade"
+  },
+  {
+   "layout": "step-list",
+   "text": "Um: manter o sistema e os aplicativos atualizados. Dois: instalar só da loja oficial. Três: não clicar em links suspeitos, como vimos na aula 8. Quatro: revisar as permissões, da aula 10. Cinco: verificação em duas etapas nas contas importantes, da aula 7.",
+   "title": "Os *5 hábitos*",
+   "steps": [
+    "Atualizar",
+    "Só loja oficial",
+    "Nada de link suspeito",
+    "Revisar permissões",
+    "Duas etapas"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Sobre instalar de fora da loja, no Android: são os arquivos chamados APK, que chegam por link, por WhatsApp ou por site. Muitos golpes bancários começam assim, com um aplicativo falso que imita o banco ou um serviço do governo. Se alguém mandou você instalar algo por fora da loja, desconfie na hora.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Instalar por link",
+    "title": "Porta para golpe"
+   },
+   "right": {
+    "label": "Só pela loja",
+    "title": "Muito mais seguro"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E se você suspeitar que o celular está infectado? Sinais: propaganda pulando fora dos aplicativos, bateria e internet sumindo do nada, aplicativos que você não instalou. O que fazer: desinstale o que for estranho, rode o Play Protect, troque as senhas importantes de outro aparelho, e, em último caso, faça backup e restaure de fábrica.",
+   "title": "Se *suspeitar*",
+   "steps": [
+    "Desinstalar o estranho",
+    "Rodar o Play Protect",
+    "Trocar senhas de outro aparelho",
+    "Último caso: restaurar"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 12. Atualização fecha portas que os criminosos já conhecem: não adie, ligue a automática. No iPhone não existe antivírus de verdade; no Android, o Play Protect já cobre o básico. Tela de vírus no navegador é golpe. E os cinco hábitos protegem mais do que qualquer aplicativo.",
+   "title": "Aula 12 em *resumo*",
+   "items": [
+    "Não adie atualização",
+    "Play Protect no Android",
+    "Tela de vírus é golpe",
+    "5 hábitos"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: abra as configurações e veja se há atualização pendente. Ligue as atualizações automáticas do sistema e da loja. E, no Android, abra a Play Store, toque na sua foto e confira se o Play Protect está ativo.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Instalar o que estiver pendente",
+    "Ligar o automático",
+    "Conferir o Play Protect"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "A melhor proteção *é de graça*",
+   "label": "Tecnologia do Zero",
+   "text": "Antes de comprar qualquer proteção, aceite as que já são suas: a atualização, a loja oficial e o seu próprio olhar desconfiado."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 13, que fecha o módulo do celular: acessibilidade, os recursos escondidos que deixam o celular mais fácil para todo mundo, dos avós a quem enxerga pouco. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

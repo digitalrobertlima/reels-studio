@@ -1,0 +1,306 @@
+{
+ "id": "job_tz11_bateria",
+ "title": "Bateria do celular, mitos e verdades: aula 11 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1111,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 11",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Bateria: *mitos* e verdades",
+ "thumb": {
+  "cenas": [
+   "tz-bateria",
+   "tz-bateria",
+   "tz-bateria"
+  ],
+  "qs": [
+   0.85,
+   0.85,
+   0.4
+  ],
+  "numero": "80%",
+  "rotulo": "o limite que *salva*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Íon de lítio: sem efeito memória; calor e extremos aceleram o desgaste",
+  "Samsung: proteção da bateria; Pixel: limitar a 80%; iPhone: carregamento otimizado e limite de 80% (iPhone 15+)",
+  "Caminhos de menu variam por modelo/versão"
+ ],
+ "youtube": {
+  "titulo": "Bateria do celular: mitos e verdades | Tecnologia do Zero #11",
+  "descricao": "Tem que zerar antes de carregar? Deixar a noite toda estraga? Os mitos e as verdades da bateria do celular, e como fazer a sua durar mais anos.\n\nNesta aula:\n- Por que a bateria envelhece\n- 4 mitos derrubados\n- A faixa de 20 a 80% e o calor\n- Como ver a saúde da bateria\n\nAula 11 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Bateria #Celular #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Deixar o celular carregando a noite toda estraga a bateria? Tem que esperar zerar antes de carregar? Usar o celular na tomada faz mal? Bateria é um dos assuntos com mais mito da tecnologia. Nesta aula do Tecnologia do Zero, a gente separa o que é verdade do que é lenda, e você aprende a fazer a sua bateria durar mais anos.",
+   "title": "Bateria: *mitos* e verdades",
+   "badge": "Tecnologia do Zero · Aula 11"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro partes: como a bateria do celular funciona e por que ela envelhece, os mitos mais comuns, as verdades que realmente fazem diferença, e como saber se a sua bateria já está cansada.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Como ela envelhece",
+    "Os mitos",
+    "As verdades",
+    "Saúde da bateria"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Quase todo celular hoje usa bateria de íon de lítio. Pense nela como uma esponja que absorve e solta energia. Cada carga e descarga desgasta um pouquinho a esponja, e com o tempo ela segura menos. Isso é natural e inevitável. O que você controla é a velocidade desse desgaste.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Bateria nova",
+    "title": "Esponja cheia"
+   },
+   "right": {
+    "label": "Bateria velha",
+    "title": "Esponja gasta"
+   },
+   "capitulo": "Como ela envelhece"
+  },
+  {
+   "layout": "step-list",
+   "text": "Três coisas aceleram o envelhecimento. Calor, que é o maior inimigo. Ficar muito tempo em 100 por cento. E descer até zero com frequência. Guarde esses três, porque toda a aula gira em torno deles.",
+   "title": "Os *3 inimigos*",
+   "steps": [
+    "Calor",
+    "Ficar em 100% muito tempo",
+    "Descer até zero"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Primeiro mito: tem que deixar a bateria zerar antes de carregar. Isso valia para baterias antigas, de níquel, que tinham o chamado efeito memória. As de lítio não têm efeito memória. Pelo contrário: deixar zerar com frequência é um dos jeitos de envelhecer a bateria mais rápido.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Tem que zerar antes"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Zerar faz mal ao lítio"
+   },
+   "capitulo": "Os mitos"
+  },
+  {
+   "layout": "step-list",
+   "text": "Segundo mito: carregar aos pouquinhos, várias vezes ao dia, estraga. Não estraga. Para a bateria de lítio, cargas curtas no meio do dia são até melhores do que uma carga de zero a cem. Pode carregar sempre que for conveniente.",
+   "title": "Carregar *aos pouquinhos*",
+   "steps": [
+    "Não estraga",
+    "Cargas curtas são ótimas",
+    "Carregue quando for conveniente"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Terceiro mito: deixar carregando a noite toda vai explodir ou viciar a bateria. Os celulares modernos param de puxar energia quando enchem, e os principais fabricantes já têm a carga otimizada, que segura em 80 por cento e completa perto da hora de você acordar. O cuidado real é outro: onde o celular fica enquanto carrega.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Noite toda estraga"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O celular se controla"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Quarto mito: só o carregador original presta. O que importa é usar carregador e cabo de boa qualidade e certificados. Original ou de marca confiável funcionam bem. O perigo está nos carregadores muito baratos e sem procedência, que podem esquentar, carregar mal e até causar acidente.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Só o original serve"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Qualidade é o que importa"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Agora as verdades que fazem diferença. A primeira é a faixa ideal. A bateria envelhece mais devagar quando vive entre 20 e 80 por cento. Não precisa ser obsessivo, mas evitar os extremos com frequência ajuda muito a longo prazo.",
+   "cena": "tz-bateria",
+   "title": "A *faixa* ideal",
+   "quando": "20 e 80",
+   "capitulo": "As verdades"
+  },
+  {
+   "layout": "big-stat",
+   "text": "E não precisa fazer isso de cabeça. Muitos celulares têm uma opção que limita a carga em cerca de 80 por cento: na Samsung, proteção da bateria; no Pixel, limitar a 80 por cento; no iPhone, carregamento otimizado ou o limite de 80 por cento nos modelos mais recentes. Ligue e esqueça.",
+   "value": "80",
+   "label": "de carga: o limite *amigo*",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "A segunda verdade é o calor, o maior inimigo. Evite deixar o celular no sol, no painel do carro ou carregando embaixo do travesseiro e da coberta. Carregue sobre uma superfície dura e ventilada. Se o aparelho esquentar muito, tire a capinha enquanto carrega.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "No travesseiro",
+    "title": "Calor preso"
+   },
+   "right": {
+    "label": "Na mesa",
+    "title": "Calor escapa"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "A terceira verdade: o que mais gasta bateria no dia a dia é a tela. Brilho alto, tela que demora a apagar e vídeos no máximo de brilho. Baixar o brilho automático e reduzir o tempo para a tela apagar costumam render mais do que qualquer aplicativo de economia.",
+   "title": "O que mais *gasta*",
+   "steps": [
+    "Brilho da tela",
+    "Tela que demora a apagar",
+    "Vídeo no brilho máximo",
+    "Sinal fraco de internet"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E o carregador rápido, estraga? Os celulares controlam a velocidade: carregam rápido quando a bateria está baixa e desaceleram perto do cheio, justamente para proteger. Ele esquenta um pouco mais, então vale usar o rápido quando precisa e o comum quando tem tempo, como de noite.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Carga rápida destrói"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O celular regula a velocidade"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Qual destes hábitos mais prejudica a bateria? Carregar várias vezes ao dia, deixar carregando embaixo do travesseiro, ou carregar com o celular a 50 por cento? Pensa aí. A resposta: embaixo do travesseiro. O calor é o maior inimigo. Os outros dois são tranquilos.",
+   "title": "O que mais *prejudica*?",
+   "options": [
+    "Carregar várias vezes",
+    "Carregar no travesseiro",
+    "Carregar a partir de 50%"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E os aplicativos que prometem economizar ou limpar a bateria? Na maioria das vezes, não ajudam e ainda gastam mais, porque ficam rodando o tempo todo e mostram propaganda. O próprio sistema já tem o modo de economia de energia. Use o modo do sistema e dispense os aplicativos milagrosos.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "App que limpa bateria"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O modo do sistema basta"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E se for guardar um celular antigo na gaveta por meses? Deixe a bateria por volta da metade, desligue o aparelho e guarde em lugar fresco. Guardar com zero pode fazer a bateria não ligar mais; guardar com cem acelera o desgaste. De tempos em tempos, ligue e recarregue até a metade.",
+   "title": "Celular na *gaveta*",
+   "steps": [
+    "Bateria pela metade",
+    "Desligado",
+    "Lugar fresco",
+    "Recarregar de tempos em tempos"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Por fim: como saber se a sua bateria já está cansada? O próprio celular conta.",
+   "title": "Saúde da *bateria*",
+   "badge": "Diagnóstico",
+   "capitulo": "Saúde da bateria"
+  },
+  {
+   "layout": "timeline",
+   "text": "No iPhone: Ajustes, Bateria, Saúde e Carregamento da bateria, que mostra a capacidade máxima em porcentagem. Em muitos Android, como os Samsung: Configurações, Assistência do aparelho ou Cuidados com o aparelho, Bateria, e às vezes pelo aplicativo Samsung Members, em diagnóstico. Os nomes variam conforme o modelo.",
+   "title": "Onde *ver*",
+   "items": [
+    "iPhone: Saúde da bateria",
+    "Samsung: Cuidados com o aparelho",
+    "Samsung Members: diagnóstico",
+    "Nomes variam por modelo"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Quando a capacidade cai bastante, perto de 80 por cento ou menos, o celular dura menos e pode desligar sozinho no frio ou em tarefas pesadas. Antes de trocar o aparelho, considere trocar só a bateria, numa assistência autorizada ou confiável. Costuma sair bem mais barato e dá vida nova ao celular.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Trocar o celular",
+    "title": "Caro"
+   },
+   "right": {
+    "label": "Trocar a bateria",
+    "title": "Bem mais barato"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um sinal de perigo que não pode ser ignorado: bateria estufada. Se a tampa começou a levantar, a tela descolou ou o aparelho ficou abaulado, pare de carregar e leve a uma assistência. Não fure, não aperte e não tente consertar em casa.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Estufou, mas funciona"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Pare de usar e leve à assistência"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 11. Bateria de lítio não tem efeito memória: não precisa zerar. Cargas curtas são ótimas. A faixa ideal é entre 20 e 80 por cento, e o celular pode cuidar disso para você. Calor é o maior inimigo. E bateria estufada pede assistência na hora.",
+   "title": "Aula 11 em *resumo*",
+   "items": [
+    "Não precisa zerar",
+    "Entre 20 e 80%",
+    "Calor é o inimigo",
+    "Estufou? Assistência"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: confira a saúde da sua bateria, ligue a proteção ou o limite de 80 por cento se o seu celular tiver, e mude o lugar onde você carrega à noite para uma superfície dura e ventilada.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Ver a saúde da bateria",
+    "Ligar o limite de 80%",
+    "Carregar em lugar ventilado"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Bateria feliz é *bateria fresca*",
+   "label": "Tecnologia do Zero",
+   "text": "Não precisa de ritual nem de aplicativo milagroso. Fuja do calor, evite os extremos, e a bateria agradece com anos a mais de vida."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 12: atualizações e antivírus, o que realmente importa para proteger o seu celular, e o que é só medo vendido. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

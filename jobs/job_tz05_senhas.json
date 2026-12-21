@@ -1,0 +1,294 @@
+{
+ "id": "job_tz05_senhas",
+ "title": "Senhas que ninguém adivinha: aula 5 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1105,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 5",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Senhas que *ninguém* adivinha",
+ "thumb": {
+  "cenas": [
+   "tz-senha",
+   "tz-senha",
+   "tz-senha"
+  ],
+  "qs": [
+   0.95,
+   0.1,
+   0.95
+  ],
+  "numero": "123456",
+  "rotulo": "a senha que *cai na hora*",
+  "cor": "teal"
+ },
+ "checar": [
+  "NIST SP 800-63B-4 (2025): comprimento acima de complexidade; 15 caracteres quando senha é fator único; sem troca periódica obrigatória; desaconselha perguntas de segurança",
+  "Tempos na cena tz-senha são ilustrativos"
+ ],
+ "youtube": {
+  "titulo": "Senhas fortes que você não esquece | Tecnologia do Zero #5",
+  "descricao": "Comprimento vence complicação: como criar senhas que ninguém adivinha e você não esquece, por que nunca repetir senha e como um gerenciador lembra tudo por você.\n\nNesta aula:\n- Por que as regras antigas de senha estavam erradas\n- Frase-senha: o segredo da senha forte\n- O efeito dominó da senha repetida\n- Gerenciador de senhas e perguntas de segurança\n\nAula 5 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Senha #SegurancaDigital #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "A senha mais usada do mundo continua sendo uma sequência de números que qualquer criança adivinha. Hoje começa o módulo 2 do Tecnologia do Zero, segurança digital. E a primeira aula é sobre como criar senhas que ninguém adivinha e que você não esquece.",
+   "title": "Senhas que *ninguém* adivinha",
+   "badge": "Tecnologia do Zero · Aula 5"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro coisas nesta aula: por que as regras antigas de senha estavam erradas, o segredo de uma senha forte, o maior erro que quase todo mundo comete, e a ferramenta que resolve o problema de lembrar tantas senhas.",
+   "title": "A aula de hoje",
+   "steps": [
+    "As regras antigas",
+    "O segredo da senha forte",
+    "O maior erro",
+    "Quem lembra por você"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por anos, os sites mandaram fazer assim: oito caracteres, uma maiúscula, um número, um símbolo, e trocar a cada três meses. Resultado: as pessoas criavam senhas difíceis de lembrar e fáceis de adivinhar, como o nome de alguém com o ano de nascimento e um ponto de exclamação no fim.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "A regra antiga",
+    "title": "Curta e complicada"
+   },
+   "right": {
+    "label": "O resultado",
+    "title": "Difícil de lembrar, fácil de adivinhar"
+   },
+   "capitulo": "As regras antigas"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Isso mudou. O instituto de padrões dos Estados Unidos, o NIST, que é referência mundial em segurança digital, atualizou as diretrizes de senha. Agora, o que mais importa é o comprimento, e não a mistura de símbolos. E a troca periódica obrigatória deixou de ser recomendada: troca-se a senha quando há sinal de vazamento.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Trocar todo mês protege"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Comprimento protege mais"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Veja a diferença na prática. Uma senha de números em sequência cai na hora. Um nome com ano cai rapidinho, porque os ladrões testam primeiro as combinações mais comuns. Agora, uma frase comprida, como minha tia faz bolo de fubá, é muito mais difícil de adivinhar e muito mais fácil de lembrar. Os tempos na tela são uma ilustração, mas a lógica é essa.",
+   "cena": "tz-senha",
+   "title": "O *tamanho* importa",
+   "quando": "frase comprida",
+   "capitulo": "O segredo da senha forte"
+  },
+  {
+   "layout": "big-stat",
+   "text": "A referência mais recente do NIST recomenda pelo menos 15 caracteres quando a senha é a única proteção da conta. Uma frase de quatro ou cinco palavras passa disso com folga, e você consegue lembrar sem anotar em lugar nenhum.",
+   "value": "15",
+   "label": "caracteres: a referência *atual*",
+   "prefix": "",
+   "suffix": " caracteres"
+  },
+  {
+   "layout": "step-list",
+   "text": "Como criar a sua frase-senha: escolha quatro ou cinco palavras que formam uma imagem estranha só sua, que não seja um ditado famoso nem uma letra de música. Pode juntar com espaços ou hífens, se o site aceitar. Quanto mais absurda a imagem, mais fácil de lembrar.",
+   "title": "Sua *frase-senha*",
+   "steps": [
+    "4 ou 5 palavras",
+    "Uma imagem só sua",
+    "Nada de ditado famoso",
+    "Quanto mais absurda, melhor"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E o que nunca usar: data de nascimento, nome de filho ou de pet, número de telefone, time do coração, sequências como 123456 ou qwerty. Essas informações estão nas suas redes sociais, e os ladrões testam exatamente isso primeiro.",
+   "mode": "vs",
+   "left": {
+    "label": "Evite",
+    "title": "Datas, nomes, sequências"
+   },
+   "right": {
+    "label": "Prefira",
+    "title": "Frases longas e estranhas"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Qual destas senhas é mais forte: Maria1980 com exclamação, a sequência 123456, ou a frase panela azul dança forró na lua? Pensa aí. A resposta é a frase. Ela é mais longa, não tem informação pessoal e não está nas listas de senhas comuns.",
+   "title": "Qual é a *mais forte*?",
+   "options": [
+    "Maria1980!",
+    "123456",
+    "panela azul dança forró na lua"
+   ],
+   "answer": 2
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, o maior erro de todos, que quase todo mundo comete: usar a mesma senha em vários lugares.",
+   "title": "O maior *erro*",
+   "badge": "Senha repetida",
+   "capitulo": "O maior erro"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Funciona assim: um site pequeno, de uma loja qualquer, sofre um vazamento. Os criminosos pegam a lista de e-mails e senhas e testam automaticamente em bancos, redes sociais e e-mails. Se você usa a mesma senha, eles entram em tudo. Um vazamento vira um efeito dominó.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Um site vaza",
+    "title": "Sua senha vai junto"
+   },
+   "right": {
+    "label": "Senha repetida",
+    "title": "Abre todas as portas"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Por isso, três regras de ouro. Uma senha diferente para cada conta importante. As senhas do e-mail e do banco são as mais sagradas, porque o e-mail recupera todas as outras. E troque imediatamente qualquer senha que apareça num aviso de vazamento.",
+   "title": "As *3 regras*",
+   "steps": [
+    "Uma senha por conta",
+    "E-mail e banco são sagrados",
+    "Vazou, troca na hora"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Como saber se uma senha sua já vazou? Muitos navegadores e gerenciadores de senha avisam quando uma senha salva aparece em vazamentos conhecidos. E existem sites de verificação pública de vazamentos de e-mail. Se aparecer o seu, troque a senha daquela conta e de qualquer outra onde você a repetiu.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Ninguém quer a minha senha"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Robôs testam milhões por dia"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Mas aí vem a dúvida: como lembrar uma senha diferente para cada conta? Ninguém lembra. E não precisa.",
+   "title": "Quem *lembra* por você",
+   "badge": "Gerenciador de senhas",
+   "capitulo": "Quem lembra por você"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "A resposta é o gerenciador de senhas: um cofre digital, protegido por uma senha mestra, que guarda todas as outras. Ele cria senhas fortes, lembra de cada uma e preenche sozinho no site certo. Você só precisa lembrar de uma frase, a senha mestra.",
+   "prop": "cofre",
+   "action": "pulsar",
+   "title": "Um cofre de *senhas*"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O próprio celular e o navegador já têm um gerenciador embutido, o do Google no Android e no Chrome, e o do iPhone, nas Senhas. Também existem gerenciadores independentes. O importante é escolher um confiável e proteger a senha mestra com tudo.",
+   "mode": "vs",
+   "left": {
+    "label": "Embutido",
+    "title": "Já vem no celular"
+   },
+   "right": {
+    "label": "Independente",
+    "title": "Funciona em tudo"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E tem um bônus de segurança que pouca gente conhece: o gerenciador só preenche a senha no endereço verdadeiro do site. Se você cair num site falso, com nome parecido, ele não preenche. Isso já é um alerta de golpe.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Gerenciador é perigoso"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Ajuda a perceber site falso"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E as perguntas de segurança, como nome da sua primeira escola? O próprio NIST desaconselha esse tipo de recuperação, porque a resposta muitas vezes está nas redes sociais. Se um site obrigar, invente uma resposta e guarde no gerenciador, como se fosse outra senha.",
+   "title": "Perguntas de *segurança*",
+   "steps": [
+    "Respostas estão nas redes",
+    "Invente a resposta",
+    "Guarde no gerenciador"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E a senha anotada no papel? Não é pecado, desde que o papel fique guardado em casa, num lugar discreto, e nunca na carteira, colado no monitor ou numa foto no celular. Para muita gente, especialmente quem está começando, um caderninho bem guardado é mais seguro do que repetir a mesma senha em tudo.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Anotar é sempre errado"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Depende de onde guarda"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Não esqueça da senha que você mais usa e menos percebe: a do bloqueio de tela do celular. Prefira um código de 6 dígitos ou mais, ou a biometria, em vez de um desenho simples. E nada de data de nascimento: é a primeira coisa que um ladrão tenta.",
+   "title": "A senha da *tela*",
+   "steps": [
+    "Código de 6 dígitos ou mais",
+    "Ou biometria",
+    "Desenho simples, não",
+    "Nada de data de nascimento"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 5. Comprimento vence complicação. Use frases longas e estranhas, só suas. Nunca repita senha, principalmente no e-mail e no banco. Deixe um gerenciador lembrar por você. E troque na hora qualquer senha que vazar.",
+   "title": "Aula 5 em *resumo*",
+   "items": [
+    "Frase longa",
+    "Uma por conta",
+    "Gerenciador",
+    "Vazou, troca"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: troque hoje a senha do seu e-mail principal por uma frase-senha nova, que você nunca usou em lugar nenhum. Depois, veja se o seu celular já tem o gerenciador de senhas ativado.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Nova frase no e-mail",
+    "Nunca usada antes",
+    "Ativar o gerenciador"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Sua senha é a *chave de casa*",
+   "label": "Tecnologia do Zero",
+   "text": "Ninguém usa a mesma chave para a casa, o carro e o cofre. Na internet, deveria ser igual. Uma frase forte para cada porta é o começo de toda a segurança digital."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 6, bem a tempo do Carnaval: celular roubado ou perdido, o que fazer nos primeiros minutos, e o que preparar antes. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

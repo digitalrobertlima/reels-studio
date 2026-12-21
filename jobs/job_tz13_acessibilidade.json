@@ -1,0 +1,296 @@
+{
+ "id": "job_tz13_acessibilidade",
+ "title": "Acessibilidade no celular: aula 13 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1113,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 13",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "O celular *mais fácil*",
+ "thumb": {
+  "cenas": [
+   "tz-acess",
+   "tz-acess",
+   "tz-acess"
+  ],
+  "qs": [
+   0.95,
+   0.95,
+   0.5
+  ],
+  "numero": "A+",
+  "rotulo": "o celular *mais fácil*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Legenda instantânea (Android) / Legendas ao Vivo (iPhone, alguns modelos e idiomas)",
+  "Samsung Modo fácil; iPhone Acesso Assistivo (iOS 17+)",
+  "TalkBack / VoiceOver",
+  "IBGE Censo 2022: 32.113.490 pessoas 60+; 14,4 milhões de pessoas com deficiência (2+ anos)"
+ ],
+ "youtube": {
+  "titulo": "Acessibilidade: o celular mais fácil | Tecnologia do Zero #13",
+  "descricao": "Os recursos escondidos que deixam o celular mais fácil para todo mundo: letra maior, lupa, legenda instantânea, áudio mono, modos simples e voz. Perfeito para pais e avós.\n\nNesta aula:\n- Por que acessibilidade é para todos\n- Ajustes para ver melhor e a lupa\n- Legenda instantânea e ajustes de som\n- Modo fácil, Acesso Assistivo e voz\n\nAula 13 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Acessibilidade #Celular #Inclusao #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Letra pequena demais, botão difícil de acertar, áudio que não dá para ouvir no ônibus. Todo celular tem recursos escondidos que resolvem isso, e quase ninguém conhece. Nesta aula, que fecha o módulo do celular no Tecnologia do Zero: acessibilidade, os ajustes que deixam o celular mais fácil para todo mundo.",
+   "title": "O celular *mais fácil*",
+   "badge": "Tecnologia do Zero · Aula 13"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro partes: o que é acessibilidade e por que ela é para todo mundo, os ajustes para ver melhor, os ajustes para ouvir melhor, e os modos simples, perfeitos para pais e avós.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Acessibilidade é para todos",
+    "Ver melhor",
+    "Ouvir melhor",
+    "Modos simples"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Acessibilidade são recursos criados para pessoas com deficiência visual, auditiva ou motora. Mas eles ajudam todo mundo: quem cansa a vista, quem está num lugar barulhento, quem está com a mão ocupada, quem está aprendendo a usar o celular agora. É como a rampa da calçada: feita para cadeira de rodas, usada também por quem empurra carrinho de bebê.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Só para quem tem deficiência"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Ajuda todo mundo"
+   },
+   "capitulo": "Acessibilidade é para todos"
+  },
+  {
+   "layout": "big-stat",
+   "text": "E não é pouca gente. Segundo o Censo 2022 do IBGE, o Brasil tem mais de 32 milhões de pessoas com 60 anos ou mais, idade em que a visão e a audição naturalmente mudam. E o mesmo Censo contou 14,4 milhões de pessoas com deficiência. Deixar o celular confortável é inclusão dentro de casa.",
+   "value": "32",
+   "label": "milhões com *60 anos ou mais*",
+   "prefix": "",
+   "suffix": " mi"
+  },
+  {
+   "layout": "cena",
+   "text": "Onde ficam esses recursos? Lembra do maestro da aula 1, o sistema operacional? É ele quem guarda o menu de acessibilidade. No Android, fica em Configurações, Acessibilidade. No iPhone, em Ajustes, Acessibilidade. Vale abrir esse menu uma vez com calma, só para conhecer. Muita gente se surpreende com o que encontra lá.",
+   "cena": "tz-celular",
+   "title": "Onde *ficam*",
+   "quando": "maestro"
+  },
+  {
+   "layout": "step-list",
+   "text": "Para ver melhor, quatro ajustes. Aumentar o tamanho da letra. Aumentar o tamanho de tudo na tela, chamado de zoom da tela ou tamanho da exibição. Texto em negrito, que fica mais nítido. E alto contraste, que separa melhor o texto do fundo.",
+   "title": "Para *ver melhor*",
+   "steps": [
+    "Letra maior",
+    "Tela toda maior",
+    "Texto em negrito",
+    "Alto contraste"
+   ],
+   "capitulo": "Ver melhor"
+  },
+  {
+   "layout": "cena",
+   "text": "E a lupa? Os celulares têm uma lupa embutida, que usa a câmera para aumentar o que está na sua frente, como a letrinha da bula, da embalagem ou do cardápio. No iPhone ela se chama Lupa; em muitos Android, fica nos recursos de acessibilidade ou na própria câmera. É como ter óculos de leitura no bolso.",
+   "cena": "tz-acess",
+   "title": "Óculos *no bolso*",
+   "quando": "lupa"
+  },
+  {
+   "layout": "step-list",
+   "text": "E para quem enxerga muito pouco, existem os leitores de tela, que falam em voz alta tudo o que aparece: o TalkBack, no Android, e o VoiceOver, no iPhone. Eles mudam a forma de tocar na tela, então vale aprender com calma e com alguém por perto da primeira vez.",
+   "title": "Leitores de *tela*",
+   "steps": [
+    "TalkBack no Android",
+    "VoiceOver no iPhone",
+    "Falam o que está na tela",
+    "Aprender com calma"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Mais dois ajustes que ajudam muito quem tem tremor nas mãos ou dificuldade para tocar na tela. Aumentar o tempo do toque, para o celular não confundir um toque com um toque longo. E o botão de atalho na tela, que reúne as funções mais usadas num lugar só, sem precisar dos botões físicos.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Toque errado",
+    "title": "Abre o que não queria"
+   },
+   "right": {
+    "label": "Toque ajustado",
+    "title": "O celular espera você"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, os ajustes para ouvir melhor, e um recurso que parece mágica.",
+   "title": "Para *ouvir melhor*",
+   "badge": "Som e legenda",
+   "capitulo": "Ouvir melhor"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "A legenda instantânea. O celular escuta qualquer áudio que está tocando, como um vídeo, um áudio do WhatsApp ou uma chamada, e mostra a legenda na tela, na hora. No Android, chama Legenda instantânea; no iPhone, Legendas ao Vivo, disponível em alguns modelos e idiomas. Perfeito no ônibus, numa sala silenciosa ou para quem ouve pouco.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Áudio sem fone",
+    "title": "Não dá para ouvir"
+   },
+   "right": {
+    "label": "Com legenda",
+    "title": "Lê na hora"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Outros ajustes para ouvir. Áudio mono, que junta os dois lados do fone, ótimo para quem ouve melhor de um ouvido. Equilíbrio do som entre esquerda e direita. Alerta com luz do flash, para notar notificações sem ouvir. E vibração mais forte nas chamadas.",
+   "title": "Mais *ajustes de som*",
+   "steps": [
+    "Áudio mono",
+    "Equilíbrio do som",
+    "Alerta com flash",
+    "Vibração mais forte"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Você está no ônibus, sem fone, e chegou um áudio longo no WhatsApp. Qual recurso ajuda a entender sem tocar o som? Pensa aí. A resposta: a legenda instantânea, ou Legendas ao Vivo, que transforma o áudio em texto na tela.",
+   "title": "Áudio *sem fone*",
+   "options": [
+    "Aumentar o volume",
+    "Legenda instantânea",
+    "Desligar o celular"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "step-list",
+   "text": "E as chamadas de vídeo? Para quem é surdo ou tem dificuldade de ouvir, a videochamada no WhatsApp permite conversar em Libras, a língua brasileira de sinais, ou ler os lábios. Junto com a legenda instantânea, o celular virou uma ferramenta de comunicação poderosa para a comunidade surda.",
+   "title": "Libras e *vídeo*",
+   "steps": [
+    "Videochamada em Libras",
+    "Leitura labial",
+    "Legenda instantânea junto"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Por fim, os modos simples, que transformam o celular de quem está começando.",
+   "title": "Modos *simples*",
+   "badge": "Para pais e avós",
+   "capitulo": "Modos simples"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Muitos celulares têm um modo que deixa tudo maior e mais simples, com menos ícones e menos confusão. Na Samsung, chama Modo fácil. No iPhone, o Acesso Assistivo cria uma tela bem simplificada, com botões grandes, só para os aplicativos escolhidos. Ideal para os avós ou para quem se perde nos menus.",
+   "mode": "vs",
+   "left": {
+    "label": "Tela cheia de ícones",
+    "title": "Confusão"
+   },
+   "right": {
+    "label": "Modo simples",
+    "title": "Só o essencial"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Para montar o celular de alguém que está começando, cinco passos. Ligue o modo simples ou aumente letra e ícones. Deixe na tela principal só os aplicativos essenciais: telefone, WhatsApp, câmera e fotos. Salve os contatos importantes com foto. Configure a ligação de emergência. E ligue a proteção contra golpes, revendo as aulas 7 e 8 juntos.",
+   "title": "Montar o celular *dos avós*",
+   "steps": [
+    "Modo simples ou letra maior",
+    "Só os apps essenciais",
+    "Contatos com foto",
+    "Ligação de emergência",
+    "Revisar golpes juntos"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E use a voz. Os assistentes de voz do celular, como o do Google e a Siri, deixam fazer muita coisa sem digitar: ligar para alguém, mandar mensagem, criar lembrete de remédio ou perguntar o tempo. Para quem tem dificuldade com o teclado, falar é muito mais natural. E o ditado transforma a fala em texto em qualquer campo.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Digitar tudo",
+    "title": "Lento e difícil"
+   },
+   "right": {
+    "label": "Falar",
+    "title": "Rápido e natural"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um detalhe importante para os avós: o modo escuro e o filtro de luz azul, ou modo noturno, deixam a tela mais confortável à noite e em ambientes escuros. Não é só estética: para muita gente, cansa menos a vista. Experimente e veja se faz diferença para você.",
+   "mode": "vs",
+   "left": {
+    "label": "Tela clara à noite",
+    "title": "Ofusca"
+   },
+   "right": {
+    "label": "Modo escuro ou noturno",
+    "title": "Mais confortável"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 13. Acessibilidade é para todo mundo. Para ver: letra maior, zoom, negrito, contraste e lupa. Para ouvir: legenda instantânea, áudio mono e alerta com flash. E os modos simples e a voz transformam o celular de quem está começando.",
+   "title": "Aula 13 em *resumo*",
+   "items": [
+    "Para todos",
+    "Ver melhor",
+    "Ouvir melhor",
+    "Modo simples e voz"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: abra o menu de acessibilidade e experimente três recursos, por exemplo a lupa, a legenda instantânea e a letra maior. Depois, ajude alguém da família a deixar o celular mais confortável.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Abrir o menu de acessibilidade",
+    "Testar 3 recursos",
+    "Ajudar alguém da família"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Tecnologia boa *inclui*",
+   "label": "Tecnologia do Zero",
+   "text": "Um celular só é inteligente de verdade quando qualquer pessoa consegue usar. Às vezes, a maior ajuda que você pode dar a alguém é aumentar a letra."
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E assim fechamos o módulo 3, o celular no dia a dia: celular novo, permissões, bateria, atualizações e acessibilidade. Em abril, começa o módulo 4: informação de verdade. Como checar uma notícia, reconhecer boatos e montagens, e usar a inteligência artificial com senso crítico.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Módulo 3",
+    "title": "Celular no dia a dia"
+   },
+   "right": {
+    "label": "Abril",
+    "title": "Informação de verdade"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, começa o módulo 4, informação de verdade, com a aula 14: como checar se uma notícia é verdadeira em menos de um minuto. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

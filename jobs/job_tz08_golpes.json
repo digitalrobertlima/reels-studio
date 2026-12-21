@@ -1,0 +1,297 @@
+{
+ "id": "job_tz08_golpes",
+ "title": "Como reconhecer um golpe: aula 8 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1108,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 8",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Como reconhecer um *golpe*",
+ "thumb": {
+  "cenas": [
+   "tz-golpe",
+   "tz-golpe",
+   "tz-golpe"
+  ],
+  "qs": [
+   0.95,
+   0.95,
+   0.62
+  ],
+  "numero": "258",
+  "rotulo": "golpes por *hora*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Anuário Brasileiro de Segurança Pública 2026: 2.261.055 estelionatos em 2025; 258/hora; +429,8% desde 2018",
+  "FBSP: 15,8% da população 16+ (26,3 milhões) sofreu golpe em 2025",
+  "MED: Mecanismo Especial de Devolução do Pix (Banco Central)"
+ ],
+ "youtube": {
+  "titulo": "Como reconhecer um golpe em segundos | Tecnologia do Zero #8",
+  "descricao": "Quase todo golpe segue o mesmo roteiro: urgência, emoção, canal diferente e um pedido. Aprenda a reconhecer o falso parente, a falsa central, o link falso e o que fazer se cair.\n\nNesta aula:\n- O tamanho do problema no Brasil\n- Os 4 ingredientes de todo golpe\n- Falso parente, falsa central, link falso e falso suporte\n- Se cair: banco, MED e boletim de ocorrência\n\nAula 8 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Golpe #SegurancaDigital #Pix #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "A cada hora, o Brasil registra mais de 250 golpes. Mas quase todos seguem o mesmo roteiro, e quem aprende a reconhecer o roteiro escapa em segundos. Nesta aula, que fecha o módulo de segurança do Tecnologia do Zero, você vai aprender a farejar um golpe antes de perder um centavo.",
+   "title": "Como *reconhecer* um golpe",
+   "badge": "Tecnologia do Zero · Aula 8"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro partes: o tamanho do problema, o roteiro que quase todo golpe segue, os golpes mais comuns, um por um, e o que fazer se você cair, porque cair não é vergonha, e agir rápido faz diferença.",
+   "title": "A aula de hoje",
+   "steps": [
+    "O tamanho do problema",
+    "O roteiro do golpe",
+    "Os golpes mais comuns",
+    "Se você cair"
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Segundo o Anuário Brasileiro de Segurança Pública de 2026, o Brasil registrou 2 milhões e 261 mil estelionatos em 2025, uma média de 258 por hora. Desde 2018, o crescimento foi de quase 430 por cento. O golpe virou o principal crime contra o patrimônio do país.",
+   "value": "2,26",
+   "label": "milhões de golpes em *2025*",
+   "prefix": "",
+   "suffix": " mi",
+   "capitulo": "O tamanho do problema"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E não é coisa de gente desatenta. Uma pesquisa do Fórum Brasileiro de Segurança Pública estimou que cerca de 26 milhões de brasileiros com mais de 16 anos sofreram golpe ou perderam dinheiro assim em 2025. Golpista profissional engana gente inteligente todo dia. Por isso a defesa não é ser esperto: é conhecer o roteiro.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Só cai quem é bobo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Milhões caem todo ano"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Quase todo golpe usa os mesmos quatro ingredientes. Urgência: tem que ser agora. Emoção: medo, pena, ganância ou carinho. Uma história que explica por que o canal é diferente do normal, como um número novo ou uma central especial. E, no fim, um pedido: dinheiro, código, senha ou um clique.",
+   "title": "O *roteiro*",
+   "steps": [
+    "Urgência",
+    "Emoção",
+    "Canal diferente",
+    "O pedido"
+   ],
+   "capitulo": "O roteiro do golpe"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por isso a regra de ouro é: quando os quatro ingredientes aparecem juntos, pare. Desligue, respire, e confirme por um caminho que você mesmo escolhe: ligue para o número que você já tem, abra o aplicativo oficial, fale pessoalmente. O golpe morre quando você tira a pressa dele.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Agir na pressa",
+    "title": "Golpe funciona"
+   },
+   "right": {
+    "label": "Parar e confirmar",
+    "title": "Golpe morre"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora, os golpes mais comuns, um por um. Você vai perceber que todos usam o mesmo roteiro, com fantasias diferentes.",
+   "title": "Os golpes *mais comuns*",
+   "badge": "Um por um",
+   "capitulo": "Os golpes mais comuns"
+  },
+  {
+   "layout": "cena",
+   "text": "O falso parente: chega uma mensagem de um número novo, com a foto do seu filho ou sobrinho, dizendo que trocou de celular e precisa pagar uma conta urgente. Repare nos ingredientes acendendo: canal diferente, urgência, emoção e o pedido de Pix. A defesa: ligue para o número antigo da pessoa ou faça uma pergunta que só ela saberia responder.",
+   "cena": "tz-golpe",
+   "title": "O falso *parente*",
+   "quando": "número novo"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "A falsa central do banco: alguém liga dizendo que detectou uma compra suspeita e pede para você confirmar dados, digitar senha, passar um código ou fazer uma transferência de segurança. Banco não pede senha, não pede código e não existe conta segura para transferir. Desligue e ligue você mesmo para o número do cartão.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "O banco pediu"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Banco nunca pede senha"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "O link falso, também chamado de phishing: mensagem de entrega com taxa pendente, conta de luz atrasada, prêmio, multa, ou banco bloqueado, sempre com um link. O site parece o verdadeiro, mas o endereço tem uma letra trocada. A defesa: não clique; abra o aplicativo ou digite o endereço oficial você mesmo, como aprendemos na aula 2.",
+   "cena": "golpe",
+   "title": "O *anzol* do link",
+   "quando": "link"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O falso suporte: um técnico liga ou manda mensagem para resolver um problema que você nem sabia que tinha, e pede para instalar um aplicativo de acesso remoto. Com ele, o golpista vê e controla a sua tela, inclusive o banco. Nunca instale nada a pedido de quem entrou em contato com você.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "App instalado",
+    "title": "Golpista controla sua tela"
+   },
+   "right": {
+    "label": "Desligar",
+    "title": "Golpe acaba"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "A promessa boa demais: investimento que rende muito por dia, emprego de curtir vídeos, produto de marca por um terço do preço. Se é muito bom e muito rápido, é golpe. No investimento, desconfie de qualquer promessa de lucro garantido. No emprego, nenhuma vaga séria cobra para você começar.",
+   "title": "Bom *demais*",
+   "steps": [
+    "Lucro garantido",
+    "Emprego de curtir vídeo",
+    "Marca por um terço do preço",
+    "Vaga que cobra para começar"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O boleto falso: chega por e-mail ou mensagem um boleto com a marca certinha da empresa, mas com o código de barras trocado, e o dinheiro vai para o golpista. A defesa: na hora de pagar, confira o nome do beneficiário que aparece no aplicativo do banco. Se não for a empresa que você conhece, pare.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Pagar sem olhar",
+    "title": "Dinheiro para o golpista"
+   },
+   "right": {
+    "label": "Conferir o beneficiário",
+    "title": "Golpe descoberto"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E uma novidade preocupante: a voz clonada por inteligência artificial. Com poucos segundos de áudio de um vídeo ou de uma mensagem, golpistas conseguem imitar a voz de alguém e mandar um áudio pedindo dinheiro. Por isso a palavra secreta da família ficou ainda mais importante. Voz conhecida não é mais garantia.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Era a voz dele, então é ele"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Voz pode ser imitada"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Chega uma mensagem: sua encomenda está retida, pague uma pequena taxa neste link até hoje. Quais ingredientes do roteiro aparecem aí? Pensa aí. Urgência, até hoje. Um canal diferente, o link. E o pedido, o pagamento. É golpe de link falso. O certo é abrir o site oficial da transportadora você mesmo.",
+   "title": "Que golpe é *esse*?",
+   "options": [
+    "Entrega de verdade",
+    "Golpe do link falso",
+    "Promoção da loja"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro hábitos que bloqueiam a maioria dos golpes. Desconfie de pressa. Confirme por outro caminho. Nunca passe senha, código ou faça Pix para resolver problema de segurança. E combine com a família uma palavra secreta para pedidos de dinheiro por mensagem.",
+   "title": "Os *4 hábitos*",
+   "steps": [
+    "Desconfie da pressa",
+    "Confirme por outro caminho",
+    "Senha e código não se passam",
+    "Palavra secreta da família"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "E se você cair? Respira. Não é vergonha: profissionais do crime enganam milhões. O que importa agora é velocidade.",
+   "title": "Se você *cair*",
+   "badge": "Aja rápido",
+   "capitulo": "Se você cair"
+  },
+  {
+   "layout": "timeline",
+   "text": "Passo um: fale com o seu banco imediatamente, pelo aplicativo ou pelo número oficial, e conte que foi golpe. Se foi por Pix, peça o MED, o Mecanismo Especial de Devolução do Pix, criado pelo Banco Central justamente para esses casos. Passo dois: troque senhas e ative duas etapas. Passo três: registre o boletim de ocorrência. Passo quatro: avise os seus contatos.",
+   "title": "Os *4 passos*",
+   "items": [
+    "1 | Banco e MED",
+    "2 | Senhas e duas etapas",
+    "3 | Boletim de ocorrência",
+    "4 | Avise os contatos"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Sobre o MED: ele não garante a devolução, porque depende de haver saldo na conta do golpista, mas aumenta muito as chances quando você age rápido. Cada hora conta, porque o golpista tenta tirar o dinheiro da conta o mais depressa possível.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Agir depois",
+    "title": "Dinheiro já saiu"
+   },
+   "right": {
+    "label": "Agir na hora",
+    "title": "Mais chance de devolver"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 8 e o módulo de segurança. Golpe tem roteiro: urgência, emoção, canal diferente e um pedido. A defesa é parar e confirmar por outro caminho. Senha e código não se passam. E, se cair, banco e MED imediatamente.",
+   "title": "Aula 8 em *resumo*",
+   "items": [
+    "O roteiro",
+    "Parar e confirmar",
+    "Nada de senha ou código",
+    "Banco e MED na hora"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: reúna a família, mesmo que pelo grupo, e combine a palavra secreta para pedidos de dinheiro. Depois, mande para os mais velhos o resumo desta aula. Golpista adora quem está sozinho.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Combinar a palavra secreta",
+    "Compartilhar com os mais velhos",
+    "Repetir: senha não se passa"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Pressa é a *arma* do golpista",
+   "label": "Tecnologia do Zero",
+   "text": "Quase todo golpe depende de você agir antes de pensar. Quem aprende a parar e confirmar desarma a maioria deles com uma simples ligação."
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E assim fechamos o módulo 2, segurança digital: senhas fortes, celular roubado, duas etapas e golpes. No próximo módulo, toda segunda-feira, o assunto é o celular no dia a dia: configurar do jeito certo, permissões, bateria, atualizações e acessibilidade.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Módulo 2",
+    "title": "Segurança digital"
+   },
+   "right": {
+    "label": "Próximo módulo",
+    "title": "Celular no dia a dia"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, começa o módulo 3, com a aula 9: como configurar um celular novo do jeito certo, do primeiro minuto. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

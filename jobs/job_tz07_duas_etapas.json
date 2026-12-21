@@ -1,0 +1,293 @@
+{
+ "id": "job_tz07_duas_etapas",
+ "title": "Verificação em duas etapas: aula 7 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1107,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 7",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "A *segunda* fechadura",
+ "thumb": {
+  "cenas": [
+   "tz-2fa",
+   "tz-2fa",
+   "golpe"
+  ],
+  "qs": [
+   0.72,
+   0.72,
+   0.5
+  ],
+  "numero": "99%",
+  "rotulo": "menos risco de *invasão*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Microsoft (2023, arXiv 2305.00945): MFA reduz risco de comprometimento em 99,22% (98,56% com credenciais vazadas); apps autenticadores superam SMS",
+  "WhatsApp: Configurações > Conta > Confirmação em duas etapas (PIN de 6 dígitos)"
+ ],
+ "youtube": {
+  "titulo": "Verificação em duas etapas, a 2ª fechadura | Tecnologia do Zero #7",
+  "descricao": "Mesmo com a sua senha, o ladrão fica do lado de fora: o que é a verificação em duas etapas, quanto ela protege, os tipos de código e o golpe que tenta roubar esse código.\n\nNesta aula:\n- O que é verificação em duas etapas\n- O estudo que mostra mais de 99% de proteção\n- SMS, aplicativo autenticador e chaves de acesso\n- O golpe do código do WhatsApp\n\nAula 7 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #DuasEtapas #SegurancaDigital #WhatsApp #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "E se o ladrão descobrir a sua senha? Parece o fim, mas não precisa ser. Existe uma proteção simples, que leva cinco minutos para ligar, e que deixa o invasor do lado de fora mesmo com a senha certa na mão. Nesta aula do Tecnologia do Zero: a verificação em duas etapas.",
+   "title": "A *segunda* fechadura",
+   "badge": "Tecnologia do Zero · Aula 7"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro coisas nesta aula: o que é a verificação em duas etapas, o quanto ela protege de verdade, os tipos de segundo código, do mais fraco ao mais forte, e o golpe que tenta roubar justamente esse código.",
+   "title": "A aula de hoje",
+   "steps": [
+    "O que é",
+    "Quanto protege",
+    "Os tipos de código",
+    "O golpe do código"
+   ]
+  },
+  {
+   "layout": "cena",
+   "text": "A ideia é simples. Imagine uma porta com duas fechaduras. A primeira é a senha, algo que você sabe. A segunda é um código que aparece no seu celular na hora, algo que você tem. Mesmo que o ladrão descubra a sua senha, ele para na segunda fechadura, porque o seu celular está com você.",
+   "cena": "tz-2fa",
+   "title": "Duas *fechaduras*",
+   "quando": "duas fechaduras",
+   "capitulo": "O que é"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Esse segundo código muda a cada vez, normalmente a cada 30 segundos ou a cada login, e só vale uma vez. Por isso, mesmo que alguém veja um código antigo, ele não serve para nada depois. É como uma chave que se derrete logo depois de abrir a porta.",
+   "mode": "vs",
+   "left": {
+    "label": "Senha",
+    "title": "Fixa, você sabe"
+   },
+   "right": {
+    "label": "Código",
+    "title": "Muda, você tem"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E quanto isso protege? Um estudo da Microsoft, com milhões de contas comerciais, concluiu que a verificação em várias etapas reduz o risco de invasão em 99,22 por cento. Mesmo em contas cuja senha já tinha vazado, a redução foi de mais de 98 por cento.",
+   "value": "99,22",
+   "label": "menos risco de *invasão*",
+   "prefix": "",
+   "suffix": "%",
+   "capitulo": "Quanto protege"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Repara no que isso significa: a senha vazada deixa de ser uma tragédia. É por isso que especialistas dizem que a verificação em duas etapas é a proteção com melhor custo-benefício da internet. Cinco minutos para ligar, e o risco despenca.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Só senha",
+    "title": "Vazou, perdeu"
+   },
+   "right": {
+    "label": "Senha e código",
+    "title": "Vazou, ainda está protegido"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Mas nem todo segundo código é igual. Vamos do mais fraco ao mais forte, para você escolher o melhor que puder.",
+   "title": "Os *tipos* de código",
+   "badge": "Do fraco ao forte",
+   "capitulo": "Os tipos de código"
+  },
+  {
+   "layout": "ranking",
+   "text": "Do mais fraco ao mais forte. Código por mensagem de texto, o SMS, é melhor que nada, mas pode ser desviado se alguém clonar o seu chip. Aplicativo autenticador, que gera os códigos no próprio celular, é bem mais seguro: o mesmo estudo mostrou que os aplicativos protegem melhor que o SMS. E as chaves de acesso e chaves físicas são o nível mais alto.",
+   "title": "Do fraco ao *forte*",
+   "items": [
+    {
+     "label": "Chave de acesso ou física",
+     "value": 3
+    },
+    {
+     "label": "App autenticador",
+     "value": 2
+    },
+    {
+     "label": "SMS",
+     "value": 1
+    }
+   ],
+   "prefix": "",
+   "suffix": ""
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Uma novidade que está substituindo as senhas aos poucos são as chaves de acesso, também chamadas de passkeys. Em vez de digitar uma senha, você confirma com a digital, o rosto ou o código de desbloqueio do seu próprio celular. Não há senha para vazar nem para ser roubada num site falso.",
+   "mode": "vs",
+   "left": {
+    "label": "Senha",
+    "title": "Pode vazar"
+   },
+   "right": {
+    "label": "Chave de acesso",
+    "title": "Fica no seu aparelho"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um aviso para não confundir: SMS é o tipo mais fraco, mas ainda é muito melhor do que nada. Se o serviço só oferece código por mensagem, ligue assim mesmo. Proteção perfeita não existe; o que existe é proteção em camadas, e cada camada a mais afasta a maioria dos golpistas.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "SMS não serve para nada"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Fraco, mas melhor que nada"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Por onde começar? Ligue a verificação em duas etapas, nesta ordem: no e-mail principal, porque ele recupera tudo. No WhatsApp. Nas redes sociais. E nos bancos e aplicativos de pagamento, que normalmente já têm proteções próprias.",
+   "title": "Por onde *começar*",
+   "steps": [
+    "E-mail principal",
+    "WhatsApp",
+    "Redes sociais",
+    "Bancos e pagamentos"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "text": "No WhatsApp, o caminho é: Configurações, Conta, Confirmação em duas etapas, Ativar. Você cria um PIN de 6 dígitos que o aplicativo vai pedir quando alguém tentar instalar a sua conta em outro aparelho. Coloque também um e-mail de recuperação, para o caso de esquecer o PIN.",
+   "title": "WhatsApp em *duas etapas*",
+   "items": [
+    "Configurações",
+    "Conta",
+    "Confirmação em duas etapas",
+    "PIN de 6 dígitos"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Um ladrão descobriu a sua senha do e-mail, mas a verificação em duas etapas está ligada com um aplicativo autenticador no seu celular. Ele consegue entrar? Pensa aí. Na grande maioria dos casos, não: falta o código, que só aparece no seu aparelho.",
+   "title": "Ele *consegue* entrar?",
+   "options": [
+    "Sim, a senha basta",
+    "Não, falta o código",
+    "Só se for de noite"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E a biometria, a digital ou o rosto, é segura? Para o dia a dia, sim: ela é prática e fica guardada no próprio aparelho, não no site. O cuidado é não deixar o celular desbloqueado na mão de estranhos, e ter também um código forte para quando a biometria falhar.",
+   "mode": "vs",
+   "left": {
+    "label": "Biometria",
+    "title": "Prática, fica no aparelho"
+   },
+   "right": {
+    "label": "Código forte",
+    "title": "O plano B que protege"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora o lado de lá. Se o código protege tanto, os golpistas tentam o óbvio: convencer você a entregar o código. E esse é o golpe mais comum do WhatsApp.",
+   "title": "O golpe do *código*",
+   "badge": "Atenção",
+   "capitulo": "O golpe do código"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Funciona assim. Alguém manda mensagem fingindo ser de uma loja, de uma pesquisa, de um sorteio ou até de um amigo, dizendo que mandou um código por engano e pedindo para você repassar. Esse código é a chave para instalar o seu WhatsApp no aparelho do golpista. Quem repassa, entrega a conta.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "O que dizem",
+    "title": "Mandei um código por engano"
+   },
+   "right": {
+    "label": "O que é",
+    "title": "A chave da sua conta"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "A regra é absoluta, sem exceção: código de verificação não se repassa para ninguém. Nem para o banco, nem para a loja, nem para o suporte, nem para o amigo. Nenhuma empresa séria pede esse código por mensagem ou por ligação. Se pediram, é golpe.",
+   "cena": "golpe",
+   "title": "Código *não se passa*",
+   "quando": "Se pediram"
+  },
+  {
+   "layout": "step-list",
+   "text": "E se você já repassou? Aja rápido. Reinstale o WhatsApp no seu celular com o seu número, para retomar a conta. Ative a confirmação em duas etapas. Avise os seus contatos por outro canal que alguém pode pedir dinheiro em seu nome. E, se perder o acesso, procure o suporte oficial do aplicativo.",
+   "title": "Se já *repassou*",
+   "steps": [
+    "Reinstale e retome a conta",
+    "Ative as duas etapas",
+    "Avise os contatos",
+    "Suporte oficial"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um cuidado final: guarde os códigos de recuperação que os serviços oferecem quando você liga as duas etapas. Eles servem para entrar se você perder o celular. Guarde em papel, em casa, ou no gerenciador de senhas. Sem eles, recuperar a conta pode ser bem difícil.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sem códigos de recuperação",
+    "title": "Conta trancada para você também"
+   },
+   "right": {
+    "label": "Com códigos guardados",
+    "title": "Entra mesmo sem o celular"
+   }
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 7. Duas etapas é uma segunda fechadura: algo que você sabe e algo que você tem. Ela reduz o risco de invasão em mais de 99 por cento. Prefira aplicativo autenticador ou chave de acesso ao SMS. E código de verificação não se repassa, nunca.",
+   "title": "Aula 7 em *resumo*",
+   "items": [
+    "Duas fechaduras",
+    "Mais de 99% de proteção",
+    "App melhor que SMS",
+    "Código não se passa"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: ative a verificação em duas etapas no seu e-mail principal e a confirmação em duas etapas no WhatsApp, com um PIN que você não usa em mais nada. Guarde os códigos de recuperação num lugar seguro.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Duas etapas no e-mail",
+    "PIN no WhatsApp",
+    "Guardar códigos de recuperação"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Cinco minutos, *anos de paz*",
+   "label": "Tecnologia do Zero",
+   "text": "A senha pode vazar sem você saber. A segunda fechadura continua com você. É a proteção mais barata e mais poderosa da vida digital."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 8, que fecha o módulo de segurança: como reconhecer um golpe em segundos, do link falso ao falso parente. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

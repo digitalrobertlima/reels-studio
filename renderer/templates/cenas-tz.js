@@ -6,11 +6,17 @@
  *   tz-pacotes    → a mensagem vira pacotes numerados, cada um vai por um caminho, e eles se juntam de novo no destino
  *   tz-memoria    → o armazenamento enche com fotos, vídeos e conversas até ficar cheio; os vídeos vão para a nuvem e libera espaço
  *   tz-nuvem      → as fotos sobem para a nuvem, que na verdade é um prédio cheio de computadores; depois a regra 3-2-1 do backup
+ *   tz-senha      → 123456 → Maria1980 → M@ria#80 → uma frase comprida; a barra de tempo para adivinhar cresce e o cadeado fecha
+ *   tz-2fa        → porta com duas fechaduras (senha e código); o ladrão abre a primeira e trava na segunda
+ *   tz-permissoes → app de lanterna pede câmera, microfone, localização e contatos; você desliga o que não faz sentido
+ *   tz-bateria    → bateria sobe de 20% a 80% (a faixa amiga) e o calor leva um X
+ *   tz-golpe      → mensagem de número novo com pressa e pedido de Pix; acendem os 4 ingredientes do golpe e cai o carimbo GOLPE
+ *   tz-acess      → a letra cresce na tela, a lupa amplia a bula e a legenda instantânea escreve o áudio
  */
 (function () {
   "use strict";
   (window.RS_CENA_EXTRAS = window.RS_CENA_EXTRAS || []).push(function (K) {
-    const { tr, set, op, txt, seg, io, out3, back, arc, squash, wob, f, P, floor, check, sparkle } = K;
+    const { tr, set, op, txt, seg, io, out3, back, arc, squash, wob, f, P, floor, check, sparkle } = K; void out3;
     const pulse = (p) => Math.sin(Math.PI * Math.min(1, Math.max(0, p)));
     const label = (k, x, y, t, cor = "k-dark", tc = "cn-paper", w = 0) => { const ww = w || Math.max(120, t.length * 14 + 36); return `<g data-p="${k}" transform="${tr(x, y, 0, 0)}"><rect x="${-ww / 2}" y="-22" width="${ww}" height="44" rx="14" class="${cor}"/><text y="8" text-anchor="middle" class="cn-t ${tc}" font-size="22">${t}</text></g>`; };
     const phone = (k, x, y, s = 1) => `<g data-p="${k}" transform="${tr(x, y, 0, s)}"><rect x="-62" y="-118" width="124" height="236" rx="24" class="k-dark"/><rect x="-52" y="-100" width="104" height="196" rx="12" class="k-teal" opacity=".85"/><rect x="-18" y="-112" width="36" height="6" rx="3" class="k-steel"/></g>`;
@@ -130,6 +136,136 @@
           op(P(r, "r321"), r3 > 0 ? 1 : 0);
           for (let i = 0; i < 3; i++) set(P(r, `rr${i}`), tr(265 + i * 200, 430, 0, back(seg(r3, i * 0.25, i * 0.25 + 0.35))));
           op(P(r, "ph"), 1 - 0.0 * r3);
+        },
+      },
+
+      /* 5. SENHA: comprimento vence complicação */
+      "tz-senha": {
+        svg: `<g transform="translate(400 70)"><rect x="-300" y="-36" width="600" height="64" rx="16" class="k-dark"/><text data-p="pw" y="10" text-anchor="middle" class="cn-t cn-paper" font-size="30">123456</text></g>
+          <g transform="translate(400 250)"><rect x="-300" y="-60" width="600" height="120" rx="22" class="k-light"/><rect x="-300" y="-60" width="600" height="120" rx="22" fill="none" class="s-steel" stroke-width="5"/>
+            <rect data-p="bar" x="-280" y="-38" width="0" height="76" rx="14" class="k-red"/><text x="0" y="-74" text-anchor="middle" class="cn-t cn-ink" font-size="22">tempo para um ladrão adivinhar</text>
+            <text data-p="tt" x="0" y="12" text-anchor="middle" class="cn-t cn-ink" font-size="34">na hora</text></g>
+          <g data-p="cad" transform="translate(400 420)"><rect x="-46" y="-30" width="92" height="74" rx="12" class="k-gold"/><path data-p="arco" d="M-28 -30 V-56 Q-28 -88 0 -88 Q28 -88 28 -56 V-30" fill="none" class="s-steel" stroke-width="12"/><circle cx="0" cy="4" r="10" class="k-dark"/></g>
+          ${sparkle("sp", 470, 380)}`,
+        act(r, q, t) {
+          const ph = [["123456", 0.04, "na hora", "k-red"], ["Maria1980", 0.12, "rapidinho", "k-red"], ["M@ria#80", 0.3, "dias", "k-yellow"], ["minha tia faz bolo de fubá", 0.98, "séculos", "k-green"]];
+          const k = q < 0.24 ? 0 : q < 0.46 ? 1 : q < 0.66 ? 2 : 3;
+          const local = seg(q, [0, 0.24, 0.46, 0.66][k], [0.2, 0.42, 0.62, 0.86][k]);
+          txt(P(r, "pw"), ph[k][0]); txt(P(r, "tt"), local > 0.5 ? ph[k][2] : "…");
+          const b = P(r, "bar"); if (b) { b.setAttribute("width", f(560 * ph[k][1] * io(local))); b.setAttribute("class", ph[k][3]); }
+          const fecha = k === 3 ? io(seg(q, 0.8, 0.9)) : 0;
+          set(P(r, "arco"), `translate(0 ${f(-22 * (1 - fecha))})`);
+          set(P(r, "cad"), tr(400, 420, wob(k < 3 ? seg(q, 0.05 + k * 0.22, 0.2 + k * 0.22) : 0, 8, 3), 1 + 0.08 * pulse(seg(q, 0.86, 0.96))));
+          set(P(r, "sp"), tr(470, 380, 0, back(seg(q, 0.88, 0.96)) * (1 - seg(q, 0.97, 1) * 0.3)));
+        },
+      },
+
+      /* 6. VERIFICAÇÃO EM DUAS ETAPAS: a segunda fechadura */
+      "tz-2fa": {
+        svg: `${floor(420, 440, 240)}
+          <g transform="translate(470 250)"><rect x="-110" y="-180" width="220" height="360" rx="14" class="k-brown"/><rect x="-92" y="-160" width="184" height="320" rx="8" class="k-browndark"/>
+            <g transform="translate(60 -40)"><rect x="-22" y="-28" width="44" height="56" rx="8" class="k-gold"/><circle cy="-4" r="7" class="k-dark"/><text y="50" text-anchor="middle" class="cn-t cn-paper" font-size="18">senha</text></g>
+            <g data-p="l2" transform="translate(60 70)"><rect x="-22" y="-28" width="44" height="56" rx="8" class="k-gold"/><circle cy="-4" r="7" class="k-dark"/><text y="50" text-anchor="middle" class="cn-t cn-paper" font-size="18">código</text></g></g>
+          <g data-p="thief">${''}<circle cx="0" cy="-70" r="34" class="k-gray"/><rect x="-36" y="-80" width="72" height="18" rx="9" class="k-dark"/><circle cx="-12" cy="-71" r="4" class="k-paper"/><circle cx="12" cy="-71" r="4" class="k-paper"/>
+            <rect x="-40" y="-34" width="80" height="110" rx="26" class="k-dark"/><g data-p="key" transform="translate(52 0)"><circle r="14" fill="none" class="s-gold" stroke-width="6"/><rect x="12" y="-4" width="40" height="8" class="k-gold"/></g></g>
+          ${phone("ph", 700, 250, 0.62)}
+          <g data-p="cod" opacity="0" transform="translate(700 250)"><rect x="-44" y="-22" width="88" height="44" rx="8" class="k-paper"/><text y="10" text-anchor="middle" class="cn-t cn-ink" font-size="26">482 913</text></g>
+          ${K.cross("x", 530, 320, 40)}`,
+        act(r, q, t) {
+          const walk = seg(q, 0.05, 0.3), open1 = seg(q, 0.32, 0.42), stuck = seg(q, 0.5, 0.75);
+          set(P(r, "thief"), tr(130 + 170 * io(walk) - 40 * io(seg(q, 0.8, 0.95)), 300 + Math.abs(Math.sin(t / 130)) * 4 * (walk > 0 && walk < 1 ? 1 : 0)));
+          set(P(r, "key"), `translate(52 ${f(-10 * pulse(open1))}) rotate(${f(90 * io(open1))})`);
+          op(P(r, "cod"), seg(q, 0.42, 0.5)); 
+          set(P(r, "l2"), `translate(${f(60 + 4 * Math.sin(t / 50) * pulse(stuck))} 70)`);
+          set(P(r, "x"), tr(530, 320, 0, back(seg(q, 0.62, 0.72))));
+        },
+      },
+
+      /* 7. PERMISSÕES: o app pede, você decide */
+      "tz-permissoes": {
+        svg: `${phone("ph", 200, 260, 1.35)}
+          <g transform="translate(200 175)"><rect x="-36" y="-36" width="72" height="72" rx="16" class="k-yellow"/><circle r="16" class="k-paper"/><text y="70" text-anchor="middle" class="cn-t cn-paper" font-size="18">lanterna</text></g>
+          ${[["câmera", 110], ["microfone", 210], ["localização", 310], ["contatos", 410]].map(([n, y], i) => `<g transform="translate(560 ${y})"><rect x="-190" y="-36" width="380" height="72" rx="18" class="k-paper"/><rect x="-190" y="-36" width="380" height="72" rx="18" fill="none" class="s-steel" stroke-width="3"/>
+            <text x="-160" y="9" class="cn-t cn-ink" font-size="26">${n}</text><rect data-p="tg${i}" x="94" y="-18" width="72" height="36" rx="18" class="k-green"/><circle data-p="kn${i}" cx="148" cy="0" r="14" class="k-paper"/></g>`).join("")}
+          <g data-p="ask" transform="${tr(200, 330, 0, 0)}"><rect x="-100" y="-28" width="200" height="56" rx="14" class="k-dark"/><text y="8" text-anchor="middle" class="cn-t cn-paper" font-size="20">Permitir tudo?</text></g>`,
+        act(r, q, t) {
+          set(P(r, "ask"), tr(200, 330, 0, back(seg(q, 0.05, 0.15)) * (1 - seg(q, 0.3, 0.36))));
+          for (let i = 0; i < 4; i++) {
+            const off = i === 0 ? 0 : io(seg(q, 0.35 + i * 0.12, 0.45 + i * 0.12));
+            const tg = P(r, `tg${i}`); if (tg) tg.setAttribute("class", off > 0.5 ? "k-gray" : "k-green");
+            P(r, `kn${i}`) && P(r, `kn${i}`).setAttribute("cx", f(148 - 36 * off));
+          }
+        },
+      },
+
+      /* 8. BATERIA: a zona verde e o inimigo calor */
+      "tz-bateria": {
+        svg: `<g transform="translate(300 260)"><rect x="-90" y="-180" width="180" height="350" rx="26" class="k-dark"/><rect x="-36" y="-202" width="72" height="26" rx="8" class="k-dark"/>
+            <rect data-p="lvl" x="-72" y="150" width="144" height="0" rx="12" class="k-green"/>
+            <line x1="-110" y1="${150 - 0.8 * 312}" x2="110" y2="${150 - 0.8 * 312}" class="s-gold" stroke-width="5" stroke-dasharray="10 8"/><line x1="-110" y1="${150 - 0.2 * 312}" x2="110" y2="${150 - 0.2 * 312}" class="s-gold" stroke-width="5" stroke-dasharray="10 8"/>
+            <text x="130" y="${150 - 0.8 * 312 + 8}" class="cn-t cn-ink" font-size="26">80%</text><text x="130" y="${150 - 0.2 * 312 + 8}" class="cn-t cn-ink" font-size="26">20%</text>
+            <text data-p="pct" x="0" y="0" text-anchor="middle" class="cn-t cn-paper" font-size="40">20%</text></g>
+          <g data-p="heat" opacity="0" transform="translate(600 260)"><circle r="90" class="k-red" opacity=".2"/>${[0, 1, 2].map((i) => `<path data-p="fl${i}" d="M${-40 + i * 40} 40 Q${-60 + i * 40} 0 ${-40 + i * 40} -40 Q${-20 + i * 40} 0 ${-40 + i * 40} 40Z" class="k-orange"/>`).join("")}
+            <text y="130" text-anchor="middle" class="cn-t cn-ink" font-size="28">calor</text></g>
+          ${K.cross("x", 600, 260, 70)}${check("ok", 300, 40, 28)}`,
+        act(r, q, t) {
+          const up = seg(q, 0.05, 0.4);
+          const v = 0.2 + 0.6 * io(up);
+          const lvl = P(r, "lvl"); if (lvl) { const h = 312 * v; lvl.setAttribute("y", f(150 - h)); lvl.setAttribute("height", f(h)); }
+          txt(P(r, "pct"), `${Math.round(v * 100)}%`);
+          set(P(r, "ok"), tr(300, 40, 0, back(seg(q, 0.4, 0.5))));
+          op(P(r, "heat"), seg(q, 0.52, 0.62));
+          for (let i = 0; i < 3; i++) set(P(r, `fl${i}`), `translate(0 ${f(-6 * Math.abs(Math.sin(t / 120 + i)))}) scale(1 ${f(1 + 0.12 * Math.sin(t / 90 + i))})`);
+          set(P(r, "x"), tr(600, 260, 0, back(seg(q, 0.72, 0.82))));
+        },
+      },
+
+      /* 9. GOLPE: o roteiro de 4 ingredientes (número novo, urgência, emoção, pedido) */
+      "tz-golpe": {
+        svg: `<g transform="translate(210 250)"><rect x="-150" y="-215" width="300" height="430" rx="34" class="k-dark"/><rect x="-134" y="-190" width="268" height="380" rx="18" class="k-light"/>
+            <rect x="-134" y="-190" width="268" height="56" rx="18" class="k-teal"/><circle cx="-100" cy="-162" r="18" class="k-gray"/><text x="-72" y="-154" class="cn-t cn-paper" font-size="20">número novo</text></g>
+          ${[[["Oi mãe, troquei", "de número"], 160], [["Preciso pagar uma", "conta urgente!"], 250], [["Faz um Pix", "agora?"], 340]].map(([m, y], i) => `<g data-p="b${i}" transform="${tr(210, y, 0, 0)}"><rect x="-122" y="-38" width="244" height="76" rx="16" class="k-paper"/><rect x="-122" y="-38" width="244" height="76" rx="16" fill="none" class="s-steel" stroke-width="2"/>
+            <text y="-5" text-anchor="middle" class="cn-t cn-ink" font-size="21">${m[0]}</text><text y="22" text-anchor="middle" class="cn-t cn-ink" font-size="21">${m[1]}</text></g>`).join("")}
+          ${[["canal diferente", 120], ["urgência", 210], ["emoção", 300], ["pedido", 390]].map(([n, y], i) => `<g data-p="g${i}" transform="translate(590 ${y})" opacity=".35"><rect x="-170" y="-34" width="340" height="68" rx="18" class="k-paper"/><rect x="-170" y="-34" width="340" height="68" rx="18" fill="none" class="s-steel" stroke-width="3"/>
+            <text x="-140" y="9" class="cn-t cn-ink" font-size="26">${n}</text><g data-p="al${i}" transform="translate(130 0)"><circle r="22" class="k-red"/><text y="9" text-anchor="middle" class="cn-t cn-paper" font-size="28">!</text></g></g>`).join("")}
+          <g data-p="stamp" transform="${tr(420, 260, -12, 0)}"><rect x="-170" y="-56" width="340" height="112" rx="16" class="k-red" opacity=".92"/><rect x="-158" y="-44" width="316" height="88" rx="10" fill="none" class="s-paper" stroke-width="5"/><text y="22" text-anchor="middle" class="cn-t cn-paper" font-size="62">GOLPE</text></g>`,
+        act(r, q, t) {
+          const bt = [0.04, 0.24, 0.46];
+          for (let i = 0; i < 3; i++) set(P(r, `b${i}`), tr(210, [160, 250, 340][i], 0, back(seg(q, bt[i], bt[i] + 0.08))));
+          const gt = [0.12, 0.32, 0.4, 0.56];
+          for (let i = 0; i < 4; i++) {
+            const p = seg(q, gt[i], gt[i] + 0.06);
+            op(P(r, `g${i}`), 0.35 + 0.65 * p);
+            set(P(r, `al${i}`), `translate(130 0) scale(${f(back(p) * (1 + 0.1 * Math.sin(t / 110 + i) * (p >= 1 ? 1 : 0)))})`);
+          }
+          const st = seg(q, 0.7, 0.78);
+          set(P(r, "stamp"), tr(420, 260, -12 + wob(seg(q, 0.78, 0.9), 4, 2), st > 0 ? 1.6 - 0.6 * io(st) : 0));
+          op(P(r, "stamp"), st > 0 ? 1 : 0);
+        },
+      },
+
+      /* 10. ACESSIBILIDADE: letra maior, lupa e legenda instantânea */
+      "tz-acess": {
+        svg: `<g transform="translate(230 250)"><rect x="-140" y="-215" width="280" height="430" rx="34" class="k-dark"/><rect x="-124" y="-190" width="248" height="380" rx="18" class="k-paper"/></g>
+          <g data-p="aa" transform="translate(230 130)"><text y="0" text-anchor="middle" class="cn-t cn-ink" font-size="44">Aa</text>
+            ${[0, 1, 2].map((i) => `<rect x="-90" y="${20 + i * 22}" width="${180 - i * 40}" height="10" rx="5" class="k-gray"/>`).join("")}</g>
+          <g data-p="cap" opacity="0" transform="translate(230 385)"><rect x="-116" y="-30" width="232" height="60" rx="12" class="k-dark"/><text data-p="capt" y="8" text-anchor="middle" class="cn-t cn-paper" font-size="18"></text></g>
+          <g transform="translate(620 200)"><rect x="-130" y="-90" width="260" height="180" rx="16" class="k-light"/><rect x="-130" y="-90" width="260" height="180" rx="16" fill="none" class="s-steel" stroke-width="3"/>
+            <text y="-56" text-anchor="middle" class="cn-t cn-ink" font-size="18">bula</text>${[0, 1, 2, 3, 4].map((i) => `<rect x="-104" y="${-36 + i * 22}" width="${208 - (i % 2) * 50}" height="6" rx="3" class="k-gray"/>`).join("")}</g>
+          <g data-p="lupa"><circle r="66" class="k-paper"/><circle r="66" fill="none" class="s-dark" stroke-width="12"/><rect x="40" y="40" width="22" height="90" rx="10" class="k-dark" transform="rotate(-45 51 85)"/>
+            <text y="-6" text-anchor="middle" class="cn-t cn-ink" font-size="26">1 vez</text><text y="24" text-anchor="middle" class="cn-t cn-ink" font-size="26">ao dia</text></g>
+          ${label("la", 230, 470, "letra maior", "k-teal")}${label("lb", 620, 410, "lupa", "k-dark")}${label("lc", 230, 30, "legenda instantânea", "k-dark", "cn-paper", 290)}`,
+        act(r, q, t) {
+          const big = io(seg(q, 0.06, 0.3));
+          set(P(r, "aa"), `translate(230 ${f(120 + 50 * big)}) scale(${f(0.6 + 0.7 * big)})`);
+          set(P(r, "la"), tr(230, 470, 0, back(seg(q, 0.22, 0.3))));
+          const lp = io(seg(q, 0.36, 0.56));
+          set(P(r, "lupa"), tr(700 - 80 * lp, 420 - 220 * lp, 0, 0.6 + 0.4 * lp)); op(P(r, "lupa"), seg(q, 0.32, 0.38));
+          set(P(r, "lb"), tr(620, 410, 0, back(seg(q, 0.52, 0.6))));
+          const cp = seg(q, 0.66, 0.9); op(P(r, "cap"), seg(q, 0.62, 0.68));
+          const frase = "Oi, chego às 8 horas!";
+          txt(P(r, "capt"), frase.slice(0, Math.round(frase.length * cp)));
+          set(P(r, "lc"), tr(230, 30, 0, back(seg(q, 0.64, 0.72))));
         },
       },
     };

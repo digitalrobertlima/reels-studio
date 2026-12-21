@@ -1,0 +1,289 @@
+{
+ "id": "job_tz09_celular_novo",
+ "title": "Como configurar um celular novo: aula 9 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1109,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 9",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Celular novo, *jeito certo*",
+ "thumb": {
+  "cenas": [
+   "tz-celular",
+   "tz-celular",
+   "chave"
+  ],
+  "qs": [
+   0.9,
+   0.6,
+   0.9
+  ],
+  "numero": "20 min",
+  "rotulo": "que valem *anos*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Sair da conta Google/Apple antes de vender desliga a proteção contra roubo (FRP/Bloqueio de Ativação)",
+  "PIN do chip: criado a partir do PIN padrão da operadora"
+ ],
+ "youtube": {
+  "titulo": "Como configurar um celular novo do jeito certo | Tecnologia do Zero #9",
+  "descricao": "Os primeiros vinte minutos do celular novo decidem se ele vai ser seguro e rápido por anos: o que fazer antes de ligar, a configuração inicial, as 5 proteções do primeiro dia e a limpeza.\n\nNesta aula:\n- Antes de ligar: backup e conta\n- A configuração inicial sem pressa\n- As 5 proteções do primeiro dia e o PIN do chip\n- O aparelho antigo e a limpeza de apps\n\nAula 9 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Celular #SegurancaDigital #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Celular novo na mão: a tentação é sair apertando avançar em tudo e ir direto para o WhatsApp. Mas os primeiros vinte minutos decidem se esse aparelho vai ser seguro, organizado e rápido por anos. Começa hoje o módulo 3 do Tecnologia do Zero: o celular no dia a dia. E a primeira aula é configurar do jeito certo.",
+   "title": "Celular novo, do *jeito certo*",
+   "badge": "Tecnologia do Zero · Aula 9"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro etapas nesta aula: o que fazer antes de ligar o aparelho novo, a configuração inicial sem pressa, as proteções que precisam estar ligadas no primeiro dia, e a limpeza do que veio de fábrica e você não precisa.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Antes de ligar",
+    "A configuração inicial",
+    "Proteções do primeiro dia",
+    "A limpeza"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Antes de ligar o novo, cuide do antigo. Confira se o backup de fotos e de conversas está em dia, lembrando da aula 4. Anote a senha da sua conta Google ou Apple, que vai ser pedida. E deixe os dois aparelhos carregados e perto do Wi-Fi de casa.",
+   "title": "Antes de *ligar*",
+   "steps": [
+    "Backup em dia",
+    "Senha da conta Google ou Apple",
+    "Aparelhos carregados",
+    "Wi-Fi de casa"
+   ],
+   "capitulo": "Antes de ligar"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Atenção a um erro comum: apagar o celular antigo antes de conferir que tudo passou para o novo. A ordem certa é transferir, conferir com calma, e só depois apagar o antigo para vender ou doar. Conta aberta e fotos no aparelho velho são um presente para quem o recebe.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Apagar primeiro",
+    "title": "Risco de perder tudo"
+   },
+   "right": {
+    "label": "Conferir primeiro",
+    "title": "Apaga com tranquilidade"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Agora, ligando o novo. Lembra do maestro da aula 1, o sistema operacional? É ele quem vai guiar a configuração. Leia cada tela com calma: idioma, Wi-Fi, conta, transferência de dados. A maioria dos celulares oferece copiar tudo do antigo, por cabo ou sem fio. É o caminho mais fácil.",
+   "cena": "tz-celular",
+   "title": "O *primeiro* minuto",
+   "quando": "maestro",
+   "capitulo": "A configuração inicial"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Nas telas de configuração, muitas opções vêm marcadas por padrão: compartilhar dados de uso, receber ofertas, personalizar anúncios. Você pode desmarcar o que não quer. Nada disso é obrigatório para o celular funcionar, e desmarcar dá mais privacidade.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Tem que aceitar tudo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Muita coisa é opcional"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E logo depois de terminar a configuração, vá direto atualizar o sistema. Aparelho novo costuma sair da fábrica com uma versão antiga, e a primeira atualização corrige falhas de segurança conhecidas. Faça no Wi-Fi e com a bateria acima de 50 por cento.",
+   "value": "50",
+   "label": "de bateria, *pelo menos*, para atualizar",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "step-list",
+   "text": "E o WhatsApp? Antes de trocar de aparelho, faça o backup das conversas no antigo: no Android, ele vai para a conta Google; no iPhone, para o iCloud. No celular novo, instale o WhatsApp, confirme o seu número e toque em restaurar. Entre Android e iPhone, o próprio aplicativo oferece uma transferência específica.",
+   "title": "E o *WhatsApp*?",
+   "steps": [
+    "Backup no antigo",
+    "Instalar e confirmar o número",
+    "Restaurar as conversas",
+    "Android e iPhone: transferência própria"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora as proteções do primeiro dia. São cinco, e cada uma você já conheceu numa aula anterior. Hoje é dia de ligar todas.",
+   "title": "Proteções do *primeiro dia*",
+   "badge": "Checklist",
+   "capitulo": "Proteções do primeiro dia"
+  },
+  {
+   "layout": "step-list",
+   "text": "Primeiro: bloqueio de tela com código de 6 dígitos ou mais, e biometria. Segundo: localizar o aparelho ligado. Terceiro: verificação em duas etapas na conta Google ou Apple. Quarto: backup automático de fotos e conversas. Quinto: cadastro do aparelho novo no Celular Seguro, com o IMEI anotado.",
+   "title": "As *5 proteções*",
+   "steps": [
+    "Bloqueio de tela",
+    "Localizar ligado",
+    "Duas etapas na conta",
+    "Backup automático",
+    "Celular Seguro e IMEI"
+   ]
+  },
+  {
+   "layout": "cena",
+   "text": "Não esqueça do chip. Muitos celulares permitem colocar um código no próprio chip, o PIN do chip, pedido sempre que o aparelho liga. Se alguém tirar o seu chip e colocar em outro celular, não consegue usar sem esse código. Use o código padrão da operadora para criar o seu, e anote num lugar seguro.",
+   "cena": "chave",
+   "title": "O *cadeado* do chip",
+   "quando": "chip"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um detalhe sobre a biometria: cadastre mais de um dedo, por exemplo os dois polegares, e tenha sempre um código forte como plano B. A biometria é para a comodidade do dia a dia; o código é o que protege quando o celular reinicia ou quando alguém tenta forçar.",
+   "mode": "vs",
+   "left": {
+    "label": "Biometria",
+    "title": "Comodidade"
+   },
+   "right": {
+    "label": "Código forte",
+    "title": "Proteção de verdade"
+   }
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. Você acabou de configurar o celular novo. O que deve fazer antes de vender o antigo? Pensa aí. A resposta: conferir que tudo passou para o novo, sair das contas no antigo e restaurar o aparelho antigo para as configurações de fábrica. Assim nada seu vai junto.",
+   "title": "Antes de *vender* o antigo",
+   "options": [
+    "Vender do jeito que está",
+    "Conferir, sair das contas e restaurar",
+    "Só tirar o chip"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "step-list",
+   "text": "No aparelho antigo, a ordem é: confira que fotos e conversas estão no novo. Saia da conta Google ou Apple, o que desliga a proteção contra roubo, que impediria o próximo dono de usar. Tire o chip e o cartão de memória. E só então restaure para as configurações de fábrica.",
+   "title": "O aparelho *antigo*",
+   "steps": [
+    "Conferir no novo",
+    "Sair da conta",
+    "Tirar chip e cartão",
+    "Restaurar de fábrica"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Por último, a limpeza. Todo celular novo vem com aplicativos de fábrica e de parceiros que você nunca vai usar.",
+   "title": "A *limpeza*",
+   "badge": "Menos é mais",
+   "capitulo": "A limpeza"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Aplicativos que você não usa ocupam espaço, gastam bateria, mandam notificações e às vezes coletam dados. Os que não dá para apagar, muitas vezes dá para desativar. Regra prática: se você não sabe para que serve e não usou em um mês, provavelmente pode ir embora.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Cheio de apps",
+    "title": "Lento e barulhento"
+   },
+   "right": {
+    "label": "Só o necessário",
+    "title": "Leve e silencioso"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E instale os seus aplicativos só pela loja oficial, a Google Play ou a App Store. Confira o nome do desenvolvedor, principalmente de bancos, porque existem cópias falsas. E ao abrir cada aplicativo pela primeira vez, leia com atenção o que ele pede. As permissões são o assunto da próxima aula.",
+   "title": "Instalar com *cuidado*",
+   "steps": [
+    "Só loja oficial",
+    "Confira o desenvolvedor",
+    "Leia as permissões"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E as notificações? Celular novo costuma deixar tudo notificar. Desligue as notificações de aplicativos que só mandam propaganda e deixe ligadas as que importam: mensagens, banco e calendário. Menos alerta significa mais atenção para o que importa e menos chance de clicar sem pensar.",
+   "mode": "vs",
+   "left": {
+    "label": "Tudo notificando",
+    "title": "Distração e cliques sem pensar"
+   },
+   "right": {
+    "label": "Só o importante",
+    "title": "Foco e segurança"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um ajuste de conforto que muita gente esquece: tamanho da letra e do ícone. Nas configurações de tela dá para aumentar o texto e o zoom da tela inteira. Celular confortável de ler é celular que você usa com mais atenção. E isso é só uma amostra da aula 13, sobre acessibilidade.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Letra pequena",
+    "title": "Esforço e erro"
+   },
+   "right": {
+    "label": "Letra no seu tamanho",
+    "title": "Leitura tranquila"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "Por fim, saiba quanto tempo o seu aparelho vai receber atualizações de segurança. Cada fabricante divulga esse prazo, e alguns modelos recentes prometem até 7 anos. Quando as atualizações acabam, o celular continua funcionando, mas fica cada vez mais exposto. Vale considerar isso na hora de comprar.",
+   "value": "7",
+   "label": "anos de atualizações em alguns *modelos*",
+   "prefix": "",
+   "suffix": " anos"
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 9. Antes: backup e senha da conta à mão. Na configuração: leia com calma e desmarque o que não quer. No primeiro dia: atualize e ligue as cinco proteções, mais o PIN do chip. E no antigo: conferir, sair das contas e restaurar antes de vender.",
+   "title": "Aula 9 em *resumo*",
+   "items": [
+    "Backup antes",
+    "Atualizar primeiro",
+    "5 proteções e PIN do chip",
+    "Antigo zerado"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa, mesmo sem celular novo: confira no seu aparelho atual se as cinco proteções estão ligadas. Se faltar alguma, ligue hoje. Você acabou de configurar o seu celular do jeito certo, mesmo que ele não seja novo.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Conferir as 5 proteções",
+    "Ligar o que faltar",
+    "Desligar notificações inúteis"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Começar bem é *metade do caminho*",
+   "label": "Tecnologia do Zero",
+   "text": "Vinte minutos de calma na configuração evitam anos de dor de cabeça. O celular mais seguro é aquele que foi arrumado no primeiro dia."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 10: as permissões dos aplicativos, e como descobrir quem está usando a sua câmera, o seu microfone e a sua localização. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

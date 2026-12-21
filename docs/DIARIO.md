@@ -60,3 +60,31 @@ Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, 
 
 - A montagem da aula 1 do Tecnologia do Zero falhou porque o `apt-get update` do servidor do GitHub levou um 403 do repositório da Microsoft, que não tem nada a ver com o ffmpeg. Os pedaços já estavam prontos, então só a montagem foi refeita (re-run dos jobs que falharam).
 - Prevenção: o `apt-get update` agora tenta duas vezes e não derruba o job se só um repositório de terceiros falhar. O `install` do ffmpeg continua obrigatório.
+
+## 2026-12-20 (noite) — Tecnologia do Zero: fevereiro e março
+
+- **Pedido do Robert:** montar as segundas de fevereiro e março.
+- **Calendário fechado** (detalhes em `docs/TECNOLOGIA-DO-ZERO.md`):
+  - Fevereiro, módulo 2, segurança digital: #5 senhas (01/02), #6 celular roubado ou perdido (08/02), #7 duas etapas (15/02), #8 golpes (22/02).
+  - Março, módulo 3, celular no dia a dia: #9 celular novo (01/03), #10 permissões (08/03), #11 bateria (15/03), #12 atualizações e antivírus (22/03), #13 acessibilidade (29/03).
+- **Decisões:**
+  - A aula de celular roubado foi para 08/02, a segunda de Carnaval, quando o tema está na cabeça de todo mundo.
+  - "Atualizações e antivírus" passou de fevereiro para março.
+  - Março tem 5 segundas, então o módulo 3 ganhou uma aula a mais (acessibilidade).
+  - Cada aula cita as anteriores ("lembra do maestro da aula 1"), para a playlist funcionar como curso.
+- **Embasamento:** NIST SP 800-63B-4 (senhas), estudo da Microsoft de 2023 (99,22% menos invasões com duas etapas), Anuário Brasileiro de Segurança Pública 2026 (258 golpes por hora), Celular Seguro, Censo 2022 do IBGE. As fontes de cada aula estão no campo `checar` do job.
+- **Seis cenas novas** em `cenas-tz.js`:
+  - `tz-senha`
+  - `tz-2fa`
+  - `tz-permissoes`
+  - `tz-bateria`
+  - `tz-golpe`
+  - `tz-acess`
+- **Teste de regressão:** 202 quadros idênticos.
+- **Validação:** as 9 aulas passaram na validação.
+  - 25 a 26 cenas e cerca de 7 minutos cada.
+  - Nenhum tipo de cena repete mais de 2 vezes seguidas.
+  - Um quiz por aula.
+  - Títulos com até 70 caracteres e 5 hashtags.
+  - Miniaturas teal, com número explícito em cada uma.
+- **Arrumação:** `job_tz01` tinha ficado na fila depois da montagem refeita; foi para `jobs/done`. Ele não seria renderizado de novo, porque já está no índice.
