@@ -88,3 +88,29 @@ Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, 
   - Títulos com até 70 caracteres e 5 hashtags.
   - Miniaturas teal, com número explícito em cada uma.
 - **Arrumação:** `job_tz01` tinha ficado na fila depois da montagem refeita; foi para `jobs/done`. Ele não seria renderizado de novo, porque já está no índice.
+
+## 2026-12-20 (fim da noite) — A galeria apagou vídeos longos: causa e correção
+
+- **O que aconteceu:**
+  - As 9 aulas de fevereiro e março renderizaram, mas só 8 apareceram na galeria; a #13 (acessibilidade) sumiu.
+  - Saíram da galeria e das Releases também os vídeos longos anteriores:
+    - as 4 aulas de janeiro do Tecnologia do Zero;
+    - as 4 quintas de janeiro;
+    - o vídeo dos agentes de IA;
+    - o vídeo das palavras-semente.
+- **Causa:**
+  - A galeria guardava no máximo 8 vídeos longos (`KEEP_LONG = 8`). Com 9 de uma vez, o mais antigo do lote e todos os anteriores foram podados.
+  - A limpeza das Releases apaga tudo o que sai da galeria, então o mp4 completo foi junto.
+- **Bug antigo encontrado junto:** a limpeza das Releases não reconhecia as miniaturas `_yt_b` e `_yt_c` e as apagava como "fora da galeria". Por isso as variantes B e C nunca ficavam nas Releases.
+- **Correção:**
+  - `KEEP_LONG` passou a 40 (cerca de 2 GB nas Releases, abaixo do teto de 3 GB). O limite `KEEP` agora vale só para os curtos.
+  - Quando a branch `renders` passa de 400 MB, a poda apaga primeiro só a prévia leve (`_web.mp4`) dos longos mais antigos. O vídeo continua na galeria, tocando direto das Releases.
+  - Um longo nunca mais é apagado por falta de espaço na branch.
+  - `limpar-releases.mjs` agora reconhece `_yt_b` e `_yt_c`.
+  - Simulação com 45 longos e 30 curtos: ficaram 40 longos e 25 curtos, com a branch em 98 MB num teto de teste de 100 MB.
+  - Regressão do Guru: 202 quadros idênticos.
+- **Recuperação:** voltaram para a fila e renderizam de novo:
+  - a aula 13;
+  - as aulas 1 a 4.
+
+  As quintas de janeiro não voltaram, porque o Robert já tinha programado todas no YouTube. O vídeo dos agentes e o das palavras-semente só voltam se ele pedir.

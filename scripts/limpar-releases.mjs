@@ -17,7 +17,7 @@ const gh = (...a) => spawnSync("gh", a, { encoding: "utf8" });
 const rel = gh("api", `repos/${repo}/releases/tags/${tag}`);
 if (rel.status !== 0) { console.log("sem release de vídeos ainda"); process.exit(0); }
 const assets = JSON.parse(rel.stdout).assets || [];
-const idOf = (n) => n.replace(/_yt\.jpg$/, "").replace(/\.(mp4|jpg)$/, "");
+const idOf = (n) => n.replace(/_yt(_[bc])?\.jpg$/, "").replace(/\.(mp4|jpg)$/, ""); // _yt_b/_yt_c = variantes A/B da miniatura
 const del = (a, why) => { const r = gh("api", "-X", "DELETE", `repos/${repo}/releases/assets/${a.id}`); console.log(`${r.status === 0 ? "apagado" : "falhou"} (${why}): ${a.name}`); return r.status === 0; };
 
 let left = [];

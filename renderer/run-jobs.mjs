@@ -24,7 +24,7 @@ import { resolveTempo } from "./weather.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const KEEP = Number(process.env.KEEP_RENDERS || 15);
-const KEEP_LONG = Number(process.env.KEEP_LONG || 8);            // vídeos longos (Releases) guardados
+const KEEP_LONG = Number(process.env.KEEP_LONG || 40);           // vídeos longos (Releases) guardados
 const MAX_RENDERS_MB = Number(process.env.MAX_RENDERS_MB || 400); // soma dos arquivos da branch renders
 const MAX_PER_RUN = Number(process.env.MAX_JOBS_PER_RUN || 4);
 const THEMES = ["guru", "caderno", "crypto-epic", "prism-dream", "brutalist-tech", "editorial-luxury", "cyber-data", "kinetic-impact", "paper-collage", "synthwave", "jornal", "suico"];
@@ -277,19 +277,29 @@ function sizeOf(it, dir) {
   return [it.video, it.thumb, it.thumb_yt, it.thumb_yt_b, it.thumb_yt_c].filter(Boolean).reduce((a, f) => { try { return a + statSync(join(dir, basename(f))).size; } catch { return a; } }, 0);
 }
 
-/** Limites: no máximo KEEP vídeos, KEEP_LONG longos e MAX_RENDERS_MB na branch. Apaga sempre os mais antigos. */
-function prune(index, dir) {
+/** Limites da galeria. Curtos (9:16): no máximo KEEP. Longos (16:9, mp4 completo nas Releases): no máximo KEEP_LONG.
+ *  Branch renders: no máximo MAX_RENDERS_MB. Se passar, apaga primeiro a PRÉVIA leve (_web.mp4) dos longos mais antigos —
+ *  o vídeo continua na galeria tocando direto das Releases — e só depois os curtos mais antigos. Nunca apaga um longo por espaço
+ *  da branch (antes apagava, e a limpeza das Releases levava junto o mp4 completo). */
+export function prune(index, dir) {
   const byNew = (a, b) => (b.rendered_at || "").localeCompare(a.rendered_at || "");
   const done = index.items.filter((i) => i.status === "done").sort(byNew);
   const failed = index.items.filter((i) => i.status === "failed").sort(byNew);
   const drop = new Set();
-  done.slice(KEEP).forEach((i) => drop.add(i));
+  done.filter((i) => !i.url).slice(KEEP).forEach((i) => drop.add(i));
   done.filter((i) => i.url).slice(KEEP_LONG).forEach((i) => drop.add(i)); // vídeo longo: o mp4 está nas Releases
+  const fileSize = (f) => { try { return statSync(join(dir, basename(f))).size; } catch { return 0; } };
   let total = 0; // tamanho só do que ainda está na branch
   for (const it of done) { if (drop.has(it)) continue; total += sizeOf(it, dir); }
-  for (const it of [...done].reverse()) { // do mais antigo ao mais novo
+  const old = [...done].reverse(); // do mais antigo ao mais novo
+  for (const it of old) { // 1º: tira só a prévia dos longos
     if (total <= MAX_RENDERS_MB * 1048576) break;
-    if (drop.has(it)) continue;
+    if (drop.has(it) || !it.url || !it.video) continue;
+    total -= fileSize(it.video); log(`prévia removida (o vídeo segue nas Releases): ${it.id}`); delete it.video;
+  }
+  for (const it of old) { // 2º: curtos mais antigos
+    if (total <= MAX_RENDERS_MB * 1048576) break;
+    if (drop.has(it) || it.url) continue;
     total -= sizeOf(it, dir); drop.add(it);
   }
   for (const it of drop) {
