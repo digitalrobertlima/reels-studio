@@ -1,0 +1,452 @@
+{
+ "id": "job_guru_time_da_loja",
+ "title": "Três trabalhos, um time: como a nossa loja funciona",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "-2%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 6347,
+ "intro": false,
+ "subtitles": true,
+ "thumb_text": "Um *time*",
+ "thumb": {
+  "numero": "3",
+  "rotulo": "trabalhos, *um time*",
+  "cor": "azul"
+ },
+ "checar": [
+  "Vídeo pessoal para assistir em família, não é para publicar no canal"
+ ],
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "title": "Três trabalhos, *uma* loja",
+   "badge": "Para assistir junto",
+   "text": "Uma loja de banho e tosa não vive só de banho e tosa. Por trás de cada cachorro cheiroso que volta para casa, tem três trabalhos diferentes acontecendo. E os três são de verdade."
+  },
+  {
+   "layout": "step-list",
+   "title": "O que você vai *ver*",
+   "steps": [
+    "A tosadora",
+    "A profissional de banho",
+    "O gestor",
+    "O time e a liberdade"
+   ],
+   "text": "Neste vídeo você vai ver, com calma, o trabalho da tosadora, o da profissional de banho e o do gestor. Depois, como os três se encaixam. E no fim, o que isso pode trazer para você: mais liberdade."
+  },
+  {
+   "capitulo": "A tosadora: o coração",
+   "layout": "processo",
+   "title": "O que *só você* faz",
+   "base": "tesoura",
+   "etapas": [
+    {
+     "quando": "olho",
+     "faz": "rotulo",
+     "texto": "Olho treinado"
+    },
+    {
+     "quando": "mão",
+     "faz": "rotulo",
+     "texto": "Mão firme"
+    },
+    {
+     "quando": "paciência",
+     "faz": "rotulo",
+     "texto": "Paciência"
+    },
+    {
+     "quando": "confiança",
+     "faz": "certo"
+    }
+   ],
+   "text": "Começa pelo coração da loja: a tosa. Tosar bem exige olho treinado para ver o corte antes dele existir, mão firme, paciência com cachorro difícil, e a confiança do tutor, que entrega o bicho dele para você."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Banho",
+    "title": "Se aprende em semanas"
+   },
+   "right": {
+    "label": "Tosa boa",
+    "title": "Leva anos de prática"
+   },
+   "text": "Repara numa diferença importante. Dar um bom banho se aprende em algumas semanas. Uma tosa bonita, que o cliente elogia na rua, leva anos de prática. É por isso que a tosa é o trabalho mais difícil de substituir na loja."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "coracao",
+   "action": "pulsar",
+   "title": "Os clientes voltam *por você*",
+   "label": "Confiança se constrói",
+   "quando": "confiança",
+   "text": "E os clientes sabem disso. Eles não voltam por causa de um sistema ou de um site. Voltam pela confiança no seu trabalho, construída cachorro por cachorro, ano após ano."
+  },
+  {
+   "layout": "processo",
+   "title": "A hora *mais valiosa*",
+   "base": "relogio",
+   "etapas": [
+    {
+     "quando": "Secando",
+     "faz": "rotulo",
+     "texto": "Secando"
+    },
+    {
+     "quando": "celular",
+     "faz": "rotulo",
+     "texto": "No celular"
+    },
+    {
+     "quando": "tosa",
+     "faz": "certo"
+    }
+   ],
+   "text": "Então pensa comigo: se a sua hora é a mais valiosa da loja, onde ela deveria ser gasta? Secando cachorro? Respondendo o celular? Ou na tosa, que só você sabe fazer?"
+  },
+  {
+   "layout": "hook-title",
+   "title": "Quem *divide* o peso?",
+   "badge": "Próximo",
+   "text": "A resposta parece óbvia. Mas para a sua hora ir para a tosa, alguém precisa cuidar do banho. E é aqui que entra a segunda profissional desse time."
+  },
+  {
+   "capitulo": "A profissional de banho",
+   "layout": "step-list",
+   "title": "O banho *completo*",
+   "steps": [
+    "Banho e enxágue",
+    "Secagem e escova",
+    "Ouvido e unha",
+    "Pronto para tosa"
+   ],
+   "text": "A profissional de banho cuida de uma etapa inteira: o banho e o enxágue, a secagem e a escovação, a limpeza do ouvido e a unha. E entrega o cachorro pronto para a tosa."
+  },
+  {
+   "layout": "svg-diagram",
+   "title": "O caminho do *cachorro*",
+   "nodes": [
+    "Chega",
+    "Banho",
+    "Tosa",
+    "Volta feliz"
+   ],
+   "text": "Olha o caminho do cachorro: ele chega, passa pelo banho, segue para a tosa e volta feliz para casa. Quando cada etapa tem a sua profissional, a fila anda sem ninguém se acabar."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Uma pessoa",
+    "title": "Tudo, devagar e cansada"
+   },
+   "right": {
+    "label": "Duas pessoas",
+    "title": "Cada uma no seu ponto"
+   },
+   "text": "Quando uma pessoa só faz tudo, o dia anda devagar e termina com ela exausta. Com duas, cada uma fica no que faz melhor. A agenda pode encher, e ninguém precisa se acabar."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "aperto-de-mao",
+   "action": "pulsar",
+   "title": "Quem aprova é *você*",
+   "label": "O padrão de qualidade é seu",
+   "quando": "aprova",
+   "text": "E um detalhe que importa muito: quem entra para dar banho é gente da sua confiança, indicada por você. E quem aprova o banho é você. O padrão de qualidade da loja continua sendo o seu."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Parece",
+    "title": "Gasto a mais"
+   },
+   "right": {
+    "label": "Na verdade",
+    "title": "Ela se paga"
+   },
+   "text": "Pode parecer um gasto a mais. Mas nos dias cheios, poucos banhos já pagam a diária dela. E todo o resto que ela faz vira agenda livre para a tosa e dinheiro para a loja."
+  },
+  {
+   "layout": "hook-title",
+   "title": "E o *terceiro* trabalho?",
+   "badge": "O que ninguém vê",
+   "text": "Tosa e banho, todo mundo vê. Agora vem o trabalho que quase ninguém enxerga, porque ele não molha a mão. Mas sem ele, a agenda não enche e o dinheiro some."
+  },
+  {
+   "capitulo": "O gestor: o trabalho invisível",
+   "layout": "comparison-cards",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Parece",
+    "title": "No computador, parado"
+   },
+   "right": {
+    "label": "Na verdade",
+    "title": "O computador é a ferramenta"
+   },
+   "text": "Quem vê alguém no computador pode achar que ele está parado. Mas o computador é a ferramenta do gestor, do mesmo jeito que a tesoura é a ferramenta da tosadora."
+  },
+  {
+   "layout": "processo",
+   "title": "O que ele *cuida*",
+   "base": "computador",
+   "etapas": [
+    {
+     "quando": "agenda",
+     "faz": "rotulo",
+     "texto": "Agenda"
+    },
+    {
+     "quando": "clientes",
+     "faz": "rotulo",
+     "texto": "Clientes"
+    },
+    {
+     "quando": "dinheiro",
+     "faz": "rotulo",
+     "texto": "Dinheiro"
+    },
+    {
+     "quando": "equipe",
+     "faz": "rotulo",
+     "texto": "Equipe"
+    }
+   ],
+   "text": "O gestor cuida de quatro coisas que fazem a loja girar: a agenda, os clientes, o dinheiro e a equipe. Vamos ver cada uma, com calma."
+  },
+  {
+   "layout": "svg-diagram",
+   "title": "Como chega um *cliente*",
+   "nodes": [
+    "Busca no Google",
+    "Vê o site",
+    "Chama no WhatsApp",
+    "Horário marcado"
+   ],
+   "text": "Primeiro, os clientes. Um cliente novo começa procurando no Google. Vê o site, chama no WhatsApp e marca um horário. Cada um desses passos precisa de alguém cuidando, senão o cliente desiste no meio e vai para outra loja."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "megafone",
+   "action": "pulsar",
+   "title": "Anúncio que *acerta*",
+   "label": "Para quem mora perto",
+   "quando": "perto",
+   "text": "Depois, os anúncios. Um anúncio bem feito não fala com o Brasil inteiro. Fala com quem mora perto e tem cachorro. Montar isso, testar e ajustar dá trabalho, e é trabalho de cabeça."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "sino",
+   "action": "tremer",
+   "title": "Menos *faltas*",
+   "label": "Lembrete na véspera",
+   "quando": "véspera",
+   "text": "Agora a agenda. Todo cliente que marca e não vem é um horário perdido. Uma mensagem de lembrete na véspera, mandada todo dia, faz muita falta virar banho de verdade."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "celular",
+   "action": "notificar",
+   "title": "Clientes que *sumiram*",
+   "label": "Uma mensagem de carinho",
+   "quando": "sumiram",
+   "text": "E tem os clientes bons que sumiram. Muitos não foram embora por estarem insatisfeitos. Só se esqueceram. Uma mensagem de carinho traz muita gente de volta, sem gastar nada com anúncio."
+  },
+  {
+   "layout": "quiz",
+   "title": "O que enche mais a *agenda*?",
+   "options": [
+    "Um banho a mais",
+    "Dez clientes de volta"
+   ],
+   "answer": 1,
+   "text": "Uma pergunta para pensar junto: o que enche mais a agenda, uma hora dando um banho a mais, ou uma hora chamando clientes que sumiram? Pensa aí. Um banho é um banho. Mas uma hora bem usada pode trazer vários clientes de volta, e cada um volta outras vezes."
+  },
+  {
+   "layout": "processo",
+   "title": "O caixa *em ordem*",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "entra",
+     "faz": "encher",
+     "valor": 70
+    },
+    {
+     "quando": "sai",
+     "faz": "rotulo",
+     "texto": "Contas pagas"
+    },
+    {
+     "quando": "sobra",
+     "faz": "rotulo",
+     "texto": "Reserva"
+    }
+   ],
+   "text": "Agora o dinheiro. Tudo que entra precisa ser anotado. Tudo que sai precisa ser pago no dia certo. E o que sobra vira reserva para o mês fraco. Sem isso, a loja trabalha muito e não sabe para onde o dinheiro foi."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "calculadora",
+   "action": "pulsar",
+   "title": "O preço *certo*",
+   "label": "Quanto custa de verdade",
+   "quando": "custa",
+   "text": "Também é o gestor que faz a conta de quanto custa, de verdade, cada banho e cada tosa: produto, água, luz, carro, diária. É essa conta que diz se o preço está justo ou se a loja está trabalhando de graça."
+  },
+  {
+   "layout": "step-list",
+   "title": "A equipe *funcionando*",
+   "steps": [
+    "Achar quem é bom",
+    "Combinar dia e valor",
+    "Pagar certinho",
+    "Você aprova"
+   ],
+   "text": "E a equipe: achar profissionais bons, combinar os dias e o valor, pagar certinho no fim do dia. E a última palavra sobre a qualidade continua com você."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Interrompido",
+    "title": "Pensa, para, esquece"
+   },
+   "right": {
+    "label": "Com foco",
+    "title": "Pensa até o fim"
+   },
+   "text": "Tem mais uma coisa importante. Esse trabalho exige pensar com calma. Quando o raciocínio é interrompido para dar um banho, a ideia se perde e tudo recomeça do zero. É por isso que misturar os dois trabalhos atrapalha os dois."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Três peças, *um* time",
+   "badge": "Juntando tudo",
+   "text": "Então são três trabalhos diferentes, e todos de verdade. A pergunta agora é: como eles se encaixam para a loja crescer sem ninguém se acabar?"
+  },
+  {
+   "capitulo": "Como os três se encaixam",
+   "layout": "svg-diagram",
+   "title": "A roda da *loja*",
+   "nodes": [
+    "Gestor traz o cliente",
+    "Banho prepara",
+    "Tosa encanta"
+   ],
+   "text": "Funciona como uma roda. O gestor traz o cliente e organiza o dia. A profissional de banho prepara o cachorro. E a tosadora encanta o tutor. O cliente encantado volta, e a roda gira de novo."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "trofeu",
+   "action": "brilhar",
+   "title": "Ninguém é *menos* importante",
+   "label": "Cada um na sua posição",
+   "quando": "goleiro",
+   "text": "É como num time de futebol. O goleiro não é menos jogador porque não faz gol. Se ele sair do gol para tentar fazer tudo, o time toma gol. Cada um rende mais na sua posição."
+  },
+  {
+   "layout": "step-list",
+   "title": "O que você *vê* toda semana",
+   "steps": [
+    "Clientes novos",
+    "Clientes que voltaram",
+    "Agenda da semana",
+    "Dinheiro da loja"
+   ],
+   "text": "E para você ver esse trabalho acontecendo, toda semana vocês sentam meia hora. O Robert mostra quantos clientes novos chegaram, quantos voltaram, como está a agenda e como está o dinheiro da loja."
+  },
+  {
+   "layout": "comparison-cards",
+   "mode": "vs",
+   "left": {
+    "label": "Palavra",
+    "title": "Confia em mim"
+   },
+   "right": {
+    "label": "Resultado",
+    "title": "Olha os números"
+   },
+   "text": "Assim ninguém precisa pedir para ser acreditado. Não é confia em mim. É olha os números. Se o trabalho de gestão estiver dando certo, você vai ver. Se não estiver, vocês ajustam juntos."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "balanca",
+   "action": "pulsar",
+   "title": "Ninguém decide *sozinho*",
+   "label": "O que é grande, é junto",
+   "quando": "juntos",
+   "text": "E se bater o medo de alguém tomar conta de tudo, olha como funciona: a tosa e a qualidade são suas. O que é grande, como preço e contratação, vocês decidem juntos. Ninguém manda sozinho nessa loja."
+  },
+  {
+   "layout": "hook-title",
+   "title": "E o que *você* ganha?",
+   "badge": "A melhor parte",
+   "text": "Agora a parte que mais importa para você. Porque esse time não serve só para a loja crescer. Serve para você ter algo que hoje não tem."
+  },
+  {
+   "capitulo": "Liberdade para você",
+   "layout": "comparison-cards",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Hoje",
+    "title": "Se você para, a loja para"
+   },
+   "right": {
+    "label": "Com o time",
+    "title": "A loja fica de pé"
+   },
+   "text": "Hoje, se você ficar doente uma semana, a loja para. Isso é um peso enorme para carregar sozinha. Com o time funcionando, a loja fica de pé mesmo num dia em que você não puder vir."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "chave",
+   "action": "brilhar",
+   "title": "A *escolha* é sua",
+   "label": "Vir porque quer",
+   "quando": "escolha",
+   "text": "E aí a escolha passa a ser sua. Você continua na tosa enquanto quiser, porque ama o que faz. Mas um dia, se quiser vir menos, descansar, viajar ou só cuidar de você, a loja continua funcionando."
+  },
+  {
+   "layout": "ilustracao",
+   "prop": "coroa",
+   "action": "brilhar",
+   "title": "A *fundadora* é você",
+   "label": "Isso não muda",
+   "quando": "fundadora",
+   "text": "Isso não diminui você. Pelo contrário. Dono de verdade é quem construiu algo que funciona até quando ele não está olhando. Você é a fundadora, e é isso que essa loja pode virar nas suas mãos."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Para *terminar*",
+   "badge": "Guarde isto",
+   "text": "Antes de terminar, guarda só três ideias."
+  },
+  {
+   "capitulo": "O que fica",
+   "layout": "step-list",
+   "title": "Guarde *isto*",
+   "steps": [
+    "Três trabalhos, um time",
+    "Gestão também é trabalho",
+    "Liberdade é escolha sua"
+   ],
+   "text": "Primeiro: são três trabalhos diferentes, e os três formam um time. Segundo: gestão também é trabalho, só que acontece na cabeça e no computador. Terceiro: o objetivo é liberdade para você, e a escolha é sempre sua."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Um time, *a sua* loja",
+   "badge": "Com carinho",
+   "subtitle": "Do seu filho, Robert",
+   "text": "Ninguém aqui quer o seu lugar. A ideia é cada um fazer o que faz de melhor, para a loja que você construiu crescer, e para você poder escolher como quer viver os próximos anos."
+  }
+ ]
+}
