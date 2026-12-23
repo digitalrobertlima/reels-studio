@@ -1,0 +1,79 @@
+{
+ "id": "job_short_jan08_dez_porcento",
+ "title": "A dívida que triplica em um ano",
+ "format": "9:16",
+ "theme": "brutalist-tech",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 808,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan3_juros_compostos",
+ "formato_historia": "calendário acelerado",
+ "thumb_text": "Mil viram *3.138*",
+ "thumb": {
+  "estilo": "topo",
+  "cor": "vermelho",
+  "prop": "calendario"
+ },
+ "palco": "direita",
+ "checar": [
+  "Cálculo: 1.000 x 1,1^n → 1.100; 1.464,10; 2.143,59; 3.138,43",
+  "Hipotético; no cartão, a lei limita os juros a 100% da dívida, por isso o Short não cita cartão"
+ ],
+ "youtube": {
+  "titulo": "Mil reais de dívida viram quanto em 1 ano? #Juros #Dívidas #Shorts",
+  "descricao": "A conta mês a mês de uma dívida a 10% ao mês. Exemplo hipotético, sem nenhum pagamento.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Juros #Dívidas #Shorts #JurosCompostos #Dinheiro"
+ },
+ "scenes": [
+  {
+   "layout": "big-stat",
+   "text": "A 10% ao mês, mil reais de dívida viram 3.138 em um ano.",
+   "value": 3138,
+   "prefix": "R$ ",
+   "label": "era uma dívida de *mil*",
+   "kicker": "12 meses depois"
+  },
+  {
+   "layout": "timeline",
+   "text": "Acompanha o calendário. Mês um: 1.100. Mês quatro: 1.464. Mês oito: já dobrou, 2.143. Mês doze: 3.138.",
+   "title": "Sem pagar *nada*",
+   "items": [
+    "Mês 1 | R$ 1.100",
+    "Mês 4 | R$ 1.464",
+    "Mês 8 | R$ 2.143",
+    "Mês 12 | R$ 3.138"
+   ]
+  },
+  {
+   "layout": "processo",
+   "text": "Por que acelera? Porque o juro de um mês vira dívida no outro. E no mês seguinte você paga juro sobre o juro. A linha não sobe reta. Ela dispara.",
+   "title": "Juro sobre *juro*",
+   "base": "linha",
+   "tendencia": "sobe",
+   "etapas": [
+    {
+     "quando": "vira dívida",
+     "faz": "rotulo",
+     "texto": "Juro vira dívida"
+    },
+    {
+     "quando": "dispara",
+     "faz": "subir",
+     "texto": "x3"
+    }
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "O exemplo é hipotético, mas a conta é essa. Quanto antes você quita ou negocia, menos ela corre.",
+   "title": "Corra *antes* dela",
+   "variant": "giant"
+  }
+ ]
+}

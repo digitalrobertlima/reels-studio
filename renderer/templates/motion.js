@@ -811,6 +811,11 @@
     S.avatar3d = g3;
     }
     S.pointPlan = null;
+    // lado do Guru no Short ("palco"): sem o campo fica à esquerda, como sempre; "direita" fixa do outro lado;
+    // "caminha" começa à esquerda e atravessa a tela andando a cada 2 cenas. Só com o Guru 3D.
+    S.lados = !wide && S.avatar3d && S.a3 === window.__guru3d && ["direita", "caminha"].includes(job.palco)
+      ? (job.scenes || []).map((_, i) => (job.palco === "direita" || Math.floor(i / 2) % 2 === 1 ? 1 : 0)) : null;
+    stage.classList.remove("guru-dir");
     // estilo Guru: 2.800 cenários (fundo × motivo × moldura × posição); cada cena recebe um diferente
     S.guruPlan = null;
     if (wide && theme === "guru") stage.dataset.tone = "light"; // telão claro no estilo Guru
@@ -1029,7 +1034,7 @@
       if (S.wide && S.st && S.st.walk > 0.05 && gesture === "point") gw *= 1 - clamp(S.st.walk * 2);
       const pos = S.wide && S.st ? { x: S.st.x, walk: S.st.walk, phase: S.st.phase, yaw: S.st.yaw + (gesture === "point" ? S.st.toward * 24 * gw : 0) } : {};
       if (S.pet) S.pet.update({ t, amp, speaking, gesture, gw, target, lay: cur.el.dataset.layout, lts, dur: ctx.dur });
-      else (S.avatar3d ? S.a3 : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos });
+      else (S.avatar3d ? S.a3 : window.RS_AVATAR).update({ t, amp, speaking, gesture, gw, target, ...pos, ...(S.lados ? palco(t, idx) : {}) });
     }
 
     // Legendas sincronizadas com a janela de fala
@@ -1042,9 +1047,23 @@
       if (key !== S.lastSub) { S.subs.textContent = chunk ? chunk.text : ""; S.lastSub = key; }
       const local = chunk ? (p - chunk.a) * (ae - as) : 0;
       const q = clamp(local / 180);
-      S.subs.style.opacity = chunk ? q.toFixed(3) : "0";
+      S.subs.style.opacity = chunk ? (q * (S.lados ? 1 - palco(t, idx).walk : 1)).toFixed(3) : "0"; // a legenda espera o Guru passar
       S.subs.style.transform = `translateY(${((1 - E.out3(q)) * 18).toFixed(2)}px) scale(${lerp(0.94, 1, E.back(q)).toFixed(4)})`;
     }
+  }
+
+  /* Posição do Guru no Short com "palco": centro do corpo em x, e a caminhada na virada entre duas cenas de lados diferentes */
+  const PALCO_X = [300, 780], PALCO_MS = 1000;
+  function palco(t, idx) {
+    const L = S.lados, lado = L[idx] || 0, w = S.scenes[idx].w;
+    let de = lado, para = lado, p = 1;
+    if (idx > 0 && L[idx - 1] !== lado && t < w.vs + PALCO_MS / 2) { de = L[idx - 1]; p = seg(t, w.vs - PALCO_MS / 2, w.vs + PALCO_MS / 2); }
+    else if (idx < L.length - 1 && L[idx + 1] !== lado && t > w.ve - PALCO_MS / 2) { para = L[idx + 1]; p = seg(t, w.ve - PALCO_MS / 2, w.ve + PALCO_MS / 2); }
+    const e = p * p * (3 - 2 * p), dir = para - de, andando = dir && p > 0 && p < 1;
+    const dist = Math.abs(PALCO_X[1] - PALCO_X[0]) * e;
+    S.stage.classList.toggle("guru-dir", lado === 1);
+    const walk = andando ? Math.min(1, seg(p, 0, 0.18), 1 - seg(p, 0.82, 1)) : 0;
+    return { x: lerp(PALCO_X[de], PALCO_X[para], e), esq: lado === 1, walk, phase: dist / 62, yaw: dir * 62 * walk };
   }
 
   /* metadados para a mixagem de som do vídeo longo: passos do Guru, capítulos, telão deslizando, ações dos diagramas */
@@ -1073,7 +1092,8 @@
     if (!cena) { const c = scenes.find((x) => x.layout === "cena" && window.RS_CENA && window.RS_CENA.has(x.cena)); if (c) cena = c.cena; }
     if (!cena && window.RS_CENA) { const g = window.RS_CENA.guess(`${o.title || ""} ${j.title || ""}`); if (g && window.RS_CENA.has(g)) cena = g; }
     let prop = null;
-    if (!cena) { const il = scenes.find((x) => x.layout === "ilustracao" && x.prop); prop = il ? il.prop : (window.RS_ILLU ? window.RS_ILLU.guess(`${o.title || ""} ${j.title || ""}`).prop : null); }
+    if (tcfg.prop) { prop = String(tcfg.prop); if (!pedida) cena = null; } // objeto pedido no roteiro ganha do palpite
+    else if (!cena) { const il = scenes.find((x) => x.layout === "ilustracao" && x.prop); prop = il ? il.prop : (window.RS_ILLU ? window.RS_ILLU.guess(`${o.title || ""} ${j.title || ""}`).prop : null); }
     let numero = tcfg.numero ? String(tcfg.numero) : "";
     if (!numero) { const m = String(o.title || "").replace(/\*/g, "").match(/(?:R\$|US\$)?\s?\d[\d.,]*(?:\s?(?:mil|mi|bi|%))?/i); if (m && /\d{2,}|%/.test(m[0])) numero = m[0].trim(); }
     if (!numero) { const bs = scenes.find((x) => x.layout === "big-stat" && Number.isFinite(+x.value) && +x.value > 0); if (bs) numero = `${bs.prefix ? bs.prefix + " " : ""}${(+bs.value).toLocaleString("pt-BR")}`; }
@@ -1137,6 +1157,53 @@
     return true;
   }
 
+  /* CAPA DO SHORT 2.0 ("thumb.estilo"): cinco composições, para a aba Shorts do canal não virar uma parede de capas iguais.
+   * A cor ("thumb.cor") e o assunto ("thumb.cena" ou "thumb.prop") vêm do roteiro. O que não muda: a letra, o amarelo e o Guru.
+   *   topo   = título em cima, assunto no meio, Guru no canto apontando      base   = assunto em cima, título embaixo, Guru espiando
+   *   close  = rosto do Guru enorme + título                                  numero = número gigante + assunto (sem o Guru)
+   *   objeto = o assunto toma a tela (sem o Guru)
+   * guru = [x do centro, escala, deslocamento vertical, usa o braço esquerdo] */
+  const CAPAS_V = {
+    topo: { fundo: "raios", guru: [300, 1.12, 60, 0] }, base: { fundo: "faixas", guru: [775, 1.0, -640, 1] },
+    close: { fundo: "circulo", guru: [540, 2.05, 350, 0] }, numero: { fundo: "pontos", guru: null }, objeto: { fundo: "corte", guru: null },
+  };
+  const FUNDOS_V = {
+    raios: () => Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2, b = a + Math.PI / 20, r = 3000, cx = 640, cy = 1120; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join(""),
+    faixas: () => Array.from({ length: 16 }, (_, i) => `<path d="M${i * 220 - 1900} 1920L${i * 220 - 790} 0h110L${i * 220 - 1790} 1920Z"/>`).join(""),
+    circulo: () => [900, 700, 500].map((r) => `<circle cx="540" cy="1330" r="${r}"/>`).join(""),
+    pontos: () => Array.from({ length: 24 * 14 }, (_, i) => { const x = i % 14, y = Math.floor(i / 14); return `<circle cx="${x * 84 + (y % 2) * 42}" cy="${y * 84}" r="${(4 + y * 1.1).toFixed(1)}"/>`; }).join(""),
+    corte: () => `<path d="M0 1010L1080 700V1920H0Z"/>`,
+  };
+  async function thumbV2(o, html) {
+    const stage = S.stage, estilo = o.thumb.estilo, C = CAPAS_V[estilo], P = thPick(o), [c0, c1, c2, mk] = P.pal;
+    let hero = "";
+    if (P.cena) hero = `<svg viewBox="0 0 800 500" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
+    stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer thumb-v tv2 tv2-${estilo}" style="--t0:${c0};--t1:${c1};--t2:${c2};--tm:${mk}">
+      <svg class="th-rays" viewBox="0 0 1080 1920" width="1080" height="1920">${FUNDOS_V[C.fundo]()}</svg>
+      ${hero && estilo !== "close" ? `<div class="tv2-hero${P.cena ? " tv2-cena" : ""}">${hero}</div>` : ""}
+      ${estilo === "numero" && P.numero ? `<div class="tv2-num"><b>${P.numero}</b></div>` : ""}
+      <div class="th-text"><span>${html}</span></div></div>`);
+    stage.classList.add("thumb-mode", "thumb-v");
+    const hEl = stage.querySelector(".tv2-hero svg");
+    if (hEl && P.cena) window.RS_CENA.act(hEl, P.cena, P.q, 2400);
+    const cabe = (box, el, fs, min, passo) => { box.style.fontSize = fs + "px"; while ((el.offsetHeight > box.clientHeight || el.scrollWidth > box.clientWidth + 2 || [...el.querySelectorAll("mark")].some((m) => m.offsetWidth > box.clientWidth)) && fs > min) { fs -= passo; box.style.fontSize = fs + "px"; } };
+    const box = stage.querySelector(".tv2 .th-text"); cabe(box, box.querySelector("span"), 230, 70, 6);
+    const num = stage.querySelector(".tv2-num"); if (num) cabe(num, num.querySelector("b"), 460, 140, 10);
+    const cv = stage.querySelector("canvas.guru3d");
+    if (cv) cv.style.visibility = C.guru ? "" : "hidden";
+    if (!C.guru) stage.classList.add("thumb-v2-b"); // esconde também o Guru 2D
+    else if (S.avatar3d) {
+      const [x, sc, dy, esq] = C.guru, aponta = estilo === "close" ? 0 : 1;
+      const r = stage.querySelector(".tv2-hero")?.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1080;
+      const target = r ? { x: (r.left + r.width / 2 - sr.left) / k, y: (r.top + r.height / 2 - sr.top) / k } : { x: 540, y: 500 };
+      S.a3.update({ t: 4200, amp: 0.8, speaking: 1, gesture: "point", gw: aponta, target, x, esq: !!esq, walk: 0, phase: 0, yaw: 0 });
+      if (cv) { cv.style.scale = "1"; cv.style.transformOrigin = "300px 50%"; cv.style.transform = `translate(${x - 300}px, ${dy}px) scale(${sc})`; }
+    } else if (window.RS_AVATAR) window.RS_AVATAR.update({ t: 4200, amp: 0.8, speaking: 1, gesture: "point", gw: 1, target: { x: 540, y: 520 } });
+    await new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+    return true;
+  }
+
   /* capa do Short (vertical 9:16): título gigante em cima, Guru grande embaixo apontando */
   async function thumbV(o) {
     if (S.wide || !S.ready || S.pet) return false; // capa com o Guru: nunca no pet shop
@@ -1146,6 +1213,7 @@
     if (!/\*/.test(words.join(" "))) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; const m = words[k].match(/[?!.,]+$/); words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${m ? m[0] : ""}`; }
     const html = words.join(" ").replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
     stage.querySelector(".thumb-layer")?.remove();
+    if (CAPAS_V[o.thumb?.estilo]) return thumbV2(o, html);
     const rays = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2, b = a + Math.PI / 20, r = 3000, cx = 540, cy = 1250; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
     stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer thumb-v"><svg class="th-rays" viewBox="0 0 1080 1920" width="1080" height="1920">${rays}</svg><div class="th-text"><span>${html}</span></div></div>`);
     stage.classList.add("thumb-mode", "thumb-v");

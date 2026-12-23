@@ -1,0 +1,83 @@
+{
+ "id": "job_short_jan11_doze_palavras",
+ "title": "Pediram suas 12 palavras? É golpe",
+ "format": "9:16",
+ "theme": "crypto-epic",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 1111,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan4_bitcoin_zero",
+ "formato_historia": "encenação do golpe",
+ "thumb_text": "Não *responda*",
+ "thumb": {
+  "estilo": "base",
+  "cor": "verde",
+  "prop": "alerta"
+ },
+ "palco": "direita",
+ "checar": [
+  "Mensagem é encenação de um golpe comum, sem citar empresa",
+  "As palavras de recuperação dão controle total da carteira (vídeo Bitcoin do zero)"
+ ],
+ "youtube": {
+  "titulo": "Pediram suas 12 palavras do Bitcoin? É golpe #Bitcoin #Golpe #Shorts",
+  "descricao": "Como é a mensagem do falso suporte e o que fazer quando ela chegar.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Golpe #Shorts #Cripto #Segurança"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "Pediram suas 12 palavras do Bitcoin? É golpe.",
+   "prop": "alerta",
+   "action": "tremer",
+   "title": "Não *responda*",
+   "quando": "golpe",
+   "variant": "bottom"
+  },
+  {
+   "layout": "hook-title",
+   "text": "A mensagem chega assim: olá, aqui é do suporte. Detectamos um problema na sua carteira.",
+   "title": "Olá, aqui é do *suporte*",
+   "badge": "Mensagem nova",
+   "variant": "boxed"
+  },
+  {
+   "layout": "cena",
+   "text": "Pra resolver, é só confirmar as 12 palavras. Parece ajuda, mas é o anzol. Quem tem essas palavras tem o seu dinheiro.",
+   "cena": "golpe",
+   "title": "O *anzol*",
+   "quando": "confirmar"
+  },
+  {
+   "layout": "svg-diagram",
+   "text": "Repara no truque: primeiro o susto, depois a pressa, e no fim o pedido.",
+   "title": "Sempre *igual*",
+   "nodes": [
+    "O susto",
+    "A pressa",
+    "O pedido"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Sua resposta tem dois passos: não digite nada, e bloqueie.",
+   "title": "Sua *resposta*",
+   "steps": [
+    "Não digite nada",
+    "Bloqueie"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Suporte de verdade nunca pede as suas palavras. Nunca.",
+   "title": "Ninguém sério *pede*",
+   "variant": "giant"
+  }
+ ]
+}

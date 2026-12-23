@@ -2,6 +2,21 @@
 
 Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
 
+## 2026-12-23 — 12 Shorts de janeiro e a regra "nunca dois iguais"
+
+**Pedido do Robert:** "nunca produzir algo duro ou igual demais, sempre inovando".
+
+**Os 12 Shorts** (`jobs/job_short_jan01` a `jan12`), na ordem de publicação do calendário. Cada um tem estilo, formato de história, abertura, ordem de cenas, ritmo e capa próprios. O Guru 3D, a voz e o @ não mudam. São atemporais e levam ao vídeo longo do mesmo assunto (`relacionado`).
+
+**O que faltava no app e entrou agora:**
+- **Capa do Short em 5 composições** (`thumb.estilo`: topo, base, close, numero, objeto), com a cor e o assunto do roteiro. Antes toda capa era o mesmo fundo laranja com o Guru no meio. Quem não usa o campo continua com a capa antiga.
+- **Lado do Guru** (`palco`: direita ou caminha). Em "caminha" ele atravessa a tela andando na virada de cena; a legenda espera ele passar e troca de lado. Sem o campo, nada muda.
+- **Verificador de variedade** (`renderer/scripts/variedade.mjs`): compara os Shorts dois a dois e reprova os parecidos demais. Neste lote, o par mais parecido ficou em 35%.
+- **Galeria:** de 25 para 40 Shorts e de 400 para 700 MB, para os 12 novos não apagarem os antigos.
+- **Consertos de imagem:** o anzol da cena "golpe" ficava parado e cortado no topo da tela; o degradê do estilo "prism-dream" cortava a perna do "g" e do "p"; o estilo "jornal" dizia "CRIPTO" em qualquer assunto.
+
+**Dado corrigido:** "10 vídeos pesam mais que mil fotos" só vale para vídeos longos em 4K. O Short 07 diz isso com a conta: 10 vídeos de 3 minutos em 4K (5,1 GB) contra mil fotos de 3 MB (3 GB).
+
 ## 2026-12-20 — Cenas dos agentes de IA e miniatura 2.0
 
 **Vídeo do caso dos agentes (OpenAI × Hugging Face).** Roteiro longo (~18 min) com linha do tempo dia a dia, baseada no relatório técnico da OpenAI (26/08/2026), na investigação independente de METR e Redwood Research (resumida pela Axios em 29/08) e na linha do tempo da Hugging Face. Fatos sem fonte primária ficaram fora ou foram marcados em `checar`.

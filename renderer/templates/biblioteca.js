@@ -138,6 +138,7 @@
         for (const x of [...(s.icones || []), ...(s.nodes || []), ...(s.steps || []), ...(s.items || [])]) if (x && typeof x === "object" && x.icone) out.add(String(x.icone));
         if (Array.isArray(s.nos)) for (const x of s.nos) if (x && x.icone) out.add(String(x.icone));
       }
+      if (job?.thumb?.prop) out.add(String(job.thumb.prop)); // objeto pedido só na capa
       return [...out];
     },
     /** Carrega catálogo + só os pedaços com os desenhos que o roteiro usa. Nunca falha (sem biblioteca → objetos da casa). */

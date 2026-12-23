@@ -247,6 +247,7 @@
         if (yank > 0) { hy = 170 - 420 * in2(yank); hx = 400; }
         set(P(r, "hook"), tr(hx, hy, sway * 0.3, 1, 1 + 0.35 * Math.sin(yank * Math.PI)));
         P(r, "line").setAttribute("d", `M400 -10 L${f(hx)} ${f(hy)}`);
+        if (q > 0.74) { const some = 1 - seg(q, 0.74, 0.82); op(P(r, "hook"), some); op(P(r, "line"), some); } else { op(P(r, "hook"), 1); op(P(r, "line"), 1); } // no vertical o anzol ficava parado, cortado, no topo da tela
         const tremble = seg(q, 0.42, 0.55);
         set(P(r, "paper"), tr(400 + shake(tremble, 4), 330, wob(seg(q, 0.82, 1), 3, 2), 1.2));
         const sh = seg(q, 0.53, 0.64); op(P(r, "shield"), sh > 0 ? 1 : 0);

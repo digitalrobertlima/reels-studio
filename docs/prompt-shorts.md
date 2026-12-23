@@ -191,14 +191,29 @@ Os 3 estilos do canal (todos nas cores do Guru: amarelo, laranja e preto):
 - "guru" — PADRÃO: identidade do Guru Investidor, o próprio Guru apresenta (acolhedor, aponta para o que explica).
 - "crypto-epic" (estilo Bitcoin) — notícias e mercado cripto: preto, laranja Bitcoin e ouro.
 - "caderno" — explicações de mecanismo e passo a passo: papel creme, traço de caneta, calmo (estilo NotebookLM).
-Outros estilos existem ("paper-collage", "prism-dream", "synthwave", "jornal", "suico", "cyber-data", "kinetic-impact", "brutalist-tech", "editorial-luxury"), também já ajustados às cores do Guru, mas só use se o usuário pedir.
+Outros estilos existem ("paper-collage", "prism-dream", "synthwave", "jornal", "suico", "cyber-data", "kinetic-impact", "brutalist-tech", "editorial-luxury"), também já ajustados às cores do Guru. Num Short sozinho, use só se o usuário pedir. Num LOTE (dois ou mais Shorts), use um estilo diferente em cada um.
+
+## NUNCA DOIS SHORTS IGUAIS (obrigatório em lote)
+O que fica fixo é a marca: o Guru, a voz e o @ do canal. Todo o resto muda de um Short para o outro:
+- FORMATO DA HISTÓRIA: escolha um por Short e escreva em "formato_historia". Exemplos: demonstração com metáfora, desafio com contagem, conta na ponta do lápis, investigação, teste com o público, historinha de dois personagens, aposta, calendário acelerado, checagem de boato, encenação do golpe, história real.
+- ABERTURA: não comece dois Shorts seguidos com o mesmo "layout" nem com as mesmas palavras. Um abre com pergunta, outro com número, outro com um objeto que se mexe, outro com uma citação.
+- ORDEM DAS CENAS, desenhos, "theme", "rate" e "sfx": combinação diferente em cada um.
+- "variant" muda a composição da cena: hook-title: left | center | bottom | boxed | giant · ilustracao: top | bottom | tilt · comparison-cards: stack | stagger · step-list: plain | cards · citacao: center | left.
+- "palco": lado do Guru 3D. Sem o campo, ele fica à esquerda · "direita" · "caminha" (atravessa a tela andando a cada 2 cenas). Alterne.
+- "thumb": a capa. {"estilo", "cor", "prop" ou "cena", "numero"}:
+  · "estilo": "topo" (título em cima, Guru apontando para o assunto) · "base" (assunto em cima, título embaixo) · "close" (rosto do Guru bem grande) · "numero" (número gigante, exige "numero": "R$ 490") · "objeto" (o assunto toma a tela, sem o Guru).
+  · "cor": roxo | azul | vermelho | verde | teal | laranja. Não repita a mesma dupla estilo + cor no lote, nem a cor ou o estilo em Shorts vizinhos.
+  · "prop": objeto da biblioteca. Para "cena", use uma história animada e "q" de 0 a 1 (o momento da história).
+- "thumb_text": texto da capa, até 5 palavras, com 1 *destaque*. Se o "estilo" for "numero", ele completa o número.
+- Nomes exatos que evitam desenho errado: pizza de comer = "ph:pizza" ("pizza" é o gráfico), televisão = "ph:television", geladeira = "tb:fridge".
+- Antes de gerar o lote, rode `node renderer/scripts/variedade.mjs --recentes 12 <arquivos na ordem de publicação>`: ele reprova os pares parecidos demais.
 
 ## VOZ, APRESENTADOR E VARIAÇÃO
 - "voice": "pt-BR-FranciscaNeural" (fem., calorosa) · "pt-BR-AntonioNeural" (masc., firme) · "pt-BR-ThalitaMultilingualNeural" (fem., jovem).
   Vozes Google Gemini (mais humanas; se a chave não existir, o app usa a voz neural do mesmo gênero): "gemini:Sadaltager" (masc., sábio — combina com o Guru) · "gemini:Charon" (masc., informativo) · "gemini:Algenib" (masc., grave) · "gemini:Achird" (masc., amigável) · "gemini:Puck" (masc., animado) · "gemini:Gacrux" (fem., madura) · "gemini:Sulafat" (fem., calorosa) · "gemini:Kore" (fem., firme) · "gemini:Vindemiatrix" (fem., gentil).
   Com voz Gemini, opcional "voice_style": como narrar, em inglês curto (ex.: "calm, wise storyteller, slight smile").
 - "rate": "+6%" padrão; "+10%" energético; "+0%" sério. "sfx": "epic" | "soft" | "none".
-- "avatar": "auto" (no estilo "guru" o próprio Guru apresenta; no "caderno" ninguém aparece; nos outros, Nino/Nina — acenam, explicam e APONTAM para os objetos) · "guru" (Guru 2D desenhado) · "guru3d" (Guru 3D realista; só vale com "quality": "max", senão cai no 2D) · "none".
+- "avatar": "auto" (no estilo "guru" o próprio Guru apresenta; no "caderno" ninguém aparece; nos outros, Nino/Nina — acenam, explicam e APONTAM para os objetos) · "guru" (Guru 2D desenhado) · "guru3d" (Guru 3D realista, o padrão do canal; use com "quality": "max") · "none".
 - "seed": número qualquer (0–9999). Mude para gerar outra combinação de transições, câmera, composição e cores.
 
 ## DIREÇÃO VISUAL BASEADA EM EVIDÊNCIA (o app já aplica; você escreve a favor)

@@ -1,0 +1,85 @@
+{
+ "id": "job_short_jan07_videos_fotos",
+ "title": "10 vídeos ou mil fotos",
+ "format": "9:16",
+ "theme": "suico",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+8%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 707,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz03_bits_bytes_memoria",
+ "formato_historia": "aposta e balança",
+ "thumb_text": "fotos contra *10* vídeos",
+ "thumb": {
+  "estilo": "numero",
+  "cor": "azul",
+  "numero": "1.000",
+  "cena": "tz-memoria",
+  "q": 0.62
+ },
+ "palco": "caminha",
+ "checar": [
+  "Aproximado: foto 3 MB; 4K a 30 quadros ~170 MB/min; 10 vídeos de 3 min = 5,1 GB; 1.000 fotos = 3 GB"
+ ],
+ "youtube": {
+  "titulo": "O que enche mais o celular: mil fotos ou 10 vídeos? #MemóriaCheia #Celular #Shorts",
+  "descricao": "Colocamos fotos e vídeos na balança. Tamanhos aproximados.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#MemóriaCheia #Celular #Shorts #Armazenamento #Dicas"
+ },
+ "scenes": [
+  {
+   "layout": "big-stat",
+   "text": "Mil fotos. Ou só dez vídeos. O que pesa mais no seu celular?",
+   "value": 1000,
+   "suffix": "",
+   "label": "fotos contra *10* vídeos",
+   "kicker": "Faça sua aposta"
+  },
+  {
+   "layout": "ranking",
+   "text": "Vamos pesar. Mil fotos de 3 megabytes dão 3 gigas. Dez vídeos de 3 minutos, em 4K, passam de 5. Os vídeos ganham.",
+   "title": "A *balança*",
+   "items": [
+    {
+     "label": "10 vídeos em 4K",
+     "value": 5.1
+    },
+    {
+     "label": "1.000 fotos",
+     "value": 3
+    }
+   ],
+   "suffix": " GB",
+   "decimals": 1
+  },
+  {
+   "layout": "cena",
+   "text": "E eles vão entrando sem você ver: festa, grupo da família, corrente de bom dia. Até aparecer o aviso de memória cheia.",
+   "cena": "tz-memoria",
+   "title": "Enchendo *calado*",
+   "quando": "entrando"
+  },
+  {
+   "layout": "timeline",
+   "text": "Pra liberar rápido: abra o armazenamento, ordene por tamanho, salve uma cópia, e só então apague os maiores.",
+   "title": "Faxina *esperta*",
+   "items": [
+    "1 | Abra o armazenamento",
+    "2 | Ordene por tamanho",
+    "3 | Salve uma cópia",
+    "4 | Apague os maiores"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Sua memória está cheia de quê? Aposto que não são as fotos.",
+   "title": "Comece pelos *vídeos*",
+   "variant": "bottom"
+  }
+ ]
+}

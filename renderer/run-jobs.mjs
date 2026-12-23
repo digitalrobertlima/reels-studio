@@ -159,7 +159,10 @@ export function sanitizeJob(raw, fallbackId) {
       numero: raw.thumb.numero ? clip(raw.thumb.numero, 14) : undefined,
       rotulo: raw.thumb.rotulo ? clip(raw.thumb.rotulo, 40) : undefined,
       cor: ["roxo", "azul", "vermelho", "verde", "teal", "laranja"].includes(raw.thumb.cor) ? raw.thumb.cor : undefined,
+      prop: raw.thumb.prop ? clip(raw.thumb.prop, 40) : undefined, // objeto da biblioteca (quando não há cena animada)
+      estilo: ["topo", "base", "close", "numero", "objeto"].includes(raw.thumb.estilo) ? raw.thumb.estilo : undefined, // composição da capa do Short
     } : undefined,
+    palco: !wide && !pet && ["direita", "caminha"].includes(raw.palco) ? raw.palco : undefined, // lado do Guru 3D no Short
     relacionado: /^job_[\w-]{1,60}$/.test(raw.relacionado || "") ? raw.relacionado : undefined,
     youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,
     voice_style: clip(raw.voice_style, 300),

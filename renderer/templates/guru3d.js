@@ -113,7 +113,9 @@ function pose(o) {
   const breath = Math.sin(s * 2.1);
   // alvo (para onde olha/aponta) em coordenadas do palco → ângulo na tela a partir do ombro
   const proj = (x, y) => { const v = new THREE.Vector3(x, y, 0).project(cam); return { x: BOX.left + (o.ox || 0) + (v.x + 1) / 2 * BOX.w, y: BOX.top + (1 - v.y) / 2 * BOX.h }; };
-  const shR = proj(SHOULDER, SY), head = proj(0, 0.3);
+  const head = proj(0, 0.3);
+  // esq: o Guru está do lado direito do palco → gesticula com o outro braço (o que fica voltado para o conteúdo)
+  const shR = o.esq ? proj(-SHOULDER, SY) : proj(SHOULDER, SY), dir = o.esq ? -1 : 1;
   let look = 0, aim = null;
   if (o.target) { look = g === "point" ? w : 0; aim = o.target; }
   const lookX = aim ? clamp((aim.x - head.x) / 500, -1, 1) * look : 0, lookY = aim ? clamp((aim.y - head.y) / 600, -1, 1) * look : 0;
@@ -127,13 +129,14 @@ function pose(o) {
   let r1 = BRACO_REPOUSO.o1 + rb, r2 = BRACO_REPOUSO.o2 + rb, l1 = BRACO_REPOUSO.o1 - rb, l2 = BRACO_REPOUSO.o2 - rb;
   const split = (tot) => { const a = Math.min(tot * 0.5, 58); return [a, tot - a]; };
   if (g === "point" && aim) {
-    const phi = clamp(Math.atan2(-(aim.y - shR.y), aim.x - shR.x) / D2R, -25, 70);
+    const phi = clamp(Math.atan2(-(aim.y - shR.y), dir * (aim.x - shR.x)) / D2R, -25, 70);
     const [a, b] = split(clamp(phi - REST_ANG, 12, 112));
     r1 += (a - r1) * w; r2 += (b - r2) * w; l1 += (3 - l1) * w; l2 += (6 - l2) * w;
   } else if (g === "wave") {
     const [a, b] = split(108); const sw = Math.sin(s * 9) * 20;
     r1 += (a - r1) * w; r2 += (b + sw - r2) * w;
   }
+  if (o.esq) { [r1, l1] = [l1, r1]; [r2, l2] = [l2, r2]; }
   // caminhada: fase pela distância percorrida (o pé não "patina"); amplitude some ao parar
   const wa = clamp(o.walk || 0), ph = o.phase || 0;
   if (wa > 0) { r1 *= 1 - wa * 0.7; r2 *= 1 - wa * 0.6; l1 *= 1 - wa * 0.7; l2 *= 1 - wa * 0.6; }
@@ -202,7 +205,7 @@ window.__guru3d = {
   box() { return BOX; },
   update(o) {
     if (!ready) return;
-    if (BOX.wide) o = { ...o, ox: (o.x ?? BOX.cx) - BOX.cx };
+    if (BOX.wide || o.x != null) o = { ...o, ox: (o.x ?? BOX.cx) - BOX.cx };
     const P = pose(o), t = o.t;
     skin(P);
     if (BOX.wide) {
@@ -217,9 +220,15 @@ window.__guru3d = {
     } else {
       // entrada: sobe do rodapé
       const ent = clamp(t / 650), eo = 1 - Math.pow(1 - ent, 3);
-      canvas.style.transform = `translateY(${((1 - eo) * 420).toFixed(1)}px)`;
+      const palco = o.x != null; // Short com "palco": o Guru fica à direita ou atravessa a tela andando
+      if (palco) canvas.style.transformOrigin = `${(o.x + (o.x < 540 ? -140 : 140)).toFixed(1)}px 100%`; // recua sempre para o seu canto
+      canvas.style.transform = `${palco ? `translateX(${(o.x - BOX.cx).toFixed(1)}px) ` : ""}translateY(${((1 - eo) * 420).toFixed(1)}px)`;
       // respiração: o corpo todo "enche" um fiapo; leve balanço
       model.scale.set(1, 1 + P.breath * 0.004, 1); model.rotation.y = Math.sin(P.s * 0.9) * 0.05 + P.yaw * 0.25; model.position.y = -0.0;
+      if (P.wa > 0) {
+        model.rotation.y += (o.yaw || 0) * D2R; model.rotation.z = Math.sin(P.ph) * 0.025 * P.wa;
+        model.position.y = P.wa * (Math.abs(Math.sin(P.ph)) * 0.012 - 0.006);
+      } else model.rotation.z = 0;
     }
     // boca acompanha a cabeça (mesma rotação em torno do pescoço)
     const e = new THREE.Euler(P.nod, P.yaw, P.roll, "YXZ");

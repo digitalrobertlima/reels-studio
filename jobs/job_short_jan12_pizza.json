@@ -1,0 +1,88 @@
+{
+ "id": "job_short_jan12_pizza",
+ "title": "As pizzas de 10 mil bitcoins",
+ "format": "9:16",
+ "theme": "synthwave",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 1212,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan4_bitcoin_zero",
+ "formato_historia": "história real",
+ "thumb_text": "A pizza de *1 bilhão*",
+ "thumb": {
+  "estilo": "topo",
+  "cor": "laranja",
+  "prop": "ph:pizza"
+ },
+ "palco": "caminha",
+ "checar": [
+  "22/05/2010, 10 mil BTC, cerca de US$ 41 na época",
+  "Bitcoin passou de US$ 100 mil em dezembro de 2024: 10 mil x 100 mil = US$ 1 bilhão"
+ ],
+ "youtube": {
+  "titulo": "As duas pizzas que custaram 10 mil bitcoins #Bitcoin #Pizza #Shorts",
+  "descricao": "A história da primeira compra famosa com Bitcoin, em 22 de maio de 2010.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Bitcoin #Pizza #Shorts #História #Curiosidades"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "Duas pizzas já custaram 10 mil bitcoins.",
+   "prop": "ph:pizza",
+   "action": "girar",
+   "title": "A pizza mais *cara*",
+   "quando": "custaram",
+   "variant": "tilt"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Maio de 2010. Um programador estava com fome e fez uma proposta num fórum.",
+   "title": "*Fome* de programador",
+   "badge": "Maio de 2010",
+   "variant": "left"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Ele dava 10 mil moedas. Alguém mandava duas pizzas. Na época, tudo aquilo valia uns 40 dólares.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Ele deu",
+    "title": "10 mil bitcoins"
+   },
+   "right": {
+    "label": "Recebeu",
+    "title": "Duas pizzas"
+   },
+   "variant": "stack"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Anos depois, um único bitcoin passou de 100 mil dólares. Faz a conta: 1 bilhão.",
+   "value": 1000000000,
+   "prefix": "US$ ",
+   "label": "no auge, por *duas* pizzas",
+   "kicker": "Anos depois"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Foi burrice? Não. Alguém precisava provar que aquilo comprava alguma coisa.",
+   "prop": "aperto-de-mao",
+   "action": "pulsar",
+   "title": "Alguém tinha que ser o *primeiro*",
+   "quando": "provar",
+   "variant": "bottom"
+  },
+  {
+   "layout": "hook-title",
+   "text": "E o preço também já despencou mais de uma vez. Por isso, primeiro entenda, depois decida. Quer pizza?",
+   "title": "Bom *apetite*",
+   "variant": "center"
+  }
+ ]
+}

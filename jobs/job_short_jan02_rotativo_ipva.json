@@ -1,0 +1,83 @@
+{
+ "id": "job_short_jan02_rotativo_ipva",
+ "title": "Rotativo ou IPVA: o que pagar primeiro",
+ "format": "9:16",
+ "theme": "kinetic-impact",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+10%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 202,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan1_contas_janeiro",
+ "formato_historia": "desafio com contagem",
+ "thumb_text": "Cartão ou *IPVA*?",
+ "thumb": {
+  "estilo": "base",
+  "cor": "vermelho",
+  "prop": "cartao"
+ },
+ "palco": "direita",
+ "checar": [
+  "Rotativo entre as linhas mais caras (Banco Central)",
+  "Parcelamento do IPVA varia por estado"
+ ],
+ "youtube": {
+  "titulo": "Rotativo do cartão ou IPVA: qual pagar primeiro? #IPVA #CartãoDeCrédito #Shorts",
+  "descricao": "Só dá para pagar um? Veja a ordem que evita a dívida mais cara.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#IPVA #CartãoDeCrédito #Shorts #Dívidas #Dinheiro"
+ },
+ "scenes": [
+  {
+   "layout": "quiz",
+   "text": "Rotativo do cartão ou IPVA: qual você paga primeiro? Três, dois, um. Cartão!",
+   "title": "Quem você paga *primeiro*?",
+   "badge": "Só dá pra um",
+   "options": [
+    "Rotativo do cartão",
+    "IPVA"
+   ],
+   "answer": 0
+  },
+  {
+   "layout": "cena",
+   "text": "O rotativo é o resto da fatura rolando com juros, e está entre os créditos mais caros do país. Todo mês ele corta um pedaço do seu dinheiro.",
+   "cena": "taxa",
+   "title": "O *cortador*",
+   "quando": "corta"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Já o IPVA, na maioria dos estados, dá pra parcelar. Mas não esquece dele: atrasou, tem multa e juros.",
+   "mode": "vs",
+   "left": {
+    "label": "Rotativo",
+    "title": "Juros altos todo mês"
+   },
+   "right": {
+    "label": "IPVA",
+    "title": "Costuma ter parcela"
+   },
+   "variant": "stack"
+  },
+  {
+   "layout": "svg-diagram",
+   "text": "A ordem é: casa e comida, dívida cara, depois imposto e escola.",
+   "title": "A fila *certa*",
+   "nodes": [
+    "Casa e comida",
+    "Dívida cara",
+    "Imposto e escola"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "E você, ia pagar qual? Conta aqui. O plano inteiro de janeiro está no vídeo completo.",
+   "title": "Você *acertou*?",
+   "variant": "center"
+  }
+ ]
+}
