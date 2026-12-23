@@ -1,0 +1,98 @@
+{
+ "id": "job_short_jan03_iptu_v2",
+ "title": "O desconto do IPTU que sai caro",
+ "format": "9:16",
+ "theme": "caderno",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+2%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 303,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan1_contas_janeiro",
+ "formato_historia": "conta no caderno",
+ "thumb_text": "pra ganhar *100*?",
+ "thumb": {
+  "estilo": "numero",
+  "cor": "verde",
+  "numero": "R$ 490",
+  "prop": "calculadora"
+ },
+ "checar": [
+  "Exemplo hipotético: R$ 2.000 com 5% = R$ 100; R$ 1.900 a 8% a.m. por 3 meses = R$ 493 de juros",
+  "Desconto e parcelamento variam por prefeitura"
+ ],
+ "youtube": {
+  "titulo": "IPTU à vista ou parcelado? Faça esta conta #IPTU #ContasDeJaneiro #Shorts",
+  "descricao": "O desconto à vista só compensa em três situações. Exemplo hipotético com a conta aberta.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#IPTU #ContasDeJaneiro #Shorts #Desconto #Dinheiro"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "O desconto do IPTU à vista pode sair caro.",
+   "title": "Desconto que sai *caro*",
+   "variant": "left"
+  },
+  {
+   "layout": "processo",
+   "text": "Vamos fazer a conta, com um exemplo. IPTU de 2 mil reais, com 5% de desconto. À vista, você economiza 100 reais. Agora imagina pegar esse dinheiro emprestado, a 8% ao mês. Em 3 meses, os juros passam de 490.",
+   "title": "Na ponta do *lápis*",
+   "base": "barras",
+   "valores": [
+    100,
+    493
+   ],
+   "rotulos": [
+    "Desconto",
+    "Juros"
+   ],
+   "sufixo": "",
+   "etapas": [
+    {
+     "quando": "economiza",
+     "faz": "destacar",
+     "alvo": 0
+    },
+    {
+     "quando": "economiza",
+     "faz": "rotulo",
+     "texto": "Você ganha",
+     "lado": "esquerda",
+     "ate": "emprestado"
+    },
+    {
+     "quando": "8%",
+     "faz": "titulo",
+     "texto": "Com *empréstimo*"
+    },
+    {
+     "quando": "490",
+     "faz": "destacar",
+     "alvo": 1
+    }
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Então só pague à vista se o dinheiro já está guardado, se não é a sua reserva, e se você não tem dívida cara.",
+   "title": "À vista só se...",
+   "steps": [
+    "Já está guardado",
+    "Não é a reserva",
+    "Sem dívida cara"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Faltou um dos três? Parcelar não é vergonha. É a conta certa.",
+   "prop": "calculadora",
+   "action": "pulsar",
+   "title": "Parcele *sem culpa*",
+   "quando": "Parcelar"
+  }
+ ]
+}

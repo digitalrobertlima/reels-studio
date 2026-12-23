@@ -1158,6 +1158,8 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .lq-nl { stroke: #2A1A0A; stroke-width: 4; stroke-dasharray: 10 8; } .lq-nt { font: 900 26px var(--font-body); fill: #2A1A0A; }
 .bk-unit { font: 900 28px var(--font-body); fill: var(--dg-ink); }
 .dg-title mark.hl.static { margin: 0 .14em; }
+/* caderno: marca-texto verde embaixo da palavra (o rosa cortava a palavra ao meio e parecia riscado) */
+[data-theme="caderno"] mark.hl.static { color: #3A2A20; background: linear-gradient(transparent 66%, color-mix(in srgb, #6B9A4F 55%, transparent) 66%, color-mix(in srgb, #6B9A4F 55%, transparent) 96%, transparent 96%); }
 
 /* capa do Short (9:16) */
 #stage.thumb-v .scene, #stage.thumb-v .hud, #stage.thumb-v .subs, #stage.thumb-v .live-stamp { display: none !important; }
