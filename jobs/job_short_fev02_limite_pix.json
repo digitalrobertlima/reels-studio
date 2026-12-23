@@ -1,0 +1,87 @@
+{
+ "id": "job_short_fev02_limite_pix",
+ "title": "Baixe o limite do Pix antes de sair",
+ "format": "9:16",
+ "theme": "synthwave",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+8%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 1414,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_fev1_pix_seguro",
+ "formato_historia": "metáfora que vira tarefa",
+ "thumb_text": "Feche a *torneira*",
+ "thumb": {
+  "estilo": "numero",
+  "cor": "laranja",
+  "numero": "24h",
+  "prop": "relogio"
+ },
+ "checar": [
+  "Redução imediata; aumento de 24 a 48 h — https://www.jb.com.br/editorias/2026/12/12/pix-noturno-limite-1000-presente-natal-aumentar.html"
+ ],
+ "youtube": {
+  "titulo": "Baixe o limite do seu Pix antes de sair de casa #Pix #Segurança #Shorts",
+  "descricao": "Baixar o limite vale na hora. Aumentar demora pelo menos 24 horas. Use isso a seu favor.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Pix #Segurança #Shorts #Celular #Banco"
+ },
+ "scenes": [
+  {
+   "layout": "processo",
+   "text": "Baixe o limite do seu Pix antes de sair de casa. O dinheiro da conta é a água. O limite é a torneira. Aberta demais, um ladrão esvazia rápido. Quase fechada, sai só um fio.",
+   "title": "A *torneira* do Pix",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "água",
+     "faz": "encher",
+     "valor": 90
+    },
+    {
+     "quando": "esvazia",
+     "faz": "encher",
+     "valor": 10
+    },
+    {
+     "quando": "Quase fechada",
+     "faz": "titulo",
+     "texto": "Limite *baixo*"
+    },
+    {
+     "quando": "só um fio",
+     "faz": "encher",
+     "valor": 80
+    }
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "E tem um detalhe a seu favor. Baixar vale na hora. Mas, se alguém tentar aumentar, o banco precisa esperar pelo menos 24 horas.",
+   "value": 24,
+   "suffix": "h",
+   "label": "de espera para *aumentar*",
+   "kicker": "Regra do Banco Central"
+  },
+  {
+   "layout": "timeline",
+   "text": "São quatro toques: aplicativo do banco, área Pix, limites, e o valor novo.",
+   "title": "Faça *agora*",
+   "items": [
+    "1 | App do banco",
+    "2 | Área Pix",
+    "3 | Limites",
+    "4 | Valor novo"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Quanto deixar? O que você gasta num dia normal de rua. O resto fica em casa, descansando.",
+   "title": "O resto *descansa*",
+   "variant": "bottom"
+  }
+ ]
+}

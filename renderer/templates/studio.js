@@ -5,7 +5,7 @@
  * aparecem e a "marcação de palco" do Guru: onde ele fica, quando anda, para que lado olha.
  * Tudo é função pura do tempo (determinístico no render quadro a quadro).
  *
- *   RS_STUDIO.mount(stage, theme)              monta cenário + telão (move #scenes para dentro do telão)
+ *   RS_STUDIO.mount(stage, cenario)            monta cenário + telão (move #scenes para dentro do telão)
  *   RS_STUDIO.plan(list, total)                list = [{ vs, ve, as, layout, chapter, chapterTitle, chapterStart }]
  *   RS_STUDIO.at(t) → { x, yaw, walk, phase, side, screenX, chapter }
  *   RS_STUDIO.update(t, st)                    posiciona telão, holofote, sombra, cartão de capítulo
@@ -26,7 +26,8 @@
   let stage = null, telao = null, card = null, chapLbl = null, spot = null, shadow = null, cone = null;
   let moves = [], screenMoves = [], chapters = [], sceneList = [], intro = null;
 
-  function setSVG() {
+  function setSVG(cenario) {
+    const cen = cenario && window.RS_CENARIO && window.RS_CENARIO.has(cenario) ? window.RS_CENARIO.svg(cenario) : ""; // sem "cenario" = palco de sempre
     // parede com painéis e brilho atrás do telão; piso em perspectiva; holofote e sombra que seguem o Guru
     const lines = [];
     for (let x = 0; x <= W; x += 160) lines.push(`<rect x="${x}" y="0" width="2" height="872" fill="var(--studio-line)"/>`);
@@ -43,11 +44,11 @@
         <radialGradient id="st-shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
       </defs>
       <rect width="${W}" height="872" fill="url(#st-wall)"/>
-      ${lines.join("")}
+      ${lines.join("")}${cen}
       <g class="st-halo"><ellipse cx="1400" cy="510" rx="760" ry="560" fill="url(#st-halo)"/></g>
-      <rect y="872" width="${W}" height="${H - 872}" fill="url(#st-floor)"/>
+      ${cen ? "" : `<rect y="872" width="${W}" height="${H - 872}" fill="url(#st-floor)"/>
       ${floor.join("")}
-      <rect y="868" width="${W}" height="5" fill="var(--accent)" opacity=".55"/>
+      <rect y="868" width="${W}" height="5" fill="var(--accent)" opacity=".55"/>`}
       <g class="st-cone"><path d="M-70 0 H70 L300 ${FEET} H-300 Z" fill="url(#st-cone)"/></g>
       <g class="st-pool"><ellipse cx="0" cy="${FEET - 4}" rx="330" ry="64" fill="url(#st-pool)"/></g>
       <g class="st-dust">${Array.from({ length: 28 }, (_, i) => `<circle r="${(1.6 + (i * 37 % 10) / 4).toFixed(1)}" fill="#fff3c4"/>`).join("")}</g>
@@ -57,10 +58,10 @@
 
   window.RS_STUDIO = {
     SCREEN, FEET,
-    mount(st) {
+    mount(st, cenario) {
       stage = st;
       stage.querySelector(".studio-set")?.remove();
-      stage.querySelector(".bg").insertAdjacentHTML("afterbegin", setSVG());
+      stage.querySelector(".bg").insertAdjacentHTML("afterbegin", setSVG(cenario));
       cone = stage.querySelector(".st-cone"); spot = stage.querySelector(".st-pool"); shadow = stage.querySelector(".st-shadow");
       // telão: moldura + as cenas dentro (escala 880/1080)
       telao = stage.querySelector(".telao");

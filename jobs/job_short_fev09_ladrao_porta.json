@@ -1,0 +1,75 @@
+{
+ "id": "job_short_fev09_ladrao_porta",
+ "title": "O ladrão tem a senha e não entra",
+ "format": "9:16",
+ "theme": "crypto-epic",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 2121,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz07_duas_etapas",
+ "formato_historia": "cena de filme",
+ "thumb_text": "Senha *não basta*",
+ "thumb": {
+  "estilo": "close",
+  "cor": "azul"
+ },
+ "palco": "caminha",
+ "checar": [
+  "Estudo da Microsoft: 98,56% de redução com senha vazada (aula 7)",
+  "Caminho do WhatsApp (aula 7)"
+ ],
+ "youtube": {
+  "titulo": "O ladrão tem a sua senha e mesmo assim não entra #DuasEtapas #WhatsApp #Shorts",
+  "descricao": "Como a confirmação em duas etapas segura a conta mesmo com a senha vazada.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#DuasEtapas #WhatsApp #Shorts #Segurança #Senha"
+ },
+ "scenes": [
+  {
+   "layout": "cena",
+   "text": "O ladrão tem a sua senha, e mesmo assim não entra. Ele abre a primeira fechadura, sorri, e dá de cara com a segunda.",
+   "cena": "tz-2fa",
+   "title": "*Duas* fechaduras",
+   "quando": "abre"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Essa segunda fechadura pede um código que só aparece no seu celular. Ele não tem. Fim de papo.",
+   "title": "Fim de *papo*",
+   "variant": "center"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Funciona? Um estudo da Microsoft mediu: o risco de invasão cai mais de 98%, mesmo quando a senha já vazou.",
+   "value": 98,
+   "suffix": "%",
+   "label": "menos risco, com a senha *vazada*",
+   "kicker": "Estudo da Microsoft"
+  },
+  {
+   "layout": "timeline",
+   "text": "Comece pelo WhatsApp. Configurações, conta, confirmação em duas etapas, e crie o seu número secreto.",
+   "title": "No *WhatsApp*",
+   "items": [
+    "1 | Configurações",
+    "2 | Conta",
+    "3 | Duas etapas",
+    "4 | Número secreto"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Depois, faça o mesmo no e-mail. Deixa o ladrão lá fora, na chuva.",
+   "prop": "guarda-chuva",
+   "action": "tremer",
+   "title": "Ele que se *molhe*",
+   "quando": "chuva",
+   "variant": "tilt"
+  }
+ ]
+}

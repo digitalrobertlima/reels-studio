@@ -189,7 +189,7 @@ No app, em ⚙ há o botão **Recursos avançados**. Desligado: vozes Gemini e i
 
 O GitHub recomenda repositórios abaixo de 1 GB. O Reels Studio nunca passa disso:
 
-- **Branch `renders`** (Shorts): máximo de 40 vídeos **e** 700 MB; ela é reescrita do zero a cada publicação, então o que é apagado some de verdade.
+- **Branch `renders`** (Shorts): máximo de 60 vídeos **e** 700 MB; ela é reescrita do zero a cada publicação, então o que é apagado some de verdade.
 - **Vídeos longos 16:9** ficam nas Releases (fora do repositório): os 8 mais recentes, no máximo 3 GB. O que sai da galeria é apagado da Release automaticamente.
 - **No app**, aba Renders, o medidor **Armazenamento** mostra quanto do 1 GB está em uso. Com 950 MB ou mais, novos envios ficam bloqueados até a limpeza liberar espaço.
 - Os limites ficam no começo de `.github/workflows/render-video.yml` (`KEEP_RENDERS`, `KEEP_LONG`, `MAX_RENDERS_MB`, `MAX_RELEASE_MB`).

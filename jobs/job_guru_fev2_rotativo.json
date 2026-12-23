@@ -1,0 +1,348 @@
+{
+ "id": "job_guru_fev2_rotativo",
+ "title": "A fatura veio alta: como sair do rotativo do cartão",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 822,
+ "atemporal": true,
+ "selo": "Guru Investidor",
+ "cenario": "cozinha",
+ "thumb_text": "Saia do *rotativo*",
+ "thumb": {
+  "cenas": [
+   "taxa",
+   "banco",
+   "taxa"
+  ],
+  "qs": [
+   0.6,
+   0.7,
+   0.45
+  ],
+  "numero": "R$ 22",
+  "rotulo": "foi o que *caiu*",
+  "cor": "roxo"
+ },
+ "checar": [
+  "Personagem fictícia. Conta: 1.000 - 150 = 850; 850 x 1,15 = 977,50; queda de 22,50 (sem IOF)",
+  "Rotativo: 446% ao ano em outubro/2026 (BC), cerca de 15% ao mês — https://www.tribunadosertao.com.br/geral/2026/11/27/1031563-juro-medio-do-rotativo-do-cartao-de-credito-cai-a-446-ao-ano-em-outubro-aponta-bc",
+  "Rotativo só até a fatura seguinte: Resolução CMN 4.549 — https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50330/Res_4549_v2_L.pdf",
+  "Teto de 100% e portabilidade gratuita: Lei 14.690/2023 — https://www.lifin.pro/blog/teto-de-juros-cartao-de-credito",
+  "Tabela Price: 1.700 em 12x a 9% = 2.849; a 3% = 2.049"
+ ],
+ "youtube": {
+  "titulo": "Como sair do rotativo do cartão: o plano em 4 passos",
+  "descricao": "Por que pagar o mínimo quase não diminui a dívida, três regras que protegem você e um plano em 4 passos para sair do rotativo.\n\nNeste vídeo:\n- Por que o mínimo não resolve\n- O teto de juros da dívida do cartão\n- Portabilidade da dívida da fatura\n- Como comparar propostas pelo total\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #CartaoDeCredito #Rotativo #Dividas #EducacaoFinanceira"
+ },
+ "scenes": [
+  {
+   "layout": "big-stat",
+   "text": "A Carla pagou 150 reais da fatura do cartão. No mês seguinte, a dívida dela tinha diminuído só 22 reais. Ninguém errou a conta e ninguém roubou a Carla. Isso tem nome: rotativo.",
+   "value": 22,
+   "prefix": "R$ ",
+   "label": "foi o que a dívida *caiu*"
+  },
+  {
+   "layout": "hook-title",
+   "text": "A Carla é uma personagem, mas a conta dela é a de muita gente. Vamos acompanhar a fatura da Carla do começo ao fim: como ela entrou, por que não saía do lugar, e o plano que funcionou.",
+   "title": "A fatura da *Carla*",
+   "badge": "Uma história comum"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Tudo começa num mês ruim. A fatura fecha em mil reais, e a Carla só tem 150. Na tela aparece uma opção que parece um presente: pagamento mínimo.",
+   "prop": "fatura",
+   "action": "tremer",
+   "title": "Mil reais e *150* no bolso",
+   "quando": "150",
+   "capitulo": "Como a Carla entrou"
+  },
+  {
+   "layout": "processo",
+   "text": "Ela paga o mínimo e respira aliviada. Mas os outros 850 reais não sumiram. Eles viraram um empréstimo, sem ninguém perguntar se ela queria um. E no mês seguinte esse empréstimo volta com juros.",
+   "title": "Para onde foi o *resto*",
+   "base": "barras",
+   "valores": [
+    150,
+    850
+   ],
+   "rotulos": [
+    "Pagou",
+    "Ficou devendo"
+   ],
+   "etapas": [
+    {
+     "quando": "mínimo",
+     "faz": "destacar",
+     "alvo": 0
+    },
+    {
+     "quando": "850",
+     "faz": "destacar",
+     "alvo": 1
+    },
+    {
+     "quando": "empréstimo",
+     "faz": "titulo",
+     "texto": "Virou *empréstimo*"
+    },
+    {
+     "quando": "juros",
+     "faz": "subir",
+     "texto": "+ juros"
+    }
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "Com juros de 15% ao mês, que é um exemplo perto do que o mercado cobra no rotativo, 850 reais viram 977 reais e 50 centavos. A Carla pagou 150, e continua devendo quase os mesmos mil.",
+   "value": 977.5,
+   "prefix": "R$ ",
+   "decimals": 2,
+   "label": "depois de *um mês*"
+  },
+  {
+   "layout": "cena",
+   "text": "É por isso que a dívida não sai do lugar. O dinheiro que a Carla paga passa pela tesoura dos juros antes de chegar na dívida. Quase tudo fica no caminho, e só um pedacinho diminui o que ela deve.",
+   "cena": "taxa",
+   "title": "A *tesoura*",
+   "quando": "tesoura"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Repare que existem dois jeitos de olhar a mesma fatura. O valor mínimo parece o preço do mês. Na verdade, ele é o preço de adiar. O preço do mês é o total.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Parece",
+    "title": "O mínimo resolve o mês"
+   },
+   "right": {
+    "label": "É",
+    "title": "O mínimo adia a conta"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Antes do plano, três regras que jogam a favor de quem deve. A Carla não conhecia nenhuma delas.",
+   "title": "Três regras a seu *favor*",
+   "badge": "Pouca gente sabe",
+   "capitulo": "As regras que protegem você"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Regra número um. O rotativo não pode durar para sempre. Ele vai só até o vencimento da próxima fatura. Depois disso, o que faltar pode virar parcelas, e em condições melhores que as do rotativo.",
+   "prop": "calendario",
+   "action": "crescer",
+   "title": "Só até a *próxima*",
+   "quando": "próxima"
+  },
+  {
+   "layout": "processo",
+   "text": "Regra número dois. A dívida tem teto. Por lei, os juros e encargos do rotativo e do parcelamento da fatura não podem passar do valor original da dívida. Se a dívida é de mil, os juros podem somar no máximo mais mil. Chegou no teto, para.",
+   "title": "O *teto* da dívida",
+   "base": "barras",
+   "valores": [
+    1000,
+    1000
+   ],
+   "rotulos": [
+    "Dívida",
+    "Juros, no máximo"
+   ],
+   "etapas": [
+    {
+     "quando": "valor original",
+     "faz": "destacar",
+     "alvo": 0
+    },
+    {
+     "quando": "no máximo",
+     "faz": "destacar",
+     "alvo": 1
+    },
+    {
+     "quando": "para",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Só não confunda: teto não é desconto. Uma dívida que pode dobrar ainda é uma dívida horrível. O teto evita o desastre sem fim. Quem tira você do buraco é o plano.",
+   "mode": "lado-a-lado",
+   "left": {
+    "label": "O teto",
+    "title": "Impede de crescer sem fim"
+   },
+   "right": {
+    "label": "O plano",
+    "title": "Tira você da dívida"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Regra número três. Você pode levar a dívida para outro lugar. É a portabilidade: outra instituição assume a dívida da fatura com juros menores, e a mudança em si não tem custo para você.",
+   "prop": "caminhao",
+   "action": "tremer",
+   "title": "A dívida pode se *mudar*",
+   "quando": "levar"
+  },
+  {
+   "layout": "quiz",
+   "text": "Pensa comigo. Sobraram 850 reais da fatura e você consegue pagar um pouco por mês. O que é melhor? Pagar o mínimo de novo, ou trocar por uma parcela fixa com juros menores? A parcela fixa. Porque ela tem fim.",
+   "title": "O que é *melhor*?",
+   "options": [
+    "Pagar o mínimo de novo",
+    "Parcela fixa com juro menor"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora sim, o plano da Carla. São quatro passos, e o primeiro não custa um centavo.",
+   "title": "O plano da *Carla*",
+   "badge": "4 passos",
+   "capitulo": "O plano para sair"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Passo um: parar de cavar. A Carla tirou o cartão da carteira e dos aplicativos de compra. Não é castigo, é lógica: não adianta esvaziar o barco com a torneira aberta.",
+   "prop": "cartao",
+   "action": "tremer",
+   "title": "1. Pare de *cavar*",
+   "quando": "tirou"
+  },
+  {
+   "layout": "step-list",
+   "text": "Passo dois: descobrir o tamanho. Ela pediu ao banco três números. Quanto custa quitar agora. Qual é a taxa de juros por mês. E qual é o custo efetivo total, que junta juros, impostos e tarifas.",
+   "title": "2. *Três* números",
+   "steps": [
+    "Valor para quitar agora",
+    "Taxa de juros por mês",
+    "Custo efetivo total"
+   ]
+  },
+  {
+   "layout": "ranking",
+   "text": "Passo três: comparar. Num exemplo com 1.700 reais em 12 parcelas: a 9% ao mês, a pessoa paga cerca de 2.850 no total. A 3% ao mês, paga cerca de 2.050. A mesma dívida, com 800 reais de diferença.",
+   "title": "3. *Compare* o total",
+   "items": [
+    {
+     "label": "A 9% ao mês",
+     "value": 2849
+    },
+    {
+     "label": "A 3% ao mês",
+     "value": 2049
+    }
+   ],
+   "prefix": "R$ "
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Aqui mora uma pegadinha. Muita gente escolhe a parcela menor. Mas parcela pequena com prazo enorme pode custar muito mais. Olhe sempre o total que vai sair do seu bolso.",
+   "mode": "vs",
+   "left": {
+    "label": "Armadilha",
+    "title": "Só olhar a parcela"
+   },
+   "right": {
+    "label": "Certo",
+    "title": "Olhar o total pago"
+   }
+  },
+  {
+   "layout": "svg-diagram",
+   "text": "Passo quatro: negociar na ordem certa. Primeiro o próprio banco do cartão. Depois outra instituição, com a proposta do primeiro na mão. E só então decidir, com calma, sem fechar na primeira ligação.",
+   "title": "4. *Negocie*",
+   "nodes": [
+    "Banco do cartão",
+    "Outra instituição",
+    "Decida com calma"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Três cuidados na negociação. A parcela tem que caber no mês, com folga. Peça a proposta por escrito. E nunca pague taxa adiantada para liberar empréstimo, porque isso é golpe.",
+   "title": "*Cuidados*",
+   "steps": [
+    "Parcela com folga",
+    "Tudo por escrito",
+    "Nada de taxa adiantada"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E se a Carla tivesse reserva de emergência? Usar uma parte para matar uma dívida de 15% ao mês quase sempre compensa, porque nenhum investimento seguro paga isso. O ideal é não zerar a reserva: deixe um colchão mínimo para o próximo susto.",
+   "prop": "cofrinho",
+   "action": "quebrar",
+   "title": "E a *reserva*?",
+   "quando": "matar"
+  },
+  {
+   "layout": "hook-title",
+   "text": "A Carla saiu. Agora falta o mais difícil, que é não voltar. E para isso ela mudou duas coisas pequenas.",
+   "title": "Como não *voltar*",
+   "badge": "Depois da saída",
+   "capitulo": "Como não voltar"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "A primeira: ela baixou o limite do cartão. Limite não é renda. É quanto o banco topa emprestar. A Carla deixou o limite perto do que ela consegue pagar inteiro, todo mês.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Limite é dinheiro meu"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Limite é empréstimo"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "A segunda: ela olha a fatura uma vez por semana, não uma vez por mês. São 2 minutos. Quando o susto chega na primeira semana, ainda dá tempo de frear. No fechamento, só dá tempo de pagar.",
+   "prop": "olho",
+   "action": "pulsar",
+   "title": "*2 minutos* por semana",
+   "quando": "semana"
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando o plano. Pare de usar o cartão. Peça os números da dívida. Compare pelo total, não pela parcela. E negocie, começando pelo próprio banco.",
+   "title": "O plano *inteiro*",
+   "items": [
+    "1 | Pare de usar",
+    "2 | Peça os números",
+    "3 | Compare o total",
+    "4 | Negocie"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "citacao",
+   "text": "Dívida de cartão não é falta de caráter. É matemática. E matemática se resolve com conta, não com culpa.",
+   "title": "Dívida se resolve com *conta*, não com culpa.",
+   "label": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Na próxima, com a dívida resolvida, a pergunta boa: poupança, CDB ou Tesouro Selic, onde deixar o dinheiro? Se inscreva e ative o sininho.",
+   "title": "Próxima: onde *guardar*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. A Carla é personagem e as contas são exemplos, sem impostos: confira as taxas do seu contrato. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ],
+ "created_at": "2026-12-23T06:02:00.000Z"
+}

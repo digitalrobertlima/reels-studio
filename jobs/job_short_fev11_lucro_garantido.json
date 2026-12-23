@@ -1,0 +1,85 @@
+{
+ "id": "job_short_fev11_lucro_garantido",
+ "title": "Lucro garantido todo mês? Desconfie",
+ "format": "9:16",
+ "theme": "prism-dream",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 2323,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_fev4_piramide",
+ "formato_historia": "levar o absurdo a sério",
+ "thumb_text": "Garantido? *Fuja*",
+ "thumb": {
+  "estilo": "base",
+  "cor": "teal",
+  "prop": "dinheiro"
+ },
+ "checar": [
+  "1.000 x 1,1^12 = 3.138; ^60 = 304.482; ^120 = 92,7 milhões",
+  "Sinais de pirâmide: Portal do Investidor / CVM"
+ ],
+ "youtube": {
+  "titulo": "Lucro garantido todo mês? Desconfie desta frase #Pirâmide #Golpe #Shorts",
+  "descricao": "Se 10% ao mês fosse garantido, mil reais virariam 92 milhões em dez anos.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Pirâmide #Golpe #Shorts #Investimento #Dinheiro"
+ },
+ "scenes": [
+  {
+   "layout": "citacao",
+   "text": "Lucro garantido todo mês? Desconfie desta frase.",
+   "title": "Lucro *garantido* todo mês.",
+   "label": "Todo golpista, sempre",
+   "variant": "center"
+  },
+  {
+   "layout": "processo",
+   "text": "Vamos levar a frase a sério. Mil reais, a 10% todo mês. Em um ano, 3 mil. Em cinco anos, 304 mil. Em dez anos, 92 milhões. Com mil reais! Se fosse verdade, o vendedor estaria numa ilha, e não no seu WhatsApp.",
+   "title": "Mil reais a *10%*",
+   "base": "linha",
+   "tendencia": "sobe",
+   "etapas": [
+    {
+     "quando": "um ano",
+     "faz": "numero",
+     "texto": "R$ 3 mil"
+    },
+    {
+     "quando": "cinco anos",
+     "faz": "numero",
+     "texto": "R$ 304 mil"
+    },
+    {
+     "quando": "dez anos",
+     "faz": "numero",
+     "texto": "R$ 92 mi"
+    },
+    {
+     "quando": "Se fosse verdade",
+     "faz": "titulo",
+     "texto": "Boa *demais*"
+    }
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Então faça a pergunta que ele odeia: de onde sai o dinheiro que me paga?",
+   "prop": "tb:help-circle",
+   "action": "crescer",
+   "title": "De *onde* sai?",
+   "quando": "pergunta",
+   "variant": "bottom"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Se a resposta for: de quem entra depois, é pirâmide. Se não tiver resposta, também não entre.",
+   "title": "Sem resposta, *sem dinheiro*",
+   "variant": "left"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "job_short_fev08_dinheiro_parado",
+ "title": "Dinheiro parado na conta encolhe",
+ "format": "9:16",
+ "theme": "editorial-luxury",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+0%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 2020,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_fev3_onde_deixar",
+ "formato_historia": "reflexão calma",
+ "thumb_text": "Sumiram *22*",
+ "thumb": {
+  "estilo": "base",
+  "cor": "laranja",
+  "prop": "nota"
+ },
+ "checar": [
+  "Hipotético: 100 / 1,05^5 = 78,35"
+ ],
+ "youtube": {
+  "titulo": "Dinheiro parado na conta perde valor? Veja quanto #Inflação #Dinheiro #Shorts",
+  "descricao": "O número não muda, mas ele compra menos. Exemplo hipotético com 5% ao ano por cinco anos.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Inflação #Dinheiro #Shorts #Economia #RendaFixa"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "Dinheiro parado na conta compra menos a cada ano.",
+   "prop": "tb:shopping-cart",
+   "action": "encolher",
+   "title": "O carrinho *encolhe*",
+   "quando": "menos",
+   "variant": "center"
+  },
+  {
+   "layout": "processo",
+   "text": "Ninguém mexeu nele. O número é o mesmo. Mas imagine os preços subindo 5% por ano. Depois de cinco anos, a sua nota de cem compra o que antes custava 78. Os outros 22 evaporaram, sem fazer barulho.",
+   "title": "A nota de *cem*",
+   "base": "barras",
+   "valores": [
+    100,
+    78
+   ],
+   "rotulos": [
+    "No começo",
+    "5 anos depois"
+   ],
+   "etapas": [
+    {
+     "quando": "mesmo",
+     "faz": "destacar",
+     "alvo": 0
+    },
+    {
+     "quando": "custava 78",
+     "faz": "destacar",
+     "alvo": 1
+    },
+    {
+     "quando": "evaporaram",
+     "faz": "titulo",
+     "texto": "Sumiram *22*"
+    }
+   ]
+  },
+  {
+   "layout": "citacao",
+   "text": "A inflação é um ladrão educado. Não arromba a porta, e leva um pouquinho por dia.",
+   "title": "A inflação é um *ladrão educado*.",
+   "label": "Guru Investidor",
+   "variant": "left"
+  },
+  {
+   "layout": "hook-title",
+   "text": "O remédio é simples: a conta fica com o dinheiro do mês. O resto vai para um lugar que rende, e que deixa você sacar.",
+   "title": "Conta é *corredor*, não quarto",
+   "variant": "bottom"
+  }
+ ]
+}

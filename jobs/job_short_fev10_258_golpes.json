@@ -1,0 +1,84 @@
+{
+ "id": "job_short_fev10_258_golpes",
+ "title": "258 golpes por hora",
+ "format": "9:16",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+8%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 2222,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz08_golpes",
+ "formato_historia": "receita de cozinha",
+ "thumb_text": "golpes *por hora*",
+ "thumb": {
+  "estilo": "numero",
+  "cor": "roxo",
+  "numero": "258",
+  "cena": "tz-golpe",
+  "q": 0.9
+ },
+ "palco": "direita",
+ "checar": [
+  "2.261.055 estelionatos registrados em 2025 / 8.760 h = 258 por hora — Anuário Brasileiro de Segurança Pública 2026 (aula 8)"
+ ],
+ "youtube": {
+  "titulo": "258 golpes por hora no Brasil, e o roteiro é o mesmo #Golpe #Pix #Shorts",
+  "descricao": "Os quatro ingredientes que aparecem em quase todo golpe e como estragar a receita.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Golpe #Pix #Shorts #Segurança #Família"
+ },
+ "scenes": [
+  {
+   "layout": "big-stat",
+   "text": "São 258 golpes por hora no Brasil, quase todos com o mesmo roteiro.",
+   "value": 258,
+   "label": "golpes *por hora*",
+   "kicker": "Brasil, casos registrados"
+  },
+  {
+   "layout": "step-list",
+   "text": "A receita leva quatro ingredientes: uma pitada de pressa, uma colher de emoção, um número desconhecido, e o pedido no final.",
+   "title": "Receita de *golpe*",
+   "steps": [
+    "Pressa",
+    "Emoção",
+    "Número desconhecido",
+    "O pedido"
+   ],
+   "variant": "cards"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Mãe, meu celular quebrou, preciso pagar uma conta agora! Conta comigo: pressa, emoção, número novo, pedido. Prato completo.",
+   "prop": "tb:chef-hat",
+   "action": "pulsar",
+   "title": "Prato *completo*",
+   "quando": "Prato",
+   "variant": "top"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Para estragar a receita, tire um ingrediente só: a pressa. Desligue e ligue você, no número que já conhece.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Com pressa",
+    "title": "Paga na hora"
+   },
+   "right": {
+    "label": "Sem pressa",
+    "title": "Desliga e confere"
+   },
+   "variant": "stack"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Quem tem pressa é o golpista. Você, não.",
+   "title": "Sem pressa, sem *golpe*",
+   "variant": "boxed"
+  }
+ ]
+}

@@ -122,7 +122,7 @@ Use pelo menos 3 tipos diferentes; não repita o mesmo tipo em cenas seguidas (e
 2. "hook-title" — título gigante. "title" (até 7 palavras, 1 *destaque*), "badge" (até 3 palavras), "subtitle" opcional.
    - Opcional "imagem": descrição EM INGLÊS de uma ilustração em aquarela para o gancho (ex.: "a golden fried pastry bursting open in a pan of hot oil, steam and droplets"). Use em no máximo 2 cenas (gancho e virada). Só a cena, sem texto. Se o app não tiver chave de imagem, ele usa o título sozinho.
 3. "big-stat" — número que conta até o valor. "value" (só número), "prefix" ("R$", "US$" ou ""), "suffix" ("%", " mil", " mi"…), "label" (até 10 palavras, 1 *destaque*). A narração DIZ o número.
-4. "comparison-cards" — "mode": "mito-fato" | "antes-depois" | "vs"; "left": {"label","title"}, "right": {"label","title"} (títulos até 9 palavras).
+4. "comparison-cards" — "mode": "mito-fato" | "antes-depois" | "vs"; "left": {"label","title"}, "right": {"label","title"} (títulos até 9 palavras). "mode": "lado-a-lado" compara duas opções SEM certo nem errado (os outros modos põem ✗ na primeira e ✓ na segunda: nunca ponha o golpe ou o erro em "right").
 5. "step-list" — "title" (até 5 palavras), "steps": 2 a 5 itens com até 5 palavras, começando por verbo. A narração cita na mesma ordem.
 6. "svg-diagram" — fluxo causa → efeito. "title", "nodes": 3 a 5 etapas (até 4 palavras).
 7. "timeline" — "title", "items": ["2009 | Primeiro bloco", "2024 | ETFs aprovados"] (até 5).

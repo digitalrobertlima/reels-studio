@@ -1,0 +1,373 @@
+{
+ "id": "job_guru_fev4_piramide",
+ "title": "Lucro garantido: como reconhecer uma pirâmide",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 844,
+ "atemporal": true,
+ "selo": "Guru Investidor",
+ "cenario": "investigacao",
+ "thumb_text": "Lucro *garantido*?",
+ "thumb": {
+  "cenas": [
+   "tz-golpe",
+   "taxa",
+   "tz-golpe"
+  ],
+  "qs": [
+   0.9,
+   0.5,
+   0.6
+  ],
+  "numero": "10%",
+  "rotulo": "ao mês, *garantido*?",
+  "cor": "vermelho"
+ },
+ "checar": [
+  "Contas: 1.000 x 1,1^12 = 3.138; x 1,1^60 = 304.482; x 1,1^120 = 92,7 milhões",
+  "6^11 = 362,8 milhões, acima da população do Brasil",
+  "Definição e sinais — https://www.gov.br/investidor/pt-br/investir/cuidados-ao-investir/evitando-problemas/principais-fraudes-e-esquemas-irregulares/piramides-financeiras-e-esquemas-ponzi",
+  "Crime contra a economia popular: Lei 1.521/1951, art. 2º, IX"
+ ],
+ "youtube": {
+  "titulo": "Lucro garantido? Como reconhecer uma pirâmide financeira",
+  "descricao": "Uma investigação em 3 pistas mostra por que a promessa de lucro garantido desaba, quais são os sinais e onde consultar antes de colocar dinheiro.\n\nNeste vídeo:\n- O que 10% ao mês significaria de verdade\n- Por que os primeiros sempre recebem\n- Os 5 sinais de uma pirâmide\n- O que fazer se você já entrou\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #PiramideFinanceira #Golpe #Investimentos #CVM"
+ },
+ "scenes": [
+  {
+   "layout": "citacao",
+   "text": "Dez por cento ao mês, garantido, sem risco, e você ainda ganha se trouxer um amigo. Já ouviu uma frase parecida com essa? Vamos abrir uma investigação sobre ela, palavra por palavra.",
+   "title": "10% ao mês, *garantido*, sem risco.",
+   "label": "Anúncio fictício, igual a muitos"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Vou ser o detetive, e você vem comigo. A nossa missão é descobrir se essa proposta para em pé. Sem achismo: só com conta, com pista e com um lugar oficial para consultar.",
+   "prop": "detetive",
+   "action": "pulsar",
+   "title": "Caso *aberto*",
+   "quando": "detetive"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Primeira pista: o número. Dez por cento ao mês parece só um pouco melhor que o banco. Vamos ver o que acontece quando a gente leva essa promessa a sério.",
+   "title": "Pista 1: o *número*",
+   "badge": "Investigação",
+   "capitulo": "Pista 1: o número"
+  },
+  {
+   "layout": "processo",
+   "text": "Pegue mil reais e deixe render 10% ao mês. Em 1 ano, vira pouco mais de 3 mil. Em 5 anos, passa de 300 mil. E em 10 anos, chega a 92 milhões de reais. Mil reais, virando 92 milhões. Se isso existisse, ninguém mais precisaria trabalhar.",
+   "title": "Mil reais a *10%*",
+   "base": "linha",
+   "tendencia": "sobe",
+   "etapas": [
+    {
+     "quando": "1 ano",
+     "faz": "numero",
+     "texto": "R$ 3 mil"
+    },
+    {
+     "quando": "5 anos",
+     "faz": "numero",
+     "texto": "R$ 304 mil"
+    },
+    {
+     "quando": "10 anos",
+     "faz": "numero",
+     "texto": "R$ 92 mi"
+    },
+    {
+     "quando": "Se isso existisse",
+     "faz": "titulo",
+     "texto": "Não *existe*"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Compare com a vida real. Os investimentos mais seguros do país rendem, em um ano inteiro, mais ou menos o que essa proposta promete em um ou dois meses. Quando a diferença é desse tamanho, a pergunta não é como entrar. É de onde sai o dinheiro.",
+   "mode": "lado-a-lado",
+   "left": {
+    "label": "Investimento seguro",
+    "title": "Rende isso em 1 ano"
+   },
+   "right": {
+    "label": "A promessa",
+    "title": "Diz render em 1 ou 2 meses"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "E essa é a segunda pista. A pergunta que todo golpista odeia: de onde sai o dinheiro que me paga?",
+   "title": "Pista 2: de *onde* vem?",
+   "badge": "A pergunta de ouro",
+   "capitulo": "Pista 2: de onde vem o dinheiro"
+  },
+  {
+   "layout": "processo",
+   "text": "Vamos simular. Cem pessoas colocam mil reais cada uma. O caixa tem 100 mil. O organizador não investe nada, só paga os 10% prometidos: 10 mil por mês. O caixa vai baixando, mês após mês. Em 10 meses, acabou.",
+   "title": "O *caixa* por dentro",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "100 mil",
+     "faz": "encher",
+     "valor": 100
+    },
+    {
+     "quando": "10 mil por mês",
+     "faz": "encher",
+     "valor": 70
+    },
+    {
+     "quando": "baixando",
+     "faz": "encher",
+     "valor": 35
+    },
+    {
+     "quando": "acabou",
+     "faz": "esvaziar"
+    },
+    {
+     "quando": "acabou",
+     "faz": "titulo",
+     "texto": "Caixa *vazio*"
+    }
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Mas repare no truque. Durante esses 10 meses, todo mundo recebeu em dia. Todo mundo mostrou o comprovante para o cunhado. Quem recebeu vira o melhor vendedor do golpe, e muitas vezes sem saber.",
+   "prop": "megafone",
+   "action": "tremer",
+   "title": "Quem recebe, *espalha*",
+   "quando": "cunhado"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Por isso, receber não prova nada. O primeiro pagamento não é lucro. É isca, feita com o seu próprio dinheiro, ou com o dinheiro de quem entrou depois.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Recebi, então é sério"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Os primeiros sempre recebem"
+   }
+  },
+  {
+   "layout": "svg-diagram",
+   "text": "Para não acabar, o esquema precisa de gente nova. O dinheiro de quem entra paga quem já estava. Que atrai mais gente. Que precisa de mais gente ainda.",
+   "title": "A roda da *pirâmide*",
+   "nodes": [
+    "Entra gente nova",
+    "Paga os antigos",
+    "Precisa de mais gente"
+   ]
+  },
+  {
+   "layout": "processo",
+   "text": "E a conta de gente também não fecha. Se cada pessoa precisa trazer 6, começa com 6, depois 36, depois 216. Na décima primeira rodada, seriam mais de 360 milhões de pessoas. O Brasil inteiro não tem isso. Falta gente, e tudo desaba.",
+   "title": "Cada um traz *6*",
+   "base": "pessoas",
+   "etapas": [
+    {
+     "quando": "começa com 6",
+     "faz": "numero",
+     "texto": "6"
+    },
+    {
+     "quando": "depois 36",
+     "faz": "numero",
+     "texto": "36"
+    },
+    {
+     "quando": "depois 216",
+     "faz": "numero",
+     "texto": "216"
+    },
+    {
+     "quando": "360 milhões",
+     "faz": "numero",
+     "texto": "362 milhões"
+    },
+    {
+     "quando": "desaba",
+     "faz": "explodir"
+    }
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Hora de testar o seu faro. Quando uma pirâmide desaba, quem perde? Pensa aí. A maioria: quem entrou por último, que é justamente o grupo maior. O fim não é azar. Ele já vem no projeto.",
+   "title": "Quem *perde*?",
+   "options": [
+    "O organizador",
+    "Quem entrou primeiro",
+    "A maioria, no fim"
+   ],
+   "answer": 2
+  },
+  {
+   "layout": "hook-title",
+   "text": "Terceira pista: a fantasia. Pirâmide nunca se apresenta com esse nome. Ela muda de roupa conforme a moda.",
+   "title": "Pista 3: a *fantasia*",
+   "badge": "Disfarces",
+   "capitulo": "Pista 3: a fantasia"
+  },
+  {
+   "layout": "step-list",
+   "text": "Ela já se vestiu de criação de animais, de telefone pela internet, de robô que opera na bolsa e de criptomoeda. O assunto muda. O que não muda é o motor: o dinheiro de quem entra paga quem já está.",
+   "title": "A fantasia *muda*",
+   "steps": [
+    "Criação de animais",
+    "Telefone pela internet",
+    "Robô de bolsa",
+    "Criptomoeda"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Então o Bitcoin é pirâmide? Não: ninguém promete lucro garantido nele, e o preço sobe e desce à vista de todos. Mas golpistas usam o nome do Bitcoin para dar cara de modernidade a uma pirâmide comum. O problema não é a tecnologia. É a promessa.",
+   "mode": "lado-a-lado",
+   "left": {
+    "label": "Bitcoin",
+    "title": "Sem promessa, com risco"
+   },
+   "right": {
+    "label": "Golpe",
+    "title": "Usa o nome e promete lucro"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E venda direta, de porta em porta, é pirâmide? Também não, quando existe um produto de verdade e o ganho vem da venda para clientes. A luz vermelha acende quando o dinheiro vem de recrutar gente, e o produto é só enfeite.",
+   "mode": "vs",
+   "left": {
+    "label": "Pirâmide",
+    "title": "Ganha trazendo gente"
+   },
+   "right": {
+    "label": "Venda direta",
+    "title": "Ganha vendendo produto"
+   }
+  },
+  {
+   "layout": "cena",
+   "text": "Repare também no jeito do convite. Ele chega de alguém conhecido, com pressa, com emoção e com um pedido no final. As vagas acabam agora. É o mesmo roteiro de quase todo golpe.",
+   "cena": "tz-golpe",
+   "title": "O *convite*",
+   "quando": "pressa"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Já dá para montar a ficha do suspeito. São cinco sinais. Um só já pede cuidado. Dois ou mais, saia de perto.",
+   "title": "A *ficha* do suspeito",
+   "badge": "5 sinais",
+   "capitulo": "A ficha do suspeito"
+  },
+  {
+   "layout": "step-list",
+   "text": "Primeiro sinal: lucro alto e garantido, sem risco. Segundo: ganho por trazer pessoas. Terceiro: ninguém explica de onde vem o dinheiro. Quarto: pressa para entrar e dificuldade para sacar.",
+   "title": "Os *sinais*",
+   "steps": [
+    "Lucro garantido",
+    "Prêmio por indicação",
+    "Origem mal explicada",
+    "Pressa e saque travado"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E o quinto sinal é o mais fácil de checar: a empresa não tem autorização. Quem oferece investimento ao público no Brasil, em regra, precisa de registro na Comissão de Valores Mobiliários, a CVM. A consulta é pública e gratuita, no site oficial.",
+   "prop": "lupa",
+   "action": "crescer",
+   "title": "Consulte a *CVM*",
+   "quando": "consulta"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Só um cuidado para não cair na segunda armadilha. Registro quer dizer que a empresa é fiscalizada. Não quer dizer que o lucro é garantido. E CNPJ, então, não prova nada: qualquer empresa tem.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Não basta",
+    "title": "Ter CNPJ e site bonito"
+   },
+   "right": {
+    "label": "Comece por",
+    "title": "Registro na CVM"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "E se você já está dentro, ou se alguém da sua família está? Essa é a parte que quase ninguém ensina.",
+   "title": "E se já *entrou*?",
+   "badge": "Sem vergonha",
+   "capitulo": "Se você já entrou"
+  },
+  {
+   "layout": "timeline",
+   "text": "Pare de colocar dinheiro, mesmo que prometam liberar o saque se você pagar uma taxa. Peça o resgate. Guarde contratos, conversas e comprovantes. E registre a ocorrência na polícia, além de uma denúncia na CVM.",
+   "title": "O que *fazer*",
+   "items": [
+    "1 | Pare de pagar",
+    "2 | Peça o resgate",
+    "3 | Guarde as provas",
+    "4 | Denuncie"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E não convide mais ninguém, nem para tentar recuperar o seu. Montar ou promover pirâmide é crime contra a economia popular, numa lei brasileira de 1951. Faz tempo que essa história se repete.",
+   "prop": "martelo-juiz",
+   "action": "pulsar",
+   "title": "É *crime*",
+   "quando": "crime"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Para falar com um parente que está encantado, não comece dizendo que ele foi enganado. Ninguém escuta isso. Faça a pergunta de ouro junto com ele: de onde sai o dinheiro que te paga?",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Fecha a conversa",
+    "title": "Você caiu num golpe"
+   },
+   "right": {
+    "label": "Abre a conversa",
+    "title": "De onde sai o dinheiro?"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Caso encerrado. Três coisas para levar. Lucro alto e garantido não existe. Receber no começo não prova nada. E antes de colocar um real, faça a pergunta de ouro e consulte a CVM.",
+   "title": "Caso *encerrado*",
+   "steps": [
+    "Lucro garantido não existe",
+    "Receber não é prova",
+    "Pergunte e consulte"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Mande este vídeo para aquela pessoa que recebeu um convite bom demais. Se inscreva e ative o sininho.",
+   "title": "Mande para *alguém*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. As simulações são exemplos, sem citar empresas. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ],
+ "created_at": "2026-12-23T06:04:00.000Z"
+}

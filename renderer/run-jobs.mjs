@@ -33,6 +33,7 @@ const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMu
 export const PET = "focinhos-amados";
 const PET_LAYOUTS = ["foto"];                       // cenas exclusivas do pet shop
 const PET_FOTOS = join(HERE, "assets", "marcas", "focinhos-amados", "fotos");
+const CENARIOS = ["casa", "cozinha", "estadio", "investigacao"]; // desenhos em templates/cenarios.js
 const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "capitais", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "cena", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {
@@ -162,6 +163,7 @@ export function sanitizeJob(raw, fallbackId) {
       prop: raw.thumb.prop ? clip(raw.thumb.prop, 40) : undefined, // objeto da biblioteca (quando não há cena animada)
       estilo: ["topo", "base", "close", "numero", "objeto"].includes(raw.thumb.estilo) ? raw.thumb.estilo : undefined, // composição da capa do Short
     } : undefined,
+    cenario: wide && !pet && CENARIOS.includes(raw.cenario) ? raw.cenario : undefined, // parede atrás do Guru no vídeo longo
     palco: !wide && !pet && ["direita", "caminha"].includes(raw.palco) ? raw.palco : undefined, // lado do Guru 3D no Short
     relacionado: /^job_[\w-]{1,60}$/.test(raw.relacionado || "") ? raw.relacionado : undefined,
     youtube: raw.youtube && typeof raw.youtube === "object" ? { titulo: clip(raw.youtube.titulo, 100), descricao: clip(raw.youtube.descricao, 5000) } : undefined,

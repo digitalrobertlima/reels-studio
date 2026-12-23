@@ -1,0 +1,78 @@
+{
+ "id": "job_short_fev04_roubaram",
+ "title": "Roubaram seu celular: o que fazer primeiro",
+ "format": "9:16",
+ "theme": "brutalist-tech",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+10%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 1616,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz06_celular_roubado",
+ "formato_historia": "contra o relógio",
+ "thumb_text": "Primeiro *isto*",
+ "thumb": {
+  "estilo": "close",
+  "cor": "verde"
+ },
+ "palco": "direita",
+ "checar": [
+  "Ordem da aula 6: Celular Seguro, operadora, bancos, senhas"
+ ],
+ "youtube": {
+  "titulo": "Roubaram seu celular? O que fazer primeiro #CelularRoubado #CelularSeguro #Shorts",
+  "descricao": "A ordem certa dos primeiros minutos depois do roubo do celular.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#CelularRoubado #CelularSeguro #Shorts #Segurança #Dicas"
+ },
+ "scenes": [
+  {
+   "layout": "quiz",
+   "text": "Roubaram seu celular. O que você faz primeiro? Chora, posta ou bloqueia? Bloqueia!",
+   "title": "O que vem *primeiro*?",
+   "badge": "Valendo tempo",
+   "options": [
+    "Chora",
+    "Posta",
+    "Bloqueia"
+   ],
+   "answer": 2
+  },
+  {
+   "layout": "timeline",
+   "text": "Pegue o telefone de alguém e siga a ordem. Um: alerta no Celular Seguro. Dois: chip bloqueado na operadora. Três: aviso aos bancos. Quatro: senha do e-mail.",
+   "title": "A *ordem*",
+   "items": [
+    "1 | Celular Seguro",
+    "2 | Operadora",
+    "3 | Bancos",
+    "4 | Senha do e-mail"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Por que o chip vem tão cedo? Porque é nele que chegam os códigos por mensagem. Sem linha, o ladrão fica sem os códigos.",
+   "prop": "tb:device-sim",
+   "action": "tremer",
+   "title": "Corte a *linha*",
+   "quando": "Sem linha",
+   "variant": "bottom"
+  },
+  {
+   "layout": "hook-title",
+   "text": "E não vá atrás do aparelho, mesmo que o mapa mostre onde ele está. Celular se compra outro.",
+   "title": "*Não* vá atrás",
+   "badge": "Importante",
+   "variant": "boxed"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Salve este vídeo. No susto, ninguém lembra da ordem.",
+   "title": "*Salve* agora",
+   "variant": "left"
+  }
+ ]
+}

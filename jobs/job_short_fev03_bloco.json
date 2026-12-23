@@ -1,0 +1,81 @@
+{
+ "id": "job_short_fev03_bloco",
+ "title": "Vai para o bloco? Troque esta senha",
+ "format": "9:16",
+ "theme": "kinetic-impact",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+10%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 1515,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz05_senhas",
+ "formato_historia": "recado de Carnaval",
+ "thumb_text": "Bloco sem *susto*",
+ "thumb": {
+  "estilo": "topo",
+  "cor": "roxo",
+  "prop": "tb:confetti"
+ },
+ "palco": "caminha",
+ "checar": [
+  "Tela com 6 dígitos ou mais e sem data de nascimento (aula 5)"
+ ],
+ "youtube": {
+  "titulo": "Vai para o bloco? Troque esta senha do celular antes #Carnaval #Celular #Shorts",
+  "descricao": "A senha da tela abre todo o resto. Três ajustes rápidos antes da folia.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Carnaval #Celular #Shorts #Segurança #Dicas"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "Vai para o bloco? Troque esta senha do celular antes.",
+   "prop": "tb:confetti",
+   "action": "girar",
+   "title": "Antes do *bloco*",
+   "quando": "bloco",
+   "variant": "tilt"
+  },
+  {
+   "layout": "quiz",
+   "text": "Qual delas abre tudo? A do e-mail, a da tela ou a do Wi-Fi? É a da tela!",
+   "title": "Qual senha *abre tudo*?",
+   "badge": "Valendo",
+   "options": [
+    "Do e-mail",
+    "Da tela",
+    "Do Wi-Fi"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "ilustracao",
+   "text": "No meio da multidão, alguém olha por cima do seu ombro, decora os números e só depois leva o aparelho.",
+   "prop": "olho",
+   "action": "pulsar",
+   "title": "Alguém está *olhando*",
+   "quando": "ombro",
+   "variant": "top"
+  },
+  {
+   "layout": "step-list",
+   "text": "Então use seis números ou mais. Nada de aniversário, nada de um, dois, três. E coloque uma senha diferente no banco.",
+   "title": "Senha de *folia*",
+   "steps": [
+    "Seis números ou mais",
+    "Nada de aniversário",
+    "Outra senha no banco"
+   ],
+   "variant": "cards"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Pronto. Agora manda para a turma do bloco, e bom Carnaval!",
+   "title": "Bom *Carnaval*!",
+   "variant": "giant"
+  }
+ ]
+}
