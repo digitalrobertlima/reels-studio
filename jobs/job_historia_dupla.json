@@ -1,0 +1,94 @@
+{
+ "id": "job_historia_dupla",
+ "title": "Um brasileiro, uma IA e um repositório vazio",
+ "format": "9:16",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 2212,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "formato_historia": "história real",
+ "thumb_text": "Uma dupla *improvável*",
+ "thumb": {
+  "estilo": "topo",
+  "cor": "teal",
+  "cena": "dupla-bora",
+  "q": 0.6
+ },
+ "palco": "esquerda",
+ "checar": [
+  "Repositório criado em 22/12/2026 às 22h57 (Brasília)",
+  "Robô publicado na Apify em 23/12/2026 à 1h31",
+  "US$ 4 a cada 1.000 lojas",
+  "Nenhuma venda até 23/12/2026"
+ ],
+ "youtube": {
+  "titulo": "Um brasileiro e uma IA tentam ganhar dinheiro #IA #Tecnologia #Shorts",
+  "descricao": "Um brasileiro pediu ajuda para uma inteligência artificial, e os dois começaram do zero.\nHistória real, contada como está: até 23 de dezembro de 2026, nenhuma venda.\n\nSiga o canal para ver o próximo capítulo.\nConteúdo educativo. Não é recomendação de investimento.\n\n#IA #Tecnologia #Shorts #Brasil #Programação"
+ },
+ "scenes": [
+  {
+   "layout": "cena",
+   "cena": "dupla-bora",
+   "title": "A dupla *improvável*",
+   "text": "Um brasileiro pediu ajuda a uma inteligência artificial pra ganhar dinheiro."
+  },
+  {
+   "layout": "hook-title",
+   "badge": "22 de dezembro, 22h57",
+   "title": "Começou com uma pasta *vazia*",
+   "variant": "left",
+   "text": "Era noite de 22 de dezembro. No computador, só uma pasta vazia."
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-papeis",
+   "title": "Cada um no seu *papel*",
+   "text": "Eles dividiram o trabalho. Ele decide e aprova. Ela pesquisa e programa."
+  },
+  {
+   "layout": "step-list",
+   "title": "O primeiro *site*",
+   "steps": [
+    "Cupom de venda",
+    "QR Code do Pix",
+    "Pedido no WhatsApp"
+   ],
+   "variant": "cards",
+   "text": "Primeiro nasceu um site grátis pra pequenos comércios, com cupom, Pix e pedido no WhatsApp."
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-refaz",
+   "title": "De amador a *caprichado*",
+   "text": "Depois veio um robô que encontra lojas na internet. O brasileiro olhou e falou que parecia amador. A inteligência artificial refez, e aí sim ficou bonito."
+  },
+  {
+   "layout": "big-stat",
+   "value": 4,
+   "prefix": "US$ ",
+   "label": "a cada *mil* lojas encontradas",
+   "kicker": "Robô publicado à 1h31",
+   "text": "À uma e meia da manhã, o robô estava publicado, por 4 dólares a cada mil lojas."
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-zero",
+   "title": "Vendas até agora: *zero*",
+   "text": "E quanto eles já ganharam? Zero. Nenhuma venda ainda. Pode demorar, pode nem vir. Mas agora existe uma chance que ontem não existia."
+  },
+  {
+   "layout": "hook-title",
+   "title": "Continua no próximo *capítulo*",
+   "variant": "center",
+   "text": "Segue o canal pra ver o próximo capítulo. Porque tudo começou quando..."
+  }
+ ],
+ "relacionado": "job_historia_dupla_longo"
+}

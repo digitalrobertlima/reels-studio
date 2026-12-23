@@ -2,6 +2,18 @@
 
 Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
 
+## 2026-12-23 — A história da dupla (um brasileiro e uma IA)
+
+**Pedido do Robert:** contar com o Guru a história dele com a IA, tentando ganhar dinheiro do zero.
+
+**O Short** (`jobs/job_historia_dupla.json`): 43 segundos, do repositório vazio até o primeiro robô publicado. Só fatos conferidos, com data e hora em `checar`. O fim diz a verdade: nenhuma venda até 23/12/2026.
+
+**4 cenas animadas novas** (`renderer/templates/cenas-dupla.js`), com dois personagens originais, o brasileiro de camisa amarela e a IA laranja:
+- `dupla-bora`: ele pede ajuda, ela responde "Bora!" e os dois batem as mãos.
+- `dupla-papeis`: ele confere e aprova o documento, ela digita o código.
+- `dupla-refaz`: o primeiro robô sai torto, ele acha amador, e a segunda versão sai caprichada.
+- `dupla-zero`: o pote das vendas ainda em zero, com a primeira moeda só na imaginação.
+
 ## 2026-12-23 — 12 Shorts de janeiro e a regra "nunca dois iguais"
 
 **Pedido do Robert:** "nunca produzir algo duro ou igual demais, sempre inovando".
