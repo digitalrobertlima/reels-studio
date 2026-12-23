@@ -1,0 +1,322 @@
+{
+ "id": "job_tz03_bits_bytes_memoria_v2",
+ "title": "Bits, bytes e memória cheia: aula 3 do Tecnologia do Zero",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "soft",
+ "seed": 1103,
+ "atemporal": true,
+ "selo": "Tecnologia do Zero · Aula 3",
+ "intro_frase": "Tecnologia explicada do zero, para todo mundo",
+ "thumb_text": "Memória *cheia*?",
+ "thumb": {
+  "cenas": [
+   "tz-memoria",
+   "tz-memoria",
+   "tz-memoria"
+  ],
+  "qs": [
+   0.62,
+   0.6,
+   0.9
+  ],
+  "numero": "64 GB",
+  "rotulo": "e a memória *cheia*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Tamanhos aproximados: foto 2-5 MB; vídeo 4K 30 qps ~170 MB/min (especificação de câmera de celulares populares)",
+  "Diferença 1000 x 1024 e espaço do sistema",
+  "10% livres: referência prática"
+ ],
+ "youtube": {
+  "titulo": "Memória cheia? Entenda bits e bytes | Tecnologia do Zero #3",
+  "descricao": "Por que o celular vive dizendo que a memória está cheia? Entenda bits e bytes do zero, descubra os comilões de espaço e siga o passo a passo para liberar memória sem perder o que importa.\n\nNesta aula:\n- Bits e bytes: como o computador guarda tudo\n- KB, MB, GB e TB sem complicação\n- Os 4 maiores comilões de espaço\n- O plano de limpeza, com backup antes\n\nAula 3 da série Tecnologia do Zero: toda segunda-feira, às 18 horas, uma aula nova de tecnologia básica, do zero, para todo mundo. Salve a playlist e se inscreva no canal.\n\nConteúdo educativo.\n\n#TecnologiaDoZero #Celular #MemoriaCheia #Tecnologia #GuruInvestidor"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Armazenamento cheio. Se essa mensagem já apareceu no seu celular bem na hora de tirar uma foto importante, esta aula é para você. No Tecnologia do Zero de hoje, você vai entender o que são bits e bytes, por que o celular enche tão rápido, e o passo a passo para liberar espaço sem perder o que importa.",
+   "title": "Memória *cheia* de novo?",
+   "badge": "Tecnologia do Zero · Aula 3"
+  },
+  {
+   "layout": "step-list",
+   "text": "Quatro coisas nesta aula: como o computador guarda tudo usando só zeros e uns, o tamanho real dos seus arquivos, os grandes comilões de espaço, e o plano para liberar memória com segurança.",
+   "title": "A aula de hoje",
+   "steps": [
+    "Zeros e uns",
+    "O tamanho das coisas",
+    "Os comilões de espaço",
+    "O plano de limpeza"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Começando pelo menor pedaço de tudo. Por dentro, o computador só entende duas coisas: ligado ou desligado, que a gente escreve como 1 e 0. Cada um desses sinais é um bit. Toda foto, música, mensagem e vídeo do seu celular é, lá no fundo, uma fila gigantesca de zeros e uns.",
+   "mode": "vs",
+   "left": {
+    "label": "Bit 0",
+    "title": "Desligado"
+   },
+   "right": {
+    "label": "Bit 1",
+    "title": "Ligado"
+   },
+   "capitulo": "Zeros e uns"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Um bit sozinho diz muito pouco. Por isso eles andam em grupos de 8, e cada grupo se chama byte. Um byte é mais ou menos o espaço de uma letra num texto simples. A palavra casa, por exemplo, ocupa uns 4 bytes.",
+   "value": "8",
+   "label": "bits formam *1 byte*",
+   "prefix": "",
+   "suffix": " bits"
+  },
+  {
+   "layout": "ranking",
+   "text": "A partir daí, é só subir a escada, mais ou menos de mil em mil. Mil bytes formam um quilobyte. Mil quilobytes, um megabyte. Mil megabytes, um gigabyte. E mil gigabytes, um terabyte. É a mesma lógica do grama, quilo e tonelada.",
+   "title": "A *escada* dos bytes",
+   "items": [
+    {
+     "label": "Terabyte (TB)",
+     "value": 1000000000000
+    },
+    {
+     "label": "Gigabyte (GB)",
+     "value": 1000000000
+    },
+    {
+     "label": "Megabyte (MB)",
+     "value": 1000000
+    },
+    {
+     "label": "Quilobyte (KB)",
+     "value": 1000
+    }
+   ],
+   "prefix": "",
+   "suffix": " bytes"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Um detalhe que explica um mistério. Os fabricantes contam de mil em mil, mas muitos sistemas contam de 1.024 em 1.024. Por isso um celular de 64 gigabytes nunca mostra 64 livres: parte some nessa diferença de conta, e outra parte fica com o próprio sistema operacional, que mora no mesmo armário.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Roubaram meu espaço"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Conta diferente e sistema"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Agora o tamanho das coisas do dia a dia, em números redondos. Uma mensagem de texto: alguns bytes. Uma música: alguns megabytes. Uma foto do celular: em geral, de 2 a 5 megabytes. E um minuto de vídeo em alta resolução pode passar de 100 megabytes.",
+   "title": "O tamanho *real*",
+   "steps": [
+    "Mensagem: bytes",
+    "Música: alguns MB",
+    "Foto: 2 a 5 MB",
+    "1 min de vídeo: 100 MB ou mais"
+   ],
+   "capitulo": "O tamanho das coisas"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Faz a conta comigo. Se um minuto de vídeo em alta qualidade ocupa uns 170 megabytes, 10 minutos gravando o aniversário do sobrinho já passam de 1,5 gigabyte. Três festas dessas e um celular pequeno começa a reclamar.",
+   "value": "1,5",
+   "label": "gigabyte em *10 minutos* de vídeo",
+   "prefix": "",
+   "suffix": " GB"
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. O que costuma ocupar mais espaço no celular: mil mensagens de texto ou um vídeo de 1 minuto em alta resolução? Pensa aí. A resposta é o vídeo. Mil mensagens de texto cabem em poucos megabytes. Um único minuto de vídeo pode passar de 100.",
+   "title": "Quem ocupa *mais*?",
+   "options": [
+    "Mil mensagens de texto",
+    "Um minuto de vídeo",
+    "Ocupam igual"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "cena",
+   "text": "Veja como o armário enche. Fotos, vídeos, áudios e figurinhas vão entrando todo dia, quase sem a gente perceber. Quando o armazenamento passa do limite, o sistema perde espaço para trabalhar, o celular fica lento e as fotos novas não salvam. E aí aparece o famoso aviso de memória cheia.",
+   "cena": "tz-memoria",
+   "title": "O armário *enchendo*",
+   "quando": "armário",
+   "capitulo": "Os comilões de espaço"
+  },
+  {
+   "layout": "step-list",
+   "text": "Os quatro maiores comilões de espaço, na maioria dos celulares. Primeiro, os vídeos. Segundo, os arquivos do WhatsApp, que baixa sozinho tudo o que chega nos grupos. Terceiro, fotos repetidas e prints esquecidos. Quarto, os dados guardados pelos aplicativos, o chamado cache.",
+   "title": "Os *4 comilões*",
+   "steps": [
+    "Vídeos",
+    "Mídia do WhatsApp",
+    "Fotos repetidas e prints",
+    "Cache dos aplicativos"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O WhatsApp merece atenção especial. Por padrão, ele pode baixar automaticamente fotos, áudios e vídeos de todos os grupos. Nas configurações de armazenamento do aplicativo, dá para desligar o download automático e ver quais conversas ocupam mais espaço, com os maiores arquivos no topo.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Download automático",
+    "title": "Tudo entra sozinho"
+   },
+   "right": {
+    "label": "Download manual",
+    "title": "Só entra o que você quer"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Agora o plano de limpeza, na ordem certa. Regra número um, antes de qualquer coisa: o que é importante precisa ter cópia antes de ser apagado.",
+   "title": "O plano de *limpeza*",
+   "badge": "Passo a passo",
+   "capitulo": "O plano de limpeza"
+  },
+  {
+   "layout": "timeline",
+   "text": "Passo um: veja quem está ocupando espaço, nas configurações do celular, na parte de armazenamento. Passo dois: faça backup das fotos e vídeos importantes. Passo três: apague o que não serve, começando pelos maiores. Passo quatro: desligue o download automático do WhatsApp.",
+   "title": "Os *4 passos*",
+   "items": [
+    "1 | Ver quem ocupa",
+    "2 | Fazer backup",
+    "3 | Apagar os maiores",
+    "4 | Desligar o automático"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "text": "Na hora de apagar, comece pelos campeões: vídeos longos que você já guardou em outro lugar, vídeos encaminhados em grupos, fotos repetidas, prints antigos, e aplicativos que você não abre há meses. Apagar dez vídeos grandes libera mais espaço do que apagar mil fotos pequenas.",
+   "title": "Comece pelos *maiores*",
+   "steps": [
+    "Vídeos longos",
+    "Vídeos de grupos",
+    "Fotos repetidas e prints",
+    "Apps esquecidos"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E o cache? É uma memória de atalho que os aplicativos guardam para abrir mais rápido. Limpar o cache libera espaço sem apagar suas conversas nem sua conta, na maioria dos aplicativos. Mas ele volta a crescer com o uso, então é um alívio temporário, não a solução.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Limpar cache apaga tudo"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "Libera espaço, mas volta"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Atenção com os aplicativos de limpeza milagrosa que prometem deixar o celular mais rápido com um toque. Muitos não fazem nada que o próprio sistema já não faça, enchem a tela de propaganda e ainda pedem permissões demais. O próprio celular já tem uma ferramenta de armazenamento nas configurações.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "App limpador faz milagre"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "O celular já tem a ferramenta"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "E para o armário encher mais devagar daqui para frente, três ajustes simples. Muitos celulares têm, nas configurações da câmera, um formato de alta eficiência, que guarda fotos e vídeos com qualidade parecida ocupando menos espaço. Grave em resolução máxima só quando precisar. E faça uma faxina rápida todo mês.",
+   "title": "Encher *mais devagar*",
+   "steps": [
+    "Formato de alta eficiência",
+    "Resolução máxima só quando precisa",
+    "Faxina todo mês"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Sobre a resolução do vídeo: gravar em 4K, a resolução mais alta de muitos celulares, ocupa bem mais espaço do que gravar em Full HD. Para um vídeo rápido que vai para o WhatsApp, o Full HD costuma ser mais que suficiente, porque o próprio aplicativo comprime o vídeo antes de enviar.",
+   "mode": "vs",
+   "left": {
+    "label": "4K",
+    "title": "Mais detalhe, muito mais espaço"
+   },
+   "right": {
+    "label": "Full HD",
+    "title": "Ótimo para o dia a dia"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E o cartão de memória? Alguns celulares com Android aceitam um cartão para guardar fotos e vídeos, o que ajuda bastante. Mas lembre: cartão também quebra e também se perde. Ele aumenta o armário, mas não substitui o backup, que é exatamente o assunto da próxima aula.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Mito",
+    "title": "Cartão de memória é backup"
+   },
+   "right": {
+    "label": "Fato",
+    "title": "É só um armário a mais"
+   }
+  },
+  {
+   "layout": "big-stat",
+   "text": "E lembra da tarefa da aula 1? Se você anotou quanto espaço livre tinha, compare agora, depois da limpeza. Uma boa meta prática é manter pelo menos 10 por cento do armazenamento sempre livre, para o sistema trabalhar com folga.",
+   "value": "10",
+   "label": "sempre livres, *no mínimo*",
+   "prefix": "",
+   "suffix": "%"
+  },
+  {
+   "layout": "timeline",
+   "text": "Recapitulando a aula 3. Tudo no computador é feito de bits, zeros e uns, que andam em grupos de 8, os bytes. Fotos têm alguns megabytes, e vídeos são os maiores comilões. Para liberar espaço: ver quem ocupa, fazer backup, apagar os maiores e desligar o download automático.",
+   "title": "Aula 3 em *resumo*",
+   "items": [
+    "Bits e bytes",
+    "KB, MB, GB, TB",
+    "Vídeos comem mais",
+    "Backup antes de apagar"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "text": "Tarefa de casa: abra o armazenamento do celular e descubra qual é o seu maior comilão de espaço. Depois, desligue o download automático de vídeos do WhatsApp. Só isso já pode mudar a sua semana.",
+   "title": "Tarefa de *casa*",
+   "steps": [
+    "Achar o maior comilão",
+    "Desligar o download automático",
+    "Comparar o espaço livre"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Espaço é *escolha*",
+   "label": "Tecnologia do Zero",
+   "text": "O armazenamento não enche sozinho: ele enche com o que a gente deixa entrar. Quem escolhe o que guarda nunca mais é pego de surpresa pelo aviso de memória cheia."
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda segunda-feira, às 18 horas, tem aula nova do Tecnologia do Zero aqui no canal. Na próxima, a aula 4: o que é a nuvem de verdade, onde ficam as suas fotos, e a regra de backup que salva as suas memórias se o celular quebrar ou sumir. Salve a playlist, se inscreva e ative o sininho para não perder nenhuma aula.",
+   "title": "Toda segunda, *18h*",
+   "badge": "Tecnologia do Zero"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo, para todo mundo, do zero. Ficou alguma dúvida? Deixa nos comentários que ela pode virar a próxima aula. Obrigado por assistir.",
+   "title": "Até *segunda*",
+   "badge": "Tecnologia do Zero"
+  }
+ ]
+}

@@ -114,3 +114,20 @@ Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, 
   - as aulas 1 a 4.
 
   As quintas de janeiro não voltaram, porque o Robert já tinha programado todas no YouTube. O vídeo dos agentes e o das palavras-semente só voltam se ele pedir.
+
+## 2026-12-22 — Corte nos vídeos horizontais (telão 16:9)
+
+- **O problema:** o Robert mandou prints do vídeo "Três trabalhos, um time". Nos diagramas de 4 passos ("O caminho do cachorro", "Como chega um cliente"), o 4º passo saía cortado na borda de baixo do telão.
+- **Causa:** vários layouts foram desenhados para a área do vídeo vertical, que tem 1190 px de altura. No 16:9 a cena cabe num telão de 952 px. O `svg-diagram` calculava o espaço com 1160 px fixos, então com 4 ou 5 nós passava da borda.
+- **Auditoria:** criei `renderer/scripts/auditoria-telao.mjs`. Ele abre cada cena perto do fim e mede o que sai do telão.
+  - Rodei nos 73 vídeos 16:9 já feitos.
+  - Achei corte em 13 cenas de 11 vídeos:
+    - `svg-diagram` com 4 nós em 8 vídeos, incluindo o "Três trabalhos, um time";
+    - `timeline` com itens compridos nas aulas 10 e 11;
+    - `ranking` com "1.000.000.000.000 bytes" na aula 3.
+- **Correção (só no 16:9; o vertical não muda nem um pixel, a regressão confirmou 202 quadros idênticos):**
+  - `svg-diagram`: área calculada para o telão de 952 px. Os nós ficam mais baixos (150 px, ou 130 px com 5 nós) e a fonte se ajusta a eles.
+  - Rede de segurança geral (`fitTelao`): depois de montar cada cena, o renderizador mede a altura real do conteúdo, sem as animações, e a largura que transborda. Se não couber, reduz o conteúdo com zoom, recentraliza e nada corta.
+  - `ranking`: mede com o número final, que é o maior; antes media com "0", porque a contagem começa do zero.
+- **Resultado:** auditoria de novo nos 73 vídeos: 0 cortes. O zoom só entrou em 5 cenas, entre 0,78 e 0,97.
+- **Renderizar de novo (como `_v2`):** "Três trabalhos, um time" e as aulas 3, 10 e 11 do Tecnologia do Zero. Os vídeos antigos com o mesmo defeito já foram publicados e ficam como estão, salvo se o Robert pedir.

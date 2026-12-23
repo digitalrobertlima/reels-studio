@@ -99,6 +99,27 @@
   }
 
   // Ajusta a fonte para caber (busca binária). Rodado uma vez no __load.
+  /* 16:9: garante que a cena cabe no telão (952 x 952 px). Vários layouts foram desenhados para a área do vertical (1190 px de
+   * altura): lista com 4+ itens compridos, timeline e ranking com números enormes passavam da borda e saíam cortados.
+   * Mede a altura real do conteúdo (soma dos filhos, sem transformações de animação) e a largura que transborda; se não
+   * couber, reduz os filhos com zoom (o flex recentra). Não mexe no vertical. */
+  function fitTelao(el) {
+    const H = el.clientHeight, W = el.clientWidth;
+    if (!H || !W) return;
+    const kids = [...el.children].filter((c) => { const st = getComputedStyle(c); return st.display !== "none" && st.position !== "absolute" && st.position !== "fixed"; });
+    if (!kids.length) return;
+    const est = getComputedStyle(el), gap = parseFloat(est.rowGap) || 0;
+    const k = el.getBoundingClientRect().height / H || 1; // o #scenes do 16:9 é escalado (0,81)
+    const hOf = (c) => (typeof c.offsetHeight === "number" ? c.offsetHeight : c.getBoundingClientRect().height / k); // <svg> não tem offsetHeight
+    const needH = kids.reduce((a, c) => { const st = getComputedStyle(c); return a + hOf(c) + (parseFloat(st.marginTop) || 0) + (parseFloat(st.marginBottom) || 0); }, 0) + gap * (kids.length - 1);
+    const needW = Math.max(W, el.scrollWidth);
+    if (!isFinite(needH) || !isFinite(needW) || (needH <= H + 2 && needW <= W + 2)) return;
+    const z = Math.max(0.55, Math.min(1, (H - 8) / needH, (W - 4) / needW));
+    for (const c of kids) c.style.zoom = String(z);
+    const ew = el.getBoundingClientRect().width;
+    for (const c of kids) if (c.getBoundingClientRect().width < ew * 0.97) c.style.alignSelf = "center"; // bloco de largura fixa: centraliza
+    el.dataset.zoom = z.toFixed(3);
+  }
   function fit(el, max, min, maxH) {
     const scn = el.closest(".scene");
     if (scn && scn.clientHeight) maxH = Math.min(maxH, scn.clientHeight * 0.78);
@@ -270,7 +291,11 @@
       const dec = sc.decimals != null ? +sc.decimals : items.some((x) => !Number.isInteger(x.value)) ? 1 : 0;
       return {
         el, anims,
-        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = rows.map((_, i) => Math.max(250, ctx.as + span * (i / rows.length) * 0.8)); rows.forEach((r, i) => anims.push({ el: r, kind: m.item, at: at[i], dur: m.dur })); },
+        layout(ctx) {
+          const span = Math.max(800, ctx.ae - ctx.as); at = rows.map((_, i) => Math.max(250, ctx.as + span * (i / rows.length) * 0.8)); rows.forEach((r, i) => anims.push({ el: r, kind: m.item, at: at[i], dur: m.dur }));
+          // 16:9: mede com o valor FINAL (o número conta de 0 até ele) para o ajuste ao telão enxergar "1.000.000.000.000 bytes"
+          if (S.wide) rows.forEach((r, i) => { r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value, dec)}${sc.suffix || ""}`; });
+        },
         update(ts) { this.cues = rows.map((x, i) => ({ at: at[i], el: x })); rows.forEach((r, i) => { const p = E.out3(seg(ts, at[i] + 150, at[i] + 1100)); r.querySelector(".rk-bar i").style.transform = `scaleX(${(p * items[i].value / max).toFixed(4)})`; r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value * p, dec)}${sc.suffix || ""}`; }); },
       };
     },
@@ -578,8 +603,9 @@
       const nodes = (sc.nodes || []).filter(Boolean).slice(0, 5);
       const n = Math.max(1, nodes.length);
       const titleH = sc.title ? 170 : 0;
-      const areaH = 1160 - titleH;
-      const nodeW = 600, nodeH = 170;
+      // 16:9: o telão tem 952 px de altura (no vertical são 1190) → nós mais baixos e área menor, senão o 4º e o 5º nó saem cortados
+      const areaH = (S.wide ? 952 - 40 : 1160) - titleH;
+      const nodeW = 600, nodeH = S.wide ? (n >= 5 ? 130 : 150) : 170;
       const step = n > 1 ? Math.min(300, (areaH - nodeH) / (n - 1)) : 0;
       const pos = nodes.map((_, i) => ({ x: i % 2 === 0 ? 0 : CONTENT_W - nodeW, y: i * step }));
       const paths = pos.slice(1).map((p, i) => {
@@ -612,7 +638,7 @@
           const span = Math.max(600, ctx.ae - ctx.as);
           at = nodeEls.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / n) * 0.92));
           nodeEls.forEach((ne, i) => anims.push({ el: ne, kind: i % 2 ? "slide-r" : "slide-l", at: at[i], dur: m.dur }));
-          nodeEls.forEach((ne) => fit(ne.querySelector(".node-t"), 54, 30, 140));
+          nodeEls.forEach((ne) => fit(ne.querySelector(".node-t"), 54, 30, S.wide ? nodeH - 30 : 140));
         },
         update(ts) {
           let active = -1;
@@ -833,6 +859,7 @@
       b.el.style.visibility = "hidden";
       root.appendChild(b.el);
       if (b.layout) b.layout(ctx);
+      if (wide) fitTelao(b.el);
       b.el.style.visibility = "";
       b.el.style.display = "none";
       return { ...b, ctx, w, subs: chunkText(sc.text, ctx) };
