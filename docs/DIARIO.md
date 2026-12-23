@@ -20,7 +20,7 @@ Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
 
 **Correção nas capas:** o recorte da lupa e dos crachás vazava na miniatura, porque a cena escondida na página tinha os mesmos nomes internos. Agora a capa usa nomes próprios.
 
-**Conferido:** auditoria do telão com 0 cortes nas 56 cenas; regressão com 253 marcas idênticas às da `main` (uma cena do Guru 2D varia alguns pixels sozinha, com ou sem esta mudança).
+**Conferido:** auditoria do telão com 0 cortes nas 56 cenas; regressão com as 254 marcas idênticas às da `main`; nas 92 cenas animadas do estúdio, todo recorte usado na capa está dentro do próprio desenho.
 
 ## 2026-12-23 — Fevereiro: 4 vídeos de quinta, 12 Shorts e cenários no vídeo longo
 
