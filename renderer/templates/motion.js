@@ -281,6 +281,10 @@
     ranking(sc, m) {
       const items = (sc.items || []).slice(0, 5).map((x) => typeof x === "string" ? { label: x.split("|")[0].trim(), value: Number(String(x.split("|")[1] || "0").replace(",", ".")) || 0 } : { label: String(x.label ?? ""), value: Number(String(x.value ?? 0).replace(",", ".")) || 0 });
       const max = Math.max(1, ...items.map((x) => x.value));
+      // diferença de mil vezes ou mais (bytes, KB, MB...): na escala proporcional só a 1ª barra aparece.
+      // Aí as barras viram degraus (escala logarítmica, a menor com 25%).
+      const min = Math.min(...items.map((x) => x.value).filter((v) => v > 0));
+      const frac = (v) => max / min < 1000 || v <= 0 ? v / max : 0.25 + 0.75 * Math.log(v / min) / Math.log(max / min);
       const el = h(`<section class="scene l-rank">
         ${sc.title ? `<h2 class="sec-title">${richHTML(sc.title)}</h2>` : ""}
         <div class="rank">${items.map((x, i) => `<div class="rk"><div class="rk-top"><span class="rk-n">${i + 1}</span><span class="rk-l">${esc(x.label)}</span><b class="rk-v">0</b></div><div class="rk-bar"><i></i></div></div>`).join("")}</div>
@@ -296,7 +300,7 @@
           // 16:9: mede com o valor FINAL (o número conta de 0 até ele) para o ajuste ao telão enxergar "1.000.000.000.000 bytes"
           if (S.wide) rows.forEach((r, i) => { r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value, dec)}${sc.suffix || ""}`; });
         },
-        update(ts) { this.cues = rows.map((x, i) => ({ at: at[i], el: x })); rows.forEach((r, i) => { const p = E.out3(seg(ts, at[i] + 150, at[i] + 1100)); r.querySelector(".rk-bar i").style.transform = `scaleX(${(p * items[i].value / max).toFixed(4)})`; r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value * p, dec)}${sc.suffix || ""}`; }); },
+        update(ts) { this.cues = rows.map((x, i) => ({ at: at[i], el: x })); rows.forEach((r, i) => { const p = E.out3(seg(ts, at[i] + 150, at[i] + 1100)); r.querySelector(".rk-bar i").style.transform = `scaleX(${(p * frac(items[i].value)).toFixed(4)})`; r.querySelector(".rk-v").textContent = `${esc(sc.prefix || "")}${fmtNumber(items[i].value * p, dec)}${sc.suffix || ""}`; }); },
       };
     },
 

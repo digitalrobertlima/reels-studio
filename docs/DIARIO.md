@@ -131,3 +131,7 @@ Promessa do canal: vídeo novo toda quinta, às 18h. Quatro vídeos atemporais, 
   - `ranking`: mede com o número final, que é o maior; antes media com "0", porque a contagem começa do zero.
 - **Resultado:** auditoria de novo nos 73 vídeos: 0 cortes. O zoom só entrou em 5 cenas, entre 0,78 e 0,97.
 - **Renderizar de novo (como `_v2`):** "Três trabalhos, um time" e as aulas 3, 10 e 11 do Tecnologia do Zero. Os vídeos antigos com o mesmo defeito já foram publicados e ficam como estão, salvo se o Robert pedir.
+
+## 22/12 (noite) — barras da "escada dos bytes"
+
+Robert viu que só a primeira barra enchia. Não era falha de animação: a barra era proporcional ao número e o gigabyte é mil vezes menor que o terabyte (0,1% de barra). Correção no `ranking`: quando a diferença entre o maior e o menor é de mil vezes ou mais, as barras viram degraus (25%, 50%, 75%, 100%). Aula 3 renderizada de novo como `_v3`. Regressão do Guru: 202 quadros idênticos.
