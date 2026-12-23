@@ -144,7 +144,7 @@ Nunca coloque dado importante numa cena leve. Não repita o mesmo tipo de cena m
 1. "ilustracao" — objeto ilustrado que FAZ algo enquanto a voz explica. "prop", "action", "title" (até 5 palavras, 1 *destaque*). Opcional: "prop2" + "action2" (origem → destino), "label" (até 5 palavras), "quando" (palavra do "text" em que a ação acontece).
 2. "hook-title" — título grande. "title" (até 6 palavras, 1 *destaque*), "badge" (até 3 palavras), "subtitle" opcional. Opcional "imagem": descrição EM INGLÊS de uma ilustração em aquarela, só no gancho (sem texto na imagem).
 3. "big-stat" — número que conta até o valor. "value" (só número ou token), "prefix" ("R$", "US$" ou ""), "suffix" ("%", " mil", " mi"…), "label" (até 7 palavras, 1 *destaque*). A narração DIZ o número.
-4. "comparison-cards" — "mode": "mito-fato" | "antes-depois" | "vs"; "left": {"label","title"}, "right": {"label","title"} (títulos até 6 palavras).
+4. "comparison-cards" — "mode": "mito-fato" | "antes-depois" | "vs"; "left": {"label","title"}, "right": {"label","title"} (títulos até 6 palavras). "mode": "lado-a-lado" compara duas opções SEM certo nem errado (os outros modos põem ✗ na primeira e ✓ na segunda: nunca ponha o golpe ou o erro em "right").
 5. "step-list" — "title" (até 5 palavras), "steps": 2 a 4 itens com até 5 palavras. A narração cita na mesma ordem.
 6. "svg-diagram" — fluxo causa → efeito. "title", "nodes": 3 a 4 etapas (até 3 palavras).
 7. "timeline" — "title", "items": ["2018 | Queda de 80%", "2022 | Queda de 70%"] (até 4).
@@ -259,6 +259,8 @@ O vídeo fica no ar por anos: quem assistir depois precisa saber DE QUANDO é ca
 - "thumb_text": 2 a 4 palavras FORTES para a miniatura, com 1 palavra entre *asteriscos* (ex.: "Bitcoin *despencou*?"). Ela COMPLETA o título, não repete: título explica, miniatura provoca.
 - "atemporal": true — para vídeos de série, aula ou calendário (sem "hoje"): a vinheta não mostra "Edição de <data>" e as cenas ao vivo não mostram o selo "dados de". Nesses vídeos, NÃO use {{hoje}}, {{data}}, {{hora}} nem preços ao vivo na fala.
 - "selo" (opcional): texto fixo no lugar da data na vinheta, até 40 caracteres (ex.: "Tecnologia do Zero · Aula 3"). "intro_frase" troca a frase do canal na vinheta.
+- "cenario" (recomendado): a parede atrás do Guru. "casa" (sala à noite, porta e chaves) · "cozinha" (geladeira com contas, fogão) · "estadio" (arquibancada e gramado) · "investigacao" (quadro de pistas e luminária). Sem o campo, fica o palco escuro de sempre. Escolha o que combina com a história e não repita em vídeos seguidos.
+- FORMATO DA HISTÓRIA: mude de um vídeo para o outro. Exemplos: caminho em etapas (antes, durante, depois), história de um personagem (diga na fala que é fictício), campeonato em partidas, investigação com pistas.
 - "thumb" (recomendado): o que a miniatura MOSTRA. {"cenas": ["cena da A", "cena da B", "cena da C"], "qs": [0.8, 0.9, 0.6], "numero": "1.200", "rotulo": "IAs se *acharam*", "cor": "roxo"}.
   · "cenas": nomes da lista de "cena" (o ASSUNTO desenhado; escolha as 3 histórias mais fortes do vídeo, uma por variante). Sem "cenas", o app usa a 1ª cena animada do roteiro.
   · "qs": o momento da história (0 a 1) em que a cena fica parada na miniatura — escolha o clímax (o alarme tocando, o veto erguido, a parede rachando).

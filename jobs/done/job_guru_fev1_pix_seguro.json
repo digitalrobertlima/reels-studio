@@ -1,0 +1,358 @@
+{
+ "id": "job_guru_fev1_pix_seguro",
+ "title": "Pix seguro: o que ajustar antes de sair de casa",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 811,
+ "atemporal": true,
+ "selo": "Guru Investidor",
+ "cenario": "casa",
+ "thumb_text": "Pix *blindado*",
+ "thumb": {
+  "cenas": [
+   "pix",
+   "tz-golpe",
+   "pix"
+  ],
+  "qs": [
+   0.8,
+   0.9,
+   0.55
+  ],
+  "numero": "24 h",
+  "rotulo": "de *proteção*",
+  "cor": "teal"
+ },
+ "checar": [
+  "Resolução/IN do BC: redução imediata; aumento de 24 a 48 h; noturno padrão R$ 1.000 (20h às 6h) — https://www.jb.com.br/editorias/2026/12/12/pix-noturno-limite-1000-presente-natal-aumentar.html",
+  "Aparelho não cadastrado: R$ 200 por Pix e R$ 1.000 por dia — https://canaltech.com.br/mercado/pix-no-celular-entenda-a-mudanca-nas-regras-de-limite-a-partir-de-novembro/",
+  "MED: até 80 dias, sem garantia de devolução; não cobre erro de chave nem desacordo comercial — https://www.jb.com.br/editorias/2026/10/22/golpe-pix-med-contestar-app-80-dias.html",
+  "Celular Seguro — https://agenciagov.ebc.com.br/noticias/202608/celular-seguro-veja-como-cadastrar-seu-aparelho-e-emitir-alertas-em-caso-de-roubo-furto-ou-perda"
+ ],
+ "youtube": {
+  "titulo": "Pix seguro: o que ajustar antes de sair de casa",
+  "descricao": "O limite do seu Pix decide quanto um ladrão consegue levar. Veja como ajustar em casa, o que conferir na rua e o que fazer se cair num golpe.\n\nNeste vídeo:\n- Baixar o limite vale na hora e aumentar leva de 24 a 48 horas\n- O limite da noite e o de aparelho novo\n- Como conferir quem recebe antes de pagar\n- Como contestar um Pix de golpe\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #Pix #Seguranca #Golpe #CelularSeguro"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "O ladrão está com o seu celular desbloqueado na mão, dentro do aplicativo do banco. Quanto dinheiro ele consegue tirar? A resposta não depende da sorte. Depende de um número que você mesmo escolhe, em casa, em poucos minutos.",
+   "prop": "celular",
+   "action": "pagar",
+   "title": "Quanto ele *leva*?",
+   "quando": "tirar"
+  },
+  {
+   "layout": "step-list",
+   "text": "Esse número é o limite do Pix. E a gente vai seguir um caminho simples: o que ajustar em casa, o que cuidar na rua, e o que fazer se, mesmo assim, der errado.",
+   "title": "O *caminho*",
+   "steps": [
+    "Em casa: ajustar",
+    "Na rua: cuidar",
+    "Se der errado: agir"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Primeira parada: em casa. Tranquilo, no sofá, com o celular ainda na sua mão. É aqui que se ganha esse jogo.",
+   "title": "Antes de *sair*",
+   "badge": "Em casa",
+   "capitulo": "O limite que protege você"
+  },
+  {
+   "layout": "processo",
+   "text": "Pensa no limite como uma torneira. O dinheiro da conta é a caixa d'água. Se a torneira está toda aberta, alguém esvazia tudo num instante. Se você deixa só um fio de água, o estrago é pequeno, mesmo que a pessoa errada alcance a torneira.",
+   "title": "A *torneira*",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "caixa d'água",
+     "faz": "encher",
+     "valor": 90
+    },
+    {
+     "quando": "toda aberta",
+     "faz": "titulo",
+     "texto": "Limite *alto*"
+    },
+    {
+     "quando": "esvazia tudo",
+     "faz": "encher",
+     "valor": 8
+    },
+    {
+     "quando": "só um fio",
+     "faz": "titulo",
+     "texto": "Limite *baixo*"
+    },
+    {
+     "quando": "só um fio",
+     "faz": "encher",
+     "valor": 80
+    },
+    {
+     "quando": "pequeno",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Agora, o detalhe que quase ninguém conhece, e que muda tudo. Pela regra do Banco Central, quando você pede para baixar o limite, vale na hora. Quando alguém pede para aumentar, o banco tem que esperar de 24 a 48 horas.",
+   "mode": "vs",
+   "left": {
+    "label": "Aumentar",
+    "title": "24 a 48 horas"
+   },
+   "right": {
+    "label": "Baixar",
+    "title": "Vale na hora"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Percebe a beleza disso? Se o ladrão tentar aumentar o seu limite, ele esbarra no relógio. E nesse tempo você já bloqueou tudo. A espera, que parece chata, é um guarda-costas.",
+   "prop": "relogio",
+   "action": "passar",
+   "title": "O relógio é *seu*",
+   "quando": "relógio"
+  },
+  {
+   "layout": "big-stat",
+   "text": "À noite já existe uma proteção de fábrica. Para pessoas físicas, o limite padrão do período noturno, que normalmente vai das 8 da noite às 6 da manhã, é de mil reais. Só muda se você pedir.",
+   "value": 1000,
+   "prefix": "R$ ",
+   "label": "limite padrão *à noite*"
+  },
+  {
+   "layout": "quiz",
+   "text": "Pergunta rápida. O seu maior Pix de um mês comum foi de 300 reais, mas o limite do seu aplicativo está em 5 mil. O que faz mais sentido? Pensa aí. Baixar para perto do que você usa. Limite alto parado é só risco parado.",
+   "title": "Qual *limite* usar?",
+   "options": [
+    "Deixar em 5 mil",
+    "Baixar para o que uso",
+    "Tanto faz"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "timeline",
+   "text": "O caminho muda um pouco de banco para banco, mas a ideia é a mesma. Abra o aplicativo do seu banco. Entre na área Pix. Procure por limites. E ajuste o valor do dia e o valor da noite.",
+   "title": "Onde *mexer*",
+   "items": [
+    "1 | Abra o aplicativo",
+    "2 | Entre na área Pix",
+    "3 | Toque em limites",
+    "4 | Ajuste dia e noite"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E se um dia você precisar de um valor maior, para o aluguel, por exemplo? O banco pode permitir um limite só para aquela pessoa cadastrada. Assim o aluguel passa, e o resto continua travado. Só faça isso com antecedência, porque essa liberação também espera de 24 a 48 horas.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Limite geral",
+    "title": "Baixo para todos"
+   },
+   "right": {
+    "label": "Contato cadastrado",
+    "title": "Maior só para ele"
+   }
+  },
+  {
+   "layout": "svg-diagram",
+   "text": "Ainda em casa, mais três travas. Uma senha de tela forte. A senha do banco diferente da senha do celular. E nada de senha anotada em conversa ou em foto, porque é o primeiro lugar que o ladrão procura.",
+   "title": "Três *travas*",
+   "nodes": [
+    "Tela com senha forte",
+    "Senha do banco diferente",
+    "Nada anotado no celular"
+   ],
+   "capitulo": "As outras travas de casa"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Muita gente também tira o aplicativo do banco principal do celular que vai para a rua, ou esconde numa pasta com senha, quando o aparelho oferece. Se você tem um celular antigo, ele pode ficar em casa, só com o banco.",
+   "prop": "caixa-forte",
+   "action": "pulsar",
+   "title": "Banco em *casa*",
+   "quando": "fica"
+  },
+  {
+   "layout": "big-stat",
+   "text": "E existe uma trava automática para aparelho novo. Se alguém tentar usar a sua conta num celular que o banco nunca viu, o Pix fica limitado a 200 reais por vez, e a mil reais por dia, até esse aparelho ser cadastrado.",
+   "value": 200,
+   "prefix": "R$ ",
+   "label": "por Pix em *aparelho novo*"
+  },
+  {
+   "layout": "step-list",
+   "text": "Falta o cadastro no Celular Seguro, o serviço gratuito do governo federal. Você entra com a conta Gov.br, registra o seu aparelho e indica uma pessoa de confiança, que pode dar o alerta por você.",
+   "title": "Celular *Seguro*",
+   "steps": [
+    "Entre com o Gov.br",
+    "Registre o aparelho",
+    "Indique alguém de confiança"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Pronto, porta trancada. Agora a gente sai de casa. E na rua o perigo muda de cara: às vezes ninguém rouba o seu celular. Você mesmo faz o Pix, para a pessoa errada.",
+   "title": "Agora, a *rua*",
+   "badge": "Na rua",
+   "capitulo": "O cuidado na hora de pagar"
+  },
+  {
+   "layout": "cena",
+   "text": "Olha como funciona. Chega uma mensagem de um número novo, com foto conhecida, uma história e muita pressa. Repare nos sinais acendendo um por um: canal diferente, urgência, emoção e, no fim, o pedido de Pix.",
+   "cena": "tz-golpe",
+   "title": "Pressa é *sinal*",
+   "quando": "Repare"
+  },
+  {
+   "layout": "step-list",
+   "text": "Por isso, antes de apertar confirmar, leia três coisas na tela: o nome de quem recebe, o banco e o valor. Demora poucos segundos. O golpista conta com a sua pressa, então tire a pressa dele.",
+   "title": "Leia *antes*",
+   "steps": [
+    "Nome de quem recebe",
+    "O banco",
+    "O valor"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "O mesmo vale para o QR Code. Um adesivo colado por cima do verdadeiro leva o seu dinheiro para outra pessoa. A imagem engana. O nome que aparece no aplicativo, não. Se o nome não bate com a loja, pergunte antes de pagar.",
+   "prop": "qr-code",
+   "action": "tremer",
+   "title": "Confira o *nome*",
+   "quando": "adesivo"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E se você vende, cuidado com o comprovante falso. Uma imagem de comprovante qualquer um monta. O que vale é o dinheiro no extrato. Abra o seu aplicativo e veja se entrou, antes de entregar o produto.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Não prova",
+    "title": "Foto do comprovante"
+   },
+   "right": {
+    "label": "Prova",
+    "title": "Dinheiro no extrato"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Tem também o Pix errado, aquele que cai na sua conta com um pedido de devolução. Se acontecer, não faça um Pix novo para uma chave que mandaram por mensagem. Use o botão de devolver, dentro da própria transação que chegou.",
+   "prop": "troca",
+   "action": "girar",
+   "title": "Use o botão *devolver*",
+   "quando": "devolver"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Você se preparou, conferiu, e mesmo assim aconteceu. Respira. Agora o que vale é a ordem e a velocidade.",
+   "title": "Se der *errado*",
+   "badge": "Sem pânico",
+   "capitulo": "Se der errado"
+  },
+  {
+   "layout": "timeline",
+   "text": "Levaram o celular? De outro aparelho, dê o alerta no Celular Seguro. Bloqueie o chip na operadora. Avise os seus bancos. Depois troque a senha do e-mail e registre a ocorrência.",
+   "title": "Celular *roubado*",
+   "items": [
+    "1 | Celular Seguro",
+    "2 | Chip bloqueado",
+    "3 | Bancos avisados",
+    "4 | Senhas e ocorrência"
+   ]
+  },
+  {
+   "layout": "processo",
+   "text": "Caiu num golpe e fez o Pix? Existe um caminho oficial, o Mecanismo Especial de Devolução. Você contesta pelo aplicativo do seu banco. O banco avisa o outro lado, que procura o dinheiro e bloqueia o que ainda estiver lá. Se confirmar a fraude e houver saldo, o valor volta, inteiro ou uma parte.",
+   "title": "O pedido de *volta*",
+   "base": "banco",
+   "etapas": [
+    {
+     "quando": "contesta",
+     "faz": "rotulo",
+     "texto": "Contestar no app",
+     "lado": "esquerda",
+     "ate": "procura"
+    },
+    {
+     "quando": "avisa",
+     "faz": "enviar"
+    },
+    {
+     "quando": "bloqueia",
+     "faz": "criptografar"
+    },
+    {
+     "quando": "o valor volta",
+     "faz": "titulo",
+     "texto": "Pode *voltar*"
+    },
+    {
+     "quando": "inteiro",
+     "faz": "moedas"
+    }
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "O prazo para contestar é de até 80 dias depois do Pix. Mas não espere nem 80 minutos. O golpista tira o dinheiro da conta o mais rápido que consegue, e só dá para bloquear o que ainda está lá.",
+   "value": 80,
+   "suffix": " dias",
+   "label": "é o *máximo*, não a meta"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E um aviso honesto: essa devolução não é garantida, e não serve para tudo. Ela é para golpe, fraude e crime. Não vale para arrependimento, nem para briga por produto atrasado, nem para quando você digitou a chave errada.",
+   "mode": "vs",
+   "left": {
+    "label": "Não cobre",
+    "title": "Erro ou arrependimento"
+   },
+   "right": {
+    "label": "Cobre",
+    "title": "Golpe, fraude e crime"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Resumindo tudo em uma tarefa só. Baixe o limite do dia e o da noite. Faça o cadastro no Celular Seguro. E combine com a família: pedido de dinheiro por mensagem só vale depois de uma ligação.",
+   "title": "A sua *tarefa*",
+   "steps": [
+    "Baixar os limites",
+    "Celular Seguro",
+    "Regra da ligação"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "citacao",
+   "text": "O Pix é rápido para você e para o ladrão. A diferença é quem arrumou a casa antes.",
+   "title": "Segurança se faz *antes* da pressa.",
+   "label": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Na próxima, a fatura do cartão: como sair do rotativo sem se enrolar mais. Se inscreva e ative o sininho.",
+   "title": "Próxima: a *fatura*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. Os nomes dos menus mudam de banco para banco. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ],
+ "created_at": "2026-12-23T06:01:00.000Z"
+}

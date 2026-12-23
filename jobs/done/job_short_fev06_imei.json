@@ -1,0 +1,92 @@
+{
+ "id": "job_short_fev06_imei",
+ "title": "O código que identifica o seu celular",
+ "format": "9:16",
+ "theme": "cyber-data",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 1818,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz06_celular_roubado",
+ "formato_historia": "faça comigo",
+ "thumb_text": "Anote *isto*",
+ "thumb": {
+  "estilo": "objeto",
+  "cor": "teal",
+  "prop": "celular"
+ },
+ "palco": "caminha",
+ "checar": [
+  "IMEI por *#06#, 15 dígitos (aula 6; Agência Gov, Celular Seguro)"
+ ],
+ "youtube": {
+  "titulo": "Digite *#06# no celular e anote esse número #IMEI #Celular #Shorts",
+  "descricao": "O IMEI é a placa do seu celular. Veja como descobrir e por que anotar.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#IMEI #Celular #Shorts #Segurança #Truque"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Digite asterisco, cerquilha, zero, seis, cerquilha. Anote esse número.",
+   "title": "*#06#",
+   "badge": "Digite no telefone",
+   "variant": "giant"
+  },
+  {
+   "layout": "processo",
+   "text": "Apareceu um número comprido, de 15 dígitos? É o IMEI, a placa do seu celular, igual à placa de um carro. Cada aparelho tem a sua. O ladrão troca o chip, troca a capinha, e a placa continua lá.",
+   "title": "A *placa* dele",
+   "base": "celular",
+   "etapas": [
+    {
+     "quando": "15 dígitos",
+     "faz": "numero",
+     "texto": "15"
+    },
+    {
+     "quando": "IMEI",
+     "faz": "titulo",
+     "texto": "*IMEI*"
+    },
+    {
+     "quando": "troca o chip",
+     "faz": "rotulo",
+     "texto": "Chip novo",
+     "lado": "esquerda"
+    },
+    {
+     "quando": "continua lá",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Com ele, a operadora consegue bloquear o aparelho, e o boletim de ocorrência fica completo.",
+   "prop": "documento",
+   "action": "carimbar",
+   "title": "Prova que é *seu*",
+   "quando": "boletim",
+   "variant": "bottom"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Só não guarde no próprio celular, né? Anote num papel, em casa.",
+   "mode": "vs",
+   "left": {
+    "label": "Não ajuda",
+    "title": "Salvo no celular"
+   },
+   "right": {
+    "label": "Ajuda",
+    "title": "No papel, em casa"
+   },
+   "variant": "stagger"
+  }
+ ]
+}

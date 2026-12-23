@@ -2,6 +2,15 @@
 
 Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
 
+## 2026-12-23 — Fevereiro: 4 vídeos de quinta, 12 Shorts e cenários no vídeo longo
+
+- **Vídeos de quinta:** Pix seguro (caminho em etapas), rotativo do cartão (história da Carla, personagem fictícia), poupança x CDB x Tesouro Selic (campeonato) e pirâmide (investigação). Fontes no campo `checar` de cada roteiro.
+- **12 Shorts:** terça, sexta e sábado. O teste de variedade comparou os 12 entre si e com os de janeiro.
+- **Cenários (`cenario`):** `casa`, `cozinha`, `estadio` e `investigacao`, em `templates/cenarios.js`. Só no 16:9. Sem o campo, o palco continua o mesmo.
+- **Comparação `lado-a-lado`:** duas opções sem ✗ e ✓. Antes, comparar "Bitcoin" com "golpe" punha um ✓ no golpe.
+- **Diagrama:** dois "numero" na mesma cena apareciam um em cima do outro. Agora o novo toma o lugar do anterior.
+- **Galeria:** limite de Shorts passou de 40 para 60 (hoje são 30, somando 324 MB com o pet shop; o teto de 700 MB continua).
+
 ## 2026-12-23 — A história da dupla (um brasileiro e uma IA)
 
 **Pedido do Robert:** contar com o Guru a história dele com a IA, tentando ganhar dinheiro do zero.
