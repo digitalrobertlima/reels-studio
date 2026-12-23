@@ -1142,6 +1142,8 @@
     if (!/\*/.test(words.join(" ")) && words.length) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; const m = words[k].match(/[?!.,]+$/); words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${m ? m[0] : ""}`; }
     return words;
   }
+  // a mesma cena também está escondida no vídeo: na capa os ids (recortes, degradês) ganham outro nome, senão o recorte aponta para a cena escondida e falha
+  const idsDaCapa = (svg) => svg.replace(/(\sid="|url\(#|href="#)([\w-]+)/g, "$1capa-$2");
   async function thumb(o) {
     if (!S.wide || !S.ready) return false;
     const stage = S.stage, v = ["a", "b", "c"].includes(o.variante) ? o.variante : "a";
@@ -1150,7 +1152,7 @@
     stage.classList.remove("thumb-v2-b", "thumb-v2-c");
     const rays = Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, b = a + Math.PI / 24, r = 2600, cx = 1300, cy = 600; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
     let hero = "";
-    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${idsDaCapa(window.RS_CENA.svg(P.cena))}</svg>`;
     else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
     const words = thWords(o.title || S.job.title, v === "a" ? 4 : 3);
     const html = words.join(" ").replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
@@ -1212,7 +1214,7 @@
   async function thumbV2(o, html) {
     const stage = S.stage, estilo = o.thumb.estilo, C = CAPAS_V[estilo], P = thPick(o), [c0, c1, c2, mk] = P.pal;
     let hero = "";
-    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${idsDaCapa(window.RS_CENA.svg(P.cena))}</svg>`;
     else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
     stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer thumb-v tv2 tv2-${estilo}" style="--t0:${c0};--t1:${c1};--t2:${c2};--tm:${mk}">
       <svg class="th-rays" viewBox="0 0 1080 1920" width="1080" height="1920">${FUNDOS_V[C.fundo]()}</svg>

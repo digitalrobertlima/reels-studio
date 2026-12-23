@@ -86,7 +86,7 @@
       set(P(r, k + "-l"), tr(-33, 14, o.l || 0)); set(P(r, k + "-r"), tr(33, 14, o.r || 0));
       set(P(r, k + "-h"), `rotate(${f(o.cab || 0)} 0 -6)`);
       set(P(r, k + "-e"), `translate(${f(ox)} ${f(-38 + oy)}) scale(1 ${f(pisca(t, x * 5 + 900) * (o.olho || 1))})`);
-      op(P(r, k + "-a"), 0.7 + 0.3 * Math.sin(t / 240));
+      op(P(r, k + "-a"), 0.88 + 0.12 * Math.sin(t / 240));
       const m = P(r, k + "-m"), boca = o.triste ? "M-8 -14 Q0 -21 8 -14" : o.fala && Math.sin(t / 70) > 0 ? "M-6 -16 a6 5 0 1 0 12 0 a6 5 0 1 0 -12 0" : "M-8 -18 Q0 -12 8 -18";
       if (m && m.getAttribute("d") !== boca) m.setAttribute("d", boca);
     };

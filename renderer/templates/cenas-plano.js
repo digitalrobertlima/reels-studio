@@ -63,7 +63,7 @@
         ${G("s1", 372, 366, `${rc(-7, 20, 14, 116, 4, "k-browndark")}${rc(-108, -36, 216, 66, 12, "k-green")}${tx(0, 9, 31, "estratégia", "cn-paper")}`, 0, 0.001)}
         ${br("br", 118, 470, 0.86)}${ia("ia", 226, 478, 0.86)}
         ${G("pi", 172, 336, `${balao("pb", 0, 0, 236, ["você está aqui"], "k-red", "cn-paper", 27)}`, 0, 1)}
-        ${G("pl", 400, 250, `${ln("M-170 -118 V-420 M170 -118 V-420", "s-steel", 9)}${rc(-240, -130, 480, 260, 28, "k-dark")}${rc(-218, -56, 436, 124, 16, "k-ink", 'style="stroke:none"')}${tx(0, -78, 34, "vendas", "cn-paper")}<text data-p="ze" x="0" y="52" text-anchor="middle" class="cn-t" style="fill:#FFD23F" font-size="132">0</text>${tx(0, 108, 27, "até 23 de dezembro", "cn-paper")}`, 0, 1, 'opacity="0"')}
+        <clipPath id="cl-placar"><rect x="30" y="26" width="740" height="574"/></clipPath><g data-p="tri" opacity="0">${rc(214, 20, 372, 14, 7, "k-steel")}</g><g clip-path="url(#cl-placar)">${G("pl", 400, 250, `${ln("M-170 -118 V-420 M170 -118 V-420", "s-steel", 9)}${rc(-240, -130, 480, 260, 28, "k-dark")}${rc(-218, -56, 436, 124, 16, "k-ink", 'style="stroke:none"')}${tx(0, -78, 34, "vendas", "cn-paper")}<text data-p="ze" x="0" y="52" text-anchor="middle" class="cn-t" style="fill:#FFD23F" font-size="132">0</text>${tx(0, 108, 27, "até 23 de dezembro", "cn-paper")}`, 0, 1, 'opacity="0"')}</g>
         ${G("th", 400, 300, `${rc(-306, -186, 612, 372, 28, "k-dark")}<clipPath id="cl-antes"><rect x="-290" y="-170" width="580" height="340" rx="16"/></clipPath><g clip-path="url(#cl-antes)">${rc(-290, -170, 580, 340, 0, "k-yellow", 'style="stroke:none"')}
           <g data-p="ra">${rep(12, (i) => `<path d="M0 0 L${f(620 * Math.cos((i * Math.PI) / 6))} ${f(620 * Math.sin((i * Math.PI) / 6))} L${f(620 * Math.cos(((i + 0.5) * Math.PI) / 6))} ${f(620 * Math.sin(((i + 0.5) * Math.PI) / 6))}Z" class="k-gold" style="stroke:none"/>`)}</g>
           ${gente("tg", 176, 58, 1.72, { cor: "k-red", cabelo: "reto" })}
@@ -80,7 +80,7 @@
         poseBr(r, "tg", 176, 58, 1.72, t, { boca: "oh", l: 158, r: -158, cab: 4 * Math.sin(t / 120) });
         risca(r, "x1", io(seg(b, 0.05, 0.4))); risca(r, "x2", io(seg(b, 0.35, 0.7))); op(P(r, "cz"), seg(b, 0.4, 0.8));
         // o placar desce e depois abre espaço para a estrada
-        set(P(r, "pl"), tr(lerp(400, 400, sobe), lerp(lerp(-220, 290, ent), 132, sobe), 1.4 * Math.sin(t / 620) * (c > 0.7 ? 1 : 0), lerp(1.16, 0.72, sobe))); op(P(r, "pl"), c > 0.18 ? 1 : 0);
+        set(P(r, "pl"), tr(lerp(400, 400, sobe), lerp(lerp(-220, 290, ent), 132, sobe), 1.4 * Math.sin(t / 620) * (c > 0.7 ? 1 : 0), lerp(1.16, 0.72, sobe))); op(P(r, "pl"), c > 0.18 ? 1 : 0); op(P(r, "tri"), seg(c, 0.1, 0.3));
         const z = P(r, "ze"); if (z) z.style.opacity = c > 0.75 && c < 1 ? f(0.55 + 0.45 * Math.sin(t / 60)) : 1;
         // a estrada: a dupla na placa da estratégia, e o resultado escondido na neblina
         op(P(r, "es"), seg(d, 0.12, 0.35));
@@ -671,7 +671,7 @@
     /* a obra: robô, site, kit e a próxima peça, que ainda está sendo feita */
     cenas["dupla-obra"] = {
       vb: VB, passos: 5, ms: [2000, 1500, 1400, 1500, 2300], sons: ["adicionar", "certo", "trocar", "mostrar", "trocar"],
-      svg: `${rc(30, 556, 740, 44, 0, "k-green", 'style="stroke:none"')}${brilhos("e", [[92, 96], [700, 92], [250, 60]], 0.9)}
+      svg: `${rc(-500, 556, 1800, 60, 0, "k-green", 'style="stroke:none"')}${brilhos("e", [[92, 96], [700, 92], [250, 60]], 0.9)}
         ${G("gr", 0, 0, `${rc(640, 72, 24, 488, 5, "k-gold")}${ln(rep(11, (i) => `M642 ${96 + i * 42} L662 ${124 + i * 42} `), "s-golddark", 4)}${rc(330, 58, 390, 22, 6, "k-gold")}${rc(676, 78, 44, 40, 6, "k-steel")}${rc(630, 550, 46, 14, 4, "k-golddark")}`)}<g data-p="cabo">${ln("M400 80 V0", "s-dark", 5, 'data-p="fio"')}</g>
         ${[["k-teal", "robô"], ["k-purple", "site"], ["k-blue", "kit"]].map(([c, n], i) => G(`b${i}`, 400, 510 - i * 98, `${rc(-104, -46, 208, 92, 14, c)}${em(-58, 2, [`<g transform="scale(.56)">${lupa("fobra")}</g>`, janela(66, 50, `${rc(-24, -4, 22, 20, 4, "k-orange")}${rc(4, -4, 22, 20, 4, "k-green")}`), `${rc(-30, -20, 60, 44, 7, "k-red")}${rc(-7, -20, 14, 44, 0, "k-yellow")}${rc(-34, -30, 68, 14, 5, "k-yellow")}`][i])}${te(-8, 13, 38, n, "cn-paper")}`, 0, 1, 'opacity="0"')).join("")}
         ${G("bq", 400, 150, `${ln("M-96 -44 L0 -84 L96 -44", "s-dark", 5)}<rect x="-104" y="-46" width="208" height="92" rx="14" class="k-paper" style="stroke:var(--p-ink);stroke-width:5;stroke-dasharray:14 9"/>${tx(0, 25, 68, "?")}`, 0, 1, 'opacity="0"')}

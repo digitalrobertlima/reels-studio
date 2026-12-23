@@ -461,7 +461,7 @@
         const v = in2(seg(b, 0, 0.3)), [sx, sy] = squash(seg(b, 0.26, 0.6)); set(P(r, "un"), tr(566, lerp(250, 505, v), 0, sx, sy)); op(P(r, "un"), b > 0 ? 1 : 0); pop(r, "l1", 566, 566, seg(b, 0.15, 0.4)); pop(r, "ki", 566, 414, seg(b, 0.35, 0.75), wob(seg(b, 0.6, 1), 4));
         pop(r, "wi", 566, lerp(256, 256, 1), seg(c, 0, 0.45) * (1 - seg(d, 0, 0.12)));
         pop(r, "dv", 566, 172, seg(d, 0.1, 0.35)); const k = out3(seg(d, 0.35, 0.65)); set(P(r, "b1"), `translate(-168 0) scale(${f(Math.max(0.001, k))} 1) translate(168 0)`); set(P(r, "b2"), tr(0, 0, 0, 1)); op(P(r, "b2"), seg(d, 0.6, 0.72));
-        const du = seg(d, 0.62, 0.92); set(P(r, "d1"), tr(530, 236 - 5 * Math.abs(Math.sin(t / 190)) * du, 0, Math.max(0.001, 1.12 * back(du)))); op(P(r, "d1"), du > 0 ? 1 : 0); poseBr(r, "br", -46, 0, 0.52, t, { r: -145, l: 145 }); poseIa(r, "ia", 40, 6, 0.52, t, { r: -145, l: 145 });
+        const du = seg(d, 0.62, 0.92); set(P(r, "d1"), tr(530, 230 - 5 * Math.abs(Math.sin(t / 190)) * du, 0, Math.max(0.001, 1.04 * back(du)))); op(P(r, "d1"), du > 0 ? 1 : 0); poseBr(r, "br", -46, 0, 0.52, t, { r: -145, l: 145 }); poseIa(r, "ia", 40, 6, 0.52, t, { r: -145, l: 145 });
       },
     };
 
