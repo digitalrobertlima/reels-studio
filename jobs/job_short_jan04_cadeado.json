@@ -1,0 +1,98 @@
+{
+ "id": "job_short_jan04_cadeado",
+ "title": "O cadeado do site não garante honestidade",
+ "format": "9:16",
+ "theme": "cyber-data",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 404,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz02_como_internet_funciona",
+ "formato_historia": "investigação",
+ "thumb_text": "Cadeado *mente*?",
+ "thumb": {
+  "estilo": "objeto",
+  "cor": "azul",
+  "prop": "cadeado"
+ },
+ "palco": "caminha",
+ "checar": [
+  "https criptografa o caminho; sites falsos também conseguem certificado (aula 2)"
+ ],
+ "youtube": {
+  "titulo": "Site com cadeado é seguro? Cuidado #Golpe #Internet #Shorts",
+  "descricao": "O que o cadeado do navegador protege e o que ele não garante.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Golpe #Internet #Shorts #SegurançaDigital #Https"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "O cadeado do site não quer dizer que ele é honesto.",
+   "prop": "cadeado",
+   "action": "destrancar",
+   "title": "Cadeado *não* é garantia",
+   "quando": "honesto",
+   "variant": "top"
+  },
+  {
+   "layout": "processo",
+   "text": "Vamos investigar. Você digita a senha. O cadeado embaralha tudo no caminho, e ninguém no meio consegue ler. Até aqui, perfeito. Mas quem está do outro lado? Pode ser o golpista. E ele recebe a sua senha bem protegida.",
+   "title": "Siga a *senha*",
+   "base": "internet",
+   "etapas": [
+    {
+     "quando": "digita",
+     "faz": "destacar",
+     "alvo": 0
+    },
+    {
+     "quando": "embaralha",
+     "faz": "criptografar"
+    },
+    {
+     "quando": "no meio",
+     "faz": "enviar"
+    },
+    {
+     "quando": "outro lado",
+     "faz": "destacar",
+     "alvo": 3
+    },
+    {
+     "quando": "golpista",
+     "faz": "titulo",
+     "texto": "Chegou no *golpista*"
+    }
+   ]
+  },
+  {
+   "layout": "big-stat",
+   "text": "O que o cadeado prova sobre a honestidade do dono? Zero.",
+   "value": 0,
+   "suffix": "%",
+   "label": "de *garantia* sobre o dono",
+   "kicker": "Resultado da perícia"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "A pista de verdade é o endereço. Leia o nome inteiro, letra por letra, ou digite você mesmo.",
+   "prop": "lupa",
+   "action": "crescer",
+   "title": "Leia o *endereço*",
+   "quando": "endereço",
+   "variant": "tilt"
+  },
+  {
+   "layout": "citacao",
+   "text": "O cadeado protege a estrada. Não quem está no fim dela.",
+   "title": "O cadeado protege a *estrada*, não o destino.",
+   "label": "Aula 2, Tecnologia do Zero",
+   "variant": "left"
+  }
+ ]
+}

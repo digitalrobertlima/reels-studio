@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KEEP_RENDERS: "25"
+  KEEP_RENDERS: "40"
   KEEP_LONG: "40"          # vídeos longos guardados nas Releases (~50 MB cada → ~2 GB, abaixo de MAX_RELEASE_MB)
-  MAX_RENDERS_MB: "400"    # teto da branch renders (o repositório todo nunca passa de 1 GB)
+  MAX_RENDERS_MB: "700"    # teto da branch renders (o repositório todo nunca passa de 1 GB)
   MAX_RELEASE_MB: "3000"   # teto das Releases (fora do limite de 1 GB do repositório)
   MAX_PARALLEL: "20"
   PIPER_VOICE: pt_BR-faber-medium

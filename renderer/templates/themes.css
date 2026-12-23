@@ -396,6 +396,7 @@ mark.hl.static {
   background: var(--rainbow); background-size: 300% 100%; background-position: calc(var(--t) * 22%) 50%;
   -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
 }
+[data-theme="prism-dream"] mark.hl .wi { padding-bottom: .16em; margin-bottom: -.16em; } /* o degradê cortava a perna do g, p e q */
 [data-theme="prism-dream"] mark.hl.static { background: none; color: var(--accent); }
 [data-theme="prism-dream"] .stat { font-weight: 800; letter-spacing: -.06em; filter: drop-shadow(0 10px 30px rgba(165,124,255,.35)); }
 [data-theme="prism-dream"] .stat .pre, [data-theme="prism-dream"] .stat .suf { color: transparent; }
@@ -626,7 +627,7 @@ mark.hl.static {
 }
 [data-theme="jornal"] .bg { background: radial-gradient(circle at 1px 1px, rgba(17,17,17,.10) 1.2px, transparent 1.6px) 0 0 / 9px 9px, #F2EEE3; }
 [data-theme="jornal"] .bg-lines { inset: 108px 40px 220px; border-top: 6px double #111; border-bottom: 2px solid #111; }
-[data-theme="jornal"] .bg-lines::before { content: "EDIÇÃO EXTRA · CRIPTO"; position: absolute; top: -78px; left: 0; right: 0; text-align: center; font: 700 30px/1 var(--font-mono); letter-spacing: .3em; color: #111; }
+[data-theme="jornal"] .bg-lines::before { content: "EDIÇÃO EXTRA"; position: absolute; top: -78px; left: 0; right: 0; text-align: center; font: 700 30px/1 var(--font-mono); letter-spacing: .3em; color: #111; }
 [data-theme="jornal"] .hud { top: 150px; }
 [data-theme="jornal"] .progress { height: 4px; background: rgba(17,17,17,.15); border-radius: 0; }
 [data-theme="jornal"] .progress i { background: #D7261E; }
@@ -679,6 +680,7 @@ mark.hl.static {
 #stage.has-avatar .scene { bottom: 880px; }
 #stage.has-avatar .subs { left: 500px; right: 56px; bottom: 300px; height: 210px; }
 #stage.has-avatar .sub-line { font-size: 44px; max-width: 524px; }
+#stage.has-avatar.guru-dir .subs { left: 56px; right: 500px; } /* "palco": Guru à direita, legenda à esquerda */
 #stage.has-avatar .ill-svg { width: 640px; height: 640px; }
 #stage.has-avatar .ill-stage.two .ill-svg { width: 330px; height: 330px; }
 #stage.has-avatar .tl { gap: 26px; } #stage.has-avatar .tl-t { font-size: 66px; } #stage.has-avatar .tl-l { font-size: 38px; }
@@ -1164,6 +1166,26 @@ html.wide, html.wide body { width: 1920px; height: 1080px; }
 .thumb-v .th-text { left: 70px; top: 110px; width: 940px; height: 700px; justify-content: center; text-align: center; font-size: 230px; }
 #stage.thumb-v .avatar { left: 290px; top: 1040px; transform: scale(2); transform-origin: 50% 80%; }
 #stage.thumb-v canvas.guru3d { z-index: 5; }
+/* capa do Short 2.0: cinco composições (thumb.estilo) */
+.thumb-layer.thumb-v.tv2 { background: radial-gradient(circle at 50% 58%, var(--t1) 0%, var(--t0) 100%) !important; }
+.tv2 .th-rays { fill: rgba(255,255,255,.08); }
+.tv2 .th-text mark { color: var(--tm) !important; }
+.tv2 .th-text span { line-height: 1.08; -webkit-text-stroke: 14px #0b0712; text-shadow: 0 14px 0 rgba(0,0,0,.45); }
+.tv2-hero { position: absolute; }
+.tv2-hero.tv2-cena { background: #FFF8EC; border: 14px solid #fff; border-radius: 44px; box-shadow: 0 26px 0 rgba(0,0,0,.3); overflow: hidden; }
+.tv2-hero.tv2-cena .cn-t { font-family: var(--font-body) !important; font-weight: 900; }
+.tv2-topo .th-text { top: 120px; height: 560px; }
+.tv2-topo .tv2-hero { left: 470px; top: 760px; width: 560px; height: 560px; transform: rotate(5deg); } .tv2-topo .tv2-hero.tv2-cena { left: 380px; top: 740px; width: 660px; height: 440px; }
+.tv2-base .th-text { top: 1130px; height: 540px; z-index: 3; }
+.tv2-base .tv2-hero { left: 20px; top: 330px; width: 560px; height: 560px; transform: rotate(-6deg); } .tv2-base .tv2-hero.tv2-cena { left: 40px; top: 430px; width: 620px; height: 420px; }
+.tv2-close .th-text { top: 100px; height: 600px; }
+.tv2-numero .tv2-num { position: absolute; left: 50px; top: 170px; width: 980px; height: 470px; display: flex; align-items: center; justify-content: center; }
+.tv2-numero .tv2-num b { font-family: var(--font-body); font-weight: 900; line-height: 1; letter-spacing: -.04em; color: var(--tm); white-space: nowrap; -webkit-text-stroke: 18px #0b0712; paint-order: stroke fill; text-shadow: 0 18px 0 rgba(0,0,0,.45); }
+.tv2-numero .th-text { top: 640px; height: 330px; }
+.tv2-numero .tv2-hero { left: 220px; top: 1030px; width: 640px; height: 640px; } .tv2-numero .tv2-hero.tv2-cena { left: 90px; top: 1050px; width: 900px; height: 580px; }
+.tv2-objeto .th-text { top: 1200px; height: 480px; }
+.tv2-objeto .th-rays { fill: rgba(0,0,0,.28); }
+.tv2-objeto .tv2-hero { left: 90px; top: 170px; width: 900px; height: 900px; transform: rotate(-5deg); } .tv2-objeto .tv2-hero.tv2-cena { left: 40px; top: 360px; width: 1000px; height: 650px; transform: rotate(-3deg); }
 
 /* ===== LIVRO AO VIVO (layout "aovivo") ===== */
 .lv-svg .bk-title { font-size: 48px; }

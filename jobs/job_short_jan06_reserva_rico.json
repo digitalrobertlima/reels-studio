@@ -1,0 +1,96 @@
+{
+ "id": "job_short_jan06_reserva_rico",
+ "title": "Reserva não é coisa de rico",
+ "format": "9:16",
+ "theme": "editorial-luxury",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+0%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 606,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan2_reserva",
+ "formato_historia": "historinha de dois vizinhos",
+ "thumb_text": "Mesmo pneu, *dois finais*",
+ "thumb": {
+  "estilo": "base",
+  "cor": "roxo",
+  "prop": "carro"
+ },
+ "checar": [
+  "História ilustrativa, sem dados reais"
+ ],
+ "youtube": {
+  "titulo": "Reserva de emergência é coisa de rico? #ReservaDeEmergência #EducaçãoFinanceira #Shorts",
+  "descricao": "Dois vizinhos, o mesmo pneu furado e dois finais diferentes. História ilustrativa.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#ReservaDeEmergência #EducaçãoFinanceira #Shorts #Economia #Família"
+ },
+ "scenes": [
+  {
+   "layout": "citacao",
+   "text": "Reserva de emergência não é coisa de rico. É o contrário.",
+   "title": "Reserva é coisa de *rico*?",
+   "variant": "center"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Dois vizinhos, o mesmo salário, a mesma rua. Numa terça-feira, o pneu dos dois estoura.",
+   "prop": "carro",
+   "action": "tremer",
+   "title": "O mesmo *pneu*",
+   "quando": "estoura",
+   "variant": "top"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "O primeiro tinha guardado um pouco por mês. Trocou o pneu e foi trabalhar. O segundo passou no cartão, não pagou a fatura, e ficou meses devendo.",
+   "mode": "vs",
+   "left": {
+    "label": "Sem reserva",
+    "title": "Meses de dívida"
+   },
+   "right": {
+    "label": "Com reserva",
+    "title": "Um dia chato"
+   },
+   "variant": "stagger"
+  },
+  {
+   "layout": "processo",
+   "text": "Quem ganha menos tem menos folga. Por isso precisa mais desse colchão. E ele começa pequeno: um pouco, mais um pouco, até o primeiro degrau.",
+   "title": "Começa *pequeno*",
+   "base": "pote",
+   "etapas": [
+    {
+     "quando": "menos folga",
+     "faz": "encher",
+     "valor": 8
+    },
+    {
+     "quando": "um pouco",
+     "faz": "encher",
+     "valor": 22
+    },
+    {
+     "quando": "mais um pouco",
+     "faz": "encher",
+     "valor": 40
+    },
+    {
+     "quando": "primeiro degrau",
+     "faz": "titulo",
+     "texto": "Primeiro *degrau*"
+    }
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "O pneu vai estourar pra todo mundo. A dívida, não.",
+   "title": "Qual *vizinho* é você?",
+   "variant": "left"
+  }
+ ]
+}

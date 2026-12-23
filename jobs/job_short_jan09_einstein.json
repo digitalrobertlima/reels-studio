@@ -1,0 +1,77 @@
+{
+ "id": "job_short_jan09_einstein",
+ "title": "Einstein disse isso sobre os juros?",
+ "format": "9:16",
+ "theme": "jornal",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 909,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan3_juros_compostos",
+ "formato_historia": "checagem de jornal",
+ "thumb_text": "Einstein *disse*?",
+ "thumb": {
+  "estilo": "close",
+  "cor": "teal"
+ },
+ "checar": [
+  "Atribuição a Einstein sem registro confiável (vídeo dos juros)",
+  "Regra do 72 é aproximação: 72/12 = 6 anos"
+ ],
+ "youtube": {
+  "titulo": "Einstein falou isso sobre juros? Fomos checar #Einstein #JurosCompostos #Shorts",
+  "descricao": "A frase famosa não tem registro confiável, mas a conta por trás dela funciona.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Einstein #JurosCompostos #Shorts #FakeNews #Regra72"
+ },
+ "scenes": [
+  {
+   "layout": "citacao",
+   "text": "Einstein disse mesmo essa frase sobre os juros?",
+   "title": "Os juros compostos são a *oitava maravilha* do mundo.",
+   "label": "Einstein?",
+   "variant": "left"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Todo mundo compartilha. Está em palestra, em livro, em figurinha de bom dia.",
+   "prop": "jornal",
+   "action": "crescer",
+   "title": "Extra! *Extra!*",
+   "quando": "palestra",
+   "variant": "top"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Só tem um problema. Ninguém achou registro confiável de Einstein dizendo isso.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Boato",
+    "title": "Einstein falou"
+   },
+   "right": {
+    "label": "Apuração",
+    "title": "Sem registro confiável"
+   },
+   "variant": "stack"
+  },
+  {
+   "layout": "big-stat",
+   "text": "Mas a ideia tem força, e cabe numa conta de cabeça. Divida 72 pela taxa do ano. A 12%, dá 6: o dinheiro dobra em cerca de 6 anos.",
+   "value": 72,
+   "label": "dividido pela *taxa* = anos para dobrar",
+   "kicker": "A regra que é verdade"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Frase falsa, matemática certa. E se for dívida, ela dobra também.",
+   "title": "Boato *corrigido*",
+   "badge": "Errata",
+   "variant": "center"
+  }
+ ]
+}

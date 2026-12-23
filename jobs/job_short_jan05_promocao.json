@@ -1,0 +1,86 @@
+{
+ "id": "job_short_jan05_promocao",
+ "title": "Promoção é emergência? O teste",
+ "format": "9:16",
+ "theme": "paper-collage",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+8%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 505,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_jan2_reserva",
+ "formato_historia": "teste com o público",
+ "thumb_text": "Emergência ou *vontade*?",
+ "thumb": {
+  "estilo": "close",
+  "cor": "laranja"
+ },
+ "palco": "direita",
+ "checar": [
+  "Regra dos três critérios: inesperado, necessário e urgente (vídeo da reserva)"
+ ],
+ "youtube": {
+  "titulo": "Promoção é emergência? Faça o teste dos 3 sins #ReservaDeEmergência #Promoção #Shorts",
+  "descricao": "Três perguntas para saber se você pode mexer na reserva de emergência.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#ReservaDeEmergência #Promoção #Shorts #Economia #Dinheiro"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Promoção imperdível é emergência? Faça este teste.",
+   "title": "Só até *meia-noite*!",
+   "badge": "Últimas unidades",
+   "variant": "boxed"
+  },
+  {
+   "layout": "step-list",
+   "text": "São três perguntas. É inesperado? É necessário? É urgente? Precisa de três sins.",
+   "title": "Três *sins*",
+   "steps": [
+    "É inesperado?",
+    "É necessário?",
+    "É urgente?"
+   ],
+   "variant": "cards"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "A geladeira queimou com a compra do mês dentro. Sim, sim e sim. Pode usar a reserva.",
+   "prop": "tb:fridge",
+   "action": "tremer",
+   "title": "Geladeira: *passou*",
+   "quando": "queimou",
+   "variant": "bottom"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "A televisão pela metade do preço. Inesperado, sim. Necessário? Não. Reprovada.",
+   "prop": "ph:television",
+   "action": "cair",
+   "title": "TV: *reprovada*",
+   "quando": "Reprovada",
+   "variant": "tilt"
+  },
+  {
+   "layout": "quiz",
+   "text": "Agora você: e o IPVA, é emergência? Não! Ele vem todo ano.",
+   "title": "E o *IPVA*?",
+   "badge": "Sua vez",
+   "options": [
+    "É emergência",
+    "Não é"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "text": "Cola esse teste na carteira antes da próxima promoção imperdível.",
+   "title": "Três sins ou *nada*",
+   "variant": "center"
+  }
+ ]
+}

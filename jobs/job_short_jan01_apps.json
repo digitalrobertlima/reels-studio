@@ -1,0 +1,77 @@
+{
+ "id": "job_short_jan01_apps",
+ "title": "Fechar apps não acelera o celular",
+ "format": "9:16",
+ "theme": "guru",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+6%",
+ "sfx": "epic",
+ "avatar": "guru3d",
+ "seed": 101,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz01_celular_por_dentro",
+ "formato_historia": "demonstração com metáfora",
+ "thumb_text": "Pare de *fechar* tudo",
+ "thumb": {
+  "estilo": "topo",
+  "cor": "teal",
+  "cena": "tz-celular",
+  "q": 0.8
+ },
+ "checar": [
+  "Android e iOS gerenciam a memória sozinhos; reabrir um app do zero pode gastar mais bateria (aula 1)"
+ ],
+ "youtube": {
+  "titulo": "Fechar apps deixa o celular mais rápido? #Celular #Android #Shorts",
+  "descricao": "Por que fechar todos os aplicativos quase nunca ajuda, explicado com uma mesa de trabalho.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Celular #Android #Shorts #iPhone #Tecnologia"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Fechar todos os aplicativos não deixa o celular mais rápido.",
+   "title": "Pare de *fechar* tudo",
+   "badge": "Mania de todo mundo",
+   "variant": "giant"
+  },
+  {
+   "layout": "cena",
+   "text": "Imagina uma mesa de trabalho. É a memória do celular. O aplicativo sai do armário, vai pra mesa, e fica ali, pronto pra você voltar.",
+   "cena": "tz-celular",
+   "title": "A mesa do *celular*",
+   "quando": "mesa"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Quando você fecha tudo, joga a mesa no chão. Na próxima vez, o celular busca cada coisa de novo, e pode até gastar mais bateria.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Fechou",
+    "title": "Busca tudo de novo"
+   },
+   "right": {
+    "label": "Deixou",
+    "title": "Volta na hora"
+   },
+   "variant": "stagger"
+  },
+  {
+   "layout": "step-list",
+   "text": "Então faz assim: feche só o que travou, e reinicie o aparelho de vez em quando.",
+   "title": "O que *funciona*",
+   "steps": [
+    "Feche só o que travou",
+    "Reinicie de vez em quando"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "O sistema já arruma essa mesa sozinho. Na aula completa eu abro o celular e mostro as outras peças.",
+   "title": "Deixa a *mesa* em paz",
+   "variant": "bottom"
+  }
+ ]
+}

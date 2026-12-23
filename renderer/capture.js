@@ -276,7 +276,7 @@ export async function thumbnail({ page, job, out }) {
 
 /** Capa do Short (1080x1920): título gigante e Guru apontando. */
 export async function thumbnailV({ page, job, out }) {
-  const ok = await page.evaluate(async (j) => (window.__thumbV ? await window.__thumbV(j) : false), { title: job.thumb_text || job.title });
+  const ok = await page.evaluate(async (j) => (window.__thumbV ? await window.__thumbV(j) : false), { title: job.thumb_text || job.title, thumb: job.thumb });
   if (!ok) return false;
   const tmp = out + ".full.jpg";
   writeFileSync(tmp, await page.screenshot({ type: "jpeg", quality: 95 }));

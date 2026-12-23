@@ -1,0 +1,102 @@
+{
+ "id": "job_short_jan10_foto_nuvem",
+ "title": "Apagou no celular, sumiu da nuvem",
+ "format": "9:16",
+ "theme": "prism-dream",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+2%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 1010,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz04_nuvem_backup",
+ "formato_historia": "suspense com metáfora",
+ "thumb_text": "Cadê a *foto*?",
+ "thumb": {
+  "estilo": "objeto",
+  "cor": "roxo",
+  "prop": "foto"
+ },
+ "palco": "caminha",
+ "checar": [
+  "O comportamento e o prazo da lixeira variam por serviço (aula 4)"
+ ],
+ "youtube": {
+  "titulo": "Apagou a foto do celular? Ela some da nuvem? #Nuvem #Backup #Shorts",
+  "descricao": "A diferença entre sincronizar e fazer backup, com um espelho.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Nuvem #Backup #Shorts #Fotos #Celular"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "Apagou a foto do celular? Ela pode sumir da nuvem também.",
+   "prop": "foto",
+   "action": "cair",
+   "prop2": "nuvem",
+   "action2": "tremer",
+   "title": "Cadê a *foto*?",
+   "quando": "sumir",
+   "variant": "top"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Pensa num espelho. Você sai da frente, e o reflexo sai junto.",
+   "title": "A nuvem é um *espelho*",
+   "variant": "center"
+  },
+  {
+   "layout": "processo",
+   "text": "É assim que funciona a sincronização. Você apaga aqui, e o serviço copia o gesto do lado de lá. Já o backup é outra coisa: uma cópia separada, que fica parada, mesmo se a original sumir.",
+   "title": "*Sincronizar*",
+   "base": "nuvem",
+   "etapas": [
+    {
+     "quando": "apaga aqui",
+     "faz": "encolher"
+    },
+    {
+     "quando": "lado de lá",
+     "faz": "riscar"
+    },
+    {
+     "quando": "backup",
+     "faz": "limpar"
+    },
+    {
+     "quando": "backup",
+     "faz": "titulo",
+     "texto": "*Backup*"
+    },
+    {
+     "quando": "cópia separada",
+     "faz": "trocar",
+     "objeto": "cofre"
+    },
+    {
+     "quando": "mesmo se",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "quiz",
+   "text": "Então, antes de apagar, abra a nuvem num computador. A foto está lá? Ainda não basta: veja se ela tem outra cópia.",
+   "title": "Pode *apagar*?",
+   "badge": "Espera aí",
+   "options": [
+    "Está na nuvem",
+    "Tem outra cópia"
+   ],
+   "answer": 1
+  },
+  {
+   "layout": "hook-title",
+   "text": "Já apagou? Corre na lixeira: ela guarda por um tempo limitado.",
+   "title": "Olhe a *lixeira*",
+   "variant": "bottom"
+  }
+ ]
+}
