@@ -8,19 +8,23 @@ Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
 
 **O vídeo** (`jobs/job_historia_dupla_longo.json`): 55 cenas em 9 capítulos, do pedido da pasta vazia até o que falta para a primeira venda. É o primeiro vídeo longo do estúdio com 15 minutos (os outros têm de 6 a 8). Os fatos e as fontes estão no campo `checar`. Diz a verdade em toda parte: zero vendas até 23/12/2026. Fica fora do vídeo tudo que é pessoal do Robert.
 
-**49 ilustrações animadas novas**, com os mesmos personagens do Short (o brasileiro de camisa amarela e a IA laranja):
-- `renderer/templates/cenas-plano.js` (27): a dupla, a peneira de ideias, a medição da loja de robôs, a estratégia, os riscos.
+**51 ilustrações animadas novas**, com os mesmos personagens do Short (o brasileiro de camisa amarela e a IA laranja):
+- `renderer/templates/cenas-plano.js` (29): a dupla, a máquina com quatro portas, a peneira de ideias, a medição da loja de robôs, a estratégia, os riscos, a mochila com as quatro lições.
 - `renderer/templates/cenas-produtos.js` (22): o robô por dentro, a fábrica automática, o balcão da lanchonete.
 - `renderer/templates/cenas-pecas.js`: peças prontas para montar cenas novas (celular, janela, cupom, impressora, moeda, lupa, loja).
 - Funcionam também no vertical.
 
 **Cada ação na palavra da voz (`passos`).** Antes, uma cena animada só tinha o começo preso à fala; o resto corria por tempo. Agora o roteiro diz a palavra de cada passo e a ação começa 0,12 s antes dela, com o som certo. Também vale em `step-list`, `timeline`, `svg-diagram`, `comparison-cards` e `quiz`. Sem o campo, tudo continua como era.
 
+**Correção achada na primeira versão: número na fala.** A voz do canal entrega o número grudado na palavra seguinte ("39 reais" chega como uma palavra só). O estúdio não achava "39" na fala, chutava pelo tempo, e 21 das 242 ações saíam até 6 segundos fora da palavra. Agora esse pedaço é repartido entre as palavras (`sceneWords`, em `motion.js`). Conferido com os tempos de verdade da voz: nenhuma das 244 ações fica a mais de 0,4 s da palavra dela. Vale também para o `quando` dos outros vídeos.
+
+**Trocar um vídeo publicado pelo corrigido (`versao`).** Antes, corrigir um vídeo criava outro na galeria. Agora: devolva o roteiro de `jobs/done/` para `jobs/` com `"versao": 2`. Ele volta para a fila e o vídeo novo toma o lugar do antigo, no mesmo endereço. Se a correção falhar, o antigo continua no ar.
+
 **Cenário novo `oficina`:** ferramentas na parede, robô na bancada, planta da loja e a noite na janela. O relógio marca 1h31, a hora em que o primeiro robô foi publicado.
 
 **Correção nas capas:** o recorte da lupa e dos crachás vazava na miniatura, porque a cena escondida na página tinha os mesmos nomes internos. Agora a capa usa nomes próprios.
 
-**Conferido:** auditoria do telão com 0 cortes nas 56 cenas; regressão com as 254 marcas idênticas às da `main`; nas 92 cenas animadas do estúdio, todo recorte usado na capa está dentro do próprio desenho.
+**Conferido:** auditoria do telão com 0 cortes nas 56 cenas; regressão com as 254 marcas idênticas às da `main`; nas 94 cenas animadas do estúdio, todo recorte usado na capa está dentro do próprio desenho.
 
 ## 2026-12-23 — Fevereiro: 4 vídeos de quinta, 12 Shorts e cenários no vídeo longo
 
