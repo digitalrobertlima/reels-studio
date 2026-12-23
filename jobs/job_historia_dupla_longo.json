@@ -29,6 +29,7 @@
   "rotulo": "O plano completo",
   "cor": "teal"
  },
+ "cenario": "oficina",
  "relacionado": "job_historia_dupla",
  "checar": [
   "Horários (São Paulo) do projeto: pasta criada 22h57, site grátis 23h39, primeira publicação travada 0h16 e corrigida 0h26, 'amador' 1h21, página nova 1h27, robô à venda 1h31",
@@ -39,7 +40,7 @@
   "dev.to (kaiagentfree): bicos para agentes, 12 dias, US$ 0",
   "docs.apify.com: pagamento entre os dias 21 e 25 do mês seguinte, mínimo de US$ 20 (PayPal ou Wise)",
   "Teste do robô: 165 sites abertos para achar 10 lojas; preço de US$ 4 por mil lojas; páginas que não são loja não são cobradas",
-  "Sistemas de cardápio: a partir de R$ 59,90 por mês no plano anual; Kiwify: 8,99% + R$ 2,49 por venda",
+  "Sistemas de cardápio: a partir de R$ 59,90 por mês no plano anual (uns R$ 720 por ano); Kiwify: 8,99% + R$ 2,49 por venda",
   "Zero vendas e nenhuma renda até 23/12/2026; o kit ainda não está à venda (falta o teste na impressora)"
  ],
  "youtube": {

@@ -33,7 +33,7 @@ const VOICES = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMu
 export const PET = "focinhos-amados";
 const PET_LAYOUTS = ["foto"];                       // cenas exclusivas do pet shop
 const PET_FOTOS = join(HERE, "assets", "marcas", "focinhos-amados", "fotos");
-const CENARIOS = ["casa", "cozinha", "estadio", "investigacao"]; // desenhos em templates/cenarios.js
+const CENARIOS = ["casa", "cozinha", "estadio", "investigacao", "oficina"]; // desenhos em templates/cenarios.js
 const LAYOUTS = ["mapa-tempo", "satelite", "previsao", "capitais", "aovivo", "livro", "liquidez", "hook-title", "big-stat", "comparison-cards", "step-list", "svg-diagram", "ilustracao", "cena", "timeline", "ranking", "citacao", "quiz", "processo", "grafico"];
 
 function args() {

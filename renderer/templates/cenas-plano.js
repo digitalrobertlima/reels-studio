@@ -671,7 +671,7 @@
     /* a obra: robô, site, kit e a próxima peça, que ainda está sendo feita */
     cenas["dupla-obra"] = {
       vb: VB, passos: 5, ms: [2000, 1500, 1400, 1500, 2300], sons: ["adicionar", "certo", "trocar", "mostrar", "trocar"],
-      svg: `${rc(-500, 556, 1800, 60, 0, "k-green", 'style="stroke:none"')}${brilhos("e", [[92, 96], [700, 92], [250, 60]], 0.9)}
+      svg: `${rc(-500, 556, 1800, 200, 0, "k-green", 'style="stroke:none"')}${brilhos("e", [[92, 96], [700, 92], [250, 60]], 0.9)}
         ${G("gr", 0, 0, `${rc(640, 72, 24, 488, 5, "k-gold")}${ln(rep(11, (i) => `M642 ${96 + i * 42} L662 ${124 + i * 42} `), "s-golddark", 4)}${rc(330, 58, 390, 22, 6, "k-gold")}${rc(676, 78, 44, 40, 6, "k-steel")}${rc(630, 550, 46, 14, 4, "k-golddark")}`)}<g data-p="cabo">${ln("M400 80 V0", "s-dark", 5, 'data-p="fio"')}</g>
         ${[["k-teal", "robô"], ["k-purple", "site"], ["k-blue", "kit"]].map(([c, n], i) => G(`b${i}`, 400, 510 - i * 98, `${rc(-104, -46, 208, 92, 14, c)}${em(-58, 2, [`<g transform="scale(.56)">${lupa("fobra")}</g>`, janela(66, 50, `${rc(-24, -4, 22, 20, 4, "k-orange")}${rc(4, -4, 22, 20, 4, "k-green")}`), `${rc(-30, -20, 60, 44, 7, "k-red")}${rc(-7, -20, 14, 44, 0, "k-yellow")}${rc(-34, -30, 68, 14, 5, "k-yellow")}`][i])}${te(-8, 13, 38, n, "cn-paper")}`, 0, 1, 'opacity="0"')).join("")}
         ${G("bq", 400, 150, `${ln("M-96 -44 L0 -84 L96 -44", "s-dark", 5)}<rect x="-104" y="-46" width="208" height="92" rx="14" class="k-paper" style="stroke:var(--p-ink);stroke-width:5;stroke-dasharray:14 9"/>${tx(0, 25, 68, "?")}`, 0, 1, 'opacity="0"')}
