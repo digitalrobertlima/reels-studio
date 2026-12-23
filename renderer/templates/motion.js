@@ -339,10 +339,11 @@
       const C = window.RS_CENA;
       const nome = C ? (C.resolve(sc.cena) || C.guess(sc.text)) : null;
       if (!nome) return BUILDERS.ilustracao({ ...sc, layout: "ilustracao" }, m);
+      const info = C.info(nome);
       const el = h(`<section class="scene l-illu l-cena">
         ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
         ${sc.title ? `<h2 class="ill-title fit">${wordsHTML(sc.title)}</h2>` : ""}
-        <div class="ill-stage"><svg class="cena-svg a" viewBox="30 70 740 410">${C.svg(nome)}</svg></div>
+        <div class="ill-stage"><svg class="cena-svg a" viewBox="${info.vb}"${info.alta ? ` style="aspect-ratio:${info.vb.split(" ").slice(2).join("/")}"` : ""}>${C.svg(nome)}</svg></div>
         ${sc.label ? `<p class="label">${richHTML(sc.label)}</p>` : ""}
       </section>`);
       const anims = [];
@@ -353,11 +354,32 @@
       const A = el.querySelector(".cena-svg");
       anims.push({ el: A, kind: "pop", at: 120, dur: 700 });
       const lab = el.querySelector(".label"); if (lab) anims.push({ el: lab, kind: "rise-sm", at: 900, dur: 600 });
+      // "passos": cada ação da história acontece quando a voz diz a palavra dela (a cena declara quantas ações tem)
+      const nP = info.passos, quer = nP && Array.isArray(sc.passos) ? sc.passos : null;
+      let tp = null;
       return {
         el, anims,
-        layout() { if (t) fit(t, 110, 50, 220); },
+        layout(ctx) {
+          if (t) fit(t, 110, 50, 220);
+          if (!quer) return;
+          const span = Math.max(800, ctx.ae - ctx.as);
+          let prev = -Infinity;
+          tp = Array.from({ length: nP }, (_, i) => {
+            let x = quer[i] ? ctx.wordAt(quer[i], prev === -Infinity ? -Infinity : prev + 1) : null;
+            if (x == null) x = ctx.as + (span * i) / nP;
+            return (prev = Math.max(x - 120, prev === -Infinity ? 350 : prev + 250));
+          });
+          this.fx = tp.map((at, i) => ({ at, faz: info.sons[i] || "mostrar" })); // som e empurrão de câmera em cada ação
+        },
         update(ts, ctx) {
           updateMarks(tw.marks, ts, tw.markAt);
+          if (tp) {
+            let q = 0;
+            for (let i = 0; i < nP; i++) q += seg(ts, tp[i], Math.min(tp[i] + (info.ms[i] || 1300), i < nP - 1 ? tp[i + 1] : ctx.dur)) / nP;
+            this.cues = [{ at: tp[0], el: A }];
+            C.act(A, nome, q, ts);
+            return;
+          }
           const qa = sc.quando ? ctx.wordAt(sc.quando) : null;
           const at = qa != null ? Math.max(400, qa - 250) : Math.max(500, ctx.as + 0.12 * Math.max(600, ctx.ae - ctx.as));
           const dur = clamp((ctx.ae - at) * 0.92, 3200, 9000) || 4000; // a história ocupa a fala (sem correr nem arrastar)
@@ -1115,7 +1137,7 @@
     stage.classList.remove("thumb-v2-b", "thumb-v2-c");
     const rays = Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, b = a + Math.PI / 24, r = 2600, cx = 1300, cy = 600; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
     let hero = "";
-    if (P.cena) hero = `<svg viewBox="0 0 800 500" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
     else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
     const words = thWords(o.title || S.job.title, v === "a" ? 4 : 3);
     const html = words.join(" ").replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
@@ -1177,7 +1199,7 @@
   async function thumbV2(o, html) {
     const stage = S.stage, estilo = o.thumb.estilo, C = CAPAS_V[estilo], P = thPick(o), [c0, c1, c2, mk] = P.pal;
     let hero = "";
-    if (P.cena) hero = `<svg viewBox="0 0 800 500" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
     else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
     stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer thumb-v tv2 tv2-${estilo}" style="--t0:${c0};--t1:${c1};--t2:${c2};--tm:${mk}">
       <svg class="th-rays" viewBox="0 0 1080 1920" width="1080" height="1920">${FUNDOS_V[C.fundo]()}</svg>

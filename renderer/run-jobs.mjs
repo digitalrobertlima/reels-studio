@@ -78,6 +78,7 @@ export function sanitizeJob(raw, fallbackId) {
       ...(e.lado ? { lado: clip(e.lado, 10) } : {}), ...(e.nome ? { nome: clip(e.nome, 20) } : {}), ...(e.em != null ? { em: Math.max(0, Math.min(1, Number(e.em) || 0)) } : {}), ...(e.alvo != null ? { alvo: Number(e.alvo) | 0 } : {}),
     }));
     for (const k of ["base", "tendencia", "sufixo", "quando"]) if (k in sc) sc[k] = clip(sc[k], 60);
+    if (Array.isArray(s.passos)) sc.passos = s.passos.slice(0, 8).map((x) => clip(x, 60)); else delete sc.passos;
     if (wide && s.capitulo) sc.capitulo = clip(s.capitulo, 60); else delete sc.capitulo;
     if (Array.isArray(s.valores)) sc.valores = s.valores.slice(0, 4).map((v) => Number(String(v).replace(",", ".")) || 0);
     if (Array.isArray(s.rotulos)) sc.rotulos = s.rotulos.slice(0, 4).map((x) => clip(x, 24));

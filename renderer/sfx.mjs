@@ -147,6 +147,7 @@ export function planSfx(job, timeline, level = "epic", meta = null, { trilha = f
         break;
       }
       case "cena": { // mini-história: voo, impacto e fecho (os momentos-chave das histórias ficam por volta destes pontos)
+        if (Array.isArray(s.passos)) break; // história em passos: o som de cada ação vem no instante da palavra (meta.cues)
         add("whoosh", start + dur * 0.32, 0.6);
         add("boom", start + dur * 0.58, 0.45);
         add("ding", start + dur * 0.86, 0.8);
