@@ -61,7 +61,14 @@
   /** Palavras da cena em ms relativos à cena. Usa os tempos reais do TTS; sem eles, estima pelo tamanho. */
   function sceneWords(text, tlScene, as, ae) {
     const raw = tlScene && Array.isArray(tlScene.words) && tlScene.words.length ? tlScene.words : null;
-    if (raw) return raw.map((w) => ({ n: normW(w.w), s: as + Number(w.s), e: as + Number(w.e) })).filter((w) => w.n);
+    if (raw) return raw.flatMap((w) => {
+      const s = as + Number(w.s), e = as + Number(w.e), partes = String(w.w ?? "").split(/\s+/).filter(normW);
+      if (partes.length < 2) return [{ n: normW(w.w), s, e }];
+      // a voz do canal junta o número com a palavra seguinte ("39 reais", "22 de dezembro"): reparte o tempo entre elas, e número por extenso é mais comprido
+      const peso = partes.map((p) => (/\d/.test(p) ? 2 + 4 * p.replace(/\D/g, "").length : 1 + normW(p).length)), soma = peso.reduce((x, y) => x + y, 0);
+      let ac = 0;
+      return partes.map((p, i) => { const a = ac / soma; ac += peso[i]; return { n: normW(p), s: s + a * (e - s), e: s + (ac / soma) * (e - s) }; });
+    }).filter((w) => w.n);
     const toks = plain(text).split(/\s+/).filter(Boolean);
     const wts = toks.map((t) => normW(t).length + 1 + (/[.!?]$/.test(t) ? 5 : /[,;:]$/.test(t) ? 2 : 0));
     const sum = wts.reduce((a, b) => a + b, 0) || 1, span = Math.max(400, ae - as);

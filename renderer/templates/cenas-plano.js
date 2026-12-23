@@ -92,6 +92,41 @@
       },
     };
 
+    /* a máquina do negócio, com quatro portas: cada uma abre no assunto que o vídeo vai mostrar */
+    const PORTAS = [[232, 218, "quem faz o quê"], [568, 218, "o que construir"], [232, 446, "produto por dentro"], [568, 446, "o que pode dar errado"]];
+    const LAMPADA = (cor) => `<path d="M0 -34 a27 27 0 0 1 15 50 v10 h-30 v-10 a27 27 0 0 1 15 -50Z" class="${cor}"/>${rc(-12, 29, 24, 9, 4, "k-steel")}`;
+    cenas["plano-mapa"] = {
+      vb: VB, passos: 5, ms: [1500, 1500, 1500, 1600, 1900], sons: ["mostrar", "adicionar", "adicionar", "adicionar", "riscar"],
+      svg: `${sombra(400, 584, 330)}${rep(3, (i) => `<circle data-p="va${i}" r="20" class="k-gray" style="stroke:none" opacity="0"/>`)}
+        ${G("mq", 400, 330, `${rc(-268, 236, 60, 26, 6, "k-ink")}${rc(208, 236, 60, 26, 6, "k-ink")}${rc(-250, -266, 56, 62, 8, "k-steel")}${rc(-258, -278, 72, 18, 7, "k-ink")}
+          <g transform="translate(222 -232)"><g data-p="al">${ln("M0 0 V-46", "s-steel", 11)}${cc(0, -50, 15, "k-red")}</g>${rc(-26, -14, 52, 22, 9, "k-steel")}</g>
+          ${rc(-346, -232, 692, 476, 34, "k-dark")}${rc(-104, -264, 208, 46, 18, "k-dark")}${rep(5, (i) => `<circle data-p="lz${i}" cx="${-64 + i * 32}" cy="-240" r="9" class="${["k-red", "k-yellow", "k-green", "k-yellow", "k-red"][i]}"/>`)}`, 0, 0.001)}
+        ${PORTAS.map(([x, y, n], i) => G(`po${i}`, x, y, `${rc(-154, -104, 308, 208, 18, "k-ink")}<g data-p="lu${i}">${rc(-148, -98, 296, 196, 14, "k-paper", 'style="stroke:none"')}</g>
+          ${G(`in${i}`, 0, -20, [`${br("mb", -62, -4, 0.62)}${ia("mi", 62, 8, 0.62)}`,
+            `${[-88, 0, 88].map((dx, k) => `<g data-p="id${k}" transform="translate(${dx} 0)">${LAMPADA(k === 1 ? "k-yellow" : "k-gray")}${em(24, 24, k === 1 ? IC.sim : IC.nao, 0, 0.95)}</g>`).join("")}`,
+            `${em(-66, -14, roboLupa("fmapa", 0.62))}<g data-p="e1" transform="translate(50 -6)">${engrenagem(44, 9, "k-gold")}${cc(0, 0, 15, "k-paper")}</g><g data-p="e2" transform="translate(108 40)">${engrenagem(30, 7, "k-teal")}${cc(0, 0, 10, "k-paper")}</g>`,
+            `<g data-p="al3"><path d="M0 -62 L70 56 H-70Z" class="k-yellow" style="stroke-width:9;stroke-linejoin:round"/>${ln("M0 -18 V16", "s-ink", 13)}${cc(0, 38, 8, "k-ink")}</g>`][i], 0, 0.001)}
+          ${G(`le${i}`, 0, 76, tx(0, 8, i === 3 ? 24 : 26, n), 0, 0.001)}
+          <g data-p="pt${i}">${rc(i % 2 ? -302 : 0, -101, 302, 202, 16, "k-steel")}${rc(i % 2 ? -284 : 18, -83, 266, 166, 10, "k-gray")}${tx(i % 2 ? -151 : 151, 34, 104, String(i + 1), "cn-paper")}${rc(i % 2 ? -272 : 252, -24, 14, 48, 7, "k-ink")}</g>`, 0, 0.001)).join("")}`,
+      act(r, q, t) {
+        const [z, ...p] = ps(q, 5), ent = out3(seg(z, 0, 0.42)), treme = z >= 0.62 && p[0] <= 0 ? 2.4 * Math.sin(t / 30) * (0.5 + 0.5 * Math.sin(t / 260)) : 0, abre = p.filter((v) => v > 0).length;
+        const [sx, sy] = squash(seg(z, 0.4, 0.75)); set(P(r, "mq"), tr(400 + treme, 330, 0, Math.max(0.001, ent * sx), Math.max(0.001, ent * sy)));
+        set(P(r, "al"), `rotate(${f(-34 + 68 * Math.sin(seg(p[Math.max(0, abre - 1)], 0, 0.5) * Math.PI))})`);
+        for (let i = 0; i < 5; i++) op(P(r, `lz${i}`), z > 0.5 ? 0.35 + 0.65 * (Math.sin(t / 170 - i * 1.1) > 0 ? 1 : 0) : 0.3);
+        for (let i = 0; i < 3; i++) { const v = ((t / 2300 + i / 3) % 1), e = P(r, `va${i}`); set(e, tr(178 + 26 * Math.sin(v * 5 + i), 44 - 74 * v, 0, 0.5 + 1.1 * v)); op(e, z > 0.6 ? 0.55 * (1 - v) : 0); }
+        PORTAS.forEach(([x, y], i) => {
+          const v = p[i], lado = i % 2 ? 1 : -1, a = out3(seg(v, 0.06, 0.5)), ant = v > 0 && v < 0.1 ? 3 * Math.sin(t / 18) : 0;
+          set(P(r, `po${i}`), tr(x + treme + ant, y, 0, Math.max(0.001, back(seg(z, 0.12 + i * 0.05, 0.6 + i * 0.05)))));
+          set(P(r, `pt${i}`), `translate(${151 * lado} 0) skewY(${f(lado * -9 * Math.sin(a * Math.PI * 0.5))}) scale(${f(Math.max(0.045, 1 - a))} 1)`);
+          op(P(r, `lu${i}`), 0.12 + 0.88 * a); pop(r, `in${i}`, 0, -20, seg(v, 0.26, 0.62), 0, 1); pop(r, `le${i}`, 0, 76, seg(v, 0.4, 0.75));
+        });
+        poseBr(r, "mb", -62, -4, 0.62, t, { olha: [4, 0], r: -50 * seg(p[0], 0.5, 0.9) }); poseIa(r, "mi", 62, 8, 0.62, t, { olha: [-5, 0], l: 50 * seg(p[0], 0.5, 0.9) });
+        for (let k = 0; k < 3; k++) set(P(r, `id${k}`), tr([-88, 0, 88][k], k === 1 ? -5 * Math.abs(Math.sin(t / 330)) : 0, 0, k === 1 ? 1.12 : 0.94));
+        const gi = (t / 26) * (p[2] > 0.3 ? 1 : 0); set(P(r, "e1"), tr(50, -6, gi)); set(P(r, "e2"), tr(108, 40, -gi * 1.28 + 14));
+        set(P(r, "al3"), tr(0, 0, p[3] > 0.55 ? 5 * Math.sin(t / 60) * (0.35 + 0.65 * Math.max(0, Math.sin(t / 420))) : 0));
+      },
+    };
+
     /* os crachás: o que cada um já traz e o que falta na outra ponta */
     const cracha = (k, x, fundo, nome, miolo) => G(k, x, 310, `${rc(-36, -290, 72, 40, 12, "k-steel")}${rc(-172, -268, 344, 540, 28, "k-paper")}${rc(-150, -246, 300, 196, 18, fundo)}<clipPath id="cp-cr-${k}"><rect x="-150" y="-246" width="300" height="196" rx="18"/></clipPath><g clip-path="url(#cp-cr-${k})">${miolo}</g>${em(0, -34, etq(nome, "k-dark", "cn-paper", 25))}`);
     const ficha = (k, x, y, icone, nome) => G(k, x, y, `${rc(-49, -49, 98, 98, 14, "k-light")}${em(0, -11, icone, 0, 1.05)}${tx(0, 39, 16.5, nome)}`, 0, 0.001, 'opacity="0"');
@@ -665,6 +700,40 @@
         ROT.forEach((_, i) => { const v = seg(p[i], 0.1, 0.55); pop(r, `p${i}`, RP[i][0], RP[i][1], v, 0, i === n ? 1.06 + 0.03 * Math.sin(t / 160) : 1); const el = P(r, `ci${i}`), cl = i === n ? "k-yellow" : "k-paper"; if (el && el.getAttribute("class") !== cl) el.setAttribute("class", cl); });
         for (let i = 0; i < 3; i++) { const g = back(seg(q, 0.12 + i * 0.2, 0.5 + i * 0.2)); set(P(r, `fl${i}`), `translate(${[-62, 0, 62][i]} ${[58, 44, 60][i]}) rotate(${f(3 * Math.sin(t / 420 + i))}) scale(${f(Math.max(0.12, g) * 1.05)})`); }
         pop(r, "ti", 400, 258, seg(p[0], 0.4, 0.9));
+      },
+    };
+
+    /* o que dá para levar: quatro lições entram na mochila de quem está assistindo */
+    const LICOES = [[122, "k-teal", ["meça antes", "de construir"]], [307, "k-gold", ["cobre só", "pelo acerto"]], [493, "k-pink", ["deixe o grátis", "vender"]], [678, "k-green", ["corte cedo,", "sem apego"]]];
+    const LICAO = [
+      `<g transform="rotate(-24)">${rc(-62, -17, 124, 34, 5, "k-yellow")}${ln(rep(9, (i) => `M${-50 + i * 12.5} -15 v${i % 2 ? 9 : 16} `), "s-ink", 3.4)}</g>`,
+      `${em(-10, -4, moeda("US$", 40))}${em(30, 28, IC.sim, 0, 1.15)}`,
+      `${rc(-40, -12, 80, 56, 6, "k-red")}${rc(-46, -26, 92, 20, 5, "k-orange")}${rc(-8, -26, 16, 70, 2, "k-yellow", 'style="stroke:none"')}<path d="M0 -26 q-34 -34 -38 -8 q2 12 38 8 q36 4 38 -8 q-4 -26 -38 8Z" class="k-yellow"/>`,
+      `<path d="M-22 50 V-4" class="s-greendark" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-22 12 q-30 -2 -32 -26 q30 0 32 26 M-22 -4 q2 -36 34 -40 q0 36 -34 40" class="k-green"/><g data-p="tes" transform="translate(22 28) scale(-.86 .86)"><g data-p="t1">${ln("M0 0 L48 -30", "s-steel", 8)}${ln("M0 0 L-26 16", "s-red", 8)}<circle cx="-34" cy="22" r="11" fill="none" class="s-red" stroke-width="7"/></g><g data-p="t2">${ln("M0 0 L48 30", "s-steel", 8)}${ln("M0 0 L-26 -16", "s-red", 8)}<circle cx="-34" cy="-22" r="11" fill="none" class="s-red" stroke-width="7"/></g></g>`,
+    ];
+    cenas["plano-licoes"] = {
+      vb: VB, passos: 5, ms: [1500, 1700, 1700, 1700, 2100], sons: ["mostrar", "adicionar", "adicionar", "adicionar", "certo"],
+      svg: `${sombra(400, 578, 116)}${sombra(158, 578, 62)}${sombra(642, 578, 60)}${brilhos("s", [[300, 372], [508, 380], [400, 330], [92, 330], [716, 336]], 1.1)}
+        ${br("br", 158, 474, 0.94)}${ia("ia", 642, 490, 0.98)}
+        ${G("mo", 400, 486, `${ln("M-26 -118 q26 -36 52 0", "s-dark", 11)}<path d="M-86 -62 Q-86 -122 0 -122 Q86 -122 86 -62Z" class="k-blue"/><ellipse cx="0" cy="-62" rx="86" ry="19" class="k-ink"/>`, 0, 0.001)}
+        ${LICOES.map((_, i) => G(`mi${i}`, 0, 0, em(0, 0, LICAO[i].replace(/data-p="[^"]*"/g, ""), 0, 0.62), 0, 1, 'opacity="0"')).join("")}
+        ${G("mf", 400, 486, `<path d="M-90 -62 Q0 -34 90 -62 V56 a34 34 0 0 1 -34 34 H-56 a34 34 0 0 1 -34 -34Z" class="k-blue"/>${rc(-76, 4, 152, 60, 16, "k-teal")}${tx(0, 42, 24, "seu projeto")}${rc(-104, -36, 22, 92, 11, "k-dark")}${rc(82, -36, 22, 92, 11, "k-dark")}`, 0, 0.001)}
+        ${LICOES.map(([x, cor, l], i) => `${G(`va${i}`, x, 128, `<circle r="80" fill="#fff" fill-opacity=".5" class="s-gray" stroke-width="6" stroke-dasharray="15 13"/>${tx(0, 26, 72, String(i + 1), "", 'style="fill:#B9B6C9"')}`, 0, 0.001)}${G(`me${i}`, x, 128, `${cc(0, 0, 86, cor)}${cc(0, 0, 70, "k-paper")}${em(0, 0, LICAO[i], 0, 1)}`, 0, 0.001)}${G(`tx${i}`, x, 250, `${tx(0, 0, 25, l[0])}${tx(0, 30, 25, l[1])}`, 0, 0.001)}`).join("")}`,
+      act(r, q, t) {
+        const [z, ...p] = ps(q, 5); let k = -1; for (let i = 0; i < 4; i++) if (p[i] > 0) k = i;
+        let bx = 1, by = 1; const ent = back(seg(z, 0, 0.45)), cx = k < 0 ? 400 : LICOES[k][0], fim = seg(p[3], 0.75, 1);
+        LICOES.forEach(([x], i) => {
+          const v = p[i]; pop(r, `va${i}`, x, 128, seg(z, 0.3 + i * 0.1, 0.65 + i * 0.1) * (v > 0.2 ? 0 : 1)); pop(r, `me${i}`, x, 128 - 7 * Math.abs(Math.sin(fim * Math.PI * 2 + i * 0.7)) * (fim < 1 ? 1 : 0), seg(v, 0, 0.35), wob(seg(v, 0.15, 0.7), 9)); pop(r, `tx${i}`, x, 250, seg(v, 0.12, 0.42));
+          // uma cópia pequena cai dentro da mochila
+          const c = seg(v, 0.36, 0.72), o = arc(x, 150, 400, 452, 90, in2(c), 16); set(P(r, `mi${i}`), tr(o.x, o.y, o.a + (i - 1.5) * 40 * c, lerp(1.1, 0.8, c))); op(P(r, `mi${i}`), c > 0 && c < 1 ? 1 : 0);
+          const [sx, sy] = squash(seg(v, 0.7, 1)); if (v > 0.7) { bx = sx; by = sy; }
+        });
+        for (const n of ["mo", "mf"]) set(P(r, n), tr(400, 486 + 90 * (1 - by), 0, Math.max(0.001, ent * bx), Math.max(0.001, ent * by)));
+        const ab = 13 + 13 * Math.sin(t / 130); set(P(r, "t1"), `rotate(${f(ab * -0.6)})`); set(P(r, "t2"), `rotate(${f(ab * 0.6)})`);
+        pisca3(r, "s", 5, seg(p[3], 0.7, 0.9), t);
+        const olha = clamp((cx - 400) / 60, -5, 5), sobe = k < 0 ? seg(z, 0.6, 1) * 0.3 : Math.sin(seg(p[k], 0, 0.8) * Math.PI);
+        poseBr(r, "br", 158, 474 - 14 * Math.abs(Math.sin(fim * Math.PI * 3)), 0.94, t, { olha: [olha + 2, k < 0 ? 2 : -5], cab: olha * 0.8, r: -40 - 95 * sobe, l: fim > 0 ? 150 : 0, boca: "sorri" });
+        poseIa(r, "ia", 642, 490 - 12 * Math.abs(Math.sin(fim * Math.PI * 3 + 0.6)), 0.98, t, { olha: [olha - 2, k < 0 ? 2 : -6], l: 40 + 95 * sobe, r: fim > 0 ? -150 : 0 });
       },
     };
 

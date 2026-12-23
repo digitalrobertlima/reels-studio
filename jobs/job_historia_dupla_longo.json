@@ -1,5 +1,6 @@
 {
  "id": "job_historia_dupla_longo",
+ "versao": 2,
  "title": "Um brasileiro e uma IA montam um negócio do zero: o plano completo",
  "format": "16:9",
  "theme": "guru",
@@ -73,16 +74,12 @@
    ]
   },
   {
-   "layout": "step-list",
+   "layout": "cena",
+   "cena": "plano-mapa",
    "title": "O que você vai *ver*",
-   "steps": [
-    "Como a dupla se divide",
-    "Como escolher o que construir",
-    "Cada produto por dentro",
-    "O que pode dar errado"
-   ],
    "text": "Nos próximos minutos eu abro essa máquina inteira na sua frente. Como os dois dividem o trabalho. Como escolhem o que construir. Como cada produto funciona por dentro. E o que ainda pode dar errado.",
    "passos": [
+    "próximos minutos",
     "Como os dois",
     "Como escolhem",
     "Como cada",
@@ -424,7 +421,7 @@
     "só ele",
     "manual gigante",
     "foto da tela",
-    "onde clicar",
+    "ela dizia",
     "juntos"
    ]
   },
@@ -660,7 +657,7 @@
    "passos": [
     "muda uma regra",
     "cestas",
-    "cesta cai",
+    "Se uma cesta",
     "café da manhã"
    ]
   },
@@ -720,16 +717,12 @@
    "capitulo": "Resumo"
   },
   {
-   "layout": "step-list",
+   "layout": "cena",
+   "cena": "plano-licoes",
    "title": "O que *levar*",
-   "steps": [
-    "Meça antes de construir",
-    "Cobre só pelo acerto",
-    "Deixe o grátis vender",
-    "Corte cedo, sem apego"
-   ],
    "text": "E o que você leva para o seu projeto, com ou sem inteligência artificial? Meça antes de construir. Cobre só pelo acerto. Deixe o grátis vender por você. E corte cedo, sem apego, o que não pegou.",
    "passos": [
+    "leva para",
     "Meça antes",
     "Cobre só",
     "Deixe o grátis",

@@ -179,6 +179,7 @@ export function sanitizeJob(raw, fallbackId) {
     subtitles: raw.subtitles !== false,
     handle: clip(raw.handle, 40) || (pet ? "@petshopfocinhos" : ""),
     _raster: ["gpu", "cpu", "cpu-sw"].includes(raw._raster) ? raw._raster : undefined, // só para testes
+    versao: versaoDe(raw),
     created_at: raw.created_at || new Date().toISOString(),
     scenes,
   };
@@ -320,11 +321,15 @@ export function prune(index, dir) {
   writeFileSync(join(dirname(resolve(dir)), "keep-ids.txt"), index.items.map((i) => i.id).join("\n") + "\n"); // usado pela limpeza das Releases
 }
 
+/** Versão do roteiro. Para trocar um vídeo já publicado pelo corrigido: devolva o arquivo de jobs/done para jobs/ com "versao" maior. */
+const versaoDe = (x) => (Number.isInteger(x?.versao) && x.versao > 1 && x.versao < 1000 ? x.versao : undefined);
+const versaoDoArquivo = (f) => { try { return versaoDe(JSON.parse(readFileSync(f, "utf8"))); } catch { return undefined; } };
+
 function pendingJobs(jobsDir, rendersDir) {
   const index = readIndex(rendersDir);
-  const known = new Set(index.items.map((i) => i.id));
+  const known = new Map(index.items.map((i) => [i.id, versaoDe(i) || 1]));
   return readdirSync(jobsDir).filter((f) => /^job_[A-Za-z0-9_-]{1,60}\.json$/.test(f)).sort()
-    .map((f) => ({ file: join(jobsDir, f), id: f.replace(/\.json$/, "") })).filter((j) => !known.has(j.id));
+    .map((f) => ({ file: join(jobsDir, f), id: f.replace(/\.json$/, "") })).filter((j) => !known.has(j.id) || (versaoDoArquivo(j.file) || 1) > known.get(j.id));
 }
 
 /** Renderiza UM job e grava <out>/<id>.mp4, <id>.jpg e entry.json (sucesso ou falha — nunca lança). */
@@ -344,12 +349,12 @@ async function renderToArtifact(p, outDir, a) {
       id: job.id, status: "done", title: job.title, theme: job.theme,
       duration_s: Math.round(r.seconds * 10) / 10, engine: r.engine, music: r.music,
       size_bytes: statSync(r.video).size, video: basename(r.video), thumb: basename(r.thumb), thumb_yt: r.thumbYt ? basename(r.thumbYt) : undefined,
-      youtube: job.youtube, relacionado: job.relacionado, created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
+      youtube: job.youtube, relacionado: job.relacionado, versao: job.versao, created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
     };
     await telegram(job, r.video);
   } catch (e) {
     console.error(e);
-    entry = { id: p.id, status: "failed", title: job?.title || p.id, error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() };
+    entry = { id: p.id, status: "failed", versao: versaoDoArquivo(p.file), title: job?.title || p.id, error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() };
   }
   writeFileSync(join(outDir, "entry.json"), JSON.stringify(entry, null, 2));
   return entry;
@@ -365,6 +370,9 @@ function mergeEntries(entries, rendersDir, fileDirOf) {
       for (const f of [e.video, e.thumb, e.thumb_yt, e.thumb_yt_b, e.thumb_yt_c]) if (f && existsSync(join(dir, f))) copyFileSync(join(dir, f), join(rendersDir, f));
       summary.push(`| ${e.id} | ✅ | ${e.duration_s}s | ${e.engine} · ${e.render_seconds}s de render |`);
     } else summary.push(`| ${e.id} | ❌ | — | ${String(e.error).slice(0, 80).replace(/\|/g, "/")} |`);
+    // a correção falhou: o vídeo que já estava no ar fica (só anota a versão, para a fila não repetir sozinha)
+    const antes = index.items.find((i) => i.id === e.id && i.status === "done");
+    if (antes && e.status !== "done") { antes.versao = e.versao; continue; }
     index.items = index.items.filter((i) => i.id !== e.id);
     index.items.unshift(e);
   }
@@ -499,12 +507,12 @@ async function assembleMode(a) {
       size_bytes: statSync(video).size, video_file: basename(video), video: existsSync(web) ? basename(web) : undefined, thumb: basename(thumb), thumb_yt: existsSync(thumbYt) ? basename(thumbYt) : undefined,
       thumb_yt_b: existsSync(thumbYtB) ? basename(thumbYtB) : undefined, thumb_yt_c: existsSync(thumbYtC) ? basename(thumbYtC) : undefined,
       url: repo ? `https://github.com/${repo}/releases/download/${RELEASE_TAG}/${basename(video)}` : undefined,
-      youtube: yt, chapters: caps || undefined,
+      youtube: yt, chapters: caps || undefined, versao: job.versao,
       created_at: job.created_at, rendered_at: new Date().toISOString(), render_seconds: Math.round((Date.now() - started) / 1000),
     };
   } catch (e) {
     console.error(e);
-    entry = { id, status: "failed", title: job?.title || id, format: "16:9", error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() };
+    entry = { id, status: "failed", versao: versaoDoArquivo(join(resolve(a.jobs || "jobs"), `${id}.json`)), title: job?.title || id, format: "16:9", error: String(e.message || e).slice(0, 400), rendered_at: new Date().toISOString() };
   }
   writeFileSync(join(outDir, "entry.json"), JSON.stringify(entry, null, 2));
   log(entry.status === "done" ? `✓ ${id} montado (${entry.duration_s}s)` : `✗ ${id}: ${entry.error}`);
