@@ -2,6 +2,26 @@
 
 Registro do que foi feito e decidido, para ninguém precisar lembrar de cabeça.
 
+## 2026-12-23 — O plano completo da dupla: vídeo de 15 minutos
+
+**Pedido do Robert:** "um vídeo de 15 minutos bem explicadinho com cada detalhe e cada nova ilustração perfeitamente explicando visualmente o que nós dois estamos construindo juntos".
+
+**O vídeo** (`jobs/job_historia_dupla_longo.json`): 55 cenas em 9 capítulos, do pedido da pasta vazia até o que falta para a primeira venda. É o primeiro vídeo longo do estúdio com 15 minutos (os outros têm de 6 a 8). Os fatos e as fontes estão no campo `checar`. Diz a verdade em toda parte: zero vendas até 23/12/2026. Fica fora do vídeo tudo que é pessoal do Robert.
+
+**49 ilustrações animadas novas**, com os mesmos personagens do Short (o brasileiro de camisa amarela e a IA laranja):
+- `renderer/templates/cenas-plano.js` (27): a dupla, a peneira de ideias, a medição da loja de robôs, a estratégia, os riscos.
+- `renderer/templates/cenas-produtos.js` (22): o robô por dentro, a fábrica automática, o balcão da lanchonete.
+- `renderer/templates/cenas-pecas.js`: peças prontas para montar cenas novas (celular, janela, cupom, impressora, moeda, lupa, loja).
+- Funcionam também no vertical.
+
+**Cada ação na palavra da voz (`passos`).** Antes, uma cena animada só tinha o começo preso à fala; o resto corria por tempo. Agora o roteiro diz a palavra de cada passo e a ação começa 0,12 s antes dela, com o som certo. Também vale em `step-list`, `timeline`, `svg-diagram`, `comparison-cards` e `quiz`. Sem o campo, tudo continua como era.
+
+**Cenário novo `oficina`:** ferramentas na parede, robô na bancada, planta da loja e a noite na janela. O relógio marca 1h31, a hora em que o primeiro robô foi publicado.
+
+**Correção nas capas:** o recorte da lupa e dos crachás vazava na miniatura, porque a cena escondida na página tinha os mesmos nomes internos. Agora a capa usa nomes próprios.
+
+**Conferido:** auditoria do telão com 0 cortes nas 56 cenas; regressão com as 254 marcas idênticas às da `main`; nas 92 cenas animadas do estúdio, todo recorte usado na capa está dentro do próprio desenho.
+
 ## 2026-12-23 — Fevereiro: 4 vídeos de quinta, 12 Shorts e cenários no vídeo longo
 
 - **Vídeos de quinta:** Pix seguro (caminho em etapas), rotativo do cartão (história da Carla, personagem fictícia), poupança x CDB x Tesouro Selic (campeonato) e pirâmide (investigação). Fontes no campo `checar` de cada roteiro.

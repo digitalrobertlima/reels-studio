@@ -771,6 +771,8 @@
     has(n) { return !!base(n); },
     resolve(n) { n = ALIAS[n] || n; return base(n) ? n : null; },
     guess(text) { for (const [re, n] of GUESS) if (re.test(text || "")) return n; return null; },
+    /** como a cena quer ser mostrada: vb = moldura do desenho; passos = quantas ações; ms e sons = duração e som de cada ação */
+    info(n) { const b = base(n), c = b ? CENAS[b[0]] : {}; return { vb: c.vb || "30 70 740 410", capa: c.vb || "0 0 800 500", alta: !!c.vb, passos: c.passos || 0, ms: c.ms || [], sons: c.sons || [] }; },
     svg(n) { const b = base(n); if (!b) return ""; const c = CENAS[b[0]]; return `<g class="illu-prop cena cena-${b[0]}">${typeof c.svg === "function" ? c.svg(b[1]) : c.svg}</g>`; },
     act(root, n, q, t) { const b = base(n); if (!b) return; const g = root.querySelector(".cena") || root; CENAS[b[0]].act(g, clamp(q), t || 0, b[1]); },
   };

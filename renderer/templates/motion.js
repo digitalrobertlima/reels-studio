@@ -81,6 +81,16 @@
     }
     return after > -Infinity ? wordAt(words, query) : null;
   }
+  /** "passos" numa lista: o item i entra quando a voz diz a palavra dele (sem isso, vale o tempo de costume). */
+  function naPalavra(sc, ctx, at) {
+    if (!Array.isArray(sc.passos)) return at;
+    let prev = -Infinity;
+    return at.map((a, i) => {
+      const x = sc.passos[i] ? ctx.wordAt(sc.passos[i], prev === -Infinity ? prev : prev + 121) : null;
+      return (prev = Math.max(x == null ? a : x - 120, prev === -Infinity ? 300 : prev + 250));
+    });
+  }
+  const comSom = (sc, at, faz = "mostrar") => (Array.isArray(sc.passos) ? at.map((x) => ({ at: x, faz })) : null);
   /** Tempo de início de cada token do texto (para legendas exatas). */
   function tokenTimes(text, words) {
     const toks = plain(text).split(/\s+/).filter(Boolean), out = new Array(toks.length).fill(null);
@@ -273,7 +283,7 @@
       let at = [];
       return {
         el, anims,
-        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = its.map((_, i) => Math.max(300, ctx.as + span * (i / its.length) * 0.9)); its.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur })); },
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = naPalavra(sc, ctx, its.map((_, i) => Math.max(300, ctx.as + span * (i / its.length) * 0.9))); this.fx = comSom(sc, at); its.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur })); },
         update(ts) { this.cues = its.map((x, i) => ({ at: at[i], el: x })); bar.style.transform = `scaleY(${E.out3(seg(ts, 200, (at[at.length - 1] || 800) + 500)).toFixed(4)})`; its.forEach((it, i) => it.classList.toggle("on", ts >= at[i] && (i === its.length - 1 || ts < at[i + 1]))); },
       };
     },
@@ -330,7 +340,7 @@
       let reveal = 0;
       return {
         el, anims,
-        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, ctx.as + span * clamp(sc.action_at ?? 0.72)); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, naPalavra(sc, ctx, [ctx.as + span * clamp(sc.action_at ?? 0.72)])[0]); this.fx = comSom(sc, [reveal], "certo"); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
         update(ts) { this.cues = [{ at: reveal, el: os[ans] }]; const p = E.out3(seg(ts, reveal, reveal + 500)); os.forEach((o, i) => { o.style.setProperty("--ok", i === ans ? p.toFixed(3) : "0"); o.style.setProperty("--no", i === ans ? "0" : p.toFixed(3)); }); },
       };
     },
@@ -339,10 +349,11 @@
       const C = window.RS_CENA;
       const nome = C ? (C.resolve(sc.cena) || C.guess(sc.text)) : null;
       if (!nome) return BUILDERS.ilustracao({ ...sc, layout: "ilustracao" }, m);
+      const info = C.info(nome);
       const el = h(`<section class="scene l-illu l-cena">
         ${sc.kicker ? `<div class="kicker">${esc(sc.kicker)}</div>` : ""}
         ${sc.title ? `<h2 class="ill-title fit">${wordsHTML(sc.title)}</h2>` : ""}
-        <div class="ill-stage"><svg class="cena-svg a" viewBox="30 70 740 410">${C.svg(nome)}</svg></div>
+        <div class="ill-stage"><svg class="cena-svg a" viewBox="${info.vb}"${info.alta ? ` style="aspect-ratio:${info.vb.split(" ").slice(2).join("/")}"` : ""}>${C.svg(nome)}</svg></div>
         ${sc.label ? `<p class="label">${richHTML(sc.label)}</p>` : ""}
       </section>`);
       const anims = [];
@@ -353,11 +364,32 @@
       const A = el.querySelector(".cena-svg");
       anims.push({ el: A, kind: "pop", at: 120, dur: 700 });
       const lab = el.querySelector(".label"); if (lab) anims.push({ el: lab, kind: "rise-sm", at: 900, dur: 600 });
+      // "passos": cada ação da história acontece quando a voz diz a palavra dela (a cena declara quantas ações tem)
+      const nP = info.passos, quer = nP && Array.isArray(sc.passos) ? sc.passos : null;
+      let tp = null;
       return {
         el, anims,
-        layout() { if (t) fit(t, 110, 50, 220); },
+        layout(ctx) {
+          if (t) fit(t, 110, 50, 220);
+          if (!quer) return;
+          const span = Math.max(800, ctx.ae - ctx.as);
+          let prev = -Infinity;
+          tp = Array.from({ length: nP }, (_, i) => {
+            let x = quer[i] ? ctx.wordAt(quer[i], prev === -Infinity ? -Infinity : prev + 1) : null;
+            if (x == null) x = ctx.as + (span * i) / nP;
+            return (prev = Math.max(x - 120, prev === -Infinity ? 350 : prev + 250));
+          });
+          this.fx = tp.map((at, i) => ({ at, faz: info.sons[i] || "mostrar" })); // som e empurrão de câmera em cada ação
+        },
         update(ts, ctx) {
           updateMarks(tw.marks, ts, tw.markAt);
+          if (tp) {
+            let q = 0;
+            for (let i = 0; i < nP; i++) q += seg(ts, tp[i], Math.min(tp[i] + (info.ms[i] || 1300), i < nP - 1 ? tp[i + 1] : ctx.dur)) / nP;
+            this.cues = [{ at: tp[0], el: A }];
+            C.act(A, nome, q, ts);
+            return;
+          }
           const qa = sc.quando ? ctx.wordAt(sc.quando) : null;
           const at = qa != null ? Math.max(400, qa - 250) : Math.max(500, ctx.as + 0.12 * Math.max(600, ctx.ae - ctx.as));
           const dur = clamp((ctx.ae - at) * 0.92, 3200, 9000) || 4000; // a história ocupa a fala (sem correr nem arrastar)
@@ -543,7 +575,8 @@
       return {
         el, anims,
         layout(ctx) {
-          bAt = Math.max(900, ctx.as + (ctx.ae - ctx.as) * 0.45);
+          bAt = Math.max(900, naPalavra(sc, ctx, [ctx.as + (ctx.ae - ctx.as) * 0.45])[0]);
+          this.fx = comSom(sc, [bAt], "certo");
           anims.push({ el: ca, kind: m.card, at: 150, dur: m.dur + 100 });
           anims.push({ el: vs, kind: "pop", at: bAt - 260, dur: 420 });
           anims.push({ el: cb, kind: m.card, at: bAt, dur: m.dur + 100 });
@@ -581,7 +614,8 @@
         el, anims,
         layout(ctx) {
           const span = Math.max(600, ctx.ae - ctx.as);
-          at = items.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / items.length) * 0.92));
+          at = naPalavra(sc, ctx, items.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / items.length) * 0.92)));
+          this.fx = comSom(sc, at);
           items.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur }));
           const ol = el.querySelector(".steps");
           const size = items.length <= 3 ? 74 : items.length <= 4 ? 64 : 54;
@@ -642,7 +676,8 @@
         el, anims,
         layout(ctx) {
           const span = Math.max(600, ctx.ae - ctx.as);
-          at = nodeEls.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / n) * 0.92));
+          at = naPalavra(sc, ctx, nodeEls.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / n) * 0.92)));
+          this.fx = comSom(sc, at);
           nodeEls.forEach((ne, i) => anims.push({ el: ne, kind: i % 2 ? "slide-r" : "slide-l", at: at[i], dur: m.dur }));
           nodeEls.forEach((ne) => fit(ne.querySelector(".node-t"), 54, 30, S.wide ? nodeH - 30 : 140));
         },
@@ -1109,6 +1144,8 @@
     if (!/\*/.test(words.join(" ")) && words.length) { let k = words.length - 1; while (k > 0 && words[k].replace(/[^\p{L}\p{N}]/gu, "").length < 4) k--; const m = words[k].match(/[?!.,]+$/); words[k] = `*${words[k].replace(/[?!.,]+$/, "")}*${m ? m[0] : ""}`; }
     return words;
   }
+  // a mesma cena também está escondida no vídeo: na capa os ids (recortes, degradês) ganham outro nome, senão o recorte aponta para a cena escondida e falha
+  const idsDaCapa = (svg) => svg.replace(/(\sid="|url\(#|href="#)([\w-]+)/g, "$1capa-$2");
   async function thumb(o) {
     if (!S.wide || !S.ready) return false;
     const stage = S.stage, v = ["a", "b", "c"].includes(o.variante) ? o.variante : "a";
@@ -1117,7 +1154,7 @@
     stage.classList.remove("thumb-v2-b", "thumb-v2-c");
     const rays = Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2, b = a + Math.PI / 24, r = 2600, cx = 1300, cy = 600; return `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * r).toFixed(0)} ${(cy + Math.sin(a) * r).toFixed(0)}L${(cx + Math.cos(b) * r).toFixed(0)} ${(cy + Math.sin(b) * r).toFixed(0)}Z"/>`; }).join("");
     let hero = "";
-    if (P.cena) hero = `<svg viewBox="0 0 800 500" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${idsDaCapa(window.RS_CENA.svg(P.cena))}</svg>`;
     else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
     const words = thWords(o.title || S.job.title, v === "a" ? 4 : 3);
     const html = words.join(" ").replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
@@ -1179,7 +1216,7 @@
   async function thumbV2(o, html) {
     const stage = S.stage, estilo = o.thumb.estilo, C = CAPAS_V[estilo], P = thPick(o), [c0, c1, c2, mk] = P.pal;
     let hero = "";
-    if (P.cena) hero = `<svg viewBox="0 0 800 500" width="100%" height="100%">${window.RS_CENA.svg(P.cena)}</svg>`;
+    if (P.cena) hero = `<svg viewBox="${window.RS_CENA.info(P.cena).capa}" width="100%" height="100%">${idsDaCapa(window.RS_CENA.svg(P.cena))}</svg>`;
     else if (P.prop && window.RS_ILLU) hero = `<svg viewBox="0 0 400 400" width="100%" height="100%">${window.RS_ILLU.svg(P.prop)}</svg>`;
     stage.insertAdjacentHTML("beforeend", `<div class="thumb-layer thumb-v tv2 tv2-${estilo}" style="--t0:${c0};--t1:${c1};--t2:${c2};--tm:${mk}">
       <svg class="th-rays" viewBox="0 0 1080 1920" width="1080" height="1920">${FUNDOS_V[C.fundo]()}</svg>
