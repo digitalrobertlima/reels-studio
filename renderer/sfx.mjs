@@ -133,8 +133,9 @@ export function planSfx(job, timeline, level = "epic", meta = null, { trilha = f
     switch (s.layout) {
       case "hook-title": add("boom", start + 40, i === 0 ? 1 : 0.8); break;
       case "big-stat": add("riser", start - 200, 0.9); add("boom", start + 1150); break;
-      case "comparison-cards": add("boom", start + 120, 0.6); add("tick", start + 520, 0.9); break;
+      case "comparison-cards": add("boom", start + 120, 0.6); if (!Array.isArray(s.passos)) add("tick", start + 520, 0.9); break;
       case "step-list": {
+        if (Array.isArray(s.passos)) break; // itens presos à palavra: o som vem com cada um (meta.cues)
         const n = Math.min((s.steps || []).length, 6);
         for (let k = 0; k < n; k++) add("tick", start + 450 + (k * dur * 0.6) / Math.max(n, 1));
         break;
@@ -154,14 +155,15 @@ export function planSfx(job, timeline, level = "epic", meta = null, { trilha = f
         break;
       }
       case "timeline": case "ranking": {
+        if (Array.isArray(s.passos)) break;
         const n = Math.min((s.items || []).length, 5);
         for (let k = 0; k < n; k++) add("tick", start + 300 + (k * dur * 0.8) / Math.max(n, 1));
         break;
       }
-      case "quiz": add("riser", start + dur * 0.72 - 900, 0.6); add("boom", start + dur * 0.72, 0.7); break;
+      case "quiz": if (Array.isArray(s.passos)) break; add("riser", start + dur * 0.72 - 900, 0.6); add("boom", start + dur * 0.72, 0.7); break;
       case "citacao": add("boom", start + 60, 0.45); break;
       case "svg-diagram": {
-        const n = Math.min((s.nodes || []).length, 5);
+        const n = Array.isArray(s.passos) ? 0 : Math.min((s.nodes || []).length, 5);
         for (let k = 0; k < n; k++) add("tick", start + 500 + (k * dur * 0.55) / Math.max(n, 1));
         add("boom", start + 120, 0.5);
         break;

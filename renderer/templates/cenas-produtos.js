@@ -72,7 +72,7 @@
     /* a ficha da loja, preenchida campo por campo, vira uma linha de tabela */
     const CAMPOS = [["país", "Reino Unido"], ["produtos", "248"], ["preço do meio", "£ 14"], ["último produto", "há 6 dias"], ["aplicativos", "3 instalados"]];
     cenas["robo-ficha"] = {
-      vb: VB, passos: 6, ms: [1100, 1100, 1100, 1100, 1100, 2000], sons: ["mostrar", "mostrar", "mostrar", "mostrar", "mostrar", "trocar"],
+      vb: VB, passos: 7, ms: [1500, 1000, 1000, 1000, 1000, 1000, 2000], sons: ["trocar", "mostrar", "mostrar", "mostrar", "mostrar", "mostrar", "trocar"],
       svg: `${G("jan", 208, 280, `${janela(330, 360, `${rc(-150, -146, 300, 64, 10, "k-brown")}${tx(0, -104, 30, "Café da Serra", "cn-paper")}${[[-78, -20], [78, -20], [-78, 104], [78, 104]].map(([x, y], i) => em(x, y, `${rc(-66, -52, 132, 106, 10, "k-light")}<path d="M-22 -24 H16 V6 q0 14 -19 14 q-19 0 -19 -14Z" class="${["k-red", "k-teal", "k-orange", "k-purple"][i]}"/>${ln("M16 -16 h7 q8 0 8 9 q0 9 -15 9", "s-steel", 4)}${rc(-30, 32, 60, 10, 5, "k-gold")}`)).join("")}`, "k-dark")}`)}
         ${G("lp", 200, 200, lupa("rficha"), 0, 0.8)}
         ${G("fic", 578, 290, `${rc(-170, -236, 340, 472, 22, "k-dark", DE)}${rc(-156, -222, 312, 62, 14, "k-yellow", AM)}${tx(0, -180, 30, "ficha da loja")}
@@ -80,12 +80,12 @@
         ${G("tab", 400, 330, `${rc(-352, -196, 704, 392, 18, "k-dark", DE)}${["país", "produtos", "preço", "último", "apps"].map((n, i) => tx(-262 + i * 131, -150, 24, n, "", 'style="fill:#FFC53D"')).join("")}
           ${rep(4, (l) => `<g data-p="tl${l}">${rc(-338, -126 + l * 78, 676, 68, 12, "k-light", l ? CR : AM)}${(l ? [["Canadá", "Brasil", "Itália"][l - 1], ["96", "1.020", "35"][l - 1], ["$ 22", "R$ 89", "€ 40"][l - 1], ["há 2 dias", "há 9 dias", "há 1 mês"][l - 1], ["5", "8", "2"][l - 1]] : ["R. Unido", "248", "£ 14", "há 6 dias", "3"]).map((n, i) => tx(-262 + i * 131, -82 + l * 78, 24, n)).join("")}</g>`)}`, 0, 0.001)}${G("ex", 652, 575, tx(0, 0, 19, "exemplo inventado", "cn-ink", 'opacity=".6"'))}`,
       act(r, q, t) {
-        const p = ps(q, 6), en = out3(seg(p[0], 0, 0.45)), vira = io(seg(p[5], 0, 0.4)), alvo = [[210, 178], [140, 290], [290, 290], [140, 410], [290, 410]];
-        set(P(r, "jan"), tr(208 - 400 * (1 - en) - 460 * vira, 280)); op(P(r, "jan"), p[0] > 0 && vira < 1 ? 1 : 0);
+        const [z, ...p] = ps(q, 7), en = out3(seg(z, 0, 0.45)), vira = io(seg(p[5], 0, 0.4)), alvo = [[210, 178], [140, 290], [290, 290], [140, 410], [290, 410]];
+        set(P(r, "jan"), tr(208 - 400 * (1 - en) - 460 * vira, 280)); op(P(r, "jan"), z > 0 && vira < 1 ? 1 : 0);
         let k = 0; for (let i = 0; i < 5; i++) if (p[i] > 0) k = i;
         const an = alvo[Math.max(0, k - 1)], al = alvo[k], m = io(seg(p[k], 0, 0.4));
-        set(P(r, "lp"), tr(lerp(an[0], al[0], m) + 6 * Math.sin(t / 260) - 460 * vira, lerp(an[1], al[1], m) + 6 * Math.cos(t / 300), 4 * Math.sin(t / 400), 0.72 * back(seg(p[0], 0.2, 0.6)) + 0.001));
-        const fs = back(seg(p[0], 0.1, 0.5)); set(P(r, "fic"), `${tr(lerp(578, 400, vira), lerp(290, 196, vira))} scale(${f(Math.max(0.001, fs * lerp(1, 2, vira)))} ${f(Math.max(0.001, fs * lerp(1, 0.14, vira)))})`); op(P(r, "fic"), p[0] > 0.1 ? 1 - seg(p[5], 0.3, 0.42) : 0);
+        set(P(r, "lp"), tr(lerp(an[0], al[0], m) + 6 * Math.sin(t / 260) - 460 * vira, lerp(an[1], al[1], m) + 6 * Math.cos(t / 300), 4 * Math.sin(t / 400), 0.72 * back(seg(z, 0.3, 0.7)) + 0.001));
+        const fs = back(seg(z, 0.5, 0.95)); set(P(r, "fic"), `${tr(lerp(578, 400, vira), lerp(290, 196, vira))} scale(${f(Math.max(0.001, fs * lerp(1, 2, vira)))} ${f(Math.max(0.001, fs * lerp(1, 0.14, vira)))})`); op(P(r, "fic"), z > 0.5 ? 1 - seg(p[5], 0.3, 0.42) : 0);
         for (let i = 0; i < 5; i++) { const v = seg(p[i], 0.35, 0.6); op(P(r, `v${i}`), v); set(P(r, `c${i}`), tr(134, 0, 0, Math.max(0.001, back(seg(p[i], 0.5, 0.8))))); }
         pop(r, "tab", 400, 330, seg(p[5], 0.3, 0.6)); for (let l = 0; l < 4; l++) { const v = out3(seg(p[5], 0.38 + l * 0.12, 0.6 + l * 0.12)); set(P(r, `tl${l}`), tr(60 * (1 - v), 0)); op(P(r, `tl${l}`), v); }
       },
@@ -94,7 +94,7 @@
     /* os três filtros do pedido: o que não bate nem chega na mão do cliente */
     const BOLAS = Array.from({ length: 15 }, (_, i) => ({ x: 250 + ((i * 83) % 300), cor: ["k-pink", "k-blue", "k-purple", "k-teal", "k-orange"][i % 5], ate: [0, 1, 0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 0, 2, 3][i] }));
     cenas["robo-filtro"] = {
-      vb: VB, passos: 5, ms: [1500, 1300, 1300, 1300, 2300], sons: ["riscar", "adicionar", "adicionar", "adicionar", "certo"],
+      vb: VB, passos: 5, ms: [1900, 1300, 1300, 1300, 2300], sons: ["riscar", "adicionar", "adicionar", "adicionar", "certo"],
       svg: `${sombra(400, 572, 200)}<g data-p="fun">${rc(206, 128, 16, 330, 8, "k-steel")}${rc(578, 128, 16, 330, 8, "k-steel")}<path d="M206 118 L150 44 H650 L594 118Z" class="k-gray"/>${rc(196, 108, 408, 22, 10, "k-steel")}</g>
         ${BOLAS.map((b, i) => G(`b${i}`, b.x, 70, b.ate === 3 ? loja("k-gold") : loja(b.cor), 0, 0.5)).join("")}
         ${["só Reino Unido", "só café", "novidade em 30 dias"].map((n, i) => G(`f${i}`, 400, 194 + i * 92, `${rc(-196, -23, 392, 46, 14, ["k-red", "k-brown", "k-greendark"][i])}${rep(9, (j) => cc(-176 + j * 44, 15, 4.5, "k-paper", 'opacity=".55" style="stroke:none"'))}${tx(0, 5, 26, n, "cn-paper")}`)).join("")}
@@ -145,17 +145,18 @@
       [585, 440, "equipes de vendas", "k-greendark", { cor: "k-gold", cabelo: "longo" }, `${rc(-36, -34, 72, 68, 8, "k-paper")}${em(0, 4, IC.grafico, 0, 1.3)}`],
     ];
     cenas["robo-clientes"] = {
-      vb: VB, passos: 4, ms: [1500, 1500, 1500, 1600], sons: ["mostrar", "mostrar", "mostrar", "certo"],
-      svg: `${QUEM.map(([x, y, n, cor, g, ic], i) => G(`c${i}`, x, y, `${rc(-174, -128, 348, 262, 24, cor)}<clipPath id="cl-quem${i}"><rect x="-174" y="-128" width="348" height="206"/></clipPath><g clip-path="url(#cl-quem${i})">${gente(`g${i}`, -84, 20, 1.06, g)}</g>${G(`i${i}`, 88, -32, ic, 0, 0.001)}${rc(-158, 78, 316, 44, 14, "k-paper")}${tx(0, 109, 27, n)}`, 0, 0.001)).join("")}
+      vb: VB, passos: 5, ms: [1300, 1500, 1500, 1500, 1600], sons: ["mostrar", "mostrar", "mostrar", "mostrar", "certo"],
+      svg: `${QUEM.map(([x, y], i) => G(`va${i}`, x, y, `<rect x="-168" y="-122" width="336" height="250" rx="22" fill="#fff" fill-opacity=".5" class="s-gray" stroke-width="6" stroke-dasharray="18 16"/>${tx([26, -26, 26, -26][i] * -1.4, 36, 104, "?", "", 'style="fill:#B9B6C9"')}`, 0, 0.001)).join("")}
+        ${QUEM.map(([x, y, n, cor, g, ic], i) => G(`c${i}`, x, y, `${rc(-174, -128, 348, 262, 24, cor)}<clipPath id="cl-quem${i}"><rect x="-174" y="-128" width="348" height="206"/></clipPath><g clip-path="url(#cl-quem${i})">${gente(`g${i}`, -84, 20, 1.06, g)}</g>${G(`i${i}`, 88, -32, ic, 0, 0.001)}${rc(-158, 78, 316, 44, 14, "k-paper")}${tx(0, 109, 27, n)}`, 0, 0.001)).join("")}
         ${G("tab", 400, 300, `${rc(-54, -42, 108, 84, 12, "k-dark", DE)}${rc(-44, -32, 88, 16, 4, "k-yellow", AM)}${rep(3, (i) => rc(-44, -11 + i * 15, 88, 11, 3, "k-light", CR))}`, 0, 0.001)}`,
       act(r, q, t) {
-        const p = ps(q, 4), D = [[-1, -1], [1, -1], [-1, 1], [1, 1]]; let k = 0; for (let i = 0; i < 4; i++) if (p[i] > 0) k = i;
+        const [z, ...p] = ps(q, 5), D = [[-1, -1], [1, -1], [-1, 1], [1, 1]]; let k = 0; for (let i = 0; i < 4; i++) if (p[i] > 0) k = i;
         QUEM.forEach(([x, y], i) => {
-          const v = out3(seg(p[i], 0, 0.4)); set(P(r, `c${i}`), tr(x + D[i][0] * 420 * (1 - v), y, 0, 1)); op(P(r, `c${i}`), p[i] > 0 ? 1 : 0);
+          const v = out3(seg(p[i], 0, 0.4)); set(P(r, `c${i}`), tr(x + D[i][0] * 420 * (1 - v), y, 0, 1)); op(P(r, `c${i}`), p[i] > 0 ? 1 : 0); pop(r, `va${i}`, x, y, seg(z, 0.25 + i * 0.1, 0.6 + i * 0.1) * (v >= 1 ? 0 : 1), 0, 1);
           const rec = seg(p[i], 0.45, 0.8); set(P(r, `i${i}`), tr(88, -32 + 4 * Math.sin(t / 300 + i), wob(seg(p[i], 0.4, 1), 8), Math.max(0.001, back(seg(p[i], 0.3, 0.65)) * 1.15)));
           poseBr(r, `g${i}`, -84, 20 - 12 * Math.abs(Math.sin(rec * Math.PI * 2)), 1.06, t + i * 400, { olha: [D[i][0] < 0 ? 4 : 4, D[i][1] < 0 ? 3 : -3], r: i % 2 ? 0 : -60 * rec, l: i % 2 ? 60 * rec : 0 });
         });
-        const vai = Math.sin(seg(p[k], 0.35, 0.95) * Math.PI); pop(r, "tab", 400 + D[k][0] * 34 * vai, 300 + D[k][1] * 26 * vai, seg(p[0], 0.1, 0.5), D[k][0] * 7 * vai, 1.06);
+        const vai = Math.sin(seg(p[k], 0.35, 0.95) * Math.PI); pop(r, "tab", 400 + D[k][0] * 34 * vai, 300 + D[k][1] * 26 * vai, seg(z, 0, 0.45), D[k][0] * 7 * vai, lerp(1.7, 1.06, io(seg(p[0], 0, 0.3))));
       },
     };
 
@@ -184,7 +185,7 @@
     const pao = (cor, corte) => `<path d="M-78 20 Q-84 -30 -30 -36 H34 Q86 -30 78 20 Q74 34 60 34 H-60 Q-74 34 -78 20Z" class="${cor}"/>${[-36, 0, 36].map((x) => ln(`M${x - 11} -20 q8 14 22 20`, corte, 7)).join("")}`;
     const meia = (n) => rep(5, (i) => em(-92 + i * 46, 0, `${estrela(21, "k-light")}${i < n ? estrela(21, "k-gold") : i === n ? `<clipPath id="cl-meia"><rect x="-22" y="-22" width="22" height="44"/></clipPath><g clip-path="url(#cl-meia)">${estrela(21, "k-gold")}</g>` : ""}`));
     cenas["robo-fresco"] = {
-      vb: VB, passos: 5, ms: [1500, 1500, 1500, 1600, 1900], sons: ["mostrar", "mostrar", "riscar", "trocar", "certo"],
+      vb: VB, passos: 5, ms: [2200, 1500, 1500, 1600, 1900], sons: ["mostrar", "mostrar", "riscar", "trocar", "certo"],
       svg: `${rc(396, 40, 8, 540, 4, "k-gray", 'opacity=".7" style="stroke:none"')}
         <g data-p="pil">${rep(9, (i) => em(208 + (i % 2 ? 9 : -7) + (i % 3) * 3, 420 - i * 26, `${rc(-128, -13, 256, 26, 6, i % 2 ? "k-paper" : "k-light")}${ln("M-108 0 H-20 M-4 0 H52", "s-gray", 4)}`, (i % 3) - 1))}</g>
         ${G("n1", 208, 92, `${tx(0, 0, 38, "7,9 milhões")}${tx(0, 32, 24, "de lojas na lista")}`, 0, 0.001)}${G("no", 208, 506, `${meia(3)}${tx(0, 54, 25, "nota de 3,0 a 3,9")}`, 0, 0.001)}
@@ -223,7 +224,7 @@
         const y = 368, voo = arc(566, y, 700, 176, 60, m4), prova = [b, c, d].some((v) => v > 0.45 && v < 0.72);
         set(P(r, "rb"), m4 > 0 ? tr(voo.x, voo.y, 0, 1 - 0.36 * m4) : tr(x + (prova ? 2.5 * Math.sin(t / 22) : 0), y + 2 * Math.sin(t / 200), 0, 1));
         const anda = [a, b, c, d].some((v) => v > 0 && v < 0.45) ? 1 : 0; for (let i = 0; i < 12; i++) set(P(r, `ro${i}`), tr(54 + i * 58, 492, anda ? (t / 2.2) % 360 : 0));
-        PROVAS.forEach(([px], i) => { const ok = seg([b, c, d][i], 0.7, 0.92); set(P(r, `p${i}`), tr(px, 300 - 420 * (1 - out3(seg(a, i * 0.14, 0.5 + i * 0.14))))); op(P(r, `l${i}0`), ok > 0 ? 0 : 1); set(P(r, `l${i}1`), tr(52, -90, 0, Math.max(0.001, back(ok)))); op(P(r, `l${i}1`), ok > 0 ? 1 : 0); pop(r, `e${i}`, px, 142, seg([b, c, d][i], 0.1, 0.4)); });
+        PROVAS.forEach(([px], i) => { const ok = seg([b, c, d][i], 0.7, 0.92); set(P(r, `p${i}`), tr(px, 300 - 420 * (1 - out3(seg(a, i * 0.14, 0.5 + i * 0.14))))); op(P(r, `p${i}`), a > i * 0.14 ? 1 : 0); op(P(r, `l${i}0`), ok > 0 ? 0 : 1); set(P(r, `l${i}1`), tr(52, -90, 0, Math.max(0.001, back(ok)))); op(P(r, `l${i}1`), ok > 0 ? 1 : 0); pop(r, `e${i}`, px, 142, seg([b, c, d][i], 0.1, 0.4)); });
         pop(r, "se", 372, 74, seg(e, 0, 0.35)); set(P(r, "loja"), tr(700 + 160 * (1 - out3(seg(a, 0.3, 0.9))), 196)); pisca3(r, "s", 4, seg(e, 0.75, 1), t);
       },
     };
@@ -234,7 +235,7 @@
     const corpo = (cor = "k-teal") => `${rc(-52, -34, 104, 96, 28, cor)}${rc(-28, -14, 56, 34, 12, "k-paper", 'opacity=".55"')}${rc(-20, -48, 40, 18, 8, "k-steel")}${cc(-24, 40, 6, "k-yellow")}${cc(0, 40, 6, "k-yellow")}${cc(24, 40, 6, "k-yellow")}`;
     const velo = `${cc(0, 0, 60, "k-dark", 'style="fill:#4B1FA6"')}${[["M-38 22 A44 44 0 0 1 -22 -38", "s-red"], ["M-14 -42 A44 44 0 0 1 26 -36", "s-gold"], ["M32 -30 A44 44 0 0 1 38 22", "s-green"]].map(([d, c]) => ln(d, c, 13)).join("")}${ln("M0 6 L20 -20", "s-paper", 8)}${cc(0, 6, 9, "k-paper")}`;
     cenas["fabrica-base"] = {
-      vb: VB, passos: 5, ms: [1400, 2000, 1500, 1700, 1800], sons: ["mostrar", "adicionar", "trocar", "adicionar", "numero"],
+      vb: VB, passos: 5, ms: [1400, 4600, 1500, 1700, 1800], sons: ["mostrar", "adicionar", "trocar", "adicionar", "numero"],
       svg: `${sombra(400, 556, 260)}${rep(5, (i) => ln(`M${MODP[i][0]} ${MODP[i][1]} L400 330`, "s-gold", 7, `data-p="fi${i}" pathLength="100" opacity="0"`))}
         ${[160, 400, 640].map((x, i) => G(`co${i}`, x, 446, corpo(["k-teal", "k-purple", "k-orange"][i]), 0, 1)).join("")}${G("ba", 400, 350, corpo("k-teal"), 0, 0.001)}
         ${G("uma", 400, 470, etq("a parte difícil, feita uma vez", "k-greendark", "cn-paper", 25), 0, 0.001)}
@@ -257,7 +258,7 @@
 
     /* a primeira publicação travou por um nome trocado: ela corrigiu e pôs um teste novo na linha */
     cenas["fabrica-erro"] = {
-      vb: VB, passos: 5, ms: [1500, 1600, 1500, 1500, 1900], sons: ["rachar", "mostrar", "certo", "adicionar", "certo"],
+      vb: VB, passos: 5, ms: [3400, 1600, 1500, 1500, 1900], sons: ["trocar", "mostrar", "certo", "adicionar", "certo"],
       svg: `${G("cod", 400, 176, `${rc(-316, -122, 632, 236, 22, "k-dark")}${[0, 1, 2].map((i) => `<circle cx="${-288 + i * 22}" cy="-98" r="7" fill="${["#FF5A5F", "#FFD23F", "#2BC48A"][i]}"/>`).join("")}${rc(-286, -66, 210, 12, 6, "k-steel")}${rc(-286, -40, 330, 12, 6, "k-steel")}${rc(-286, 60, 250, 12, 6, "k-steel")}${rc(-286, 84, 150, 12, 6, "k-steel")}
           <g data-p="mau">${rc(-290, -12, 250, 56, 12, "k-red")}${te(-270, 27, 34, "timeout", "cn-paper")}<path data-p="ris" d="M-284 18 H-50" fill="none" class="s-ink" stroke-width="8" stroke-linecap="round" pathLength="100" opacity="0"/></g><g data-p="bom" opacity="0">${rc(-290, -12, 420, 56, 12, "k-green")}${te(-270, 27, 34, "runTimeoutSecs", "cn-paper")}</g>`, 0, 0.001)}
         ${G("la", 116, 356, `${rc(-9, 0, 18, 108, 5, "k-steel")}${rc(-32, -8, 64, 16, 6, "k-dark")}<path data-p="lz" d="M-25 -8 V-22 a25 25 0 0 1 50 0 V-8Z" class="k-red"/>`)}
@@ -281,24 +282,25 @@
     /* tela por tela: ele manda a foto, ela mostra onde clicar, e a conta fica pronta */
     const campo = (y, w = 260) => `${rc(-w / 2, y, w, 30, 8, "k-light")}${rc(-w / 2 + 12, y + 11, w * 0.42, 8, 4, "k-gray", 'style="stroke:none"')}`;
     cenas["fabrica-tela"] = {
-      vb: VB, passos: 4, ms: [1600, 1800, 1700, 2400], sons: ["mostrar", "trocar", "mostrar", "certo"],
-      svg: `${sombra(118, 566, 66)}${sombra(690, 566, 62)}
+      vb: VB, passos: 5, ms: [1600, 2300, 1800, 1700, 2400], sons: ["mostrar", "riscar", "trocar", "mostrar", "certo"],
+      svg: `${sombra(118, 566, 66)}<g data-p="so" opacity="0">${sombra(690, 566, 62)}</g>
         ${G("tl", 400, 222, `${rc(-222, -166, 444, 336, 20, "k-dark")}${rc(-204, -148, 408, 300, 10, "k-paper")}<g data-p="pg">${rc(-204, -148, 408, 46, 10, "k-blue")}<text data-p="pt" x="0" y="-116" text-anchor="middle" class="cn-t cn-paper" font-size="25">criar a conta</text>${campo(-82)}${campo(-38)}${campo(6)}${rc(-88, 62, 176, 52, 26, "k-green", 'data-p="bt"')}${tx(0, 97, 25, "continuar", "cn-paper")}</g><path d="M-60 170 H60 L74 212 H-74Z" class="k-steel"/>`, 0, 0.001)}
         ${G("du", 220, 330, tx(0, 0, 76, "?", "", 'style="fill:#FF5A5F"'), 0, 0.001)}${G("fo", 0, 0, `${rc(-62, -50, 124, 106, 8, "k-paper")}${rc(-52, -40, 104, 74, 4, "k-light")}${rc(-52, -40, 104, 14, 4, "k-blue")}${rc(-36, -18, 72, 9, 4, "k-gray")}${rc(-36, -4, 72, 9, 4, "k-gray")}${rc(-24, 14, 48, 14, 7, "k-green")}`, 0, 0.001)}${rc(30, 20, 740, 580, 0, "k-paper", 'data-p="fl" opacity="0" style="stroke:none"')}
-        ${br("br", 118, 446, 1.05)}${ia("ia", 690, 474, 1.05)}
+        ${G("li", 400, 250, `<path d="M-128 -170 H118 a14 14 0 0 1 14 14 V178 H-128Z" class="k-light"/>${ln("M-104 156 H126 M-104 166 H126", "s-gray", 4)}${rc(-146, -178, 264, 330, 14, "k-brown")}${rc(-146, -178, 34, 330, 10, "k-browndark")}${tx(4, -66, 50, "manual", "cn-paper")}${tx(4, -18, 27, "900 páginas", "cn-paper")}${ln("M-66 26 H74 M-66 52 H40", "s-gold", 8)}<path data-p="m1" d="M-150 -160 L140 160" fill="none" class="s-red" stroke-width="34" stroke-linecap="round" pathLength="100" opacity="0"/><path data-p="m2" d="M140 -160 L-150 160" fill="none" class="s-red" stroke-width="34" stroke-linecap="round" pathLength="100" opacity="0"/>`, 0, 1, 'opacity="0"')}${br("br", 118, 446, 1.05)}${ia("ia", 690, 474, 1.05)}
         ${balao("bb", 640, 366, 196, ["clique aqui"], "k-dark", "cn-paper", 27, 20)}${G("cu", 0, 0, `<path d="M0 0 L0 46 L12 35 L20 53 L30 48 L22 31 L38 30Z" class="k-ink" style="stroke:#fff;stroke-width:4"/>`, 0, 1, 'opacity="0"')}
         ${rep(5, (i) => G(`ck${i}`, 292 + i * 54, 506, certo(21), 0, 0.001))}${G("pr", 400, 560, etq("uma tela de cada vez", "k-greendark", "cn-paper", 24), 0, 0.001)}`,
       act(r, q, t) {
-        const [a, b, c, d] = ps(q, 4), junto = seg(d, 0, 0.2), fl = seg(b, 0.05, 0.12) * (1 - seg(b, 0.12, 0.34)); op(P(r, "fl"), 0.85 * fl);
-        pop(r, "tl", 400, 222, seg(a, 0, 0.45)); pop(r, "du", 196, 330, seg(a, 0.45, 0.8) * (1 - seg(b, 0, 0.1)), 9 * Math.sin(t / 170));
+        const [a, m, b, c, d] = ps(q, 5), junto = seg(d, 0, 0.2), xo = in2(seg(m, 0.72, 1)), [mx, my] = squash(seg(m, 0.14, 0.4)); set(P(r, "li"), tr(410 + 300 * xo, lerp(-300, 268, in2(seg(m, 0, 0.17))) - 620 * xo, 40 * xo, mx, my)); op(P(r, "li"), m > 0 && xo < 1 ? 1 : 0); risca(r, "m1", io(seg(m, 0.36, 0.5))); risca(r, "m2", io(seg(m, 0.48, 0.62)));
+        const fl = seg(b, 0.05, 0.12) * (1 - seg(b, 0.12, 0.34)); op(P(r, "fl"), 0.85 * fl);
+        pop(r, "tl", 400, 222, seg(a, 0, 0.45)); pop(r, "du", 118, 330, seg(a, 0.45, 0.8) * (1 - seg(m, 0.62, 0.75)), 9 * Math.sin(t / 170));
         const v = io(seg(b, 0.2, 0.85)), o = arc(190, 400, 636, 430, 120, v); set(P(r, "fo"), tr(o.x, o.y, -10 + 20 * v, Math.max(0.001, 0.9 * back(seg(b, 0.12, 0.3)) * (1 - 0.6 * seg(c, 0, 0.2))))); op(P(r, "fo"), b > 0.12 ? 1 - seg(c, 0.05, 0.25) : 0);
         const pag = d > 0.15 ? Math.min(4, Math.floor(seg(d, 0.15, 0.8) * 5)) : 0, fr = d > 0.15 && d < 0.8 ? (seg(d, 0.15, 0.8) * 5) % 1 : 1;
         txt(P(r, "pt"), ["criar a conta", "dados do perfil", "recebimento", "página do robô", "pronto!"][pag]); set(P(r, "pg"), `translate(0 0) scale(${f(Math.max(0.05, Math.min(1, 0.4 + fr * 1.6)))} 1)`);
         pop(r, "bb", 640, 368, seg(c, 0.05, 0.4) * (1 - seg(d, 0.05, 0.2))); const cx = lerp(560, 402, io(seg(c, 0.3, 0.75))), cy = lerp(420, 312, io(seg(c, 0.3, 0.75))), cli = Math.sin(seg(c, 0.78, 0.95) * Math.PI) + (d > 0.15 && d < 0.8 ? Math.max(0, Math.sin(fr * Math.PI * 2)) * 0.7 : 0);
         set(P(r, "cu"), tr(cx, cy + 5 * cli, 0, 1 - 0.14 * cli)); op(P(r, "cu"), c > 0.25 ? 1 : 0); const bt = P(r, "bt"), cb = cli > 0.4 ? "k-greendark" : "k-green"; if (bt && bt.getAttribute("class") !== cb) bt.setAttribute("class", cb);
         for (let i = 0; i < 5; i++) pop(r, `ck${i}`, 292 + i * 54, 500, seg(d, 0.2 + i * 0.13, 0.36 + i * 0.13)); pop(r, "pr", 400, 556, seg(d, 0.55, 0.85));
-        const fim = seg(d, 0.8, 0.95); poseBr(r, "br", 118, 446, 1.05, t, { boca: a > 0.4 && b < 0.2 ? "reta" : "sorri", olha: [5, -4], r: b > 0 && b < 0.4 ? -120 : -40 * junto - 110 * fim, l: 150 * fim, a: 0 });
-        poseIa(r, "ia", 690 + 170 * (1 - out3(seg(b, 0.3, 0.7))), 474, 1.05, t, { olha: [-6, -4], l: c > 0 ? 118 : 60 * seg(b, 0.7, 1), r: -150 * fim }); op(P(r, "ia"), b > 0.3 ? 1 : 0);
+        const fim = seg(d, 0.8, 0.95); poseBr(r, "br", 118, 446, 1.05, t, { boca: m > 0.1 && m < 0.55 ? "oh" : a > 0.4 && m < 0.6 ? "reta" : "sorri", olha: [5, -4], r: b > 0 && b < 0.4 ? -120 : -40 * junto - 110 * fim, l: 150 * fim, a: 0 });
+        poseIa(r, "ia", 690 + 170 * (1 - out3(seg(b, 0.3, 0.7))), 474, 1.05, t, { olha: [-6, -4], l: c > 0 ? 118 : 60 * seg(b, 0.7, 1), r: -150 * fim }); op(P(r, "ia"), b > 0.3 ? 1 : 0); op(P(r, "so"), seg(b, 0.4, 0.7));
       },
     };
 
@@ -345,7 +347,7 @@
         const [a, b, c, d, e] = ps(q, 5), en = out3(seg(a, 0, 0.6)), suor = Math.max(seg(c, 0.3, 0.6), 0);
         set(P(r, "bal"), tr(0, -160 * (1 - en))); set(P(r, "bc"), tr(0, 180 * (1 - en))); op(P(r, "bal"), a > 0 ? 1 : 0); op(P(r, "bc"), a > 0 ? 1 : 0);
         poseBr(r, "at", 212, 330 + 200 * (1 - en), 1.1, t, { boca: d > 0.4 ? "triste" : c > 0.4 ? "oh" : b > 0.5 ? "reta" : "sorri", olha: [c > 0 && c < 1 ? -5 : 5, c > 0 ? 2 : 0], l: c > 0 ? 130 : 0, r: b > 0 ? -70 : 0, a: 1.5 * Math.sin(t / 90) * suor });
-        set(P(r, "cel"), tr(340, 366 + 200 * (1 - en), b > 0 && b < 0.9 ? 5 * Math.sin(t / 28) : 0, 1));
+        op(P(r, "at"), a > 0 ? 1 : 0); op(P(r, "cel"), a > 0 ? 1 : 0); set(P(r, "cel"), tr(340, 366 + 200 * (1 - en), b > 0 && b < 0.9 ? 5 * Math.sin(t / 28) : 0, 1));
         for (let i = 0; i < 3; i++) { const v = seg(b, 0.1 + i * 0.22, 0.45 + i * 0.22); pop(r, `mz${i}`, [330, 268, 340][i], [244, 192, 166][i] + 4 * Math.sin(t / 240 + i), v, 0, 0.95); }
         pop(r, "nota", 104, 226, seg(c, 0, 0.45), 2 * Math.sin(t / 160), 0.94); pop(r, "px", 590, 164, seg(d, 0, 0.35), d > 0.5 && d < 0.95 ? 3 * Math.sin(t / 20) : 0);
         txt(P(r, "vp"), d > 0.5 ? "R$ 250" : d > 0.35 ? "R$ 25" : "R$ 2"); const vp = P(r, "vp"); if (vp) vp.style.fill = d > 0.5 ? "#FF5A5F" : ""; pop(r, "pxe", 0, 62, seg(d, 0.55, 0.85));
@@ -355,16 +357,18 @@
 
     /* o cupom: digita, soma, calcula o troco e imprime */
     cenas["balcao-cupom"] = {
-      vb: VB, passos: 4, ms: [1700, 1300, 1400, 2300], sons: ["mostrar", "numero", "moedas", "trocar"],
-      svg: `${G("tl", 222, 280, `${rc(-182, -222, 364, 444, 22, "k-dark")}${rc(-166, -206, 332, 412, 12, "k-paper")}${rc(-166, -206, 332, 54, 12, "k-blue", AZ)}${tx(0, -170, 27, "novo cupom", "cn-paper")}
+      vb: VB, passos: 5, ms: [3200, 1700, 1300, 1400, 2300], sons: ["mostrar", "trocar", "numero", "moedas", "trocar"],
+      svg: `${[["cupom", em(0, 0, IC.cupom, 0, 1.7)], ["Pix", `<g transform="scale(.8)">${qr(88)}</g>`], ["cardápio", em(0, 0, IC.prato, 0, 1.7)]].map(([n, ic], i) => G(`fe${i}`, 164 + i * 236, 320, `${rc(-106, -134, 212, 268, 24, "k-paper")}<rect data-p="fb${i}" x="-106" y="-134" width="212" height="268" rx="24" fill="none" class="s-orange" stroke-width="13" opacity="0"/>${cc(-74, -102, 21, "k-dark")}${tx(-74, -92, 27, i + 1, "cn-paper")}${em(0, -10, ic, 0, 1.25)}${tx(0, 108, 34, n)}`, 0, 0.001)).join("")}${G("gt", 400, 108, etq("3 ferramentas grátis", "k-greendark", "cn-paper", 40), 0, 0.001)}
+        ${G("tl", 222, 280, `${rc(-182, -222, 364, 444, 22, "k-dark")}${rc(-166, -206, 332, 412, 12, "k-paper")}${rc(-166, -206, 332, 54, 12, "k-blue", AZ)}${tx(0, -170, 27, "novo cupom", "cn-paper")}
           ${[["2 pastéis", "16,00"], ["1 caldo", "9,00"]].map(([n, v], i) => `<g data-p="it${i}" opacity="0">${rc(-150, -136 + i * 62, 300, 52, 10, "k-light")}${te(-138, -102 + i * 62, 24, n)}<text x="138" y="${-102 + i * 62}" text-anchor="end" class="cn-t cn-ink" font-size="24">${v}</text></g>`).join("")}
           <g data-p="to">${rc(-150, 0, 300, 70, 14, "k-yellow")}${te(-134, 45, 28, "Total")}<text data-p="tv" x="136" y="46" text-anchor="end" class="cn-t cn-ink" font-size="36">R$ 0</text></g>
           <g data-p="tc" opacity="0">${te(-146, 108, 23, "Recebido")}<text x="146" y="108" text-anchor="end" class="cn-t cn-ink" font-size="23">R$ 50,00</text>${te(-146, 146, 27, "Troco")}<text x="146" y="146" text-anchor="end" class="cn-t" style="fill:#17875A" font-size="30">R$ 25,00</text></g>${rc(-150, 160, 300, 40, 12, "k-red", 'data-p="bi"')}${tx(0, 188, 23, "imprimir", "cn-paper")}`, 0, 0.001)}
-        ${sombra(588, 566, 116)}<clipPath id="cl-cupom"><rect x="440" y="20" width="300" height="410"/></clipPath><g clip-path="url(#cl-cupom)">${G("pa", 588, 452, `${rc(-98, 0, 196, 460, 4, "k-paper")}${tx(0, 38, 24, "PASTELARIA")}${tx(0, 66, 24, "MODELO")}${ln("M-82 84 H82", "s-ink", 2.5, 'stroke-dasharray="5 6"')}${linhaV(118, "2 pastéis", "16,00", 21, "cn-ink", 166)}${linhaV(150, "1 caldo", "9,00", 21, "cn-ink", 166)}${ln("M-82 170 H82", "s-ink", 2.5, 'stroke-dasharray="5 6"')}${linhaV(206, "TOTAL", "25,00", 23, "cn-ink", 166)}${linhaV(244, "Recebido", "50,00", 19, "cn-ink", 166)}${linhaV(272, "Troco", "25,00", 19, "cn-ink", 166)}${tx(0, 316, 21, "Volte sempre!")}`)}</g>
+        <g data-p="so">${sombra(588, 566, 116)}</g><clipPath id="cl-cupom"><rect x="440" y="20" width="300" height="410"/></clipPath><g clip-path="url(#cl-cupom)">${G("pa", 588, 452, `${rc(-98, 0, 196, 460, 4, "k-paper")}${tx(0, 38, 24, "PASTELARIA")}${tx(0, 66, 24, "MODELO")}${ln("M-82 84 H82", "s-ink", 2.5, 'stroke-dasharray="5 6"')}${linhaV(118, "2 pastéis", "16,00", 21, "cn-ink", 166)}${linhaV(150, "1 caldo", "9,00", 21, "cn-ink", 166)}${ln("M-82 170 H82", "s-ink", 2.5, 'stroke-dasharray="5 6"')}${linhaV(206, "TOTAL", "25,00", 23, "cn-ink", 166)}${linhaV(244, "Recebido", "50,00", 19, "cn-ink", 166)}${linhaV(272, "Troco", "25,00", 19, "cn-ink", 166)}${tx(0, 316, 21, "Volte sempre!")}`)}</g>
         ${G("im", 588, 492, impressora, 0, 1.22)}${G("mm", 588, 64, etq("papel de 80 ou 58 mm", "k-dark", "cn-paper", 21), 0, 0.001)}`,
       act(r, q, t) {
-        const [a, b, c, d] = ps(q, 4), sai = io(seg(d, 0.18, 0.95));
-        pop(r, "tl", 222, 296, seg(a, 0, 0.35)); op(P(r, "im"), a > 0 ? 1 : 0);
+        const [z, a, b, c, d] = ps(q, 5), sai = io(seg(d, 0.18, 0.95)), vao = seg(a, 0, 0.22), um = seg(z, 0.62, 0.8);
+        for (let i = 0; i < 3; i++) { pop(r, `fe${i}`, 164 + i * 236, 320 + 4 * Math.sin(t / 320 + i * 1.6) - 12 * (i ? 0 : um), seg(z, 0.04 + i * 0.09, 0.26 + i * 0.09) * (1 - vao), 0, i ? 1 - 0.08 * um : 1 + 0.07 * um); op(P(r, `fe${i}`), z > 0.04 + i * 0.09 && vao < 1 ? (i ? 1 - 0.45 * um : 1) : 0); } op(P(r, "fb0"), um); pop(r, "gt", 400, 108, seg(z, 0.2, 0.4) * (1 - vao)); op(P(r, "so"), a > 0 ? 1 : 0);
+        pop(r, "tl", 222, 296, seg(a, 0.1, 0.4)); op(P(r, "im"), a > 0 ? 1 : 0);
         [0, 1].forEach((i) => { const v = out3(seg(a, 0.35 + i * 0.3, 0.6 + i * 0.3)); op(P(r, `it${i}`), v); set(P(r, `it${i}`), tr(-60 * (1 - v), 0)); });
         const n = 25 * out3(seg(b, 0.05, 0.75)); txt(P(r, "tv"), b > 0 ? `R$ ${n.toFixed(2).replace(".", ",")}` : "R$ 0"); const g = 1 + 0.06 * Math.sin(seg(b, 0.5, 1) * Math.PI); set(P(r, "to"), `translate(0 35) scale(${f(g)}) translate(0 -35)`);
         op(P(r, "tc"), seg(c, 0.05, 0.45)); set(P(r, "tc"), tr(0, 14 * (1 - seg(c, 0.05, 0.45)))); const bi = P(r, "bi"), cb = d > 0 && d < 0.18 ? "k-browndark" : "k-red"; if (bi && bi.getAttribute("class") !== cb) bi.setAttribute("class", cb);
@@ -375,7 +379,7 @@
 
     /* o Pix com o preço dentro do código */
     cenas["balcao-pix"] = {
-      vb: VB, passos: 4, ms: [1700, 1500, 1500, 1700], sons: ["mostrar", "trocar", "certo", "mostrar"],
+      vb: VB, passos: 4, ms: [3600, 1500, 1500, 1700], sons: ["mostrar", "trocar", "certo", "mostrar"],
       svg: `${G("qr", 236, 262, `${rc(-142, -142, 284, 284, 26, "k-paper")}${qr(212)}<g data-p="mi">${rc(-62, -30, 124, 60, 14, "k-green")}${tx(0, 11, 31, "R$ 25", "cn-paper")}</g>`, 0, 0.001)}${G("eq", 236, 440, etq("o preço mora no código", "k-greendark", "cn-paper", 24), 0, 0.001)}
         ${G("et", 0, 0, `${rc(-62, -30, 124, 60, 14, "k-green")}${tx(0, 11, 31, "R$ 25", "cn-paper")}`, 0, 1, 'opacity="0"')}
         <polygon data-p="fx" points="0,0 0,0 0,0" class="k-teal" opacity="0" style="stroke:none"/>
@@ -416,6 +420,51 @@
       },
     };
 
+    /* sem cadastro: o que o comerciante digita fica no navegador dele, e o site não recebe nada */
+    cenas["balcao-privado"] = {
+      vb: VB, passos: 4, ms: [2000, 2400, 2100, 2200], sons: ["riscar", "trocar", "riscar", "certo"],
+      svg: `${G("no", 224, 356, `${notebook(`${rc(-82, -60, 164, 26, 5, "k-blue", AZ)}${tx(0, -41, 15, "novo cupom", "cn-paper")}`)}<g data-p="cx">${rc(-52, -16, 104, 50, 9, "k-yellow")}${rc(-58, -26, 116, 16, 6, "k-gold")}${rc(-14, 0, 28, 10, 5, "k-golddark")}</g>`, 0, 1.72, 'opacity="0"')}
+        ${["2 pastéis", "R$ 25,00", "Rua das Flores"].map((n, i) => G(`da${i}`, 0, 0, `${rc(-n.length * 8 - 16, -22, n.length * 16 + 32, 44, 12, "k-paper")}${tx(0, 8, 23, n)}`, 0, 1, 'opacity="0"')).join("")}
+        ${G("l1", 224, 520, etq("fica no navegador dele", "k-greendark", "cn-paper", 24), 0, 0.001)}
+        ${ln("M412 330 H506", "s-gray", 9, 'data-p="fi" stroke-dasharray="3 18" opacity="0"')}
+        ${G("si", 626, 318, `<g data-p="s1">${rep(3, (i) => `${rc(-88, -118 + i * 74, 176, 64, 12, "k-steel")}${rc(-72, -102 + i * 74, 78, 10, 5, "k-dark")}${rc(-72, -84 + i * 74, 50, 10, 5, "k-dark")}${cc(62, -86 + i * 74, 8, "k-green")}${cc(38, -86 + i * 74, 8, "k-gray")}`)}</g><g data-p="s0" opacity="0">${rep(3, (i) => `<rect x="-88" y="${-118 + i * 74}" width="176" height="64" rx="12" fill="none" class="s-gray" stroke-width="5" stroke-dasharray="12 10"/>`)}</g>`, 0, 1, 'opacity="0"')}${G("l2", 626, 150, etq("servidor do site", "k-dark", "cn-paper", 23), 0, 0.001)}
+        ${G("mu", 459, 330, errado(38), 0, 0.001)}${G("l3", 626, 470, etq("recebe: nada", "k-red", "cn-paper", 25), 0, 0.001)}
+        ${G("ct", 626, 318, `<g transform="rotate(-6)">${rc(-112, -92, 224, 184, 14, "k-paper")}${tx(0, -50, 25, "conta do mês")}${ln("M-88 -32 H88", "s-gray", 4)}${tx(0, 30, 60, "R$ 0", "", 'style="fill:#17875A"')}${tx(0, 70, 19, "sem servidor")}</g>`, 0, 0.001)}${G("ok", 724, 232, certo(32), 0, 0.001)}
+        ${G("ca", 400, 296, `${rc(-196, -206, 392, 412, 22, "k-paper")}${rc(-196, -206, 392, 62, 22, "k-purple")}${tx(0, -164, 31, "crie sua conta", "cn-paper")}${["nome completo", "e-mail", "senha"].map((n, i) => `${rc(-160, -118 + i * 74, 320, 56, 12, "k-light")}${te(-140, -82 + i * 74, 23, n, "cn-ink", 'opacity=".55"')}`).join("")}${rc(-160, 116, 320, 62, 31, "k-gray")}${tx(0, 157, 28, "cadastrar", "cn-paper")}<path data-p="x1" d="M-150 -150 L150 150" fill="none" class="s-red" stroke-width="36" stroke-linecap="round" pathLength="100" opacity="0"/><path data-p="x2" d="M150 -150 L-150 150" fill="none" class="s-red" stroke-width="36" stroke-linecap="round" pathLength="100" opacity="0"/>`)}`,
+      act(r, q, t) {
+        const [a, b, c, d] = ps(q, 4), vai = in2(seg(b, 0, 0.22)), en = out3(seg(b, 0.1, 0.42));
+        // o cadastro já está na tela; leva um X e vai embora
+        set(P(r, "ca"), tr(400 + (a > 0 && a < 0.4 ? 4 * Math.sin(t / 20) : 0), 306 + 620 * vai, 26 * vai + 1.2 * Math.sin(t / 460) * (a > 0 ? 0 : 1))); op(P(r, "ca"), vai < 1 ? 1 : 0); risca(r, "x1", io(seg(a, 0, 0.22))); risca(r, "x2", io(seg(a, 0.18, 0.42)));
+        set(P(r, "no"), tr(lerp(-300, 232, en), 322, 0, 1.6)); op(P(r, "no"), b > 0.1 ? 1 : 0);
+        ["", "", ""].forEach((_, i) => { const v = seg(b, 0.36 + i * 0.14, 0.7 + i * 0.14), x = lerp([128, 244, 340][i], 232, in2(v)), y = lerp([134, 82, 150][i], 332, in2(v)); set(P(r, `da${i}`), tr(x, y, [-8, 4, 9][i] * (1 - v), v >= 1 ? 0.001 : lerp(1, 0.5, in2(v)) * Math.min(1, seg(b, 0.28 + i * 0.05, 0.42 + i * 0.05) * 1.2 + 0.001))); op(P(r, `da${i}`), b > 0.28 && v < 1 ? 1 : 0); });
+        const [sx, sy] = squash(seg(b, 0.8, 1)); set(P(r, "cx"), `translate(0 34) scale(${f(sx)} ${f(sy)}) translate(0 -34)`); pop(r, "l1", 232, 474, seg(b, 0.72, 1));
+        const es = out3(seg(c, 0, 0.3)), some0 = seg(d, 0, 0.3); set(P(r, "si"), tr(626 + 320 * (1 - es), 318)); op(P(r, "si"), c > 0 ? 1 : 0); op(P(r, "s1"), 1 - some0); op(P(r, "s0"), some0); pop(r, "l2", 626, 156, seg(c, 0.15, 0.45)); op(P(r, "fi"), seg(c, 0.25, 0.4) * (1 - 0.6 * some0)); P(r, "fi").setAttribute("stroke-dashoffset", f(-(t / 30) % 21));
+        pop(r, "mu", 459, 330, seg(c, 0.42, 0.7), wob(seg(c, 0.6, 1), 9)); pop(r, "l3", 626, 474, seg(c, 0.62, 0.92));
+        pop(r, "ct", 626, 318, seg(d, 0.15, 0.55), 1.5 * Math.sin(t / 460)); pop(r, "ok", 730, 222, seg(d, 0.55, 0.85));
+      },
+    };
+
+    /* o preço: doze contas empilhadas de um lado, uma só do outro, e o que sobra para a dupla */
+    const MES12 = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    cenas["balcao-preco"] = {
+      vb: VB, passos: 4, ms: [3400, 2000, 1600, 2600], sons: ["moedas", "certo", "mostrar", "moedas"],
+      svg: `${rc(48, 524, 704, 14, 6, "k-gray", 'style="stroke:none"')}${MES12.map((m, i) => G(`c${i}`, 202, 506 - i * 33, `${rc(-128, -15, 256, 31, 7, i % 2 ? "k-paper" : "k-pink")}${te(-112, 8, 19, m)}<text x="112" y="8" text-anchor="end" class="cn-t cn-ink" font-size="20">R$ 60</text>`, 0, 1, 'opacity="0"')).join("")}
+        ${G("l0", 202, 566, tx(0, 0, 25, "sistemas conhecidos"), 0, 0.001)}${G("an", 202, 84, etq("uns R$ 720 por ano", "k-red", "cn-paper", 25), 0, 0.001)}
+        ${G("un", 566, 504, `${rc(-128, -17, 256, 35, 8, "k-green")}${te(-112, 9, 21, "uma vez só", "cn-paper")}<text x="112" y="10" text-anchor="end" class="cn-t cn-paper" font-size="23">R$ 39</text>`, 0, 1, 'opacity="0"')}${G("l1", 566, 566, tx(0, 0, 25, "o kit"), 0, 0.001)}
+        ${G("ki", 566, 392, `${rc(-70, -48, 140, 106, 14, "k-blue")}${rc(-15, -48, 30, 106, 0, "k-yellow")}${rc(-78, -66, 156, 32, 10, "k-bluedark")}`, 0, 0.001)}
+        ${G("wi", 566, 226, `${rc(-172, -50, 344, 100, 22, "k-dark")}${em(-116, 14, `${ln("M-34 -16 Q0 -46 34 -16 M-20 0 Q0 -17 20 0", "s-steel", 9)}${cc(0, 14, 7, "k-steel")}${ln("M-32 -38 L32 24", "s-red", 9)}`)}${te(-62, -6, 25, "funciona", "cn-paper")}${te(-62, 24, 25, "sem internet", "cn-paper")}`, 0, 0.001)}
+        ${G("dv", 566, 160, `${rc(-186, -122, 372, 246, 24, "k-paper")}${tx(0, -84, 24, "de cada venda de R$ 39")}<g data-p="b1">${rc(-168, -62, 262, 62, 12, "k-green")}${tx(-37, -21, 28, "R$ 33 da dupla", "cn-paper")}</g><g data-p="b2">${rc(100, -62, 68, 62, 12, "k-steel")}${tx(134, -23, 24, "R$ 6", "cn-paper")}${tx(134, 26, 20, "taxa")}</g>`, 0, 0.001)}${G("d1", 0, 0, `${br("br", -46, 0, 0.52)}${ia("ia", 40, 6, 0.52)}`, 0, 0.001)}`,
+      act(r, q, t) {
+        const [a, b, c, d] = ps(q, 4);
+        for (let i = 0; i < 12; i++) { const v = seg(a, 0.02 + i * 0.062, 0.2 + i * 0.062); set(P(r, `c${i}`), tr(202 + ((i * 7) % 5) - 2, lerp(506 - i * 33 - 230, 506 - i * 33, in2(v)), ((i * 5) % 3) - 1)); op(P(r, `c${i}`), v > 0 ? 1 : 0); }
+        pop(r, "l0", 202, 566, seg(a, 0, 0.15)); pop(r, "an", 202, 86, seg(a, 0.84, 1), wob(seg(a, 0.9, 1), 4));
+        const v = in2(seg(b, 0, 0.3)), [sx, sy] = squash(seg(b, 0.26, 0.6)); set(P(r, "un"), tr(566, lerp(250, 505, v), 0, sx, sy)); op(P(r, "un"), b > 0 ? 1 : 0); pop(r, "l1", 566, 566, seg(b, 0.15, 0.4)); pop(r, "ki", 566, 414, seg(b, 0.35, 0.75), wob(seg(b, 0.6, 1), 4));
+        pop(r, "wi", 566, lerp(256, 256, 1), seg(c, 0, 0.45) * (1 - seg(d, 0, 0.12)));
+        pop(r, "dv", 566, 172, seg(d, 0.1, 0.35)); const k = out3(seg(d, 0.35, 0.65)); set(P(r, "b1"), `translate(-168 0) scale(${f(Math.max(0.001, k))} 1) translate(168 0)`); set(P(r, "b2"), tr(0, 0, 0, 1)); op(P(r, "b2"), seg(d, 0.6, 0.72));
+        const du = seg(d, 0.62, 0.92); set(P(r, "d1"), tr(530, 236 - 5 * Math.abs(Math.sin(t / 190)) * du, 0, Math.max(0.001, 1.12 * back(du)))); op(P(r, "d1"), du > 0 ? 1 : 0); poseBr(r, "br", -46, 0, 0.52, t, { r: -145, l: 145 }); poseIa(r, "ia", 40, 6, 0.52, t, { r: -145, l: 145 });
+      },
+    };
+
     /* o kit completo: uma tela só, com cupom, Pix, via da cozinha, fiado e fechamento do dia */
     const PROD = [["Pastel", "8,00"], ["Coxinha", "7,00"], ["X-salada", "15,00"], ["Caldo", "9,00"], ["Suco", "6,00"], ["Café", "4,00"]];
     const DIA = [["Dinheiro", 0.62, "k-green"], ["Pix", 0.94, "k-teal"], ["Cartão", 0.78, "k-blue"], ["Fiado", 0.22, "k-orange"]];
@@ -427,13 +476,13 @@
           ${[["2 Pastel", "16,00"], ["1 Caldo", "9,00"]].map(([n, v], i) => `<g data-p="v${i}" opacity="0">${te(58, -66 + i * 38, 24, n)}<text x="306" y="${-66 + i * 38}" text-anchor="end" class="cn-t cn-ink" font-size="24">${v}</text></g>`).join("")}
           ${["Dinheiro", "Pix", "Cartão", "Fiado"].map((n, i) => `<g data-p="fp${i}">${rc(56 + (i % 2) * 130, 8 + Math.floor(i / 2) * 46, 122, 38, 10, "k-light", `data-p="fr${i}"`)}${tx(117 + (i % 2) * 130, 34 + Math.floor(i / 2) * 46, 20, n)}</g>`).join("")}
           ${rc(56, 104, 252, 36, 10, "k-yellow")}${te(68, 130, 22, "Total")}<text data-p="tt" x="298" y="131" text-anchor="end" class="cn-t cn-ink" font-size="24">R$ 0</text>${rc(56, 146, 252, 38, 10, "k-red")}${tx(182, 172, 20, "finalizar e imprimir", "cn-paper")}`, 0, 0.001)}
-        ${G("de", 0, 0, IC.mao, -14, 2, 'opacity="0"')}
+        ${G("din", 400, 300, `${moeda("R$", 120)}${G("dq", 128, -92, tx(0, 0, 110, "?", "", 'style="fill:#FF5A5F"'), 0, 1)}`)}${G("de", 0, 0, IC.mao, -14, 2, 'opacity="0"')}
         ${G("cu", 150, 470, `${papel(176, 206, `${tx(0, 32, 21, "cupom")}${linhaV(58, "TOTAL", "25,00", 20, "cn-ink", 146)}${em(0, 124, qr(92))}`)}`, 0, 0.001)}${G("co", 354, 470, `${papel(176, 172, `${rc(-78, 12, 156, 34, 8, "k-ink")}${tx(0, 36, 22, "COZINHA", "cn-paper")}${tx(0, 82, 25, "2 pastéis")}${tx(0, 114, 25, "1 caldo")}${tx(0, 148, 18, "sem preços", "cn-ink", 'opacity=".65"')}`)}`, 0, 0.001)}
         ${G("fi", 590, 470, `<g transform="rotate(4)">${rc(-104, 0, 208, 168, 10, "k-orange")}${rc(-94, 10, 188, 150, 6, "k-paper")}${tx(0, 42, 25, "fiado")}${ln("M-80 56 H80", "s-gray", 3)}${linhaV(90, "Seu Zé", "25,00", 23, "cn-ink", 160)}${linhaV(126, "Rita", "12,00", 23, "cn-ink", 160)}</g>`, 0, 0.001)}
         ${G("di", 400, 262, `${rc(-250, -186, 500, 372, 24, "k-paper")}${rc(-250, -186, 500, 58, 24, "k-blue", AZ)}${tx(0, -148, 30, "fechamento do dia", "cn-paper")}${DIA.map(([n, , c], i) => `${te(-222, -76 + i * 68, 27, n)}${rc(-70, -102 + i * 68, 290, 36, 10, "k-light")}<rect data-p="db${i}" x="-70" y="${-102 + i * 68}" width="0" height="36" rx="10" class="${c}"/>`).join("")}`, 0, 0.001)}`,
       act(r, q, t) {
-        const [a, b, c, d, e, g] = ps(q, 6);
-        pop(r, "tl", 400, 252, seg(a, 0, 0.55));
+        const [a, b, c, d, e, g] = ps(q, 6), some0 = in2(seg(a, 0, 0.2)); set(P(r, "din"), tr(400, 310 - 26 * Math.abs(Math.sin(t / 330)), 0, Math.max(0.001, 1 - some0))); op(P(r, "din"), some0 < 1 ? 1 : 0); set(P(r, "dq"), tr(140, -80, 10 * Math.sin(t / 200)));
+        pop(r, "tl", 400, 252, seg(a, 0.1, 0.6));
         const TQ = [[0, 0.12], [0, 0.4], [3, 0.72]], pos = (i) => [170 + (i % 2) * 176, 176 + Math.floor(i / 2) * 114], n0 = TQ.filter(([i, m]) => i === 0 && b > m).length, n1 = b > 0.72 ? 1 : 0;
         op(P(r, "v0"), n0 ? 1 : 0); op(P(r, "v1"), n1); const l0 = P(r, "v0") && P(r, "v0").querySelectorAll("text"); if (l0) { txt(l0[0], `${n0 || 1} Pastel`); txt(l0[1], n0 > 1 ? "16,00" : "8,00"); } txt(P(r, "tt"), n0 + n1 ? `R$ ${n0 * 8 + n1 * 9},00` : "R$ 0");
         PROD.forEach((_, i) => { const k = Math.max(0, ...TQ.filter((x) => x[0] === i).map(([, m]) => Math.sin(seg(b, m, m + 0.18) * Math.PI))); set(P(r, `pr${i}`), tr(0, 4 * k, 0, 1)); op(P(r, `pr${i}`), 1 - 0.35 * k); });

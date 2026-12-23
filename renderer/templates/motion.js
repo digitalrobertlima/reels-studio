@@ -81,6 +81,16 @@
     }
     return after > -Infinity ? wordAt(words, query) : null;
   }
+  /** "passos" numa lista: o item i entra quando a voz diz a palavra dele (sem isso, vale o tempo de costume). */
+  function naPalavra(sc, ctx, at) {
+    if (!Array.isArray(sc.passos)) return at;
+    let prev = -Infinity;
+    return at.map((a, i) => {
+      const x = sc.passos[i] ? ctx.wordAt(sc.passos[i], prev === -Infinity ? prev : prev + 121) : null;
+      return (prev = Math.max(x == null ? a : x - 120, prev === -Infinity ? 300 : prev + 250));
+    });
+  }
+  const comSom = (sc, at, faz = "mostrar") => (Array.isArray(sc.passos) ? at.map((x) => ({ at: x, faz })) : null);
   /** Tempo de início de cada token do texto (para legendas exatas). */
   function tokenTimes(text, words) {
     const toks = plain(text).split(/\s+/).filter(Boolean), out = new Array(toks.length).fill(null);
@@ -273,7 +283,7 @@
       let at = [];
       return {
         el, anims,
-        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = its.map((_, i) => Math.max(300, ctx.as + span * (i / its.length) * 0.9)); its.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur })); },
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); at = naPalavra(sc, ctx, its.map((_, i) => Math.max(300, ctx.as + span * (i / its.length) * 0.9))); this.fx = comSom(sc, at); its.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur })); },
         update(ts) { this.cues = its.map((x, i) => ({ at: at[i], el: x })); bar.style.transform = `scaleY(${E.out3(seg(ts, 200, (at[at.length - 1] || 800) + 500)).toFixed(4)})`; its.forEach((it, i) => it.classList.toggle("on", ts >= at[i] && (i === its.length - 1 || ts < at[i + 1]))); },
       };
     },
@@ -330,7 +340,7 @@
       let reveal = 0;
       return {
         el, anims,
-        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, ctx.as + span * clamp(sc.action_at ?? 0.72)); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
+        layout(ctx) { const span = Math.max(800, ctx.ae - ctx.as); os.forEach((o, i) => anims.push({ el: o, kind: m.item, at: tw.markAt + 150 + i * 220, dur: m.dur })); reveal = Math.max(tw.markAt + 900, naPalavra(sc, ctx, [ctx.as + span * clamp(sc.action_at ?? 0.72)])[0]); this.fx = comSom(sc, [reveal], "certo"); fit(el.querySelector(".quiz-q"), 96, 46, 420); },
         update(ts) { this.cues = [{ at: reveal, el: os[ans] }]; const p = E.out3(seg(ts, reveal, reveal + 500)); os.forEach((o, i) => { o.style.setProperty("--ok", i === ans ? p.toFixed(3) : "0"); o.style.setProperty("--no", i === ans ? "0" : p.toFixed(3)); }); },
       };
     },
@@ -564,7 +574,8 @@
       return {
         el, anims,
         layout(ctx) {
-          bAt = Math.max(900, ctx.as + (ctx.ae - ctx.as) * 0.45);
+          bAt = Math.max(900, naPalavra(sc, ctx, [ctx.as + (ctx.ae - ctx.as) * 0.45])[0]);
+          this.fx = comSom(sc, [bAt], "certo");
           anims.push({ el: ca, kind: m.card, at: 150, dur: m.dur + 100 });
           anims.push({ el: vs, kind: "pop", at: bAt - 260, dur: 420 });
           anims.push({ el: cb, kind: m.card, at: bAt, dur: m.dur + 100 });
@@ -601,7 +612,8 @@
         el, anims,
         layout(ctx) {
           const span = Math.max(600, ctx.ae - ctx.as);
-          at = items.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / items.length) * 0.92));
+          at = naPalavra(sc, ctx, items.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / items.length) * 0.92)));
+          this.fx = comSom(sc, at);
           items.forEach((it, i) => anims.push({ el: it, kind: m.item, at: at[i], dur: m.dur }));
           const ol = el.querySelector(".steps");
           const size = items.length <= 3 ? 74 : items.length <= 4 ? 64 : 54;
@@ -662,7 +674,8 @@
         el, anims,
         layout(ctx) {
           const span = Math.max(600, ctx.ae - ctx.as);
-          at = nodeEls.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / n) * 0.92));
+          at = naPalavra(sc, ctx, nodeEls.map((_, i) => Math.max(t ? 300 : 100, ctx.as + span * (i / n) * 0.92)));
+          this.fx = comSom(sc, at);
           nodeEls.forEach((ne, i) => anims.push({ el: ne, kind: i % 2 ? "slide-r" : "slide-l", at: at[i], dur: m.dur }));
           nodeEls.forEach((ne) => fit(ne.querySelector(".node-t"), 54, 30, S.wide ? nodeH - 30 : 140));
         },

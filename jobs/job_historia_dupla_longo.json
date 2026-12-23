@@ -1,0 +1,758 @@
+{
+ "id": "job_historia_dupla_longo",
+ "title": "Um brasileiro e uma IA montam um negócio do zero: o plano completo",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 2257,
+ "atemporal": true,
+ "selo": "Dezembro de 2026",
+ "intro_frase": "O plano de um brasileiro e uma IA",
+ "thumb_text": "Sócio de uma *IA*",
+ "thumb": {
+  "cenas": [
+   "dupla-obra",
+   "plano-pasta",
+   "dupla-crachas"
+  ],
+  "qs": [
+   0.98,
+   0.99,
+   0.99
+  ],
+  "numero": "US$ 0",
+  "rotulo": "O plano completo",
+  "cor": "teal"
+ },
+ "relacionado": "job_historia_dupla",
+ "checar": [
+  "Horários (São Paulo) do projeto: pasta criada 22h57, site grátis 23h39, primeira publicação travada 0h16 e corrigida 0h26, 'amador' 1h21, página nova 1h27, robô à venda 1h31",
+  "Loja da Apify medida em 22/12/2026: 141.714 robôs públicos; 6.353 (4,5%) com 10 usuários ou mais no mês; 53.081 (37,5%) sem nenhum",
+  "Vagas de emprego: 6.189 usuários, 2.020 novatos, 12 com 10 usuários (0,6%). Lojas virtuais: 1.346 usuários, 191 novatos, 8 com 10 usuários (4,2%)",
+  "Concorrentes do robô de lojas em 22/12/2026: até 7,9 milhões de lojas; os 3 maiores com nota de 3,0 a 3,9; vendem contatos",
+  "dev.to (fade97): lucro de US$ 622,01 em cerca de 12 semanas; 2 robôs = 91% do lucro até 21/10/2026; 12 robôs com US$ 0",
+  "dev.to (kaiagentfree): bicos para agentes, 12 dias, US$ 0",
+  "docs.apify.com: pagamento entre os dias 21 e 25 do mês seguinte, mínimo de US$ 20 (PayPal ou Wise)",
+  "Teste do robô: 165 sites abertos para achar 10 lojas; preço de US$ 4 por mil lojas; páginas que não são loja não são cobradas",
+  "Sistemas de cardápio: a partir de R$ 59,90 por mês no plano anual; Kiwify: 8,99% + R$ 2,49 por venda",
+  "Zero vendas e nenhuma renda até 23/12/2026; o kit ainda não está à venda (falta o teste na impressora)"
+ ],
+ "youtube": {
+  "titulo": "Um brasileiro e uma IA montam um negócio do zero: o plano completo",
+  "descricao": "Um brasileiro entregou uma pasta vazia para uma inteligência artificial e pediu: descubra várias formas de ganhar dinheiro. Este é o plano completo dos dois, com os números como eles são: até 23 de dezembro de 2026, nenhuma venda.\n\nNeste vídeo:\n- Como a dupla divide o trabalho, e as 3 regras que protegem os dois\n- Como escolher o que construir, medindo uma loja com 141.714 robôs\n- O robô que acha lojas, a fábrica automática e o balcão pronto, por dentro\n- A estratégia do grátis, a hora de cortar e os 3 riscos\n\nFontes: loja da Apify (medição de 22/12/2026), documentação de pagamentos da Apify e relatos públicos de desenvolvedores no dev.to. Lojas, pedidos e valores mostrados nas telas são exemplos inventados.\n\nSe inscreva no canal para ver o próximo capítulo.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #InteligenciaArtificial #Empreendedorismo #RendaExtra #Tecnologia"
+ },
+ "scenes": [
+  {
+   "layout": "cena",
+   "cena": "plano-pasta",
+   "title": "Uma pasta *vazia*",
+   "text": "Terça-feira, 22 de dezembro de 2026, 10 e 57 da noite. Um brasileiro cria uma pasta vazia na internet, entrega para uma inteligência artificial e faz um pedido: descubra várias formas de ganhar dinheiro. Duas horas e meia depois, eles já tinham um site no ar e o primeiro robô à venda.",
+   "passos": [
+    "Terça-feira",
+    "pasta vazia",
+    "pedido",
+    "Duas horas"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-antes",
+   "title": "Antes do *resultado*",
+   "text": "Mas calma. Isso não é mais um vídeo de dinheiro fácil. Até 23 de dezembro, quando este vídeo foi feito, eles tinham feito zero vendas. E é por isso que vale a pena assistir agora: você vai ver a estratégia antes do resultado, quando ninguém ainda virou gênio.",
+   "passos": [
+    "calma",
+    "dinheiro fácil",
+    "zero vendas",
+    "estratégia antes"
+   ]
+  },
+  {
+   "layout": "step-list",
+   "title": "O que você vai *ver*",
+   "steps": [
+    "Como a dupla se divide",
+    "Como escolher o que construir",
+    "Cada produto por dentro",
+    "O que pode dar errado"
+   ],
+   "text": "Nos próximos minutos eu abro essa máquina inteira na sua frente. Como os dois dividem o trabalho. Como escolhem o que construir. Como cada produto funciona por dentro. E o que ainda pode dar errado.",
+   "passos": [
+    "Como os dois",
+    "Como escolhem",
+    "Como cada",
+    "E o que ainda"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-crachas",
+   "title": "Uma dupla *improvável*",
+   "text": "De um lado, o brasileiro. Ele já tinha feito projetos pequenos: um cupom para impressora térmica, um gerador de Pix, um aplicativo de restaurante. Do outro lado, uma inteligência artificial, que lê, pesquisa e programa rápido, mas não tem mão, não tem documento e não tem conta em banco.",
+   "passos": [
+    "brasileiro",
+    "cupom",
+    "Pix",
+    "restaurante",
+    "inteligência artificial",
+    "não tem mão"
+   ],
+   "capitulo": "Quem faz o quê"
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-divide",
+   "title": "Quem faz o *quê*",
+   "text": "Então a divisão ficou simples. Tudo que precisa de assinatura fica com ele: abrir conta, aceitar contrato, testar na impressora, dizer sim ou não. Tudo que precisa de horas de pesquisa fica com ela: ler, comparar, escrever o código, testar e corrigir, inclusive de madrugada.",
+   "passos": [
+    "assinatura",
+    "abrir conta",
+    "sim ou não",
+    "pesquisa",
+    "escrever",
+    "testar e corrigir"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-frentes",
+   "title": "Uma IA em *várias frentes*",
+   "text": "E ela não anda numa fila só. Ela se divide em frentes que trabalham ao mesmo tempo. Uma pesquisa o mercado. Outra constrói robôs. Outra monta o site. Cada frente tem a sua pasta, e todas escrevem num caderno comum, para uma não desfazer o trabalho da outra.",
+   "passos": [
+    "divide",
+    "pesquisa",
+    "robôs",
+    "site",
+    "caderno"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-regras",
+   "title": "As 3 *regras*",
+   "text": "Três regras protegem a dupla. Primeira: senha e chave ficam num cofre, nunca na conversa. Segunda: nada vai a público sem o sim dele. Terceira: número ruim se conta na hora, sem maquiagem. E agora vem a pergunta mais difícil de todas: construir o quê?",
+   "passos": [
+    "Primeira",
+    "Segunda",
+    "Terceira",
+    "construir o quê"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-peneira",
+   "title": "A *peneira*",
+   "text": "O erro comum é se apaixonar por uma ideia e sair construindo. Aqui foi ao contrário: toda ideia passou por uma peneira. Robô de aposta e de cripto? Fora, pode perder o dinheiro dele. Texto em massa para atrair visita? Fora, o Google trata como abuso. Bico para robôs na internet? Fora: um deles tentou por 12 dias e ganhou zero.",
+   "passos": [
+    "apaixonar",
+    "peneira",
+    "aposta",
+    "Texto em massa",
+    "Bico"
+   ],
+   "capitulo": "O que construir"
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-apostas",
+   "title": "As duas *apostas*",
+   "text": "Sobraram duas apostas. A primeira, em dólar: robôs que juntam dados públicos da internet, à venda para empresas do mundo inteiro. A segunda, em real: um kit simples para a lanchonete, a marmitaria, o pet shop da esquina.",
+   "passos": [
+    "A primeira",
+    "empresas",
+    "A segunda",
+    "lanchonete"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-cordas",
+   "title": "Por que *duas*?",
+   "text": "Por que duas? Porque uma cobre a fraqueza da outra. O robô pode vender para o mundo todo, mas disputa espaço com milhares de outros robôs. O kit tem um público mais perto, mas o site nasce sem nenhuma visita. Se uma corda arrebenta, a outra segura, e ninguém cai no chão.",
+   "passos": [
+    "cobre a fraqueza",
+    "milhares",
+    "nenhuma visita",
+    "arrebenta",
+    "segura"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-exemplo",
+   "title": "Um exemplo *real*",
+   "text": "E isso dá dinheiro mesmo? Um desenvolvedor abriu as próprias contas: lucrou 622 dólares em cerca de 12 semanas, com 24 robôs. Mas olha a distribuição. Até outubro, 2 deles fizeram 91% do lucro. E 12 não ganharam nem 1 centavo.",
+   "passos": [
+    "dinheiro mesmo",
+    "622 dólares",
+    "24 robôs",
+    "2 deles",
+    "12 não"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-barquinhos",
+   "title": "Vários *barquinhos*",
+   "text": "A lição é forte: ninguém sabe antes qual vai funcionar. Então o plano não é construir um navio caro e rezar. É soltar vários barquinhos baratos, ver qual navega, e parar de remar nos que afundam. Só que até barquinho precisa de mapa. E o mapa, aqui, foi medir.",
+   "passos": [
+    "navio caro",
+    "barquinhos",
+    "navega",
+    "afundam",
+    "mapa"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "medir-loja",
+   "title": "A loja de *robôs*",
+   "text": "Existe uma loja mundial de robôs, a Apify. Pense numa loja de aplicativos, só que cada aplicativo é um robô que faz uma tarefa na internet. No dia 22 de dezembro, ela tinha 141.714 robôs públicos. A inteligência artificial leu a lista inteira, robô por robô.",
+   "passos": [
+    "loja mundial",
+    "robô que faz",
+    "141.714",
+    "leu a lista"
+   ],
+   "capitulo": "Medir antes"
+  },
+  {
+   "layout": "cena",
+   "cena": "medir-cem",
+   "title": "Se fossem *100* robôs",
+   "text": "Para enxergar, encolha essa loja para 100 robôs. Só 4 ou 5 tiveram 10 usuários ou mais naquele mês. E uns 37 não tiveram ninguém. Zero pessoas. É isso que os vídeos de renda fácil não mostram.",
+   "passos": [
+    "encolha",
+    "4 ou 5",
+    "37"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "medir-lago",
+   "title": "Lago *cheio*",
+   "text": "Agora, a parte estratégica. Um tema tinha mais de 6 mil usuários por mês: o de vagas de emprego. Parece um lago cheio de peixe. Só que havia 2.020 pescadores novos na beira, e só 12 deles conseguiram 10 usuários.",
+   "passos": [
+    "Um tema",
+    "lago cheio",
+    "2.020",
+    "12 deles"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "medir-chance",
+   "title": "Menos *anzol*",
+   "text": "Já o tema de lojas virtuais tinha menos gente, 1.346 usuários. Mas a disputa era bem menor: 191 novatos, e 8 chegaram lá. Faça a conta: a chance de um novato é umas 7 vezes maior. O melhor lago não é o que tem mais peixe. É o que tem menos anzol na água.",
+   "passos": [
+    "menos gente",
+    "Faça a conta",
+    "7 vezes",
+    "mais peixe",
+    "menos anzol"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-lista",
+   "title": "Primeiro, a *lista*",
+   "text": "Assim nasceu o primeiro robô. Missão: achar lojas virtuais. Ele começa por uma lista pública, com o milhão de sites mais visitados no Chrome. E não sai abrindo tudo de qualquer jeito: puxa para a frente da fila os endereços com cara de loja.",
+   "passos": [
+    "Missão",
+    "lista pública",
+    "milhão",
+    "frente da fila"
+   ],
+   "capitulo": "O robô que acha lojas"
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-esteira",
+   "title": "Ele *abre* cada site",
+   "text": "Depois vem a esteira. Ele abre os sites de verdade, na hora, até 100 ao mesmo tempo. Para cada um, faz uma pergunta só: isso é uma loja? Site de notícia, fora. Loja, fica. E ele ainda descobre com qual ferramenta ela foi feita, Shopify ou WooCommerce.",
+   "passos": [
+    "esteira",
+    "100 ao mesmo tempo",
+    "notícia",
+    "Loja, fica",
+    "ferramenta"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-ficha",
+   "title": "A *ficha* da loja",
+   "text": "Achou uma loja? Ele preenche a ficha. Em que país ela está. Quantos produtos vende. Qual é o preço do meio, nem o mais caro, nem o mais barato. Quando entrou o último produto. E quais aplicativos ela usa. Um site qualquer acaba de virar uma linha de tabela, pronta para usar.",
+   "passos": [
+    "Achou uma loja",
+    "país",
+    "Quantos produtos",
+    "preço do meio",
+    "último produto",
+    "aplicativos",
+    "tabela"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-filtro",
+   "title": "Só o que o cliente *pediu*",
+   "text": "E o cliente não recebe um caminhão de lixo. Ele regula os filtros: só lojas do Reino Unido, só de café, só quem lançou produto nos últimos 30 dias. O que não bate com o pedido nem chega na mão dele.",
+   "passos": [
+    "cliente",
+    "Reino Unido",
+    "café",
+    "30 dias",
+    "não bate"
+   ]
+  },
+  {
+   "layout": "quiz",
+   "title": "Quantos o cliente *paga*?",
+   "options": [
+    "165 sites",
+    "10 lojas",
+    "Os dois"
+   ],
+   "answer": 1,
+   "text": "Pergunta rápida. Num teste, o robô abriu 165 sites até achar 10 lojas. Quantos desses sites o cliente paga? Pensa aí. A resposta é: só as 10 lojas. Site que não é loja, que não abre ou que não serve sai de graça.",
+   "passos": [
+    "só as 10 lojas"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-risco",
+   "title": "Paga só pelo *acerto*",
+   "text": "E esse é o coração do preço: 4 dólares por mil lojas entregues. Se o robô erra, o prejuízo é do robô, não do cliente. Quando você é desconhecido, é assim que se ganha confiança: tirando o risco das costas de quem compra.",
+   "passos": [
+    "coração",
+    "erra",
+    "confiança",
+    "risco"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-clientes",
+   "title": "Para *quem* serve?",
+   "text": "E para quem serve uma lista dessas? Para quem cria aplicativo para lojas e procura clientes. Para a agência que quer atender lojas ativas. Para o fornecedor atrás de lojas do seu ramo. E para a equipe de vendas que recebeu uma lista bagunçada e precisa saber quem é quem.",
+   "passos": [
+    "lista",
+    "aplicativo",
+    "agência",
+    "fornecedor",
+    "equipe de vendas"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-apaga",
+   "title": "A linha que ele *não cruza*",
+   "text": "Tem uma linha que ele não cruza. Se aparece telefone ou e-mail na descrição da loja, ele apaga antes de entregar. É dado de empresa, nunca contato de pessoa. Concorrentes grandes vendem contatos. Esse robô escolheu não vender.",
+   "passos": [
+    "linha",
+    "apaga",
+    "dado de empresa",
+    "contato de pessoa"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "robo-fresco",
+   "title": "Pão *quentinho*",
+   "text": "E por que alguém trocaria um concorrente com 7,9 milhões de lojas por um robô novo? Porque os 3 maiores têm nota entre 3,0 e 3,9, de 5. Lista gigante também envelhece, igual pão de ontem. Aqui cada loja é aberta na hora do pedido. É pão saindo do forno, ainda quente.",
+   "passos": [
+    "trocaria",
+    "nota",
+    "pão de ontem",
+    "aberta na hora",
+    "pão saindo"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "fabrica-linha",
+   "title": "A linha de *montagem*",
+   "text": "Agora, os bastidores. Quando uma mudança entra no projeto, uma linha de montagem liga sozinha. Primeiro, os testes automáticos. Depois, o robô roda em sites de verdade. Em seguida, roda de novo numa máquina pequena, igual à da loja. Só se tudo ficar verde ele é publicado.",
+   "passos": [
+    "mudança",
+    "testes automáticos",
+    "sites de verdade",
+    "máquina pequena",
+    "verde"
+   ],
+   "capitulo": "A fábrica automática"
+  },
+  {
+   "layout": "cena",
+   "cena": "fabrica-base",
+   "title": "Uma *base*, vários robôs",
+   "text": "E tem estratégia escondida aqui. A parte difícil foi feita uma vez só: abrir site, tentar de novo quando falha, salvar, cobrar certo e parar no limite do cliente. Essa base serve para todos. Para criar outro robô, troca a cabeça. A ideia é que cada robô novo dê menos trabalho que o anterior.",
+   "passos": [
+    "estratégia",
+    "abrir site",
+    "serve para todos",
+    "troca a cabeça",
+    "menos trabalho"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "fabrica-erro",
+   "title": "E *deu errado*",
+   "text": "Parece perfeito, né? Não foi. A primeira publicação travou no meio, por um erro da própria inteligência artificial: um nome trocado no código. Ela avisou, corrigiu e escreveu um teste novo, para aquele erro não passar de novo. Uns 10 minutos depois, a correção já estava no ar.",
+   "passos": [
+    "primeira publicação",
+    "nome trocado",
+    "corrigiu",
+    "teste novo",
+    "10 minutos"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "fabrica-tela",
+   "title": "Tela por *tela*",
+   "text": "Aí veio a parte que só ele podia fazer: criar a conta na loja e ligar o recebimento. Nada de manual gigante. Eles foram página por página: ele mandava a foto da tela, ela dizia onde clicar, e juntos passaram por todas.",
+   "passos": [
+    "só ele",
+    "manual gigante",
+    "foto da tela",
+    "onde clicar",
+    "juntos"
+   ]
+  },
+  {
+   "layout": "citacao",
+   "title": "Tá bem *amador*, né, cara?",
+   "label": "O brasileiro, 1h21 da madrugada",
+   "text": "Faltava um clique para publicar. Ele olhou a página de venda e foi sincero: tá bem amador, né, cara? Não tem nem ícone. E ele estava certo. Ninguém compra de uma página sem cara."
+  },
+  {
+   "layout": "cena",
+   "cena": "fabrica-capa",
+   "title": "De rascunho a *produto*",
+   "text": "Em uns 6 minutos, a página ganhou um ícone próprio, uma capa que mostra o resultado e um texto escrito para quem compra. Olha a diferença. À uma e trinta e um da madrugada, o primeiro robô foi para a vitrine, por 4 dólares o milheiro.",
+   "passos": [
+    "ícone",
+    "capa",
+    "texto",
+    "diferença",
+    "vitrine"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-soma",
+   "title": "A *soma* dos dois",
+   "text": "Guarda essa cena, porque ela resume a dupla. A máquina tem velocidade, mas teria publicado a versão feia. Ele tem o olho, mas não daria conta de programar tudo numa noite. A velocidade é dela, o olho é dele, e a soma vira um produto de verdade. E agora os dois vão para o balcão da lanchonete.",
+   "passos": [
+    "velocidade",
+    "olho",
+    "soma",
+    "balcão"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-fila",
+   "title": "O problema do *balcão*",
+   "text": "Sai do dólar e entra na lanchonete da esquina. O pedido chega pelo WhatsApp. Alguém soma na mão, anota no papel, e o cliente digita o valor do Pix. Se erra um número, começa tudo de novo. E a fila só cresce, com todo mundo olhando.",
+   "passos": [
+    "lanchonete",
+    "WhatsApp",
+    "soma na mão",
+    "Pix",
+    "fila"
+   ],
+   "capitulo": "O balcão pronto"
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-cupom",
+   "title": "1. O *cupom*",
+   "text": "A dupla montou um site com 3 ferramentas grátis para isso. A primeira é o cupom. Você digita os itens, ele soma, calcula o troco e monta o papel para imprimir na impressora térmica, direto do navegador, em 80 ou 58 milímetros.",
+   "passos": [
+    "3 ferramentas",
+    "digita",
+    "soma",
+    "troco",
+    "imprimir"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-pix",
+   "title": "2. O *Pix* com valor",
+   "text": "A segunda é o Pix com valor. O código já nasce com o preço dentro. O cliente aponta a câmera e o valor aparece preenchido, sem digitar nada. Dá até para imprimir a plaquinha do caixa.",
+   "passos": [
+    "Pix com valor",
+    "câmera",
+    "preenchido",
+    "plaquinha"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-pedido",
+   "title": "3. O cardápio que vira *pedido*",
+   "text": "A terceira é a mais esperta: um cardápio que vira pedido. O cliente abre um link, toca no que quer, e a mensagem chega no WhatsApp da loja já somada e com o endereço. Ninguém precisa decifrar áudio de 2 minutos.",
+   "passos": [
+    "esperta",
+    "toca",
+    "mensagem",
+    "endereço",
+    "áudio"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-privado",
+   "title": "Sem *cadastro*",
+   "text": "E repara num detalhe de mestre: não tem cadastro. O que o comerciante digita fica guardado só no navegador dele. O site não recebe nada. Isso protege o cliente e zera a conta do servidor, porque não existe servidor para pagar.",
+   "passos": [
+    "não tem cadastro",
+    "O que o comerciante",
+    "não recebe nada",
+    "zera a conta"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-kit",
+   "title": "O *kit* completo",
+   "text": "E onde entra o dinheiro? No kit completo. As ferramentas soltas viram uma tela só: toca no produto, o cupom sai com o Pix do valor certo, a cozinha recebe a via dela, o fiado fica anotado no nome do cliente e o dia fecha com o total de cada forma de pagamento.",
+   "passos": [
+    "kit completo",
+    "toca no produto",
+    "Pix do valor certo",
+    "cozinha",
+    "fiado",
+    "dia fecha"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-alarme",
+   "title": "Preço *mexido*? Ele avisa",
+   "text": "Tem até uma defesa. O pedido do WhatsApp passa pelo celular do cliente, então alguém pode mexer no preço. Quando o pedido é colado no caixa, o kit compara com o preço cadastrado, usa o certo e avisa na hora.",
+   "passos": [
+    "pedido do WhatsApp",
+    "mexer no preço",
+    "compara",
+    "usa o certo"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-preco",
+   "title": "Uma vez *só*",
+   "text": "O preço também é estratégia. Sistemas conhecidos cobram a partir de uns 60 reais por mês, e alguns têm versão grátis com limite. O kit vai custar 39 reais, uma vez só, e funciona sem internet. Depois da taxa da plataforma, sobrariam uns 33 para a dupla.",
+   "passos": [
+    "Sistemas conhecidos",
+    "39 reais",
+    "sem internet",
+    "sobrariam"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "balcao-papel",
+   "title": "Falta *um teste*",
+   "text": "Então por que ele ainda não está à venda? Porque falta um teste que a inteligência artificial não consegue fazer: ver o papel sair de uma impressora de verdade. A regra é não cobrar por algo que ninguém viu funcionar. Esse teste só ele pode fazer.",
+   "passos": [
+    "ainda",
+    "não consegue",
+    "impressora de verdade",
+    "regra",
+    "Esse teste"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-funil",
+   "title": "O *grátis* é o vendedor",
+   "text": "Agora junta as peças, porque é aqui que mora a estratégia. Por que dar tanta coisa de graça? Porque o grátis é o vendedor. O plano é assim: muita gente chega procurando um cupom. Uma parte gosta e volta. E uma parte menor percebe que perde tempo fazendo separado. É essa que paga o kit, e sustenta o resto.",
+   "passos": [
+    "junta as peças",
+    "grátis é o vendedor",
+    "muita gente",
+    "gosta e volta",
+    "parte menor",
+    "paga o kit"
+   ],
+   "capitulo": "A estratégia"
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-vitrine",
+   "title": "Vitrine aberta, estoque *trancado*",
+   "text": "As ferramentas grátis têm o código aberto: qualquer um pode olhar e aprender. Já a versão paga mora num lugar separado e trancado. Vitrine aberta, estoque trancado. Parece óbvio, mas se tudo ficasse junto, qualquer pessoa baixaria o kit sem pagar.",
+   "passos": [
+    "código aberto",
+    "versão paga",
+    "Vitrine aberta",
+    "qualquer pessoa"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-canteiro",
+   "title": "Regar ou *cortar*",
+   "text": "E quando desistir? Essa regra foi escrita antes, de cabeça fria. Produto com 60 dias sem nenhum cliente de fora é cortado. Produto que passa de 10 dólares por mês ganha melhorias e um irmão. Sem apego. Planta que não pega dá lugar para outra, sem drama.",
+   "passos": [
+    "60 dias",
+    "cortado",
+    "10 dólares",
+    "irmão",
+    "dá lugar"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-engrenagens",
+   "title": "Cada peça *empurra* a outra",
+   "text": "Olha como tudo se empurra. A medição escolhe o robô. O robô fortalece a base. A base acelera o próximo robô. A página inicial mostra os produtos juntos, e o site grátis leva gente até o kit. Nada trabalha sozinho.",
+   "passos": [
+    "medição",
+    "robô",
+    "base",
+    "página inicial",
+    "kit"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "plano-calendario",
+   "title": "Quando o dinheiro *cai*",
+   "text": "E quando cairia o dinheiro? Devagar. A loja de robôs paga entre os dias 21 e 25 do mês seguinte, e só a partir de 20 dólares. Ou seja, uma venda de janeiro só vira dinheiro na conta no fim de fevereiro. Negócio de verdade tem esse atraso, e quase ninguém conta.",
+   "passos": [
+    "cairia o dinheiro",
+    "21 e 25",
+    "20 dólares",
+    "janeiro",
+    "fevereiro"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "risco-multidao",
+   "title": "Risco 1: *ninguém ver*",
+   "text": "Agora, o lado que quase todo vídeo de renda extra esconde. Primeiro risco: ninguém encontrar o robô. Mesmo no melhor tema, de cada 100 novatos, uns 96 não chegaram a 10 usuários naquele mês.",
+   "passos": [
+    "quase todo",
+    "ninguém encontrar",
+    "96"
+   ],
+   "capitulo": "O que pode dar errado"
+  },
+  {
+   "layout": "cena",
+   "cena": "risco-cestas",
+   "title": "Risco 2: *depender* de um lugar",
+   "text": "Segundo risco: a loja muda uma regra, ou um site fecha a porta. Por isso os ovos ficam em cestas diferentes: uma loja em dólar, um site próprio, um kit em real. Se uma cesta cai, o café da manhã continua na mesa.",
+   "passos": [
+    "muda uma regra",
+    "cestas",
+    "cesta cai",
+    "café da manhã"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "risco-rede",
+   "title": "Risco 3: a máquina *erra*",
+   "text": "Terceiro risco: a máquina erra. Ela já errou nesta história, e vai errar de novo. O que segura a queda são duas redes: o teste automático, que pega o erro antes, e o olho dele, antes do último botão.",
+   "passos": [
+    "máquina erra",
+    "teste automático",
+    "olho dele"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "futuro-velocidade",
+   "title": "O *próximo* robô",
+   "text": "Enquanto isso, o segundo robô já está na bancada. Ele mede a velocidade de um site inteiro, página por página, e diz o que consertar primeiro. A primeira ideia dependia de uma chave do Google, mas os termos proibiam revender. Então ela mudou o plano antes de publicar, e não depois.",
+   "passos": [
+    "segundo robô",
+    "velocidade",
+    "consertar primeiro",
+    "chave do Google",
+    "mudou o plano"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "futuro-semana",
+   "title": "A rotina da *semana*",
+   "text": "Daqui para a frente, o trabalho vira rotina. Toda semana: ler as vendas, ler os erros, responder quem reclamou, consertar o que quebrou e escolher a próxima aposta. Não é um golpe de sorte. É um jardim para regar.",
+   "passos": [
+    "ler as vendas",
+    "ler os erros",
+    "responder",
+    "consertar",
+    "próxima aposta"
+   ]
+  },
+  {
+   "layout": "timeline",
+   "title": "A noite *inteira*",
+   "items": [
+    "22h57 | Pasta vazia",
+    "23h39 | Site grátis no ar",
+    "1h31 | Robô à venda",
+    "23 dez | Zero vendas"
+   ],
+   "text": "Recapitulando a noite. 10 e 57, uma pasta vazia. 11 e 39, o site grátis no ar. Uma e trinta e um da madrugada, o primeiro robô à venda. E em 23 de dezembro, zero vendas. Por enquanto.",
+   "passos": [
+    "10 e 57",
+    "11 e 39",
+    "Uma e trinta",
+    "23 de dezembro"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "step-list",
+   "title": "O que *levar*",
+   "steps": [
+    "Meça antes de construir",
+    "Cobre só pelo acerto",
+    "Deixe o grátis vender",
+    "Corte cedo, sem apego"
+   ],
+   "text": "E o que você leva para o seu projeto, com ou sem inteligência artificial? Meça antes de construir. Cobre só pelo acerto. Deixe o grátis vender por você. E corte cedo, sem apego, o que não pegou.",
+   "passos": [
+    "Meça antes",
+    "Cobre só",
+    "Deixe o grátis",
+    "corte cedo"
+   ]
+  },
+  {
+   "layout": "cena",
+   "cena": "dupla-obra",
+   "title": "O que eles *constroem*",
+   "text": "No fim das contas, o que esses dois estão construindo não é só um robô, um site ou um kit. É um jeito de trabalhar junto: a máquina traz a velocidade, o humano traz o olho, a decisão e a coragem de dizer a verdade. E a próxima peça ainda está sendo feita.",
+   "passos": [
+    "um robô",
+    "jeito de trabalhar",
+    "velocidade",
+    "olho",
+    "próxima peça"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "title": "E o próximo *capítulo*?",
+   "badge": "Guru Investidor",
+   "text": "Se você quer ver se essa dupla faz a primeira venda, se inscreve no canal, porque o próximo capítulo vem daí. E me conta nos comentários: qual ferramenta você pediria para os dois construírem? Manda este vídeo para aquele amigo que vive falando que vai começar um negócio. Até a próxima."
+  }
+ ]
+}

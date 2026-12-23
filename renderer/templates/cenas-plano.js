@@ -53,6 +53,45 @@
       },
     };
 
+    /* antes do resultado: nada de dinheiro fácil, placar em zero e a estrada que some na neblina */
+    const ESTRADA = "M-10 572 C170 572 230 494 390 484 C550 474 610 440 810 410";
+    cenas["plano-antes"] = {
+      vb: VB, passos: 4, ms: [1100, 1300, 1700, 2900], sons: ["mostrar", "riscar", "trocar", "adicionar"],
+      svg: `${G("es", 0, 0, `${ln(ESTRADA, "s-dark", 78)}${ln(ESTRADA, "s-yellow", 6, 'stroke-dasharray="26 24"')}`, 0, 1, 'opacity="0"')}
+        ${G("s2", 646, 330, `${rc(-7, 20, 14, 112, 4, "k-browndark")}${rc(-104, -40, 208, 66, 12, "k-brown")}${tx(0, 5, 30, "resultado", "cn-paper")}${tx(0, -58, 74, "?", "", 'style="fill:#FF5A5F"')}`, 0, 0.001)}
+        ${rep(6, (i) => `<ellipse data-p="ne${i}" cx="0" cy="0" rx="${[120, 96, 134, 88, 110, 76][i]}" ry="${[36, 30, 40, 28, 34, 26][i]}" class="k-paper" style="stroke:none" opacity="0"/>`)}
+        ${G("s1", 372, 366, `${rc(-7, 20, 14, 116, 4, "k-browndark")}${rc(-108, -36, 216, 66, 12, "k-green")}${tx(0, 9, 31, "estratégia", "cn-paper")}`, 0, 0.001)}
+        ${br("br", 118, 470, 0.86)}${ia("ia", 226, 478, 0.86)}
+        ${G("pi", 172, 336, `${balao("pb", 0, 0, 236, ["você está aqui"], "k-red", "cn-paper", 27)}`, 0, 1)}
+        ${G("pl", 400, 250, `${ln("M-170 -118 V-420 M170 -118 V-420", "s-steel", 9)}${rc(-240, -130, 480, 260, 28, "k-dark")}${rc(-218, -56, 436, 124, 16, "k-ink", 'style="stroke:none"')}${tx(0, -78, 34, "vendas", "cn-paper")}<text data-p="ze" x="0" y="52" text-anchor="middle" class="cn-t" style="fill:#FFD23F" font-size="132">0</text>${tx(0, 108, 27, "até 23 de dezembro", "cn-paper")}`, 0, 1, 'opacity="0"')}
+        ${G("th", 400, 300, `${rc(-306, -186, 612, 372, 28, "k-dark")}<clipPath id="cl-antes"><rect x="-290" y="-170" width="580" height="340" rx="16"/></clipPath><g clip-path="url(#cl-antes)">${rc(-290, -170, 580, 340, 0, "k-yellow", 'style="stroke:none"')}
+          <g data-p="ra">${rep(12, (i) => `<path d="M0 0 L${f(620 * Math.cos((i * Math.PI) / 6))} ${f(620 * Math.sin((i * Math.PI) / 6))} L${f(620 * Math.cos(((i + 0.5) * Math.PI) / 6))} ${f(620 * Math.sin(((i + 0.5) * Math.PI) / 6))}Z" class="k-gold" style="stroke:none"/>`)}</g>
+          ${gente("tg", 176, 58, 1.72, { cor: "k-red", cabelo: "reto" })}
+          ${rep(9, (i) => `<g data-p="no${i}">${rc(-34, -18, 68, 36, 5, "k-green")}${cc(0, 0, 11, "k-paper")}${tx(0, 6, 16, "$")}</g>`)}
+          <g transform="rotate(-5)">${rc(-276, -108, 330, 92, 14, "k-red")}${tx(-111, -40, 58, "dinheiro", "cn-paper")}${rc(-276, 0, 260, 106, 14, "k-dark")}${tx(-146, 77, 78, "fácil!", "", 'style="fill:#FFD23F"')}</g></g>
+          <g data-p="cz" opacity="0">${rc(-290, -170, 580, 340, 16, "k-gray", 'opacity=".6" style="stroke:none"')}</g>${`<path data-p="x1" d="M-190 -124 L190 124" fill="none" class="s-red" stroke-width="42" stroke-linecap="round" pathLength="100" opacity="0"/><path data-p="x2" d="M190 -124 L-190 124" fill="none" class="s-red" stroke-width="42" stroke-linecap="round" pathLength="100" opacity="0"/>`}`, 0, 0.001)}`,
+      act(r, q, t) {
+        const [a, b, c, d] = ps(q, 4), cai = in2(seg(c, 0, 0.35)), ent = back(seg(c, 0.2, 0.75)), sobe = io(seg(d, 0, 0.3));
+        // a capa sensacionalista: estala na tela, leva um X e cai
+        const treme = b > 0.55 && b < 1 ? 5 * Math.sin(t / 22) * (1 - seg(b, 0.55, 1)) : 0;
+        set(P(r, "th"), tr(400 + treme, 300 + 640 * cai, -3 + 30 * cai + 1.2 * Math.sin(t / 420), Math.max(0.001, back(seg(a, 0, 0.55))))); op(P(r, "th"), a > 0 && cai < 1 ? 1 : 0);
+        set(P(r, "ra"), `rotate(${f((t / 60) % 360)})`);
+        for (let i = 0; i < 9; i++) { const w = (t / 2100 + i * 0.37) % 1, x = -262 + i * 66; set(P(r, `no${i}`), tr(x + 14 * Math.sin(t / 260 + i), -210 + 420 * w, 24 * Math.sin(t / 300 + i * 2), 0.9)); }
+        poseBr(r, "tg", 176, 58, 1.72, t, { boca: "oh", l: 158, r: -158, cab: 4 * Math.sin(t / 120) });
+        risca(r, "x1", io(seg(b, 0.05, 0.4))); risca(r, "x2", io(seg(b, 0.35, 0.7))); op(P(r, "cz"), seg(b, 0.4, 0.8));
+        // o placar desce e depois abre espaço para a estrada
+        set(P(r, "pl"), tr(lerp(400, 400, sobe), lerp(lerp(-220, 290, ent), 132, sobe), 1.4 * Math.sin(t / 620) * (c > 0.7 ? 1 : 0), lerp(1.16, 0.72, sobe))); op(P(r, "pl"), c > 0.18 ? 1 : 0);
+        const z = P(r, "ze"); if (z) z.style.opacity = c > 0.75 && c < 1 ? f(0.55 + 0.45 * Math.sin(t / 60)) : 1;
+        // a estrada: a dupla na placa da estratégia, e o resultado escondido na neblina
+        op(P(r, "es"), seg(d, 0.12, 0.35));
+        const an = out3(seg(d, 0.18, 0.5)), pula = (k) => -7 * Math.abs(Math.sin(t / 130 + k)) * (an > 0 && an < 1 ? 1 : 0);
+        poseBr(r, "br", lerp(-90, 118, an), 470 + pula(0), 0.86, t, { olha: [5, -2], r: -70 * seg(d, 0.6, 0.8) }); poseIa(r, "ia", lerp(-200, 226, an), 478 + pula(1), 0.86, t, { olha: [6, -2] }); op(P(r, "br"), d > 0.15 ? 1 : 0); op(P(r, "ia"), d > 0.15 ? 1 : 0);
+        pop(r, "s1", 372, 366, seg(d, 0.3, 0.55)); pop(r, "s2", 646, 332, seg(d, 0.6, 0.85));
+        for (let i = 0; i < 6; i++) { const [x, y] = [[640, 392], [560, 352], [700, 330], [612, 300], [736, 384], [690, 280]][i]; set(P(r, `ne${i}`), tr(x + 26 * Math.sin(t / 1300 + i * 1.9), y + 6 * Math.sin(t / 700 + i))); op(P(r, `ne${i}`), 0.78 * seg(d, 0.45 + i * 0.03, 0.75 + i * 0.03)); }
+        set(P(r, "pb"), tr(0, -10 * Math.abs(Math.sin(t / 330)), 0, Math.max(0.001, back(seg(d, 0.42, 0.66)))));
+      },
+    };
+
     /* os crachás: o que cada um já traz e o que falta na outra ponta */
     const cracha = (k, x, fundo, nome, miolo) => G(k, x, 310, `${rc(-36, -290, 72, 40, 12, "k-steel")}${rc(-172, -268, 344, 540, 28, "k-paper")}${rc(-150, -246, 300, 196, 18, fundo)}<clipPath id="cp-cr-${k}"><rect x="-150" y="-246" width="300" height="196" rx="18"/></clipPath><g clip-path="url(#cp-cr-${k})">${miolo}</g>${em(0, -34, etq(nome, "k-dark", "cn-paper", 25))}`);
     const ficha = (k, x, y, icone, nome) => G(k, x, y, `${rc(-49, -49, 98, 98, 14, "k-light")}${em(0, -11, icone, 0, 1.05)}${tx(0, 39, 16.5, nome)}`, 0, 0.001, 'opacity="0"');
@@ -61,7 +100,7 @@
       svg: `${cracha("c1", 214, "k-greendark", "o brasileiro", br("br", 0, -98, 1.15))}${cracha("c2", 586, "k-bluedark", "a IA", ia("ia", 0, -92, 1.15))}
         ${ficha("f0", 110, 374, IC.cupom, "cupom")}${ficha("f1", 214, 374, em(0, 0, qr(34)), "Pix")}${ficha("f2", 318, 374, IC.prato, "restaurante")}
         ${ficha("g0", 482, 374, IC.livro, "lê")}${ficha("g1", 586, 374, IC.lente, "pesquisa")}${ficha("g2", 690, 374, IC.codigo, "programa")}
-        ${[0, 1, 2].map((i) => ficha(`h${i}`, 110 + i * 104, 492, [IC.mao, IC.doc, IC.banco][i], ["mão", "nome", "conta"][i]) + ficha(`n${i}`, 482 + i * 104, 492, [IC.mao, IC.doc, IC.banco][i], ["mão", "nome", "conta"][i]) + marca(`v${i}`, true, 17) + marca(`x${i}`, false, 17)).join("")}`,
+        ${[0, 1, 2].map((i) => ficha(`h${i}`, 110 + i * 104, 492, [IC.mao, IC.doc, IC.banco][i], ["mão", "documento", "conta"][i]) + ficha(`n${i}`, 482 + i * 104, 492, [IC.mao, IC.doc, IC.banco][i], ["mão", "documento", "conta"][i]) + marca(`v${i}`, true, 17) + marca(`x${i}`, false, 17)).join("")}`,
       act(r, q, t) {
         const p = ps(q, 6);
         const vira = (k, x, v) => { set(P(r, k), `translate(${x} ${f(310 - 420 * (1 - out3(seg(v, 0, 0.7))))}) rotate(${f(wob(seg(v, 0.5, 1), 4, 2))} 0 -290)`); op(P(r, k), v > 0 ? 1 : 0); };
@@ -100,6 +139,35 @@
       },
     };
 
+    /* a soma: a velocidade dela e o olho dele se encaixam, e sai um produto de verdade */
+    const PECA_E = "M-134 -160 a18 18 0 0 1 18 -18 H116 a18 18 0 0 1 18 18 V-36 a46 46 0 1 1 0 72 V160 a18 18 0 0 1 -18 18 H-116 a18 18 0 0 1 -18 -18Z";
+    const PECA_D = "M-134 -160 a18 18 0 0 1 18 -18 H116 a18 18 0 0 1 18 18 V160 a18 18 0 0 1 -18 18 H-116 a18 18 0 0 1 -18 -18 V36 a46 46 0 1 0 0 -72Z";
+    cenas["dupla-soma"] = {
+      vb: VB, passos: 4, ms: [2600, 2600, 2200, 1600], sons: ["trocar", "mostrar", "certo", "mostrar"],
+      svg: `${[[176, PECA_E], [624, PECA_D]].map(([x, d], i) => `<g data-p="va${i}" transform="translate(${x} 348)"><path d="${d}" fill="#fff" fill-opacity=".5" class="s-gray" stroke-width="6" stroke-dasharray="18 16"/>${tx(0, 42, 124, "?", "", 'style="fill:#B9B6C9"')}</g>`).join("")}
+        ${G("pr", 400, 104, `${janela(430, 142, `${rc(-196, -34, 78, 78, 16, "k-dark", 'style="fill:#103C38"')}${em(-162, 0, lupa("soma"), 0, 0.37)}${te(-100, 4, 31, "produto")}${te(-100, 38, 31, "de verdade")}`, "k-greendark")}${rep(3, (i) => em(122 + i * 32, -8 + Math.abs(i - 1) * 6, estrela(17, "k-gold")))}`, 0, 0.001)}
+        ${G("p1", 176, 348, `<path d="${PECA_E}" class="k-bluedark"/>${rep(4, (i) => `<g data-p="ra${i}">${ln("M0 0 H-58", "s-teal", 9)}</g>`)}${ia("ia", 0, 0, 1.18)}${em(0, 144, etq("velocidade", "k-orange", "cn-ink", 30))}`, 0, 1, 'opacity="0"')}
+        ${rep(3, (i) => G(`fo${i}`, 0, 0, `${rc(-40, -50, 80, 100, 8, "k-light")}${rc(-28, -38, 24, 24, 5, "k-gray")}${ln("M8 -32 H28 M8 -20 H22 M-26 4 H26 M-26 20 H18 M-26 36 H24", "s-gray", 6)}`, 0, 1, 'opacity="0"'))}
+        ${G("p2", 624, 348, `<path d="${PECA_D}" class="k-greendark"/>${br("br", 0, -18, 1.16)}${G("lu", 0, 0, `${ln("M24 26 L52 60", "s-dark", 13)}<circle r="33" class="k-light" opacity=".5"/><circle r="33" fill="none" class="s-gold" stroke-width="10"/>`, 0, 1)}${em(0, 144, etq("olho", "k-yellow", "cn-ink", 30))}`, 0, 1, 'opacity="0"')}
+        ${G("f1", 176, 560, etq("sozinha: versão feia", "k-steel", "cn-paper", 21), 0, 0.001)}${G("f2", 624, 560, etq("sozinho: não dá tempo", "k-steel", "cn-paper", 21), 0, 0.001)}
+        ${brilhos("s", [[150, 74], [652, 70], [400, 214], [120, 160], [690, 170]], 1.7)}${G("bal", 400, 568, `${etq("próxima parada: o balcão", "k-red", "cn-paper", 29)}`, 0, 0.001)}`,
+      act(r, q, t) {
+        const [a, b, c, d] = ps(q, 4), j = back(seg(c, 0.05, 0.4)), bate = Math.sin(seg(c, 0.3, 0.55) * Math.PI);
+        [a, b].forEach((v, i) => op(P(r, `va${i}`), 1 - seg(v, 0.08, 0.26)));
+        const e1 = out3(seg(a, 0, 0.3)), e2 = out3(seg(b, 0, 0.3)), sob = 14 * seg(c, 0.05, 0.4);
+        set(P(r, "p1"), tr(lerp(lerp(-240, 176, e1), 266, j), 348 + sob, 0, 1 + 0.03 * bate)); op(P(r, "p1"), a > 0 ? 1 : 0);
+        set(P(r, "p2"), tr(lerp(lerp(1040, 624, e2), 534, j), 348 + sob, 0, 1 + 0.03 * bate)); op(P(r, "p2"), b > 0 ? 1 : 0);
+        poseIa(r, "ia", 0, 0, 1.18, t, { l: c > 0.4 ? 142 : a < 1 && a > 0.25 ? 40 + 34 * Math.sin(t / 45) : 18, r: c > 0.4 ? -100 : a < 1 && a > 0.25 ? -58 + 34 * Math.sin(t / 45 + 1.6) : -18, olha: [b > 0 ? 6 : 0, 0] });
+        for (let i = 0; i < 4; i++) { const w = (t / 420 + i * 0.27) % 1; set(P(r, `ra${i}`), tr(lerp(-46, -76, w), -92 + i * 46)); op(P(r, `ra${i}`), a > 0.2 && b < 0.1 ? 1 - w : 0.35 * (1 - w)); }
+        // as páginas saem rápidas, mas sem capricho
+        for (let i = 0; i < 3; i++) { const v = seg(a, 0.28 + i * 0.13, 0.62 + i * 0.13), o = arc(230, 330, 372 + i * 62, 214 + (i % 2) * 30, 70, out3(v)); set(P(r, `fo${i}`), tr(o.x, o.y + 3 * Math.sin(t / 260 + i), -14 + i * 13 + 40 * (1 - v), 0.95 * Math.max(0.001, v) * (1 - seg(b, 0.02 + i * 0.05, 0.3)))); op(P(r, `fo${i}`), v > 0 && b < 0.3 ? 1 : 0); }
+        pop(r, "f1", 196, 562, seg(a, 0.62, 0.9) * (1 - seg(c, 0, 0.12))); pop(r, "f2", 604, 562, seg(b, 0.62, 0.9) * (1 - seg(c, 0, 0.12)));
+        poseBr(r, "br", 0, -18, 1.16, t, { olha: [b > 0 && c < 0.1 ? -5 : c > 0.4 ? -5 : 0, b > 0 ? 1 : 0], r: c > 0.4 ? -142 : -150 * seg(b, 0.3, 0.5), l: c > 0.4 ? 100 : 0 });
+        const lv = seg(b, 0.28, 0.5); set(P(r, "lu"), tr(c > 0.4 ? 88 : lerp(80, 18, io(lv)), c > 0.4 ? -84 : lerp(30, -74, io(lv)) + 2 * Math.sin(t / 240), 0, Math.max(0.001, back(lv)))); op(P(r, "lu"), lv > 0 ? 1 - seg(c, 0.3, 0.4) : 0);
+        pop(r, "pr", 400, 106, seg(c, 0.42, 0.8), 0.8 * Math.sin(t / 520)); pisca3(r, "s", 5, seg(c, 0.6, 0.85), t); pop(r, "bal", 400, 570, seg(d, 0.05, 0.5), wob(seg(d, 0.4, 1), 2.5));
+      },
+    };
+
     /* uma IA, três frentes de trabalho ao mesmo tempo e um caderno em comum */
     const mesa = (x) => `${rc(x - 98, 412, 196, 18, 7, "k-brown")}${rc(x - 84, 430, 14, 46, 3, "k-browndark")}${rc(x + 70, 430, 14, 46, 3, "k-browndark")}`;
     const FR_X = [150, 400, 650], FR_COR = ["k-teal", "k-pink", "k-purple"];
@@ -134,14 +202,15 @@
     const regra = (k, x, l1, l2, miolo) => G(k, x, 232, `${rc(-112, -190, 224, 366, 24, "k-paper")}${miolo}${tx(0, 122, 24, l1)}${tx(0, 151, 24, l2)}`, 0, 0.001);
     cenas["dupla-regras"] = {
       vb: VB, passos: 4, ms: [1700, 1500, 1500, 1500], sons: ["mostrar", "riscar", "mostrar", "trocar"],
-      svg: `${regra("r0", 150, "senha e chave", "só no cofre", `${em(0, -36, cofre("cf"), 0, 1.06)}${G("ch", 0, -36, chave(), 0, 0.9)}`)}
+      svg: `${[150, 400, 650].map((x, i) => `<g data-p="va${i}"><rect x="${x - 108}" y="60" width="216" height="344" rx="22" fill="#fff" fill-opacity=".55" class="s-gray" stroke-width="6" stroke-dasharray="18 16"/>${tx(x, 268, 118, i + 1, "", 'style="fill:#B9B6C9"')}</g>`).join("")}
+        ${regra("r0", 150, "senha e chave", "só no cofre", `${em(0, -36, cofre("cf"), 0, 1.06)}${G("ch", 0, -36, chave(), 0, 0.9)}`)}
         ${regra("r1", 400, "nada a público", "sem o sim dele", `${rc(-66, -146, 132, 190, 10, "k-light")}${ln("M-44 -116 H44 M-44 -92 H30 M-44 -68 H40", "s-gray", 8)}${G("ca", 0, 0, `${rc(-58, -28, 116, 56, 12, "k-paper", 'style="stroke:#2BC48A;stroke-width:7"')}<text y="14" text-anchor="middle" class="cn-t" style="fill:#17895E" font-size="42">SIM</text>`, 0, 0.001)}${G("cb", 0, 0, `${rc(-16, -78, 32, 60, 12, "k-brown")}${rc(-40, -26, 80, 26, 8, "k-browndark")}`)}`)}
         ${regra("r2", 650, "número ruim", "se conta na hora", `${rc(-84, -146, 168, 190, 14, "k-dark")}${ln("M-62 -112 L-28 -84 L4 -92 L58 -36", "s-red", 8, 'data-p="qd" pathLength="100"')}<text data-p="zr" x="0" y="24" text-anchor="middle" class="cn-t cn-paper" font-size="25">zero vendas</text>`)}
         ${G("pl", 400, 512, `${rc(-226, -58, 452, 116, 16, "k-bluedark")}${ln("M-200 -30 H200 M-200 0 H200 M-200 30 H200 M-150 -48 V48 M-75 -48 V48 M0 -48 V48 M75 -48 V48 M150 -48 V48", "s-paper", 2, 'opacity=".22"')}${tx(0, 16, 45, "Construir o quê?", "cn-paper")}`, 0, 0.001)}
         ${br("br", 100, 488, 0.8)}${ia("ia", 700, 506, 0.82)}`,
       act(r, q, t) {
         const [a, b, c, d] = ps(q, 4);
-        pop(r, "r0", 150, 232, seg(a, 0, 0.35)); pop(r, "r1", 400, 232, seg(b, 0, 0.35)); pop(r, "r2", 650, 232, seg(c, 0, 0.35));
+        pop(r, "r0", 150, 232, seg(a, 0, 0.35)); pop(r, "r1", 400, 232, seg(b, 0, 0.35)); pop(r, "r2", 650, 232, seg(c, 0, 0.35)); [a, b, c].forEach((v, i) => op(P(r, `va${i}`), 1 - seg(v, 0.05, 0.25)));
         // a chave entra no cofre e a roda gira
         const ent = io(seg(a, 0.4, 0.72));
         set(P(r, "ch"), tr(0, lerp(-150, -36, ent), 90 * ent, 0.95 * (1 - 0.55 * seg(ent, 0.7, 1)))); op(P(r, "ch"), a > 0.35 && ent < 1 ? 1 : 0);
@@ -256,13 +325,13 @@
     /* o exemplo real: 24 robôs, 2 carregam quase tudo e 12 não ganham nada */
     const OURO = [10, 13], DORME = [0, 2, 3, 5, 7, 9, 12, 15, 16, 19, 21, 23], EX = (i) => [84 + (i % 8) * 90.3, 252 + Math.floor(i / 8) * 108];
     cenas["plano-exemplo"] = {
-      vb: VB, passos: 4, ms: [1400, 1700, 1600, 1700], sons: ["moedas", "mostrar", "certo", "riscar"],
+      vb: VB, passos: 5, ms: [1100, 1500, 1700, 1700, 1700], sons: ["mostrar", "moedas", "mostrar", "certo", "riscar"],
       svg: `${G("pl", 400, 104, `${rc(-210, -66, 420, 132, 26, "k-dark")}<text data-p="usd" x="0" y="16" text-anchor="middle" class="cn-t" style="fill:#FFD23F" font-size="70">US$ 0</text>${tx(0, 50, 23, "de lucro em 12 semanas", "cn-paper")}`, 0, 0.001)}
         ${rep(24, (i) => G(`r${i}`, ...EX(i), `<g data-p="ac${i}">${robo(["k-teal", "k-blue", "k-pink", "k-purple", "k-orange", "k-green"][(i * 5) % 6])}</g>${DORME.includes(i) ? `<g data-p="do${i}" opacity="0">${robo("k-gray", true)}</g>` : ""}${OURO.includes(i) ? `<g data-p="ou${i}" opacity="0">${robo("k-gold")}<path d="M-20 -46 L-23 -64 L-10 -55 L0 -67 L10 -55 L23 -64 L20 -46Z" class="k-yellow"/></g>` : ""}`, 0, 0.001))}
         ${rep(10, (i) => G(`m${i}`, 0, 0, moeda("$", 13), 0, 1, 'opacity="0"'))}${G("e1", 400, 356, etq("2 robôs = 91% do lucro", "k-green", "cn-paper", 25), 0, 0.001)}${G("e2", 400, 560, etq("12 robôs = zero", "k-red", "cn-paper", 25), 0, 0.001)}`,
       act(r, q, t) {
-        const [a, b, c, d] = ps(q, 4);
-        pop(r, "pl", 400, 104, seg(a, 0, 0.4)); txt(P(r, "usd"), `US$ ${Math.round(622 * io(seg(a, 0.2, 1)))}`);
+        const [z, a, b, c, d] = ps(q, 5);
+        const grande = 1 - io(seg(a, 0, 0.35)); set(P(r, "pl"), tr(400, lerp(104, 290, grande), 1.2 * Math.sin(t / 500) * grande, Math.max(0.001, back(seg(z, 0, 0.6)) * lerp(1, 1.45, grande)))); op(P(r, "pl"), z > 0 ? 1 : 0); txt(P(r, "usd"), a > 0 ? `US$ ${Math.round(622 * io(seg(a, 0.1, 1)))}` : "US$ ?");
         for (let i = 0; i < 24; i++) {
           const [x, y] = EX(i), v = seg(b, (i / 24) * 0.7, (i / 24) * 0.7 + 0.25), o = OURO.includes(i), s = DORME.includes(i), g = o ? back(seg(c, 0.05, 0.5)) : 0, dz = s ? seg(d, DORME.indexOf(i) * 0.045, DORME.indexOf(i) * 0.045 + 0.2) : 0;
           pop(r, `r${i}`, x, y + 14 * dz - 4 * g + (s && dz > 0 ? 0 : 2.5 * Math.sin(t / 260 + i)), v, dz * (i % 2 ? 10 : -10), 1 + 0.2 * g);
@@ -280,6 +349,7 @@
     cenas["plano-barquinhos"] = {
       vb: VB, passos: 5, ms: [1500, 1700, 2000, 1800, 1500], sons: ["mostrar", "trocar", "certo", "riscar", "mostrar"],
       svg: `${cc(660, 108, 44, "k-yellow")}<g data-p="ilha"><path d="M590 432 q30 -62 84 -62 q62 0 92 62Z" class="k-gold"/>${ln("M690 372 q6 -46 -8 -80", "s-browndark", 11)}<path d="M682 292 q-40 -14 -54 14 q28 -10 54 -14 q36 -26 62 4 q-30 -8 -62 -4 q-2 -32 -34 -30 q24 8 34 30Z" class="k-green"/></g>${onda(430, "k-teal", "w1", 0.75)}
+        ${G("boi", 330, 424, `${rc(-6, -152, 12, 120, 4, "k-browndark")}${rc(-206, -218, 412, 82, 18, "k-paper")}${tx(0, -165, 36, "qual vai funcionar?")}<path d="M-46 44 L-24 -44 H24 L46 44Z" class="k-red"/><path d="M-37.500 10 L-31 -16 H31 L37.500 10Z" class="k-paper"/>`)}
         ${G("nav", 300, 420, `<path d="M-190 -20 H190 L150 66 H-150Z" class="k-dark"/>${rc(-110, -82, 200, 62, 8, "k-paper")}${rc(-60, -136, 110, 54, 8, "k-light")}${rc(-30, -190, 34, 54, 5, "k-red")}${[-80, -36, 8, 52].map((x) => cc(x, -50, 12, "k-blue")).join("")}${em(116, -96, etq("caro", "k-red", "cn-paper", 26), 10)}`, 0, 0.001)}
         ${BQ.map(([x, ouro], i) => G(`b${i}`, x, 440, barco(ouro ? "k-orange" : ["k-pink", "k-purple", "", "k-blue", "k-red"][i]) + (ouro ? `<g data-p="ban"><path d="M0 -52 V-84 L30 -74 L0 -64" class="k-yellow"/></g>` : ""), 0, 0.001)).join("")}
         ${onda(470, "k-blue", "w2", 0.9)}${rep(6, (i) => `<circle data-p="bo${i}" r="7" class="k-paper" opacity="0"/>`)}${onda(520, "k-bluedark", "w3")}
@@ -287,7 +357,7 @@
       act(r, q, t) {
         const [a, b, c, d, e] = ps(q, 5);
         [["w1", 26, 900], ["w2", 32, 700], ["w3", 24, 560]].forEach(([k, am, v], i) => set(P(r, k), tr(((t / 34) * (i + 1) * 0.6) % 80 - 40 + 0 * am, 5 * Math.sin(t / v))));
-        const af = in2(seg(b, 0, 0.45)), bal = 2.2 * Math.sin(t / 600);
+        const af = in2(seg(b, 0, 0.45)), bal = 2.2 * Math.sin(t / 600), foge = in2(seg(a, 0, 0.45)); set(P(r, "boi"), tr(330 + 620 * foge, 424 + 9 * Math.sin(t / 480), 5 * Math.sin(t / 620))); op(P(r, "boi"), foge < 1 ? 1 : 0);
         set(P(r, "nav"), tr(300 - 420 * (1 - out3(seg(a, 0, 0.7))), 416 + 260 * af, bal + 24 * af)); op(P(r, "nav"), a > 0 && af < 1 ? 1 : 0);
         BQ.forEach(([x, ouro], i) => {
           const v = seg(b, 0.35 + i * 0.09, 0.62 + i * 0.09), y0 = 446 + 7 * Math.sin(t / 420 + i * 1.7), rot = 6 * Math.sin(t / 520 + i * 2.1);
@@ -394,15 +464,15 @@
     const FP = Array.from({ length: 16 }, (_, i) => ({ x0: 128 + (i % 8) * 78, y0: 206 + Math.floor(i / 8) * 0, i })), DESCE = [1, 4, 6, 9, 11, 14], PAGA = [4, 11];
     const NF = [[400, 212, 640], [400, 324, 470], [400, 436, 300]];
     cenas["plano-funil"] = {
-      vb: VB, passos: 5, ms: [1500, 1600, 1500, 1500, 1800], sons: ["mostrar", "adicionar", "trocar", "trocar", "moedas"],
+      vb: VB, passos: 6, ms: [1500, 1300, 1600, 1500, 1500, 1800], sons: ["mostrar", "mostrar", "adicionar", "trocar", "trocar", "moedas"],
       svg: `${[["M52 156 H748 L700 262 H100Z", "k-teal"], ["M104 272 H696 L648 378 H152Z", "k-blue"], ["M156 388 H644 L596 494 H204Z", "k-purple"]].map(([d, c], i) => `<g data-p="n${i}"><path d="${d}" class="${c}"/></g>`).join("")}
         ${["usa de graça", "gosta e volta", "paga o kit"].map((n, i) => G(`l${i}`, 400, 170 + i * 116, tx(0, 10, 24, n, "cn-paper"), 0, 1, 'opacity="0"')).join("")}
         ${G("gr", 400, 88, `${rc(-250, -50, 500, 96, 24, "k-yellow")}${em(-204, 0, IC.cupom, -6, 1.5)}${em(204, 0, `<g transform="scale(.62)">${qr(80)}</g>`, 6)}${tx(0, 4, 36, "grátis")}${tx(0, 32, 21, "é o vendedor")}`, 0, 0.001)}
         ${FP.map(({ i }) => G(`g${i}`, 0, 0, mini(["k-red", "k-orange", "k-yellow", "k-pink", "k-green", "k-paper"][i % 6], ["k-browndark", "k-ink", "k-golddark"][i % 3]), 0, 1, 'opacity="0"')).join("")}
         ${G("ki", 330, 548, `${rc(-46, -36, 92, 74, 10, "k-blue")}${rc(-10, -36, 20, 74, 0, "k-yellow")}${rc(-50, -48, 100, 20, 7, "k-bluedark")}`, 0, 0.001)}${G("mo", 470, 546, moeda("R$", 40), 0, 0.001)}${brilhos("s", [[262, 520], [400, 520], [538, 526]], 1.3)}`,
       act(r, q, t) {
-        const [a, b, c, d, e] = ps(q, 5);
-        pop(r, "gr", 400, 88, seg(a, 0, 0.5), wob(seg(a, 0.4, 1), 3)); [0, 1, 2].forEach((i) => { const v = out3(seg(a, 0.25 + i * 0.16, 0.6 + i * 0.16)); set(P(r, `n${i}`), `translate(400 ${200 + i * 116}) scale(${f(Math.max(0.001, v))} 1) translate(-400 ${-(200 + i * 116)})`); op(P(r, `l${i}`), seg([b, c, d][i], 0, 0.3)); });
+        const [z, a, b, c, d, e] = ps(q, 6);
+        pop(r, "gr", 400, 88, seg(a, 0, 0.6), wob(seg(a, 0.5, 1), 3)); [0, 1, 2].forEach((i) => { const v = out3(seg(z, i * 0.22, 0.5 + i * 0.22)); set(P(r, `n${i}`), `translate(400 ${200 + i * 116}) scale(${f(Math.max(0.001, v))} 1) translate(-400 ${-(200 + i * 116)})`); op(P(r, `l${i}`), seg([b, c, d][i], 0, 0.3)); });
         FP.forEach(({ i }) => {
           const x0 = 128 + (i % 8) * 74 + (i > 7 ? 30 : 0), v = seg(b, i * 0.035, 0.42 + i * 0.035), k = DESCE.indexOf(i), g = PAGA.indexOf(i);
           let x = lerp(x0 + (x0 < 400 ? -420 : 420), x0, out3(v)), y = 228 + (i > 7 ? 6 : 0) - 10 * Math.abs(Math.sin(v * 8)) * (v < 1 ? 1 : 0);
@@ -460,12 +530,13 @@
     const GR = [[142, 214, "k-blue", "medição", IC.grafico, 1.9], [280, 344, "k-orange", "robô", "", 1], [418, 214, "k-teal", "base", IC.ferramenta, 1.9], [556, 344, "k-purple", "página", "", 1], [670, 196, "k-green", "kit", "", 1]];
     cenas["plano-engrenagens"] = {
       vb: VB, passos: 5, ms: [1300, 1400, 1400, 1400, 2000], sons: ["mostrar", "mostrar", "mostrar", "mostrar", "certo"],
-      svg: `${GR.map(([x, y, c], i) => G(`g${i}`, x, y, engrenagem(i === 4 ? 100 : 104, 12, c) + cc(0, 0, 64, "k-paper"), 0, 0.001)).join("")}
+      svg: `${GR.map(([x, y], i) => `<circle data-p="va${i}" cx="${x}" cy="${y}" r="92" fill="#fff" fill-opacity=".5" class="s-gray" stroke-width="6" stroke-dasharray="16 15"/>`).join("")}
+        ${GR.map(([x, y, c], i) => G(`g${i}`, x, y, engrenagem(i === 4 ? 100 : 104, 12, c) + cc(0, 0, 64, "k-paper"), 0, 0.001)).join("")}
         ${GR.map(([x, y, , n, ic, s], i) => G(`i${i}`, x, y, `${i === 1 ? em(0, 8, robo("k-orange"), 0, 1.05) : i === 3 ? em(0, 0, janela(88, 68, `${rc(-34, -8, 30, 30, 5, "k-orange")}${rc(4, -8, 30, 30, 5, "k-green")}`, "k-purple")) : i === 4 ? em(0, 4, `${rc(-34, -26, 68, 56, 8, "k-blue")}${rc(-8, -26, 16, 56, 0, "k-yellow")}${rc(-38, -36, 76, 16, 6, "k-bluedark")}`) : em(0, 0, ic, 0, s)}`, 0, 0.001)).join("")}
         ${GR.map(([x, y, , n], i) => G(`t${i}`, x, i % 2 ? y + 140 : y - 138, etq(n, "k-dark", "cn-paper", 26), 0, 0.001)).join("")}${G("fi", 400, 560, etq("nada trabalha sozinho", "k-greendark", "cn-paper", 29), 0, 0.001)}`,
       act(r, q, t) {
         const p = ps(q, 5); let n = 0; for (let i = 0; i < 5; i++) if (p[i] > 0) n = i;
-        GR.forEach(([x, y], i) => { const v = seg(p[i], 0, 0.4), dir = i % 2 ? -1 : 1, giro = dir * (t / 34) + (i % 2 ? 15 : 0); set(P(r, `g${i}`), tr(x, y, giro, Math.max(0.001, back(v)))); op(P(r, `g${i}`), v > 0 ? 1 : 0); pop(r, `i${i}`, x, y, seg(p[i], 0.15, 0.55), 3 * Math.sin(t / 300 + i)); pop(r, `t${i}`, x, i % 2 ? y + 136 : y - 138, seg(p[i], 0.3, 0.7)); });
+        GR.forEach(([x, y], i) => { const v = seg(p[i], 0, 0.4), dir = i % 2 ? -1 : 1; op(P(r, `va${i}`), 1 - seg(v, 0.2, 0.7)); const giro = dir * (t / 34) + (i % 2 ? 15 : 0); set(P(r, `g${i}`), tr(x, y, giro, Math.max(0.001, back(v)))); op(P(r, `g${i}`), v > 0 ? 1 : 0); pop(r, `i${i}`, x, y, seg(p[i], 0.15, 0.55), 3 * Math.sin(t / 300 + i)); pop(r, `t${i}`, x, i % 2 ? y + 136 : y - 138, seg(p[i], 0.3, 0.7)); });
         pop(r, "fi", 400, 562, seg(p[4], 0.55, 0.85));
       },
     };
@@ -473,7 +544,7 @@
     /* o dinheiro devagar: a venda de janeiro só cai no fim de fevereiro */
     const DIAS = Array.from({ length: 28 }, (_, i) => [-126 + (i % 7) * 42, -52 + Math.floor(i / 7) * 44]);
     cenas["plano-calendario"] = {
-      vb: VB, passos: 4, ms: [1700, 1400, 1500, 2600], sons: ["mostrar", "mostrar", "moedas", "certo"],
+      vb: VB, passos: 5, ms: [1500, 1700, 1400, 1500, 2600], sons: ["mostrar", "mostrar", "mostrar", "moedas", "certo"],
       svg: `${G("fe", 562, 222, `${rc(-176, -168, 352, 330, 20, "k-paper")}<path d="M-176 -102 V-148 a20 20 0 0 1 20 -20 H156 a20 20 0 0 1 20 20 V-102Z" class="k-green"/><text data-p="mf" x="0" y="-122" text-anchor="middle" class="cn-t cn-paper" font-size="31">mês seguinte</text>${rc(-100, -182, 14, 32, 7, "k-dark")}${rc(86, -182, 14, 32, 7, "k-dark")}
           ${DIAS.map(([x, y], i) => `${i >= 20 && i <= 24 ? `<g data-p="d${i}">${cc(x, y - 7, 20, "k-gold")}</g>` : ""}${tx(x, y, 21, i + 1)}`).join("")}${tx(0, 134, 22, "paga entre os dias 21 e 25")}`, 0, 0.001)}
         ${G("mi", 562, 428, etq("só a partir de US$ 20", "k-dark", "cn-paper", 24), 0, 0.001)}
@@ -482,12 +553,12 @@
         ${G("ca", 0, 0, `<path d="M-74 26 Q-60 30 -40 26 H66 q22 0 22 -26 V-14 a13 13 0 0 1 26 0 V8 q0 34 -40 34 H-60 Q-86 42 -74 26Z" class="k-gold"/>${ln("M96 -26 L90 -48 M108 -26 L114 -48", "s-golddark", 5)}${cc(89, -52, 6, "k-ink")}${cc(115, -52, 6, "k-ink")}${cc(4, -14, 48, "k-brown")}<path d="M4 -14 m0 0 a10 10 0 0 1 20 0 a22 22 0 0 1 -44 0 a32 32 0 0 1 58 -14" fill="none" class="s-browndark" stroke-width="7" stroke-linecap="round"/><g data-p="mc">${em(4, -86, moeda("US$", 32))}</g>`, 0, 1, 'opacity="0"')}
         ${G("ba", 706, 510, em(0, 0, IC.banco, 0, 2.2), 0, 0.001)}${G("ok", 562, 428, etq("caiu na conta", "k-greendark", "cn-paper", 26), 0, 0.001)}`,
       act(r, q, t) {
-        const [a, b, c, d] = ps(q, 4);
+        const [z, a, b, c, d] = ps(q, 5);
         pop(r, "fe", 562, 222, seg(a, 0, 0.4)); for (let i = 20; i < 25; i++) { const el = P(r, `d${i}`), [x, y] = DIAS[i], v = seg(a, 0.45 + (i - 20) * 0.09, 0.62 + (i - 20) * 0.09); set(el, `translate(${x} ${y - 7}) scale(${f(Math.max(0.001, back(v) * (1 + (d > 0.85 ? 0.12 * Math.sin(t / 110 + i) : 0))))}) translate(${-x} ${-(y - 7)})`); }
         txt(P(r, "mf"), c > 0 ? "fevereiro" : "mês seguinte"); pop(r, "mi", 562, 414, seg(b, 0, 0.45) * (1 - seg(d, 0.8, 0.86)));
         pop(r, "ja", 188, 222, seg(c, 0, 0.4)); const pul = d > 0 ? 0 : 1; set(P(r, "mj"), tr(0, -8 * Math.abs(Math.sin(t / 260)) * pul)); op(P(r, "mj"), d > 0.08 ? 0.25 : 1);
-        const v = seg(d, 0.05, 0.86), x = lerp(140, 560, v) + 5 * Math.sin(t / 110), es = 1 + 0.05 * Math.sin(t / 110); set(P(r, "ca"), tr(x, 506, 0, es, 2 - es)); op(P(r, "ca"), d > 0 ? 1 : seg(c, 0.6, 1)); op(P(r, "mc"), d > 0.04 && d < 0.88 ? 1 : 0);
-        pop(r, "ba", 706, 508, seg(c, 0.4, 0.8), 0, 1 + 0.1 * Math.sin(seg(d, 0.86, 1) * Math.PI)); pop(r, "ok", 562, 414, seg(d, 0.86, 1));
+        const v = seg(d, 0.05, 0.86), x = lerp(lerp(-120, 140, out3(seg(z, 0, 0.9))), 560, v) + 5 * Math.sin(t / 110), es = 1 + 0.05 * Math.sin(t / 110); set(P(r, "ca"), tr(x, 506, 0, es, 2 - es)); op(P(r, "ca"), z > 0 ? 1 : 0); op(P(r, "mc"), d > 0.04 && d < 0.88 ? 1 : 0);
+        pop(r, "ba", 706, 508, seg(z, 0.3, 0.8), 0, 1 + 0.1 * Math.sin(seg(d, 0.86, 1) * Math.PI)); pop(r, "ok", 562, 414, seg(d, 0.86, 1));
       },
     };
 
@@ -497,7 +568,7 @@
     const LUZ = [[2, 4], [4, 1], [5, 8], [7, 5]];
     const PL = Array.from({ length: 100 }, (_, i) => { const l = Math.floor(i / 10), c = i % 10, e = 0.56 + l * 0.05; return { l, c, e, x: 400 + (c - 4.5) * (50 + l * 2.6) + (l % 2 ? 12 : -12), y: 214 + l * 35 }; });
     cenas["risco-multidao"] = {
-      vb: VB, passos: 3, ms: [1900, 2000, 2000], sons: ["encher", "trocar", "riscar"],
+      vb: VB, passos: 3, ms: [1900, 3600, 2000], sons: ["encher", "trocar", "riscar"],
       svg: `${rc(30, 20, 740, 580, 0, "k-ink", 'style="stroke:none"')}<path d="M30 150 H770 V600 H30Z" class="k-dark" style="stroke:none"/>
         <polygon data-p="fx" points="0,0" class="k-yellow" opacity="0" style="stroke:none"/>
         ${PL.map((p, i) => { const s = LUZ.findIndex(([l, c]) => l === p.l && c === p.c); return G(`c${i}`, p.x, p.y, `${rc(-20, -22, 40, 34, 11, "k-steel", `data-p="k${i}"`)}${cc(-8, -7, 4.4, "k-ink", 'style="stroke:none"')}${cc(8, -7, 4.4, "k-ink", 'style="stroke:none"')}${s >= 0 ? `<g data-p="b${s}" opacity="0">${cc(-8, -7, 6, "k-paper", 'style="stroke:none"')}${cc(8, -7, 6, "k-paper", 'style="stroke:none"')}${cc(-7, -6, 3, "k-ink", 'style="stroke:none"')}${cc(9, -6, 3, "k-ink", 'style="stroke:none"')}</g>` : ""}`, 0, 0.001); }).join("")}
