@@ -1,0 +1,85 @@
+{
+ "id": "job_short_fev12_voz_filho",
+ "title": "O áudio com a voz do seu filho",
+ "format": "9:16",
+ "theme": "caderno",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+2%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 2424,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz08_golpes",
+ "formato_historia": "conversa de família",
+ "thumb_text": "É a voz *dele*?",
+ "thumb": {
+  "estilo": "objeto",
+  "cor": "laranja",
+  "prop": "microfone"
+ },
+ "palco": "caminha",
+ "checar": [
+  "Clonagem de voz com poucos segundos de áudio e palavra secreta da família (aula 8)"
+ ],
+ "youtube": {
+  "titulo": "O áudio tem a voz do seu filho. Pode não ser ele #Golpe #InteligênciaArtificial #Shorts",
+  "descricao": "Voz pode ser imitada. Uma palavra secreta da família resolve.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Golpe #InteligênciaArtificial #Shorts #Família #Segurança"
+ },
+ "scenes": [
+  {
+   "layout": "ilustracao",
+   "text": "O áudio tem a voz do seu filho. Pode não ser ele.",
+   "prop": "microfone",
+   "action": "tremer",
+   "title": "É *ele* mesmo?",
+   "quando": "voz",
+   "variant": "top"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Com poucos segundos de um vídeo postado, um programa já consegue imitar uma voz.",
+   "title": "*Segundos* bastam",
+   "variant": "bottom"
+  },
+  {
+   "layout": "citacao",
+   "text": "Aí chega: pai, sofri um acidente, faz um Pix agora. A voz é igual. O coração dispara, e a cabeça desliga.",
+   "title": "Pai, faz um *Pix* agora.",
+   "label": "Encenação",
+   "variant": "left"
+  },
+  {
+   "layout": "processo",
+   "text": "A defesa é antiga: uma palavra secreta da família. Combine no jantar, sem escrever em lugar nenhum. Chegou pedido de dinheiro? Pergunte a palavra. Quem é da família sabe. O robô, não.",
+   "title": "A palavra *secreta*",
+   "base": "familia",
+   "etapas": [
+    {
+     "quando": "palavra secreta",
+     "faz": "rotulo",
+     "texto": "Só nós sabemos",
+     "ate": "dinheiro"
+    },
+    {
+     "quando": "dinheiro",
+     "faz": "titulo",
+     "texto": "Qual é a *palavra*?"
+    },
+    {
+     "quando": "sabe",
+     "faz": "certo"
+    }
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "Já escolheu a sua? Só não conta aqui nos comentários!",
+   "title": "*Shhh*!",
+   "variant": "giant"
+  }
+ ]
+}

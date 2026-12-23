@@ -1,0 +1,70 @@
+{
+ "id": "job_short_fev01_maria1980",
+ "title": "A senha Maria1980! não é forte",
+ "format": "9:16",
+ "theme": "jornal",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 1313,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz05_senhas",
+ "formato_historia": "derruba uma certeza",
+ "thumb_text": "Senha *forte*?",
+ "thumb": {
+  "estilo": "base",
+  "cor": "azul",
+  "prop": "chave"
+ },
+ "palco": "direita",
+ "checar": [
+  "Frase-senha comprida: recomendação do NIST, 15 caracteres ou mais (aula 5)",
+  "Maria1980! é exemplo inventado"
+ ],
+ "youtube": {
+  "titulo": "“Maria1980!” é uma senha forte? Não é #Senha #SegurançaDigital #Shorts",
+  "descricao": "Símbolo no fim não salva senha com nome e ano. Veja o que funciona melhor.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#Senha #SegurançaDigital #Shorts #Internet #Tecnologia"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Maria1980, com ponto de exclamação, parece uma senha forte. Não é.",
+   "title": "*Maria1980!*",
+   "badge": "Parece forte",
+   "variant": "boxed"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Tem letra maiúscula, tem número, tem símbolo. Passa em quase todo cadastro. Só que o programa do ladrão testa justamente isso: nome, ano, e um sinal no final.",
+   "mode": "mito-fato",
+   "left": {
+    "label": "Parece",
+    "title": "Símbolo deixa forte"
+   },
+   "right": {
+    "label": "Na prática",
+    "title": "Nome e ano caem primeiro"
+   },
+   "variant": "stagger"
+  },
+  {
+   "layout": "cena",
+   "text": "Olha a diferença quando a senha cresce. Quatro palavras soltas, que não têm nada a ver umas com as outras, demoram muito mais para adivinhar.",
+   "cena": "tz-senha",
+   "title": "Quanto mais *comprida*",
+   "quando": "cresce"
+  },
+  {
+   "layout": "citacao",
+   "text": "Panela azul dança forró na lua. Boba, comprida, e fácil de lembrar. Só não use essa, que eu acabei de contar.",
+   "title": "panela azul dança *forró* na lua",
+   "label": "Exemplo de frase-senha",
+   "variant": "center"
+  }
+ ]
+}

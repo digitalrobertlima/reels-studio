@@ -1,0 +1,77 @@
+{
+ "id": "job_short_fev07_codigo_engano",
+ "title": "Te mandei um código por engano",
+ "format": "9:16",
+ "theme": "paper-collage",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 1919,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_tz07_duas_etapas",
+ "formato_historia": "tradução da conversa",
+ "thumb_text": "Não *repasse*",
+ "thumb": {
+  "estilo": "topo",
+  "cor": "verde",
+  "prop": "mensagem"
+ },
+ "palco": "direita",
+ "checar": [
+  "Encenação de golpe comum; confirmação em duas etapas (aula 7)"
+ ],
+ "youtube": {
+  "titulo": "“Te mandei um código por engano”: não repasse #WhatsApp #Golpe #Shorts",
+  "descricao": "O que está por trás da mensagem do código enviado por engano.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#WhatsApp #Golpe #Shorts #Código #Segurança"
+ },
+ "scenes": [
+  {
+   "layout": "hook-title",
+   "text": "Oi, te mandei um código por engano. Você me passa? Não repasse!",
+   "title": "“Te mandei um *código*”",
+   "badge": "Mensagem nova",
+   "variant": "left"
+  },
+  {
+   "layout": "svg-diagram",
+   "text": "Vou traduzir essa conversa. Ele digitou o seu número no WhatsApp dele. O WhatsApp mandou o código para você. E agora só falta você entregar.",
+   "title": "O que ele *fez*",
+   "nodes": [
+    "Digitou o seu número",
+    "O código chegou em você",
+    "Falta você entregar"
+   ]
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Aquele código é a chave da sua conta. Quem recebe, entra no seu lugar, e começa a pedir dinheiro para a sua mãe.",
+   "prop": "chave",
+   "action": "girar",
+   "title": "É a sua *chave*",
+   "quando": "chave",
+   "variant": "top"
+  },
+  {
+   "layout": "citacao",
+   "text": "O próprio aviso já diz para não compartilhar. A resposta certa é o silêncio, e bloquear.",
+   "title": "*Não compartilhe* este código com ninguém.",
+   "label": "Está escrito na mensagem",
+   "variant": "center"
+  },
+  {
+   "layout": "quiz",
+   "text": "Última: e se quem pede é um amigo? Também não! A conta dele pode já ter sido tomada.",
+   "title": "E se for *amigo*?",
+   "options": [
+    "Aí pode",
+    "Também não"
+   ],
+   "answer": 1
+  }
+ ]
+}

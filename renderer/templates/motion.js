@@ -517,20 +517,21 @@
 
     "comparison-cards"(sc, m) {
       const mode = sc.mode || "mito-fato";
-      const def = mode === "antes-depois" ? ["Antes", "Depois"] : mode === "vs" ? ["Opção A", "Opção B"] : ["Mito", "Fato"];
+      const def = mode === "antes-depois" ? ["Antes", "Depois"] : mode === "vs" || mode === "lado-a-lado" ? ["Opção A", "Opção B"] : ["Mito", "Fato"];
       const L = sc.left || {}, R = sc.right || {};
       const icon = (good) => good
         ? `<svg class="ico" viewBox="0 0 48 48"><path pathLength="100" d="M10 25 L20 35 L39 14"/></svg>`
         : `<svg class="ico" viewBox="0 0 48 48"><path pathLength="100" d="M13 13 L35 35 M35 13 L13 35"/></svg>`;
-      const card = (side, d, label, good) => `<div class="card ${side} ${good ? "good" : "bad"}">
-          <div class="card-head">${icon(good)}<span class="card-label">${esc(d.label || label)}</span></div>
+      const neutro = mode === "lado-a-lado"; // duas opções sem certo nem errado: nada de ✗ e ✓, e a primeira não apaga
+      const card = (side, d, label, good) => `<div class="card ${side} ${neutro || good ? "good" : "bad"}">
+          <div class="card-head">${neutro ? "" : icon(good)}<span class="card-label">${esc(d.label || label)}</span></div>
           <div class="card-title">${richHTML(d.title || "")}</div>
           ${d.text ? `<div class="card-text">${richHTML(d.text)}</div>` : ""}
         </div>`;
       const el = h(`<section class="scene l-compare">
         ${sc.title ? `<h2 class="sec-title">${richHTML(sc.title)}</h2>` : ""}
         ${card("a", L, def[0], false)}
-        <div class="vs"><span>${mode === "antes-depois" ? "→" : "VS"}</span></div>
+        <div class="vs"><span>${mode === "antes-depois" ? "→" : neutro ? "E" : "VS"}</span></div>
         ${card("b", R, def[1], true)}
       </section>`);
       const [ca, cb] = el.querySelectorAll(".card");
@@ -551,6 +552,7 @@
         update(ts) {
           this.cues = [{ at: bAt, el: cb }];
           const pa = ca.querySelector(".ico path"), pb = cb.querySelector(".ico path");
+          if (neutro) return;
           pa.style.strokeDashoffset = String(100 - 100 * E.out3(seg(ts, 450, 900)));
           pb.style.strokeDashoffset = String(100 - 100 * E.out3(seg(ts, bAt + 300, bAt + 750)));
           // depois que o "fato" entra, o "mito" recua levemente
@@ -775,7 +777,7 @@
     const wide = (S.wide = job.format === "16:9");
     document.documentElement.classList.toggle("wide", wide);
     stage.classList.toggle("wide", wide);
-    if (window.RS_STUDIO) { if (wide) window.RS_STUDIO.mount(stage); else window.RS_STUDIO.unmount(stage); }
+    if (window.RS_STUDIO) { if (wide) window.RS_STUDIO.mount(stage, job.cenario); else window.RS_STUDIO.unmount(stage); }
     const m = THEME_MOTION[theme];
     stage.querySelector(".handle").textContent = job.handle || "";
     const root = document.getElementById("scenes");

@@ -1,0 +1,90 @@
+{
+ "id": "job_short_fev05_minimo",
+ "title": "Pagar o mínimo da fatura: a conta",
+ "format": "9:16",
+ "theme": "suico",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "sfx": "soft",
+ "avatar": "guru3d",
+ "seed": 1717,
+ "quality": "max",
+ "music": "auto",
+ "avancado": false,
+ "atemporal": true,
+ "handle": "@guruinvestidorbrasil",
+ "relacionado": "job_guru_fev2_rotativo",
+ "formato_historia": "conta que assusta",
+ "thumb_text": "de *150* pagos",
+ "thumb": {
+  "estilo": "numero",
+  "cor": "vermelho",
+  "numero": "R$ 22",
+  "prop": "fatura"
+ },
+ "checar": [
+  "Hipotético: 850 x 1,15 = 977,50, sem IOF",
+  "Rotativo perto de 15% ao mês (446% ao ano, BC, outubro/2026)"
+ ],
+ "youtube": {
+  "titulo": "Pagar o mínimo da fatura: veja quanto custa #CartãoDeCrédito #Rotativo #Shorts",
+  "descricao": "Você paga 150 reais e a dívida cai só 22. A conta aberta, com exemplo hipotético.\n\nO vídeo completo está no canal.\nConteúdo educativo. Não é recomendação de investimento.\n\n#CartãoDeCrédito #Rotativo #Shorts #Dívidas #Dinheiro"
+ },
+ "scenes": [
+  {
+   "layout": "ranking",
+   "text": "Pagar só o mínimo da fatura custa caro. Veja a conta. Fatura de mil reais. Você paga 150. Um mês depois, deve 977.",
+   "title": "Um mês *depois*",
+   "items": [
+    {
+     "label": "Devia",
+     "value": 1000
+    },
+    {
+     "label": "Deve agora",
+     "value": 977
+    }
+   ],
+   "prefix": "R$ ",
+   "decimals": 0
+  },
+  {
+   "layout": "big-stat",
+   "text": "Cadê os 150? Só 22 reais diminuíram a dívida. O resto foi embora em juros.",
+   "value": 22,
+   "prefix": "R$ ",
+   "label": "de *150* pagos",
+   "kicker": "Diminuiu só isto"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "É que os 850 que sobraram viraram empréstimo, a 15% ao mês neste exemplo. É perto do que o mercado cobra.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Sobrou",
+    "title": "R$ 850"
+   },
+   "right": {
+    "label": "Com juros",
+    "title": "R$ 977"
+   },
+   "variant": "stack"
+  },
+  {
+   "layout": "step-list",
+   "text": "Não dá para pagar tudo? Então peça ao banco uma parcela fixa, com juros menores, e guarde o cartão até acabar.",
+   "title": "A *saída*",
+   "steps": [
+    "Peça parcela fixa",
+    "Compare os juros",
+    "Guarde o cartão"
+   ]
+  },
+  {
+   "layout": "hook-title",
+   "text": "O mínimo não resolve o mês. Ele só muda a conta de lugar.",
+   "title": "O mínimo só *adia*",
+   "variant": "center"
+  }
+ ]
+}

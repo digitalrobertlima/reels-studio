@@ -1,0 +1,367 @@
+{
+ "id": "job_guru_fev3_onde_deixar",
+ "title": "Poupança, CDB ou Tesouro Selic: onde deixar o seu dinheiro",
+ "format": "16:9",
+ "theme": "guru",
+ "avatar": "auto",
+ "voice": "pt-BR-AntonioNeural",
+ "rate": "+4%",
+ "quality": "normal",
+ "music": "auto",
+ "sfx": "epic",
+ "seed": 833,
+ "atemporal": true,
+ "selo": "Guru Investidor",
+ "cenario": "estadio",
+ "thumb_text": "Quem *ganha*?",
+ "thumb": {
+  "prop": "trofeu",
+  "cenas": [],
+  "numero": "R$ 10 mil",
+  "rotulo": "rendem *quanto*?",
+  "cor": "azul"
+ },
+ "checar": [
+  "Poupança (regra, aniversário, isenção) e FGC (R$ 250 mil por instituição, R$ 1 milhão a cada 4 anos) — https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/titulos-bancarios/caderneta-de-poupanca",
+  "Imposto de 22,5% a 15% e custódia de 0,20% acima de R$ 10 mil — https://investilize.com.br/blog/onde-investir-em-2027/",
+  "Tesouro Reserva — https://www.infomoney.com.br/onde-investir/tesouro-reserva-como-funciona-e-quanto-rende-a-nova-poupanca-24-horas-do-governo/",
+  "Exemplo hipotético: 10% a.a. com 17,5% de imposto = 8,25%; poupança 1,005^12 = 6,17% + TR",
+  "'Pontos' de facilidade são opinião do canal"
+ ],
+ "youtube": {
+  "titulo": "Poupança, CDB ou Tesouro Selic: qual rende mais?",
+  "descricao": "Um campeonato em 4 partidas: segurança, rapidez, rendimento e facilidade. No fim, você descobre onde deixar o seu dinheiro.\n\nNeste vídeo:\n- Quem garante o seu dinheiro em cada um\n- O segredo do aniversário da poupança\n- Um exemplo com 10 mil reais por um ano\n- As 3 perguntas antes de aplicar\n\nVídeo novo toda quinta, às 18 horas. Se inscreva e ative o sininho.\n\nConteúdo educativo. Não é recomendação de investimento.\n\n#GuruInvestidor #Poupanca #CDB #TesouroSelic #RendaFixa"
+ },
+ "scenes": [
+  {
+   "layout": "quiz",
+   "text": "Você tem um dinheiro guardado e três portas na frente: poupança, CDB ou Tesouro Selic. Qual delas é a melhor? Pensa aí, e guarda a sua resposta. Porque a certa é: depende da pergunta que você faz.",
+   "title": "Qual porta é a *melhor*?",
+   "options": [
+    "Poupança",
+    "CDB",
+    "Tesouro Selic",
+    "Depende da pergunta"
+   ],
+   "answer": 3
+  },
+  {
+   "layout": "hook-title",
+   "text": "Então vamos fazer um campeonato. Três jogadores, quatro partidas: quem é mais seguro, quem devolve mais rápido, quem rende mais, e quem é mais fácil. No fim, você escolhe o seu campeão.",
+   "title": "O *campeonato*",
+   "badge": "3 jogadores, 4 partidas"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Antes, uma ideia que organiza tudo. Deixar dinheiro em qualquer um dos três é emprestar. Na poupança e no CDB, você empresta para o banco. No Tesouro Selic, empresta para o governo. E quem empresta, recebe juros.",
+   "mode": "lado-a-lado",
+   "left": {
+    "label": "Poupança e CDB",
+    "title": "Empresta ao banco"
+   },
+   "right": {
+    "label": "Tesouro Selic",
+    "title": "Empresta ao governo"
+   },
+   "capitulo": "Os três jogadores"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Jogador número um: a poupança. A mais antiga, a mais conhecida. Não cobra imposto de renda e todo banco tem. Ela tem um segredo no calendário, que a gente vai ver já já.",
+   "prop": "cofrinho",
+   "action": "encher",
+   "title": "A *poupança*",
+   "quando": "poupança"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Jogador número dois: o CDB, que é um certificado de depósito do banco. Existem muitos tipos. Para o dinheiro que você pode precisar, interessa só um: o que tem liquidez diária, ou seja, que deixa sacar a qualquer dia.",
+   "prop": "documento",
+   "action": "carimbar",
+   "variant": "bottom",
+   "title": "O *CDB*",
+   "quando": "certificado"
+  },
+  {
+   "layout": "ilustracao",
+   "text": "Jogador número três: o Tesouro Selic, um título do governo federal que acompanha a taxa básica de juros do país, a Selic. Se a Selic sobe, ele rende mais. Se ela cai, rende menos.",
+   "prop": "selo",
+   "action": "girar",
+   "title": "O Tesouro *Selic*",
+   "quando": "título"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Começa a primeira partida. E ela é a mais importante, porque de nada adianta render bem se o dinheiro não voltar.",
+   "title": "Partida 1: *segurança*",
+   "badge": "Valendo",
+   "capitulo": "Partida 1: segurança"
+  },
+  {
+   "layout": "processo",
+   "text": "Poupança e CDB têm um seguro por trás, o Fundo Garantidor de Créditos. Se o banco quebrar, o fundo devolve até 250 mil reais por pessoa, em cada instituição. E existe um teto geral de 1 milhão a cada quatro anos.",
+   "title": "O *seguro* do banco",
+   "base": "escudo",
+   "etapas": [
+    {
+     "quando": "seguro por trás",
+     "faz": "acao",
+     "nome": "proteger"
+    },
+    {
+     "quando": "quebrar",
+     "faz": "rotulo",
+     "texto": "Banco quebrou",
+     "lado": "esquerda",
+     "ate": "250 mil"
+    },
+    {
+     "quando": "250 mil",
+     "faz": "numero",
+     "texto": "R$ 250 mil"
+    },
+    {
+     "quando": "teto geral",
+     "faz": "titulo",
+     "texto": "Teto: *1 milhão*"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "No Tesouro Selic, quem garante é o próprio governo federal, que é considerado o devedor de menor risco do país. Resultado da partida: os três jogam bem, desde que você respeite o limite do fundo garantidor.",
+   "mode": "lado-a-lado",
+   "left": {
+    "label": "Banco",
+    "title": "Fundo garante até o limite"
+   },
+   "right": {
+    "label": "Tesouro",
+    "title": "Governo garante"
+   }
+  },
+  {
+   "layout": "hook-title",
+   "text": "Segunda partida: você precisa do dinheiro agora. Quem devolve mais rápido?",
+   "title": "Partida 2: *rapidez*",
+   "badge": "Hora do aperto",
+   "capitulo": "Partida 2: rapidez"
+  },
+  {
+   "layout": "processo",
+   "text": "A poupança devolve na hora, a qualquer dia. Mas aqui está o segredo do calendário. Ela só rende na data de aniversário, o dia do mês em que você depositou. Se você sacar um dia antes, perde o rendimento daquele mês inteiro.",
+   "title": "O dia de *aniversário*",
+   "base": "calendario",
+   "etapas": [
+    {
+     "quando": "na hora",
+     "faz": "certo",
+     "ate": "segredo"
+    },
+    {
+     "quando": "aniversário",
+     "faz": "rotulo",
+     "texto": "Só rende aqui"
+    },
+    {
+     "quando": "um dia antes",
+     "faz": "titulo",
+     "texto": "Sacou *antes*?"
+    },
+    {
+     "quando": "perde",
+     "faz": "riscar"
+    }
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "CDB com liquidez diária e Tesouro Selic rendem a cada dia útil. Sacou no meio do mês, leva o que já rendeu. Só tem um cuidado: nos primeiros 30 dias, um imposto chamado IOF come uma parte do ganho, e vai diminuindo até zerar.",
+   "mode": "vs",
+   "left": {
+    "label": "Poupança",
+    "title": "Rende uma vez por mês"
+   },
+   "right": {
+    "label": "CDB e Selic",
+    "title": "Rendem todo dia útil"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E o horário? O CDB de liquidez diária costuma cair na conta no mesmo dia, mas confira a regra do seu banco. O governo também criou o Tesouro Reserva, um título com resgate por Pix quase a qualquer hora. Veja se o seu banco já oferece.",
+   "prop": "cronometro",
+   "action": "tremer",
+   "title": "Confira o *horário*",
+   "quando": "horário"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Terceira partida, a que todo mundo quer ver: quem rende mais? Aqui a poupança vai sofrer.",
+   "title": "Partida 3: *rendimento*",
+   "badge": "O clássico",
+   "capitulo": "Partida 3: rendimento"
+  },
+  {
+   "layout": "processo",
+   "text": "A regra da poupança tem uma trava. Quando a Selic está acima de 8 e meio por cento ao ano, ela rende meio por cento ao mês, mais uma taxa pequena, a TR. A Selic pode subir para 10, para 15, e esse meio por cento não sai do lugar.",
+   "title": "A trava da *poupança*",
+   "base": "linha",
+   "tendencia": "sobe",
+   "etapas": [
+    {
+     "quando": "trava",
+     "faz": "rotulo",
+     "texto": "Tem uma trava"
+    },
+    {
+     "quando": "subir para 10",
+     "faz": "subir",
+     "texto": "Selic"
+    },
+    {
+     "quando": "não sai do lugar",
+     "faz": "titulo",
+     "texto": "Poupança *travada*"
+    }
+   ]
+  },
+  {
+   "layout": "ranking",
+   "text": "Um exemplo com 10 mil reais por um ano, e juros de 10% ao ano. Um CDB que paga 100% do CDI, já sem o imposto, deixa cerca de 825 reais. A poupança deixa cerca de 617, mais a TR, que costuma ser pequena.",
+   "title": "10 mil por *1 ano*",
+   "items": [
+    {
+     "label": "CDB, já sem imposto",
+     "value": 825
+    },
+    {
+     "label": "Poupança, sem a TR",
+     "value": 617
+    }
+   ],
+   "prefix": "R$ "
+  },
+  {
+   "layout": "step-list",
+   "text": "Mas espera: CDB e Tesouro pagam imposto de renda, e a poupança não. O imposto é só sobre o ganho, e cai com o tempo. Começa em 22 e meio por cento, e chega a 15 depois de 2 anos. Mesmo pagando, com juros altos, eles costumam ganhar.",
+   "title": "E o *imposto*?",
+   "steps": [
+    "Só sobre o ganho",
+    "Começa em 22,5%",
+    "Cai até 15%"
+   ]
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "E cuidado com o CDB que paga pouco. Se ele oferece 80% do CDI, a vantagem pode desaparecer. Para dinheiro de reserva, procure perto de 100% do CDI, com liquidez diária.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Fraco",
+    "title": "80% do CDI"
+   },
+   "right": {
+    "label": "Bom sinal",
+    "title": "Perto de 100% do CDI"
+   }
+  },
+  {
+   "layout": "ilustracao",
+   "text": "E por que brigar por um pouco a mais? Porque os preços sobem. Se o dinheiro fica parado e as etiquetas aumentam, a mesma nota compra menos coisas. Render é o jeito de o seu dinheiro não encolher.",
+   "prop": "etiqueta",
+   "action": "crescer",
+   "title": "O adversário *invisível*",
+   "quando": "etiquetas"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Última partida, e ela decide muita coisa na vida real: facilidade. O melhor investimento é aquele que você realmente faz.",
+   "title": "Partida 4: *facilidade*",
+   "badge": "A final",
+   "capitulo": "Partida 4: facilidade"
+  },
+  {
+   "layout": "ranking",
+   "text": "Poupança: um toque e pronto. CDB: poucos toques, no aplicativo do próprio banco. Tesouro Selic: pede um cadastro numa instituição habilitada, e cobra uma taxa de custódia de 0,2% ao ano, mas só sobre o que passar de 10 mil reais.",
+   "title": "Quem é mais *simples*",
+   "items": [
+    {
+     "label": "Poupança",
+     "value": 3
+    },
+    {
+     "label": "CDB no seu banco",
+     "value": 2
+    },
+    {
+     "label": "Tesouro Selic",
+     "value": 1
+    }
+   ],
+   "suffix": " pts"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Apito final. E o campeão muda conforme o dono do dinheiro. Vê em qual destas situações você está.",
+   "title": "O campeão é *seu*",
+   "badge": "Resultado",
+   "capitulo": "Qual é o seu campeão"
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Está começando e trava na hora de abrir conta em outro lugar? Comece onde conseguir, até na poupança. O hábito vale mais que o detalhe. Depois você muda para algo que rende mais.",
+   "mode": "antes-depois",
+   "left": {
+    "label": "Primeiro",
+    "title": "Criar o hábito"
+   },
+   "right": {
+    "label": "Depois",
+    "title": "Buscar rendimento"
+   }
+  },
+  {
+   "layout": "comparison-cards",
+   "text": "Já tem a reserva andando? CDB de liquidez diária de banco sólido, perto de 100% do CDI, ou Tesouro Selic, costumam ser o par mais usado. E se o valor for alto, dividir entre instituições respeita o limite do fundo garantidor.",
+   "mode": "lado-a-lado",
+   "left": {
+    "label": "No seu banco",
+    "title": "CDB de liquidez diária"
+   },
+   "right": {
+    "label": "No governo",
+    "title": "Tesouro Selic"
+   }
+  },
+  {
+   "layout": "step-list",
+   "text": "Antes de colocar um real, faça três perguntas. Posso sacar quando eu quiser? Quem garante, se der problema? E quanto sobra depois do imposto? Se não souber responder uma delas, ainda não é hora.",
+   "title": "As *3 perguntas*",
+   "steps": [
+    "Posso sacar quando quiser?",
+    "Quem garante?",
+    "Quanto sobra no fim?"
+   ],
+   "capitulo": "Resumo"
+  },
+  {
+   "layout": "citacao",
+   "text": "Não existe o melhor lugar para o dinheiro. Existe o melhor lugar para o que você precisa que ele faça.",
+   "title": "Cada dinheiro tem o seu *lugar*.",
+   "label": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Toda quinta-feira, às 18 horas, tem vídeo novo aqui no canal. Na próxima, o lado escuro: quando alguém promete lucro garantido, como descobrir se é uma pirâmide. Se inscreva e ative o sininho.",
+   "title": "Próxima: a *pirâmide*",
+   "badge": "Guru Investidor"
+  },
+  {
+   "layout": "hook-title",
+   "text": "Conteúdo educativo. Não é recomendação de investimento. Taxas e regras mudam: confira as condições antes de aplicar. Obrigado por assistir.",
+   "title": "Até *quinta*",
+   "badge": "Guru Investidor"
+  }
+ ],
+ "created_at": "2026-12-23T06:03:00.000Z"
+}

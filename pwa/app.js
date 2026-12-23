@@ -293,10 +293,10 @@
           ${inp("label", "Contexto (use *destaque*)", "dos estouros vêm de *ar preso*")}${inp("kicker", "Chamada acima (opcional)")}`;
       case "comparison-cards":
         return `<label class="field"><span>Modo</span><select data-k="mode">
-            ${[["mito-fato", "Mito × Fato"], ["antes-depois", "Antes → Depois"], ["vs", "A vs B"]].map(([v, l]) => `<option value="${v}" ${sc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+            ${[["mito-fato", "Mito × Fato"], ["antes-depois", "Antes → Depois"], ["vs", "A vs B"], ["lado-a-lado", "Lado a lado (sem certo e errado)"]].map(([v, l]) => `<option value="${v}" ${sc.mode === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
           ${inp("title", "Título (opcional)")}
-          <label class="field"><span>${sc.mode === "antes-depois" ? "Antes" : sc.mode === "vs" ? "Opção A" : "Mito"}</span><input data-k="left.title" value="${esc(sc.left?.title || "")}"></label>
-          <label class="field"><span>${sc.mode === "antes-depois" ? "Depois" : sc.mode === "vs" ? "Opção B" : "Fato"}</span><input data-k="right.title" value="${esc(sc.right?.title || "")}"></label>`;
+          <label class="field"><span>${sc.mode === "antes-depois" ? "Antes" : sc.mode === "vs" || sc.mode === "lado-a-lado" ? "Opção A" : "Mito"}</span><input data-k="left.title" value="${esc(sc.left?.title || "")}"></label>
+          <label class="field"><span>${sc.mode === "antes-depois" ? "Depois" : sc.mode === "vs" || sc.mode === "lado-a-lado" ? "Opção B" : "Fato"}</span><input data-k="right.title" value="${esc(sc.right?.title || "")}"></label>`;
       case "step-list":
         return `${inp("title", "Título", "Como evitar")}<label class="field"><span>Passos (um por linha, até 6)</span><textarea data-k="steps" rows="3">${esc((sc.steps || []).join("\n"))}</textarea></label>`;
       case "timeline":

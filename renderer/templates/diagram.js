@@ -229,7 +229,7 @@
         T = times; durMs = (ctx && (ctx.dur || ctx.ae)) || durMs; showAt = Math.max(60, (etapas.findIndex((e) => e.faz === "mostrar") >= 0 ? T[etapas.findIndex((e) => e.faz === "mostrar")] : Math.min(500, ctx.as)) - 60);
         clearAt = etapas.map((e, i) => {
           let c = Infinity;
-          if (TRANSIENT.has(e.faz)) for (let j = i + 1; j < etapas.length; j++) if (etapas[j].faz === "limpar") { c = T[j]; break; }
+          if (TRANSIENT.has(e.faz)) for (let j = i + 1; j < etapas.length; j++) if (etapas[j].faz === "limpar" || (e.faz === "numero" && etapas[j].faz === "numero")) { c = T[j]; break; } // número novo toma o lugar do anterior
           return Math.min(c, ends[i] != null ? ends[i] : Infinity);
         });
         // fundo dos rótulos: mede o texto real
