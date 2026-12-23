@@ -1,0 +1,29 @@
+# TEMPORÁRIO (só neste branch): grava os tempos da voz do canal para conferir a sincronia. Sai antes de ir para a main.
+name: tempos-da-voz
+on:
+  push:
+    branches: [claude/tempos-da-voz]
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pip install --quiet "edge-tts>=7.3.0"
+      - run: |
+          mkdir -p /tmp/p tempos
+          node -e 'import("./renderer/run-jobs.mjs").then(m=>{const fs=require("fs");const id=process.env.JOB;const f=["jobs/"+id+".json","jobs/done/"+id+".json"].find(x=>fs.existsSync(x));const j=m.sanitizeJob(JSON.parse(fs.readFileSync(f,"utf8")),id);j.id=id;fs.writeFileSync("/tmp/p/job.json",JSON.stringify(j,null,2))})'
+          python renderer/tts_engine.py /tmp/p/job.json /tmp/p --engine edge
+          cp /tmp/p/timeline.json "tempos/$JOB.json"
+          git config user.name "reels-studio-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -f tempos && git commit -qm "tempos da voz: $JOB" && git push -q origin HEAD:claude/tempos-da-voz
+        env:
+          JOB: job_historia_dupla_longo
