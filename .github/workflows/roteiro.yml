@@ -19,16 +19,28 @@ concurrency:
 jobs:
   escrever:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
+      - name: Conectar à VPS (WireGuard, se estiver configurado)
+        id: vps
+        uses: ./.github/actions/vps-wireguard
+        with:
+          acao: subir
+          chave-privada: ${{ secrets.WG_PRIVATE_KEY }}
+          chave-publica-servidor: ${{ vars.WG_SERVER_PUBLIC_KEY }}
+          endpoint: ${{ vars.WG_ENDPOINT }}
+          endereco: ${{ vars.WG_ADDRESS }}
+          llm-base-url: ${{ secrets.LLM_BASE_URL }}
       - name: Escrever os roteiros pedidos
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          # se a VPS não respondeu pelo túnel (ok=0), esvazia a URL e o app passa para a próxima IA
+          LLM_BASE_URL: ${{ steps.vps.outputs.ok != '0' && secrets.LLM_BASE_URL || '' }}
+          LLM_TIMEOUT_S: "2400"
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
@@ -45,6 +57,11 @@ jobs:
             [ -e "ideias/res_${id}.json" ] && continue
             node scripts/roteiro.mjs "$f" || true
           done
+      - name: Desconectar da VPS
+        if: always()
+        uses: ./.github/actions/vps-wireguard
+        with:
+          acao: derrubar
       - name: Guardar e mandar renderizar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

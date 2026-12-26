@@ -9,6 +9,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import http from "node:http";
+import https from "node:https";
 import { pesquisar, briefing } from "./pesquisa.mjs";
 import { sanitizeJob } from "../renderer/run-jobs.mjs";
 
@@ -60,12 +62,35 @@ async function postJSON(url, headers, body, nome) {
   if (!r.ok) throw new Error(`${nome}: HTTP ${r.status} ${j?.error?.message || j?.error || ""}`.trim());
   return j;
 }
+/* POST para a "IA própria" (modelo pequeno em CPU, que pode levar muitos minutos para começar a responder).
+ * O fetch do Node desiste sozinho aos 300 s sem resposta (UND_ERR_HEADERS_TIMEOUT), mesmo com AbortSignal maior,
+ * por isso aqui usamos http/https direto, só com o prazo total de LLM_TIMEOUT_S. */
+function postJSONLongo(url, headers, body, nome) {
+  const limite = Number(env("LLM_TIMEOUT_S") || 1200) * 1000;
+  return new Promise((resolve, reject) => {
+    const u = new URL(url), lib = u.protocol === "https:" ? https : http, dados = Buffer.from(JSON.stringify(body));
+    const req = lib.request(u, { method: "POST", headers: { "Content-Type": "application/json", "Content-Length": dados.length, ...headers } }, (res) => {
+      const partes = [];
+      res.on("data", (c) => partes.push(c));
+      res.on("end", () => {
+        clearTimeout(prazo);
+        let j = {}; try { j = JSON.parse(Buffer.concat(partes).toString("utf8")); } catch { /* corpo não era JSON */ }
+        if (res.statusCode < 200 || res.statusCode >= 300) return reject(new Error(`${nome}: HTTP ${res.statusCode} ${j?.error?.message || j?.error || ""}`.trim()));
+        resolve(j);
+      });
+      res.on("error", (e) => { clearTimeout(prazo); reject(new Error(`${nome}: ${e.message}`)); });
+    });
+    const prazo = setTimeout(() => req.destroy(new Error(`sem resposta em ${Math.round(limite / 1000)} s`)), limite);
+    req.on("error", (e) => { clearTimeout(prazo); reject(new Error(`${nome}: ${e.message}`)); });
+    req.end(dados);
+  });
+}
 const PROVEDORES = {
   propria: {
     ativo: () => !!env("LLM_BASE_URL"),
     async gerar(system, user) {
       const base = env("LLM_BASE_URL").replace(/\/+$/, ""), model = env("LLM_MODEL") || "qwen2.5:7b";
-      const j = await postJSON(`${base}/chat/completions`, env("LLM_API_KEY") ? { Authorization: `Bearer ${env("LLM_API_KEY")}` } : {},
+      const j = await postJSONLongo(`${base}/chat/completions`, env("LLM_API_KEY") ? { Authorization: `Bearer ${env("LLM_API_KEY")}` } : {},
         { model, temperature: 0.8, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }, "IA própria");
       return [j.choices?.[0]?.message?.content, `IA própria (${model})`];
     },
